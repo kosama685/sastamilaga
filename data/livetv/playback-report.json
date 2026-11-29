@@ -1,15 +1,15 @@
 {
-  "at": "2026-11-29T07:52:37.679Z",
+  "at": "2026-11-29T20:49:19.365Z",
   "origin": "https://sastamilaga.com",
-  "channels": 40345,
-  "uniqueSources": 28859,
-  "testedThisRun": 99,
-  "checked": 28859,
+  "channels": 40367,
+  "uniqueSources": 28961,
+  "testedThisRun": 102,
+  "checked": 28961,
   "remaining": 0,
   "statuses": {
     "ok": 5406,
-    "dead": 2647,
-    "needs-player": 11798,
+    "dead": 2646,
+    "needs-player": 11821,
     "unchecked": 0,
     "no-source": 20494
   },
