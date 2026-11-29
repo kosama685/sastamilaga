@@ -578,6 +578,12 @@ a[href$="all/"]>small{color:#1f6f40!important;opacity:1!important}
 .smwa__card.is-mine::after{top:.35rem;right:3.7rem}
 .smwa .smwa__num{font-size:.86rem}
 }
+/* narrow phones: two team columns cannot hold a full international number */
+@media (max-width:420px){
+footer.smf .smwa__grid{grid-template-columns:1fr}
+footer.smf .smwa__card,footer.smf .smwa__card:nth-child(-n+6){grid-column:auto;border-inline-start:0}
+.smwa .smwa__num span{white-space:nowrap}
+}
 /* narrow cards: the "Your team" badge must never sit over the country name or number */
 @media (max-width:760px){
 .smwa__card.is-mine::after{position:static;grid-column:1/-1;justify-self:start;margin:.35rem 0 0;padding:.12rem .55rem;border-radius:999px;line-height:1.5}

@@ -137,6 +137,6 @@
   var id='smwa-narrow-badge';
   if(document.getElementById(id))return;
   var s=document.createElement('style');s.id=id;
-  s.textContent='@media (max-width:760px){.smwa__card.is-mine::after{position:static;grid-column:1/-1;justify-self:start;margin:.35rem 0 0;padding:.12rem .55rem;border-radius:999px;line-height:1.5}footer.smf .smwa__card.is-mine::after{position:static;top:auto;right:auto;grid-column:1/-1;justify-self:start}}';
+  s.textContent='@media (max-width:760px){.smwa__card.is-mine::after{position:static;grid-column:1/-1;justify-self:start;margin:.35rem 0 0;padding:.12rem .55rem;border-radius:999px;line-height:1.5}footer.smf .smwa__card.is-mine::after{position:static;top:auto;right:auto;grid-column:1/-1;justify-self:start}}@media (max-width:420px){footer.smf .smwa__grid{grid-template-columns:1fr}footer.smf .smwa__card,footer.smf .smwa__card:nth-child(-n+6){grid-column:auto;border-inline-start:0}.smwa .smwa__num span{white-space:nowrap}}';
   (document.head||document.documentElement).appendChild(s);
 }catch(e){}})();
