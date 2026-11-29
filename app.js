@@ -620,14 +620,19 @@ function bindEvents() {
     .observe(document.body, { childList: true, subtree: true });
   cleanLinks(document);
 
+  /* Load the shared autocomplete and global search index on every app shell. */
+  if (!window.SMCJSearch && !document.querySelector('script[data-sm-search-index]')) {
+    const script = document.createElement('script'); script.src = new URL('assets/js/search-suggest.js?v=discovery-20261129', document.baseURI).href; script.dataset.smSearchIndex = '1'; document.head.appendChild(script);
+  }
   /* Header search (live theme form): search this catalogue, optionally inside a category */
   $$('form.smh-search, #topSearchForm').forEach(form => {
     form.addEventListener('submit', e => {
       e.preventDefault();
       e.stopImmediatePropagation();
       const q   = (form.querySelector('input[type="search"], #topSearch') || {}).value || '';
-      if (window.SMMarket && window.SMMarket.state().country !== 'PK') { location.hash = '#/global/search?q=' + encodeURIComponent(q.trim()); return; }
       const cat = (form.querySelector('select') || {}).value || '';
+      if (!q.trim() && !cat) { form.querySelector('input[type="search"], #topSearch')?.focus(); return; }
+      if (window.SMMarket && window.SMMarket.state().country !== 'PK') { location.hash = '#/global/search?q=' + encodeURIComponent(q.trim()) + (cat ? '&group=' + encodeURIComponent(cat) : ''); return; }
       location.hash = cat
         ? `#/category/${cat}${q.trim() ? '?q=' + encodeURIComponent(q.trim()) : ''}`
         : '#/search?q=' + encodeURIComponent(q.trim());
@@ -917,7 +922,7 @@ function renderMega() {
       </div>
       <div class="mega-list" style="margin-top:14px">
         ${c.leaves.map(l =>
-          `<a href="#/category/${c.slug}?leaf=${encodeURIComponent(slug(l))}">${esc(l)}</a>`
+          `<a href="#/category/${c.slug}?leaf=${encodeURIComponent(slug(l))}${qFromUrl ? '&q=' + encodeURIComponent(qFromUrl) : ''}">${esc(l)}</a>`
         ).join('')}
       </div>`;
   }
@@ -1135,7 +1140,7 @@ function renderListing(type, val, qs) {
   const heroImg   = img(base.find(p => img(p)) || products[0]);
   const leafChips = (cat && cat.leaves && cat.leaves.length > 1)
     ? `<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
-        <a class="tag-chip ${!leafFromUrl ? 'active' : ''}" href="#/category/${val}" style="${!leafFromUrl ? 'background:rgba(200,169,110,.22);border-color:rgba(200,169,110,.5)' : ''}">All</a>
+        <a class="tag-chip ${!leafFromUrl ? 'active' : ''}" href="#/category/${val}${qFromUrl ? '?q=' + encodeURIComponent(qFromUrl) : ''}" style="${!leafFromUrl ? 'background:rgba(200,169,110,.22);border-color:rgba(200,169,110,.5)' : ''}">All</a>
         ${cat.leaves.slice(0, 20).map(l =>
           `<a class="tag-chip ${slug(l) === leafFromUrl ? 'active' : ''}" href="#/category/${val}?leaf=${encodeURIComponent(slug(l))}" style="${slug(l) === leafFromUrl ? 'background:rgba(200,169,110,.22);border-color:rgba(200,169,110,.5)' : ''}">${esc(l)}</a>`
         ).join('')}
@@ -1298,7 +1303,7 @@ function filteredResults() {
   const selectedTags = $$('[data-filter-tag].active').map(b => b.dataset.filterTag);
   const sort         = (($('#sortBy') || {}).value) || 'relevant';
 
-  if (q)           arr = arr.filter(p => p._search.includes(q));
+  if (q)           arr = arr.filter(p => q.split(/\s+/).every(word => p._search.includes(word)));
   if (($('#minP')||{}).value !== '' && ($('#minP')||{}).value != null) arr=arr.filter(p=>price(p)>0&&price(p)>=min);
   if (($('#maxP')||{}).value !== '' && ($('#maxP')||{}).value != null) arr=arr.filter(p=>price(p)>0&&price(p)<=max);
   if (store)       arr = arr.filter(p => p.store === store);
