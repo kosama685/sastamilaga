@@ -1138,6 +1138,7 @@ End of comment */
 
 			// Voice (Web Speech API: Chrome, Edge, Safari, Samsung Internet).
 			var SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = form.querySelector('[data-smh-voice]');
+			if (mic && !SR) { mic.hidden = false; mic.addEventListener('click', function(){panel('<div role="status">Voice search is not supported in this browser. Please type your search.</div>');}); }
 			if (SR && mic) {
 				mic.hidden = false;
 				var rec = null;
@@ -1146,16 +1147,16 @@ End of comment */
 					rec = new SR();
 					rec.lang = ur ? 'ur-PK' : 'en-US';
 					rec.interimResults = true; rec.maxAlternatives = 1;
-					var finalText = '';
+					var finalText = '', voiceFailed = false;
 					rec.onstart = function () { mic.classList.add('is-live'); panel('<div class="smh-vis__row"><div class="smh-vis__tx"><strong>' + T.listening + '</strong></div></div>'); };
 					rec.onresult = function (ev) {
 						var text = '';
 						for (var i = 0; i < ev.results.length; i++) { text += ev.results[i][0].transcript; if (ev.results[i].isFinal) { finalText = text; } }
 						q.value = text;
 					};
-					rec.onerror = function (ev) { panel('<div class="smh-vis__row"><div class="smh-vis__tx"><strong>' + (ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? T.micBlocked : T.noSpeech) + '</strong></div></div>'); };
-					rec.onend = function () { mic.classList.remove('is-live'); rec = null; var t = (finalText || q.value).trim(); if (t) { go(t); } };
-					try { rec.start(); } catch (e) { rec = null; }
+					rec.onerror = function (ev) { voiceFailed = true; panel('<div class="smh-vis__row"><div class="smh-vis__tx"><strong>' + (ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? T.micBlocked : T.noSpeech) + '</strong></div></div>'); };
+					rec.onend = function () { mic.classList.remove('is-live'); rec = null; var t = finalText.trim(); if (!voiceFailed && t) { go(t); } };
+					try { rec.start(); } catch (e) { rec = null; panel('<div role="status">'+T.micBlocked+'</div>'); }
 				});
 			}
 
@@ -1172,15 +1173,16 @@ End of comment */
 				return model;
 			}
 			if (camBtn && file) {
-				camBtn.addEventListener('click', function () { file.value = ''; file.click(); getModel().catch(function () {}); });
+				camBtn.addEventListener('click', function () { file.value = ''; file.click(); });
 				file.addEventListener('change', function () {
 					var f = file.files && file.files[0];
-					if (!f || !/^image\//.test(f.type)) { return; }
-					var url = URL.createObjectURL(f);
+					if (!f) return; if (!/^image\//.test(f.type) || f.size > 15*1024*1024) { panel('<div role="status">Choose a valid image under 15 MB.</div>'); return; }
+					if (file.dataset.previewUrl) URL.revokeObjectURL(file.dataset.previewUrl); var url = URL.createObjectURL(f); file.dataset.previewUrl = url;
 					panel('<div class="smh-vis__row"><img class="smh-vis__img" alt="" src="' + url + '"><div class="smh-vis__tx"><strong>' + T.analysing + '</strong><small>' + T.firstTime + '</small><div class="smh-vis__bar"></div></div></div>');
 					var img = new Image();
+					img.onerror = function(){URL.revokeObjectURL(url);panel('<div role="status">'+T.failed+'</div>');};
 					img.onload = function () {
-						getModel().then(function (m) { return m.classify(img, 5); }).then(function (preds) {
+						Promise.race([getModel().then(function (m) { return m.classify(img, 5); }), new Promise(function(_,reject){setTimeout(function(){reject(Error('Photo search timed out'));},45000);})]).then(function (preds) {
 							var seen = {}, terms = [];
 							(preds || []).forEach(function (p) {
 								if (p.probability < 0.06) { return; }
@@ -1553,11 +1555,11 @@ if(window.smtpQ){var q=window.smtpQ;window.smtpQ=null;window.smtpOpen(q);}
 <script src="assets/js/a11y.js" defer></script>
 <script src="assets/data/products-lite.js" defer></script>
 <script src="/assets/js/shipping-rates.js?v=1" defer></script>
-<script src="app.js?v=store-20261127a" defer></script>
+<script src="app.js?v=discovery-20261129" defer></script>
 <script src="assets/data/blog.js" defer></script>
 <script src="assets/data/blog-wp.js" defer></script>
 <script src="assets/js/blog.js" defer></script>
-<script src="assets/js/global.js?v=store-20261122b-links20261123" defer></script>
+<script src="assets/js/global.js?v=discovery-20261129" defer></script>
 <script src="assets/js/cj-home-rails.js?v=store-20261122b" defer></script>
 <script src="assets/js/cj-card-video.js?v=20261115-1" defer></script>
 <script src="assets/js/product-video-universal.js?v=20261117-1" defer></script>
