@@ -3221,3 +3221,13 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+
+/* responsive guard: the "Your team" badge on regional cards must never overlap the country name.
+   Mirrors the rule in styles.css so the fix also reaches browsers holding a cached stylesheet. */
+(function(){try{
+  var id='smwa-narrow-badge';
+  if(document.getElementById(id))return;
+  var s=document.createElement('style');s.id=id;
+  s.textContent='@media (max-width:760px){.smwa__card.is-mine::after{position:static;grid-column:1/-1;justify-self:start;margin:.35rem 0 0;padding:.12rem .55rem;border-radius:999px;line-height:1.5}footer.smf .smwa__card.is-mine::after{position:static;top:auto;right:auto;grid-column:1/-1;justify-self:start}}';
+  (document.head||document.documentElement).appendChild(s);
+}catch(e){}})();
