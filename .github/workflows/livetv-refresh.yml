@@ -35,6 +35,8 @@ jobs:
         run: |
           node tools/build-livetv-discovery.mjs
           node tools/verify-livetv-discovery.mjs
+          node tools/enhance-faq-schema.mjs --livetv-only
+          node tools/enhance-faq-schema.mjs --livetv-only --check
       - name: Commit the static TV release data and discovery pages
         id: commit
         shell: bash
