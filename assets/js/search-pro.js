@@ -95,7 +95,11 @@
   function flagHtml() {
     var m = market(), cc = m.country || 'PK';
     try {
-      if (window.SMMarket && window.SMMarket.flag) return '<img src="' + esc(window.SMMarket.flag(cc, 32)) + '" alt="" width="18" height="13" loading="lazy" style="border-radius:2px">';
+      if (window.SMMarket && window.SMMarket.flag) {
+        var f = String(window.SMMarket.flag(cc, 32) || '');
+        if (/^<img/i.test(f)) return f;
+        if (f.indexOf('flagcdn.com') > -1) return '<img src="' + esc(f) + '" alt="" width="18" height="13" loading="lazy" style="border-radius:2px">';
+      }
     } catch (e) { }
     return icon(IC_GLOBE, 15);
   }
