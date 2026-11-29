@@ -495,7 +495,8 @@ a[href$="all/"]>small{color:#1f6f40!important;opacity:1!important}
 .smb a.smb-btn,.smb a.smb-btn:visited,.smb a.smb-btn:hover{color:#1d1200!important}
 .sm-wa-btn.sm-wa-btn,.sm-wa-btn.sm-wa-btn:hover,a.sm-wa-btn.sm-wa-btn:visited{background:#0F7A3B!important;background-image:none!important;color:#fff!important}
 .sltv-note a,.sm-prose p a{text-decoration:underline;text-underline-offset:2px}
-/*sma11y:end*/
+/*sma11y:end*/
+
 
 /*smvar:start*/
 /* Variation picker: photo tiles, clear selected state */
@@ -576,6 +577,11 @@ a[href$="all/"]>small{color:#1f6f40!important;opacity:1!important}
 .smwa .smwa__btn svg:first-child{width:20px;height:20px}
 .smwa__card.is-mine::after{top:.35rem;right:3.7rem}
 .smwa .smwa__num{font-size:.86rem}
+}
+/* narrow cards: the "Your team" badge must never sit over the country name or number */
+@media (max-width:760px){
+.smwa__card.is-mine::after{position:static;grid-column:1/-1;justify-self:start;margin:.35rem 0 0;padding:.12rem .55rem;border-radius:999px;line-height:1.5}
+footer.smf .smwa__card.is-mine::after{position:static;top:auto;right:auto;grid-column:1/-1;justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){.smwa__card,.smwa__btn{transition:none}.smwa__card:hover{transform:none}}
 /*smwa:end*/
