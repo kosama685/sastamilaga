@@ -557,6 +557,7 @@ function renderCatalogTools() {
 }
 
 /* Shared helpers for assets/js/global.js, blog.js and checkout.js (loaded after app.js). */
+window.SMSearch = { state, refresh() { state.limit = 60; drawResults(); } };
 window.SMApp = { productCard, cleanRoute: cleanToRoute, hashToClean, go, APP_BASE, esc, slug, renderApp, setSEO, toast, waLink, pageHead, showView, getCart, setCart, price, products, PKR, SITE_URL, LIVE_URL, WA_NUMBER, route: () => route() };
 
 /* Hooks used by the live video quick-view modal and other theme scripts. */
@@ -592,6 +593,19 @@ function ensureAppRoot() {
 }
 
 function bindEvents() {
+  const hdrSearch = document.querySelector('form.smh-search');
+  if (hdrSearch && !hdrSearch.dataset.smBound) {
+    hdrSearch.dataset.smBound = '1';
+    hdrSearch.addEventListener('submit', e => {
+      const field = hdrSearch.querySelector('input[type="search"],input[name="s"]'),
+            cat = (hdrSearch.querySelector('select') || {}).value || '',
+            q = field ? String(field.value || '').trim() : '';
+      e.preventDefault();
+      if (!q && !cat) return;
+      if (!q) { go('category/' + encodeURIComponent(cat)); return; }
+      go('search?q=' + encodeURIComponent(q));
+    });
+  }
   window.addEventListener('hashchange', route);
   window.addEventListener('popstate', route);
 
@@ -729,6 +743,20 @@ function renderNotFound() {
 /* A full page load that starts while the browser is animating a page transition rejects that transition: harmless, not an error. */
 window.addEventListener('unhandledrejection', e => { if (e.reason && /^(AbortError|InvalidStateError)$/.test(e.reason.name) && /transition/i.test(String(e.reason.message))) e.preventDefault(); });
 
+let searchProLoading = false;
+function mountSearchPro(qs) {
+  if (window.SMSearchPro) { window.SMSearchPro.mount(qs); return; }
+  if (searchProLoading) return;
+  searchProLoading = true;
+  const el = document.createElement('script');
+  el.src = APP_BASE + 'assets/js/search-pro.js?v=searchpro-20261129';
+  el.async = true;
+  el.dataset.smSearchPro = '1';
+  el.onload = () => { searchProLoading = false; if (window.SMSearchPro) window.SMSearchPro.mount(qs); };
+  el.onerror = () => { searchProLoading = false; };
+  document.head.appendChild(el);
+}
+
 function route() {
   const megaMenu = $('#megaMenu');
   if (megaMenu) megaMenu.classList.remove('open');
@@ -784,7 +812,7 @@ function route() {
 
   if      (parts[0] === 'category') renderListing('category', parts[1] || '', qs);
   else if (parts[0] === 'tag')      renderListing('tag',      parts[1] || '', qs);
-  else if (parts[0] === 'search')   { renderListing('search', '', qs); if (window.SMGlobal && window.SMGlobal.searchBlock) window.SMGlobal.searchBlock(qs); }   /* Pakistan results plus the global catalogue */
+  else if (parts[0] === 'search')   { renderListing('search', '', qs); if (window.SMGlobal && window.SMGlobal.searchBlock) window.SMGlobal.searchBlock(qs); try { mountSearchPro(qs); } catch (e) { } }   /* Pakistan results plus the global catalogue */
   else if (parts[0] === 'deals')    renderListing('deals',    '',             qs);
   else if (parts[0] === 'store')    renderListing('store',    parts[1] || '', qs);
   else if (parts[0] === 'product')  renderPDP(parts.slice(1).join('/'));
@@ -1068,7 +1096,7 @@ function categoryCard(c) {
 function renderListing(type, val, qs) {
   qs = qs || '';
   const params      = new URLSearchParams(qs);
-  const qFromUrl    = params.get('q') || '';
+  const qFromUrl    = params.get('q') || params.get('s') || '';
   const leafFromUrl = params.get('leaf') || '';
   let base = [], title = '', subtitle = '', cat = null;
 
@@ -1136,6 +1164,7 @@ function renderListing(type, val, qs) {
 
   state.base = base;
   state.filters.q = qFromUrl;
+  state.searchMode = type === 'search';
 
   const heroImg   = img(base.find(p => img(p)) || products[0]);
   const leafChips = (cat && cat.leaves && cat.leaves.length > 1)
@@ -1303,7 +1332,11 @@ function filteredResults() {
   const selectedTags = $$('[data-filter-tag].active').map(b => b.dataset.filterTag);
   const sort         = (($('#sortBy') || {}).value) || 'relevant';
 
-  if (q)           arr = arr.filter(p => q.split(/\s+/).every(word => p._search.includes(word)));
+  if (q) {
+    const words = q.split(/\s+/).filter(Boolean);
+    const hit = (p, w) => p._search.includes(w) || (w.length > 4 && w.endsWith('s') && p._search.includes(w.slice(0, -1)));
+    arr = arr.filter(p => words.every(w => hit(p, w)));
+  }
   if (($('#minP')||{}).value !== '' && ($('#minP')||{}).value != null) arr=arr.filter(p=>price(p)>0&&price(p)>=min);
   if (($('#maxP')||{}).value !== '' && ($('#maxP')||{}).value != null) arr=arr.filter(p=>price(p)>0&&price(p)<=max);
   if (store)       arr = arr.filter(p => p.store === store);
@@ -1317,6 +1350,13 @@ function filteredResults() {
     if (sort === 'discount') return discount(b) - discount(a);
     if (sort === 'new')      return String(b.updated || '').localeCompare(String(a.updated || ''));
     if (sort === 'media')    return ((b.imgs || []).length + (b.vids || []).length) - ((a.imgs || []).length + (a.vids || []).length);
+    if (state.searchMode && q) {
+      const score = p => { const n = String(p.n || '').toLowerCase(); let sc = 0;
+        if (n.startsWith(q)) sc += 120; else if (n.includes(q)) sc += 60;
+        q.split(/\s+/).filter(Boolean).forEach(w => { if (n.split(/\s+/).some(t => t.startsWith(w))) sc += 25; });
+        return sc; };
+      const d = score(b) - score(a); if (d) return d;
+    }
     return discount(b) - discount(a);
   });
   return arr;
@@ -1327,7 +1367,7 @@ function drawLocalFilterChips(){
   const defs=[['filterQ','Search'],['minP','Min PKR'],['maxP','Max PKR'],['sortBy','Sort'],['storeFilter','Store'],['stockOnly','Recorded stock'],['videoOnly','Video']];
   function chip(label,reset){const b=document.createElement('button');b.type='button';b.className='ghost-btn';b.textContent=label+' ×';b.setAttribute('aria-label','Remove '+label);b.onclick=()=>{reset();state.limit=60;drawResults();};host.appendChild(b);}
   for(const [id,label] of defs){const x=$('#'+id);if(!x)continue;const value=x.type==='checkbox'?x.checked:x.value;if(!value||value==='relevant')continue;chip(label+(value===true?'':': '+value),()=>{if(x.type==='checkbox')x.checked=false;else if(x.tagName==='SELECT')x.selectedIndex=0;else x.value='';});}
-  for(const b of $('[data-filter-tag].active'))chip('Tag: '+b.dataset.filterTag,()=>{b.classList.remove('active');b.style.background='';b.style.borderColor='';});
+  for(const b of $$('[data-filter-tag].active'))chip('Tag: '+b.dataset.filterTag,()=>{b.classList.remove('active');b.style.background='';b.style.borderColor='';});
 }
 function drawResults() {
   drawLocalFilterChips();
