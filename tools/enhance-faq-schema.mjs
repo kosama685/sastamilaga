@@ -164,8 +164,56 @@ function schema(qa) {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
 }
 
-const targets = [...walk(path.join(ROOT, 'c')), ...walk(path.join(ROOT, 'live-tv'))];
-const stats = { scanned: 0, already: 0, updated: 0, skipped: 0, categories: 0, livetv: 0 };
+function productFacts(html) {
+  const h1 = text((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1]);
+  const price = (html.match(/Rs\.?\s?([\d,]{2,})/) || [, ''])[1];
+  const stock = /\bOut of stock\b/i.test(html) ? 'Out of stock' : /\bIn stock\b/i.test(html) ? 'In stock' : '';
+  const cod = /cash on delivery across pakistan/i.test(html);
+  const list = (html.match(/<ul class="sm-buy-facts"[^>]*>([\s\S]*?)<\/ul>/i) || [, ''])[1];
+  const bullets = [...list.matchAll(/<li>([\s\S]*?)<\/li>/gi)].map((m) => text(m[1])).filter(Boolean);
+  return { h1, price, stock, cod, bullets };
+}
+
+/* A product page missing the shared FAQ template gets the same questions as its siblings,
+   answered only from the price, stock line, COD line and buy-facts already printed on it. */
+function productFaq(p) {
+  const title = p.h1;
+  const qa = [];
+  if (p.price) {
+    qa.push([
+      `How much is ${title}?`,
+      `It is listed at Rs ${p.price} on Sasta Milaga, priced in PKR. The price shown on the product page is the current one, so check it again before ordering.`
+    ]);
+  }
+  if (p.stock) {
+    qa.push([
+      `Is ${title} in stock?`,
+      `The page currently shows ${p.stock.toLowerCase()}. Stock is confirmed again when the order is placed, and the WhatsApp order button lets you check availability with the team first.`
+    ]);
+  }
+  qa.push([
+    `How much is delivery on ${title}?`,
+    'Delivery in Pakistan is Rs 250 per order and free above Rs 5,000. The delivery charge is shown again before you confirm the order.'
+  ]);
+  if (p.cod) {
+    qa.push([
+      `Can I pay cash on delivery for ${title}?`,
+      'Yes. This is a Sasta Milaga Local product with cash on delivery across Pakistan, so you pay when the parcel arrives.'
+    ]);
+  }
+  qa.push([
+    `Can I return ${title}?`,
+    'Yes. Local products have 7-day returns in Pakistan; keep the order number and send photos for a damaged, defective or wrong item. Mailed returns carry a Rs 250 return delivery fee.'
+  ]);
+  for (const b of p.bullets.slice(0, 2)) {
+    if (/^delivery charge/i.test(b)) continue;
+    qa.push([`What does the seller list about ${title}?`, `${b}. This line is copied from the details shown on the product page.`]);
+  }
+  return qa;
+}
+
+const targets = [...walk(path.join(ROOT, 'c')), ...walk(path.join(ROOT, 'live-tv')), ...walk(path.join(ROOT, 'p'))];
+const stats = { scanned: 0, already: 0, updated: 0, skipped: 0, categories: 0, livetv: 0, products: 0 };
 const samples = [];
 /* Styles for the block, kept in the same marked-block pattern the blog builder uses. */
 const CSS = `/*smfaq:start*/
@@ -206,11 +254,29 @@ for (const file of targets) {
     continue;
   }
   const f = facts(html);
-  if (f.name.length > MAX_TITLE) {
+  // Product titles are legitimately long; the product branch below does not use f.name.
+  if (!rel.startsWith('p/') && f.name.length > MAX_TITLE) {
     stats.skipped++;
     continue;
   }
   const isCategory = rel.startsWith('c/');
+  const isProduct = rel.startsWith('p/');
+  if (isProduct) {
+    const pf = productFacts(html);
+    const pqa = productFaq(pf);
+    if (pqa.length < 3) {
+      stats.skipped++;
+      continue;
+    }
+    const out = html
+      .replace(/<\/head>/i, () => schema(pqa) + '</head>')
+      .replace(/<\/main>/i, () => block('Questions about this product', pqa) + '</main>');
+    if (!CHECK) fs.writeFileSync(file, out);
+    stats.updated++;
+    stats.products++;
+    if (samples.length < 3) samples.push({ file: rel, questions: pqa.map((x) => x[0]) });
+    continue;
+  }
   // Paginated category pages share the parent's products; one FAQ on page 1 is enough.
   if (isCategory && f.page && f.page.n > 1) {
     stats.skipped++;
