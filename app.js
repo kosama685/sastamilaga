@@ -749,7 +749,7 @@ function mountSearchPro(qs) {
   if (searchProLoading) return;
   searchProLoading = true;
   const el = document.createElement('script');
-  el.src = APP_BASE + 'assets/js/search-pro.js?v=searchpro-20261129';
+  el.src = APP_BASE + 'assets/js/search-pro.js?v=searchpro-20261130';
   el.async = true;
   el.dataset.smSearchPro = '1';
   el.onload = () => { searchProLoading = false; if (window.SMSearchPro) window.SMSearchPro.mount(qs); };
