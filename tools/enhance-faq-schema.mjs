@@ -4,8 +4,8 @@
  * Live TV directory pages that do not have one.
  *
  * Every answer is built from facts already printed on that page:
- *   - category: product count, price range, delivery charge, free-delivery
- *     threshold and return window taken from the page intro
+ *   - category: printed counts and prices; local policy amounts only when printed;
+ *     global supplier estimates and destination-dependent delivery
  *   - live-tv: channel record count and the supplied-source / schedule notes
  * Nothing is invented: if a fact cannot be read from the page, that question is
  * dropped, and a page with fewer than three usable questions is left alone.
@@ -19,6 +19,7 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const CHECK = process.argv.includes('--check');
 const DEBUG = process.argv.includes('--debug');
+const TV_ONLY = process.argv.includes('--livetv-only');
 const MAX_TITLE = 70;
 
 function walk(dir, out = []) {
@@ -51,6 +52,7 @@ function facts(html) {
   const num = (v) => Number(String(v).replace(/,/g, ''));
   const count = (body.match(/([\d,]{1,9})\s+products?\b/i) || [])[1];
   const range = body.match(/prices?\s+from\s+Rs\s*([\d,]+)\s+to\s+Rs\s*([\d,]+)/i);
+  const usdRange = body.match(/estimated prices from US\$\s*([\d,.]+)\s+to\s+US\$\s*([\d,.]+)/i);
   const delivery = body.match(/delivery\s+is\s+Rs\s*([\d,]+)/i);
   const freeOver = body.match(/free\s+on\s+orders\s+above\s+Rs\s*([\d,]+)/i);
   const returns = body.match(/returned\s+within\s+(\d+)\s+days/i);
@@ -61,6 +63,7 @@ function facts(html) {
   return {
     name: h1 || '',
     count: count ? num(count) : null,
+    usdRange: usdRange ? [num(usdRange[1]),num(usdRange[2])] : null,
     min: range ? num(range[1]) : null,
     max: range ? num(range[2]) : null,
     delivery: delivery ? num(delivery[1]) : null,
@@ -75,38 +78,19 @@ function facts(html) {
 
 const rs = (n) => `Rs ${n.toLocaleString('en-PK')}`;
 
-function categoryFaq(f) {
+function categoryFaq(f, global) {
   const q = [];
-  if (f.count) {
-    q.push([
-      `How many ${f.name} products does Sasta Milaga list?`,
-      `The ${f.name} category lists ${f.count.toLocaleString('en-US')} products in this catalogue${f.page && f.page.of > 1 ? `, spread over ${f.page.of} pages` : ''}. Each product page shows the current price, stock note and delivery terms for that item.`
-    ]);
+  if (!f.name || !f.count) return q;
+  q.push([`How many ${f.name} products are listed?`, `The catalogue lists ${f.count.toLocaleString('en-US')} products${f.page && f.page.of > 1 ? `, across ${f.page.of} pages` : ''}. Catalogue inclusion does not confirm current stock.`]);
+  if (global) {
+    if (f.usdRange && f.usdRange.every(Number.isFinite)) q.push([`What is the recorded price range for ${f.name}?`, `Recorded estimates range from US$ ${f.usdRange[0].toFixed(2)} to US$ ${f.usdRange[1].toFixed(2)}. These are not final checkout prices.`]);
+    q.push([`How is delivery for ${f.name} confirmed?`, 'Delivery methods and costs depend on the supplier and destination. Confirm the final quote, stock and available variants before ordering.']);
+    q.push([`Are all ${f.name} listings ready to purchase?`, 'The global catalogue is a supplier snapshot. Verify the selected product, variant, availability and destination shipping before payment.']);
+    return q;
   }
-  if (f.min != null && f.max != null) {
-    q.push([
-      `What do ${f.name} products cost?`,
-      `Prices in ${f.name} start at ${rs(f.min)} and go up to ${rs(f.max)}. The price on the product page is the one charged at checkout, and every order is cash on delivery in Pakistan.`
-    ]);
-  }
-  // The shipping and returns pages state these terms for every Pakistan order,
-  // so they hold here whether or not this page repeats the figures.
-  q.push([
-    `How much is delivery on ${f.name} orders?`,
-    `Delivery in Pakistan is ${rs(f.delivery ?? 250)} per order and free above ${rs(f.freeOver ?? 5000)}. The delivery charge is shown again before you confirm the order, so there is no surprise at checkout.`
-  ]);
-  q.push([
-    `Can I return a ${f.name} product?`,
-    `Yes. Ask for a return within ${f.returnDays ?? 7} days of receiving the order. Keep the order number, and for a damaged, defective or wrong item keep clear photos; mailed returns carry a ${rs(250)} return delivery fee.`
-  ]);
-  q.push([
-    `Can I pay cash on delivery for ${f.name} products?`,
-    `Eligible Pakistan items in ${f.name} are cash on delivery; you pay when the parcel arrives. Global supplier items are prepaid because delivery and charges depend on the destination, and the product page states which collection the item belongs to.`
-  ]);
-  q.push([
-    `How do I narrow down ${f.name} by price or stock?`,
-    `Use the category filter to sort by price, store and stock, or open any product page for its full description, size and delivery details. Related categories are linked at the top of this page if you want to compare similar items.`
-  ]);
+  if (f.min != null && f.max != null) q.push([`What do ${f.name} products cost?`, `The listed price range is ${rs(f.min)} to ${rs(f.max)}. Check the current product price before ordering.`]);
+  if (f.delivery != null && f.freeOver != null) q.push([`What delivery charges are listed for ${f.name}?`, `The category lists delivery at ${rs(f.delivery)} and free delivery above ${rs(f.freeOver)}. Confirm eligibility and charges before ordering.`]);
+  if (f.returnDays != null) q.push([`What return window is listed for ${f.name}?`, `The category states a ${f.returnDays}-day return window. Check the applicable return policy and eligibility before ordering.`]);
   return q;
 }
 
@@ -164,7 +148,7 @@ function schema(qa) {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
 }
 
-const targets = [...walk(path.join(ROOT, 'c')), ...walk(path.join(ROOT, 'live-tv'))];
+const targets = [...(TV_ONLY ? [] : walk(path.join(ROOT, 'c'))), ...walk(path.join(ROOT, 'live-tv'))];
 const stats = { scanned: 0, already: 0, updated: 0, skipped: 0, categories: 0, livetv: 0 };
 const samples = [];
 /* Styles for the block, kept in the same marked-block pattern the blog builder uses. */
@@ -206,7 +190,7 @@ for (const file of targets) {
     continue;
   }
   const f = facts(html);
-  if (f.name.length > MAX_TITLE) {
+  if (!f.name || f.name.length > MAX_TITLE) {
     stats.skipped++;
     continue;
   }
@@ -216,7 +200,7 @@ for (const file of targets) {
     stats.skipped++;
     continue;
   }
-  const qa = isCategory ? categoryFaq(f) : livetvFaq(f);
+  const qa = isCategory ? categoryFaq(f, rel.startsWith('c/global/')) : livetvFaq(f);
   if (DEBUG && rel.startsWith('c/')) console.error('DEBUG', rel, JSON.stringify(f), 'qa=' + qa.length);
   if (qa.length < 3) {
     stats.skipped++;
@@ -233,4 +217,4 @@ for (const file of targets) {
 }
 
 console.log(JSON.stringify({ ...stats, check: CHECK, samples }, null, 2));
-if (CHECK && stats.updated) process.exit(1);
+if (CHECK && (stats.updated || stats.cssInjected)) process.exit(1);

@@ -1,17 +1,17 @@
 {
-  "at": "2026-11-28T08:18:57.392Z",
+  "at": "2026-11-29T07:52:37.679Z",
   "origin": "https://sastamilaga.com",
-  "channels": 40293,
-  "uniqueSources": 28648,
-  "testedThisRun": 100,
-  "checked": 28648,
+  "channels": 40345,
+  "uniqueSources": 28859,
+  "testedThisRun": 99,
+  "checked": 28859,
   "remaining": 0,
   "statuses": {
-    "ok": 5377,
-    "dead": 2643,
-    "needs-player": 11772,
+    "ok": 5406,
+    "dead": 2647,
+    "needs-player": 11798,
     "unchecked": 0,
-    "no-source": 20501
+    "no-source": 20494
   },
   "note": "Network observations from one region. Endpoint reachability does not guarantee playback everywhere."
 }

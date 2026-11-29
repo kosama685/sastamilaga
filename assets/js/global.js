@@ -27,15 +27,15 @@
   const prevShard = window.SM_CJ_SHARD;
   window.SM_CJ_SHARD = function (s, rows) { shards.set(s, rows); const p = pending.get(s); if (p) { p.resolve(rows); pending.delete(s); } if (prevShard) prevShard(s, rows); };
   function loadScript(src) {
-    return new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.async = true; el.onload = res; el.onerror = () => rej(new Error('load ' + src)); document.head.appendChild(el); });
+    return new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.async = true; const timer = setTimeout(() => { el.remove(); rej(new Error('Timeout loading ' + src)); }, 20000); el.onload = () => { clearTimeout(timer); res(); }; el.onerror = () => { clearTimeout(timer); el.remove(); rej(new Error('load ' + src)); }; document.head.appendChild(el); });
   }
-  function manifest() { return manifestP || (manifestP = window.SM_CJ ? Promise.resolve(window.SM_CJ) : loadScript(BASE + 'manifest.js').then(() => window.SM_CJ)); }
+  function manifest() { return manifestP || (manifestP = window.SM_CJ ? Promise.resolve(window.SM_CJ) : loadScript(BASE + 'manifest.js').then(() => { if (!window.SM_CJ || !Array.isArray(window.SM_CJ.cats)) throw Error('Invalid catalogue'); return window.SM_CJ; }).catch(e => { manifestP = null; throw e; })); }
   function shard(s) {
     if (shards.has(s)) return Promise.resolve(shards.get(s));
     if (pending.has(s)) return pending.get(s).promise;
     let resolve, reject; const promise = new Promise((a, b) => { resolve = a; reject = b; });
     pending.set(s, { promise, resolve, reject });
-    loadScript(`${BASE}c/${encodeURIComponent(s)}.js`).catch(e => { pending.delete(s); reject(e); });
+    loadScript(`${BASE}c/${encodeURIComponent(s)}.js`).then(() => { if (pending.has(s)) { pending.delete(s); reject(Error('Invalid category data')); } }).catch(e => { pending.delete(s); reject(e); });
     return promise;
   }
   /* row = [id, sku, name, min, max, img, video] */
@@ -490,8 +490,10 @@
   }
   /* Search every category: likely categories first, results stream in, stops at 120 unless asked for more. */
   async function search(qs) {
-    const q = (new URLSearchParams(qs || '').get('q') || '').trim();
-    const m = await manifest(); const token = ++searchToken;
+    const params = new URLSearchParams(qs || ''), q = (params.get('q') || '').trim(), groupSlug = params.get('group') || '';
+    const token = ++searchToken; let m; try { m = await manifest(); } catch(e) { if (token === searchToken) renderApp('<section class="sm-page"><h1>Global search</h1><p role="status">The catalogue is temporarily unavailable. Please reload to retry.</p></section>'); return; } if(token !== searchToken) return;
+    const groupMatch = m.groups.find(g => g.s === groupSlug);
+    if (!q && groupMatch) return group(groupMatch.s);
     setSEO({ title: q ? `"${q}" in the global shop` : 'Search the global shop', description: `Search ${m.total.toLocaleString()} global products at Sasta Milaga.`, url: `${A.SITE_URL}/#/global/search`, robots: 'noindex, follow' });
     renderApp(`<section class="sm-page sm-page--wide">${pageHead(q ? `Global results for "${q}"` : 'Search the global shop', '', ['<a href="#/global">Global shop</a>'])}${searchBox(q)}
       <p id="gstat" class="sm-gcount" role="status" aria-live="polite"></p><div class="sm-progress" aria-hidden="true"><span id="gbar"></span></div><div id="ggrid" class="products-row"></div>
@@ -502,6 +504,8 @@
     const score = c => words.reduce((a, w) => a + (c.n.toLowerCase().includes(w) ? 2 : 0) + (c.g.toLowerCase().includes(w) ? 1 : 0), 0);
     let order = m.cats.slice().sort((a, b) => score(b) - score(a) || b.c - a.c);
     try { if (window.SMCJSearch) { const rk = await window.SMCJSearch.rank(words), mp = new Map(m.cats.map(c => [c.s, c])), seen = new Set(rk); order = rk.map(s => mp.get(s)).filter(Boolean).concat(m.cats.filter(c => !seen.has(c.s)).sort((a, b) => b.c - a.c)); } } catch (e) { }
+    if (groupMatch) order = order.filter(c => c.g === groupMatch.n);
+    const total = order.reduce((n,c)=>n+c.c,0); let failed = 0;
     let found = 0, i = 0, cap = 120, scanned = 0;
     const grid = document.getElementById('ggrid'), stat = document.getElementById('gstat'), bar = document.getElementById('gbar'), more = document.getElementById('gmore');
     const run = async () => {
@@ -509,15 +513,16 @@
       while (i < order.length && found < cap) {
         if (token !== searchToken || !document.body.contains(grid)) return;
         const c = order[i++]; let rows;
-        try { rows = await shard(c.s); } catch (e) { continue; }
-        scanned += c.c;
+        try { rows = await shard(c.s); } catch (e) { failed++; continue; }
+        if (token !== searchToken || !document.body.contains(grid)) return;
+        scanned += rows.length;
         const hits = rows.filter(r => { const n = (r[2] + ' ' + r[1]).toLowerCase(); return words.every(w => n.includes(w)); }).slice(0, cap - found);
         if (hits.length) { grid.insertAdjacentHTML('beforeend', hits.map(r => card(c.s, r)).join('')); found += hits.length; }
-        stat.textContent = `${found.toLocaleString()} results · searched ${scanned.toLocaleString()} of ${m.total.toLocaleString()} products`;
-        bar.style.transform = `scaleX(${scanned / m.total})`;
+        stat.textContent = `${found.toLocaleString()} results · searched ${scanned.toLocaleString()} of ${total.toLocaleString()} products`;
+        bar.style.transform = `scaleX(${total ? Math.min(1, scanned / total) : 0})`;
       }
       if (i < order.length) { more.hidden = false; more.onclick = () => { cap += 120; run(); }; }
-      else stat.textContent = `${found.toLocaleString()} results in all ${m.total.toLocaleString()} global products`;
+      else stat.textContent = `${found.toLocaleString()} results · ${scanned.toLocaleString()} products searched${failed ? ` · ${failed} categories unavailable; reload to retry` : ''}${groupMatch ? ' · ' + groupMatch.n : ''}`;
     };
     run();
   }

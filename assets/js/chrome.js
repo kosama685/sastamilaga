@@ -79,9 +79,10 @@
       e.preventDefault(); e.stopImmediatePropagation();
       var q = (form.querySelector('input[type="search"]') || {}).value || '', cat = (form.querySelector('select') || {}).value || '';
       if (!q.trim()) { if (cat) location.href = prefix + 'c/' + encodeURIComponent(cat) + '.html'; return; }
-      location.href = prefix + 'search/?q=' + encodeURIComponent(q.trim());
+      location.href = cat ? prefix + '#/category/' + encodeURIComponent(cat) + '?q=' + encodeURIComponent(q.trim()) : prefix + 'search/?q=' + encodeURIComponent(q.trim());
     }, true);
     document.querySelectorAll('[data-gdcs-market]').forEach(function (b) { if (b.tagName === 'BUTTON') b.addEventListener('click', function () { location.href = prefix + '#/language'; }); });
+    if (!window.SMCJSearch && !document.querySelector('script[data-sm-search-index]')) { var ss=document.createElement('script'); ss.src=prefix+'assets/js/search-suggest.js?v=discovery-20261129'; ss.dataset.smSearchIndex='1'; document.head.appendChild(ss); }
     /* Cart badge from the shared cart (same storage key as app.js) */
     function badge() {
       try {

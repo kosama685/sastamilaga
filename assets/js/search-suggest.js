@@ -10,16 +10,17 @@
   var SELF = (document.currentScript && document.currentScript.src) || '';
   var BASE = SELF.replace(/assets\/js\/search-suggest\.js.*$/, '') || (location.origin + '/');
   var MARGIN = 1.2, USD = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
-  var manP = null, idxP = null, own = new Map(), pend = new Map();
+  var manP = null, idxP = null, own = new Map(), pend = new Map(), inFlight = new Map();
   var prevShard = window.SM_CJ_SHARD;
   window.SM_CJ_SHARD = function (s, rows) { own.set(s, rows); var p = pend.get(s); if (p) { p(rows); pend.delete(s); } if (prevShard) prevShard(s, rows); };
-  function load(src) { return new Promise(function (res, rej) { var el = document.createElement('script'); el.src = src; el.async = true; el.onload = res; el.onerror = function () { rej(new Error(src)); }; document.head.appendChild(el); }); }
-  function manifest() { return manP || (manP = window.SM_CJ ? Promise.resolve(window.SM_CJ) : load(BASE + 'data/cj/manifest.js').then(function () { return window.SM_CJ; })); }
-  function index() { return idxP || (idxP = window.SM_CJ_IDX ? Promise.resolve(window.SM_CJ_IDX) : load(BASE + 'data/cj/search-index.js').then(function () { return window.SM_CJ_IDX; })); }
+  function load(src) { return new Promise(function (res, rej) { var el = document.createElement('script'); el.src = src; el.async = true; var timer = setTimeout(function(){el.remove();rej(new Error('Timeout: '+src));},20000); el.onload = function(){clearTimeout(timer);res();}; el.onerror = function () { clearTimeout(timer); el.remove(); rej(new Error(src)); }; document.head.appendChild(el); }); }
+  function manifest() { return manP || (manP = window.SM_CJ ? Promise.resolve(window.SM_CJ) : load(BASE + 'data/cj/manifest.js').then(function () { if (!window.SM_CJ || !Array.isArray(window.SM_CJ.cats)) throw Error('Invalid manifest'); return window.SM_CJ; }).catch(function(e){manP=null;throw e;})); }
+  function index() { return idxP || (idxP = window.SM_CJ_IDX ? Promise.resolve(window.SM_CJ_IDX) : load(BASE + 'data/cj/search-index.js').then(function () { if (!window.SM_CJ_IDX || !window.SM_CJ_IDX.t) throw Error('Invalid index'); return window.SM_CJ_IDX; }).catch(function(e){idxP=null;throw e;})); }
   function shard(s) {
     if (window.SMGlobal && window.SMGlobal.shard) return window.SMGlobal.shard(s);
     if (own.has(s)) return Promise.resolve(own.get(s));
-    return new Promise(function (res, rej) { pend.set(s, res); load(BASE + 'data/cj/c/' + encodeURIComponent(s) + '.js').catch(function (e) { pend.delete(s); rej(e); }); });
+    if (inFlight.has(s)) return inFlight.get(s);
+    var p = new Promise(function (res, rej) { pend.set(s, res); load(BASE + 'data/cj/c/' + encodeURIComponent(s) + '.js').then(function(){if(pend.has(s)){pend.delete(s);rej(Error('Invalid category data'));}}).catch(function (e) { pend.delete(s); rej(e); }); }).finally(function(){inFlight.delete(s);}); inFlight.set(s,p); return p;
   }
   var words = function (q) { return String(q || '').toLowerCase().replace(/[^a-z0-9\s-]+/g, ' ').split(/\s+/).filter(Boolean); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); };
@@ -121,7 +122,7 @@
       }).then(function (hits) { if (my !== token) return; parts.glob = hits || parts.glob; parts.loading = false; paint(q, ws, parts); }).catch(function () { if (my !== token) return; parts.loading = false; paint(q, ws, parts); });
     }
     input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 140); });
-    input.addEventListener('focus', function () { manifest(); index(); if (input.value.trim().length > 1 && box.hidden) run(); });
+    input.addEventListener('focus', function () { manifest().catch(function(){}); index().catch(function(){}); if (input.value.trim().length > 1 && box.hidden) run(); });
     input.addEventListener('keydown', function (e) {
       if (box.hidden) { if (e.key === 'ArrowDown' && input.value.trim().length > 1) { run(); } return; }
       if (e.key === 'ArrowDown') { e.preventDefault(); mark(cur + 1); } else if (e.key === 'ArrowUp') { e.preventDefault(); mark(cur - 1); }
