@@ -2,8 +2,9 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Route table. Slice 1 (auth) is implemented; later slices answer 501 until
- * their class file is added, which keeps the JS client honest about what works.
+ * Route table. Slices register their own callbacks; a slice whose class file is
+ * missing answers 501 instead of 404, which keeps the JS client honest about
+ * what is actually available on this stage.
  */
 class SM_Bridge_API {
 
@@ -11,6 +12,18 @@ class SM_Bridge_API {
 		add_action( 'rest_api_init', [ __CLASS__, 'routes' ] );
 		add_filter( 'rest_authentication_errors', [ __CLASS__, 'allow_bearer' ] );
 		SM_Bridge_CORS::boot();
+
+		// Optional slices hook WooCommerce status changes and roles. Each is
+		// guarded so a partially deployed plugin cannot fatal.
+		if ( class_exists( 'SM_Bridge_Partners' ) ) {
+			SM_Bridge_Partners::boot();
+		}
+		if ( class_exists( 'SM_Bridge_Orders' ) ) {
+			SM_Bridge_Orders::boot();
+		}
+		if ( class_exists( 'SM_Bridge_Referrals' ) ) {
+			SM_Bridge_Referrals::boot();
+		}
 	}
 
 	/**
@@ -55,6 +68,7 @@ class SM_Bridge_API {
 						'referrals' => class_exists( 'SM_Bridge_Referrals' ),
 						'spin'      => class_exists( 'SM_Bridge_Spin' ),
 						'partners'  => class_exists( 'SM_Bridge_Partners' ),
+						'orders'    => class_exists( 'SM_Bridge_Orders' ),
 					],
 				] );
 			},
@@ -88,16 +102,16 @@ class SM_Bridge_API {
 			'permission_callback' => $auth,
 		] );
 
-		/* ---- slice 2+: declared now, implemented in their own files ---- */
+		/* ---- slice 2: rewards, referrals, spin, partners ---- */
 		$planned = [
-			'/rewards/summary'  => [ 'GET', 'SM_Bridge_Ledger', 'summary_route' ],
-			'/rewards/history'  => [ 'GET', 'SM_Bridge_Ledger', 'history_route' ],
-			'/spin/config'      => [ 'GET', 'SM_Bridge_Spin', 'config' ],
-			'/spin/claim'       => [ 'POST', 'SM_Bridge_Spin', 'claim' ],
-			'/referrals/summary' => [ 'GET', 'SM_Bridge_Referrals', 'summary' ],
-			'/share/claim'      => [ 'POST', 'SM_Bridge_Referrals', 'share_claim' ],
-			'/partner/apply'    => [ 'POST', 'SM_Bridge_Partners', 'apply' ],
-			'/partner/status'   => [ 'GET', 'SM_Bridge_Partners', 'status' ],
+			'/rewards/summary'   => [ 'GET', 'SM_Bridge_Ledger', 'summary_route' ],
+			'/rewards/history'   => [ 'GET', 'SM_Bridge_Ledger', 'history_route' ],
+			'/spin/config'       => [ 'GET', 'SM_Bridge_Spin', 'config' ],
+			'/spin/claim'        => [ 'POST', 'SM_Bridge_Spin', 'claim' ],
+			'/referrals/summary' => [ 'GET', 'SM_Bridge_Referrals', 'summary_route' ],
+			'/share/claim'       => [ 'POST', 'SM_Bridge_Referrals', 'share_claim' ],
+			'/partner/apply'     => [ 'POST', 'SM_Bridge_Partners', 'apply' ],
+			'/partner/status'    => [ 'GET', 'SM_Bridge_Partners', 'status' ],
 		];
 
 		foreach ( $planned as $path => $spec ) {
