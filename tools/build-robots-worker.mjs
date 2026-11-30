@@ -2,7 +2,8 @@
 // Single source of truth for the canonical /robots.txt Worker, generated in CI.
 import fs from 'node:fs';
 const policy=fs.readFileSync('robots.txt','utf8').replace(/\r\n/g,'\n').trimEnd()+'\n';
-if(!policy.includes('User-agent: *')||!policy.includes('Sitemap: https://sastamilaga.com/sitemap.xml'))throw Error('Invalid robots policy');
+const sitemaps=policy.split('\n').filter(line=>/^\s*sitemap\s*:/i.test(line)).map(line=>line.trim());
+if(!policy.includes('User-agent: *')||sitemaps.length!==1||sitemaps[0]!=='Sitemap: https://sastamilaga.com/sitemap_index.xml')throw Error('Invalid canonical robots sitemap declaration');
 if(policy.includes('Disallow: /wp-json/')||policy.includes('Disallow: /api/'))throw Error('Do not block public rendering dependencies');
 const source=[
   'const POLICY='+JSON.stringify(policy)+';',
