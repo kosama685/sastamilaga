@@ -66,6 +66,10 @@ jobs:
             -F 'metadata=@.tmp/metadata.json;type=application/json' \
             -F 'worker.mjs=@.tmp/static-sitemap-worker.mjs;type=application/javascript+module' > .tmp/deploy-result.json
           jq -e '.success == true' .tmp/deploy-result.json >/dev/null
+          ZONE_ID=$(curl --fail --silent --show-error --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=sastamilaga.com" | jq -er '.result[0].id')
+          curl --fail --silent --show-error --max-time 30 -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' \
+            --data '{"files":["https://sastamilaga.com/sitemap_index.xml","https://sastamilaga.com/sitemap-blog.xml","https://sastamilaga.com/sitemap-cj-global-categories.xml","https://sastamilaga.com/sitemaps/sitemap-static-00001.xml"]}' | jq -e '.success == true' >/dev/null
       - name: Verify public XML delivery and source headers
         run: |
           set -euo pipefail
