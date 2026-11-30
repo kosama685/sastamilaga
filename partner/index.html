@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner with Sasta Milaga | Sasta Milaga</title>
+<meta name="description" content="Apply to partner with Sasta Milaga: list your products, supply the marketplace or co-market to buyers across Pakistan. Applications are reviewed by a person.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sastamilaga.com/partner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sasta Milaga">
+<meta property="og:title" content="Partner with Sasta Milaga">
+<meta property="og:description" content="Apply to partner with Sasta Milaga. Human review, no automatic approvals.">
+<meta property="og:url" content="https://sastamilaga.com/partner/">
+<meta property="og:image" content="https://sastamilaga.com/assets/brand/og-default-1200x630.jpg">
+<meta name="theme-color" content="#0F7A3B">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/portal/assets/css/portal.css">
+</head>
+<body>
+<a class="sm-skip" href="#main">Skip to content</a>
+<header class="sm-top">
+  <a class="sm-brand" href="/" aria-label="Sasta Milaga home">
+    <img src="/assets/brand/logo-46.png" srcset="/assets/brand/logo-92.png 2x" width="171" height="46" alt="Sasta Milaga">
+  </a>
+  <nav class="sm-nav" aria-label="Programmes">
+    <a href="/partner/" aria-current="page">Partner</a>
+    <a href="/resale/">Resale</a>
+    <a href="/dropshipping/">Dropshipping</a>
+    <a href="/account/">Account</a>
+  </nav>
+</header>
+
+<main class="sm-main" id="main">
+  <p class="sm-crumb"><a href="/">Home</a> / Partner</p>
+  <div class="sm-hero">
+    <h1 class="sm-title">Partner with Sasta Milaga</h1>
+    <p class="sm-lede">For brands, suppliers and agencies. Tell us what you sell and how you fulfil; a person reviews every application.</p>
+  </div>
+
+  <p class="sm-alert" id="p-alert" role="status" aria-live="polite" hidden></p>
+
+  <div class="sm-grid">
+    <section class="sm-card" aria-labelledby="apply-h" id="apply-card">
+      <h2 id="apply-h">Application</h2>
+      <form class="sm-form" id="partner-form" novalidate>
+        <div class="sm-row">
+          <div class="sm-field">
+            <label class="sm-label" for="p-name">Your name</label>
+            <input class="sm-input" id="p-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="sm-field">
+            <label class="sm-label" for="p-company">Company</label>
+            <input class="sm-input" id="p-company" name="company" autocomplete="organization" required>
+          </div>
+        </div>
+        <div class="sm-row">
+          <div class="sm-field">
+            <label class="sm-label" for="p-email">Work email</label>
+            <input class="sm-input" id="p-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="sm-field">
+            <label class="sm-label" for="p-phone">Phone / WhatsApp</label>
+            <input class="sm-input" id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+        </div>
+        <div class="sm-field">
+          <label class="sm-label" for="p-site">Website or catalogue</label>
+          <input class="sm-input" id="p-site" name="website" type="url" placeholder="https://" autocomplete="url">
+        </div>
+        <div class="sm-field">
+          <label class="sm-label" for="p-cats">Main categories</label>
+          <input class="sm-input" id="p-cats" name="categories" placeholder="e.g. mobile accessories, home &amp; living">
+        </div>
+        <div class="sm-field">
+          <label class="sm-label" for="p-about">How would we work together?</label>
+          <textarea class="sm-input" id="p-about" name="message" rows="4" required></textarea>
+        </div>
+        <p class="sm-help">Applying does not grant partner access. Approval is manual and you will see the status here.</p>
+        <div class="sm-actions">
+          <button class="sm-btn" type="submit">Submit application</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="sm-card" aria-labelledby="status-h">
+      <h2 id="status-h">Your application</h2>
+      <p class="sm-alert" id="status-note" role="status" aria-live="polite" hidden></p>
+      <p class="sm-help" id="status-line">Sign in to see the status of an existing application.</p>
+      <p class="sm-actions" style="margin-top:1rem">
+        <span class="sm-badge" id="status-badge" data-status="pending" hidden>pending</span>
+      </p>
+      <hr style="border:0;border-top:1px solid var(--sm-line);margin:1.1rem 0">
+      <h2>What we look for</h2>
+      <ul class="sm-steps">
+        <li>Stock you can ship or hand over reliably.</li>
+        <li>Clear pricing and returns you can honour.</li>
+        <li>Accurate photos and product data.</li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="sm-foot">
+  <div>Sasta Milaga — online shopping in Pakistan, travel and Live TV.</div>
+  <nav aria-label="Footer">
+    <a href="/">Shop</a><a href="/resale/">Resale</a><a href="/dropshipping/">Dropshipping</a><a href="/refer/">Refer a friend</a><a href="/track/">Track order</a>
+  </nav>
+</footer>
+
+<script src="/portal/assets/js/sm-bridge.js"></script>
+<script>
+(function () {
+  'use strict';
+  var B = window.SMBridge, P = window.SMPortal;
+  var form = document.getElementById('partner-form');
+  var alertBox = document.getElementById('p-alert');
+  var statusLine = document.getElementById('status-line');
+  var badge = document.getElementById('status-badge');
+  var PROGRAM = 'partner';
+
+  function showStatus(s) {
+    if (!s || !s.status) return;
+    badge.hidden = false;
+    badge.dataset.status = s.status;
+    badge.textContent = s.status;
+    statusLine.textContent = s.appliedAt
+      ? 'Submitted ' + new Date(s.appliedAt).toLocaleDateString() + '. We reply by email.'
+      : 'We reply by email once a person has reviewed it.';
+  }
+
+  if (B) {
+    B.partnerStatus(PROGRAM).then(showStatus).catch(function (e) {
+      if (e.kind === 'unauthorized') {
+        statusLine.textContent = '';
+        var a = document.createElement('a');
+        a.href = '/login/?redirect_to=%2Fpartner%2F';
+        a.textContent = 'Sign in';
+        statusLine.append(a, document.createTextNode(' to see an existing application.'));
+      } else if (e.kind === 'unavailable') {
+        statusLine.textContent = 'Partner applications open shortly. You can still prepare the form below.';
+      }
+    });
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!form.reportValidity()) return;
+    if (!B) { P.explain(alertBox, { kind: 'unavailable' }); return; }
+    P.clear(alertBox);
+    P.busy(form, true);
+    var data = P.formData(form);
+    data.program = PROGRAM;
+    B.partnerApply(data).then(function (res) {
+      P.busy(form, false);
+      form.hidden = true;
+      alertBox.dataset.state = 'ok';
+      alertBox.textContent = 'Application received' + (res && res.applicationId ? ' (ref ' + res.applicationId + ')' : '') + '. A person reviews it — you are not a partner until it is approved.';
+      alertBox.hidden = false;
+      showStatus(res);
+    }).catch(function (e) {
+      P.busy(form, false);
+      P.explain(alertBox, e);
+    });
+  });
+})();
+</script>
+</body>
+</html>

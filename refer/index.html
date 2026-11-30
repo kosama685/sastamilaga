@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refer a friend and earn | Sasta Milaga</title>
+<meta name="description" content="Share your Sasta Milaga referral link. When a friend's first order is completed, the reward is credited to your account automatically.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sastamilaga.com/refer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sasta Milaga">
+<meta property="og:title" content="Refer a friend and earn | Sasta Milaga">
+<meta property="og:description" content="Share your referral link and earn when your friend's first order completes.">
+<meta property="og:url" content="https://sastamilaga.com/refer/">
+<meta property="og:image" content="https://sastamilaga.com/assets/brand/og-default-1200x630.jpg">
+<meta name="theme-color" content="#0F7A3B">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/portal/assets/css/portal.css">
+</head>
+<body>
+<a class="sm-skip" href="#main">Skip to content</a>
+<header class="sm-top">
+  <a class="sm-brand" href="/" aria-label="Sasta Milaga home">
+    <img src="/assets/brand/logo-46.png" srcset="/assets/brand/logo-92.png 2x" width="171" height="46" alt="Sasta Milaga">
+  </a>
+  <nav class="sm-nav" aria-label="Account">
+    <a href="/rewards/">Rewards</a>
+    <a href="/account/">Account</a>
+    <a href="/login/">Sign in</a>
+  </nav>
+</header>
+
+<main class="sm-main" id="main">
+  <p class="sm-crumb"><a href="/">Home</a> / Refer a friend</p>
+  <div class="sm-hero">
+    <h1 class="sm-title">Refer a friend, earn on their first order</h1>
+    <p class="sm-lede">Send your personal link. When your friend's first order is marked completed, your reward is credited once — no codes to chase.</p>
+  </div>
+
+  <p class="sm-alert" id="refer-alert" role="status" aria-live="polite" hidden></p>
+
+  <div class="sm-grid">
+    <section class="sm-card" aria-labelledby="link-h">
+      <h2 id="link-h">Your referral link</h2>
+      <p class="sm-help" id="ref-state">Checking your referral account…</p>
+      <div class="sm-share">
+        <label class="sm-sr" for="ref-url">Your referral link</label>
+        <input class="sm-input" id="ref-url" type="text" readonly value="https://sastamilaga.com/" aria-describedby="ref-help">
+        <button class="sm-btn" id="copy-ref" type="button">Copy link</button>
+      </div>
+      <p class="sm-help" id="ref-help">Anyone who opens this link and orders is attributed to you.</p>
+
+      <div class="sm-kpis" id="refer-kpis" hidden>
+        <div class="sm-kpi"><span>Invited</span><strong id="kpi-invited">0</strong></div>
+        <div class="sm-kpi"><span>Paid</span><strong id="kpi-paid">0</strong></div>
+        <div class="sm-kpi"><span>Pending</span><strong id="kpi-pending">0</strong></div>
+        <div class="sm-kpi"><span>Pays on</span><strong id="kpi-rule">First order</strong></div>
+      </div>
+      <p class="sm-actions" style="margin-top:1rem">
+        <a class="sm-btn sm-btn--ghost" href="/rewards/">See reward points</a>
+        <a class="sm-btn sm-btn--ghost" href="/account/">My account</a>
+      </p>
+    </section>
+
+    <aside class="sm-card" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <ol class="sm-steps">
+        <li>Share your link by WhatsApp, SMS or social.</li>
+        <li>Your friend signs up and places a first order.</li>
+        <li>Once that order is <strong>completed</strong>, the reward is credited automatically.</li>
+        <li>Refunded or cancelled first orders do not pay out.</li>
+      </ol>
+      <p class="sm-help" style="margin-top:1rem">Sharing more than once is safe: the same friend and order are only ever counted once.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="sm-foot">
+  <div>Sasta Milaga — online shopping in Pakistan, travel and Live TV.</div>
+  <nav aria-label="Footer">
+    <a href="/">Shop</a><a href="/rewards/">Rewards</a><a href="/partner/">Partner</a><a href="/resale/">Resale</a><a href="/dropshipping/">Dropshipping</a>
+  </nav>
+</footer>
+
+<script src="/portal/assets/js/sm-bridge.js"></script>
+<script>
+(function () {
+  'use strict';
+  var alertBox = document.getElementById('refer-alert');
+  var stateEl = document.getElementById('ref-state');
+  var urlEl = document.getElementById('ref-url');
+  var kpis = document.getElementById('refer-kpis');
+  var B = window.SMBridge;
+
+  function setUrl(code, token) {
+    var base = 'https://sastamilaga.com/';
+    var ref = token || code;
+    urlEl.value = base + (ref ? ('?ref=' + encodeURIComponent(ref)) : '');
+  }
+  function onError(e) {
+    window.SMPortal.explain(alertBox, e);
+    if (e && e.kind === 'unavailable') {
+      stateEl.textContent = 'The referral programme is being switched on. You can still share the link below — attribution is applied when it goes live.';
+    } else if (e && e.kind === 'unauthorized') {
+      stateEl.textContent = '';
+      var a = document.createElement('a');
+      a.href = '/login/?redirect_to=%2Frefer%2F';
+      a.textContent = 'Sign in';
+      stateEl.append(a, document.createTextNode(' to load your personal link and invited count.'));
+    } else {
+      stateEl.textContent = 'We could not load your referral details just now.';
+    }
+  }
+
+  var params = new URLSearchParams(location.search);
+  var incoming = params.get('ref');
+  if (incoming && B) {
+    B.shareClaim(incoming).then(function () {
+      params.delete('ref');
+      history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : ''));
+    }).catch(function () {});
+  }
+
+  try {
+    var stored = localStorage.getItem('sm_ref');
+    if (!incoming && stored) setUrl(stored, stored);
+  } catch (e) {}
+
+  if (!B) {
+    stateEl.textContent = 'Referral service unavailable on this page.';
+    return;
+  }
+  B.referralsSummary().then(function (s) {
+    stateEl.textContent = 'Your friend is attributed as soon as they open your link.';
+    setUrl(s.code, s.shareToken);
+    document.getElementById('kpi-invited').textContent = s.invited || 0;
+    document.getElementById('kpi-paid').textContent = s.paid || 0;
+    document.getElementById('kpi-pending').textContent = s.pending || 0;
+    document.getElementById('kpi-rule').textContent = s.paysOnFirstOrder === false ? 'Approved order' : 'First order';
+    kpis.hidden = false;
+    window.SMPortal.clear(alertBox);
+  }).catch(onError);
+
+  document.getElementById('copy-ref').addEventListener('click', function () {
+    var btn = this;
+    var done = function () {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = 'Copy link'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(urlEl.value).then(done, function () { urlEl.select(); });
+    } else {
+      urlEl.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+    }
+  });
+})();
+</script>
+</body>
+</html>
