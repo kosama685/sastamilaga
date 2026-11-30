@@ -136,6 +136,8 @@ jobs:
           grep -q 'rel="canonical" href="https://sastamilaga.com/c/global/index.html"' global-shop/index.html
           git add -f data/cj/lookup/ c/global/ partials/chrome-runtime.json shop/index.html search/index.html global-shop/index.html global/index.html global/all/index.html pakistan/ ur/pakistan/ shipping-to/ data/landing/routes.json sitemap-landing.xml
           node -e "const fs=require('fs');const r=require('./data/legacy-root-routes.json');fs.writeFileSync('/tmp/sasta-legacy-paths',Object.keys(r).map(p=>p.slice(1)).join(String.fromCharCode(0))+String.fromCharCode(0))"
+          # Edge sitemap Worker serves the repository snapshot; persist index and leaves together.
+          git add -A -- sitemaps/ sitemap_index.xml sitemap.xml sitemap-blog.xml sitemap-cj-global-categories.xml sitemap-landing.xml sitemap-campaigns.xml sitemap-visa.xml sitemap-livetv.xml travel/sitemap.xml
           git add data/legacy-root-routes.json
           # Persist current generated FAQ pages for the native Pages path too.
           git add -- 'live-tv/**/*.html' 'c/*.html' assets/theme/static-bundle.css
