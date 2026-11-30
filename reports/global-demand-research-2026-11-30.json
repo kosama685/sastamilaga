@@ -919,5 +919,16 @@
       ],
       "error": null
     }
-  ]
+  ],
+  "cityResearch": {
+    "status": "blocked_by_provider_credit_balance",
+    "locationsVerified": [
+      "Karachi,Sindh,Pakistan",
+      "Lahore,Punjab,Pakistan",
+      "Riyadh,Riyadh Province,Saudi Arabia",
+      "Dubai,Dubai,United Arab Emirates"
+    ],
+    "metrics": [],
+    "note": "City identifiers verified; search volume unavailable. Do not substitute national volumes for city demand."
+  }
 }
