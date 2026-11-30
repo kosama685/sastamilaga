@@ -14,8 +14,9 @@ const opt=(flag,fallback)=>{const i=args.indexOf(flag);return i>=0?args[i+1]:fal
 const SITE=new URL(opt('--site','https://sastamilaga.com'));
 const DAY=new Date().toISOString().slice(0,10);
 const REPORT=opt('--out',`reports/sitemaps/live-verification-${DAY}.json`);
-const MAX_CHILDREN=250, MAX_URLS=50000, MAX_BYTES=50*1024*1024;
-const ROOTS=['/sitemap.xml','/sitemap_index.xml','/sitemap-global-qualified.xml'];
+const MAX_CHILDREN=50001, MAX_URLS=50000, MAX_BYTES=50*1024*1024;
+const ROOTS=['/sitemap_index.xml'];
+const SITEMAP_NS='http://www.sitemaps.org/schemas/sitemap/0.9';
 const USER_AGENT='Mozilla/5.0 (compatible; SastaSitemapIntegrity/1.0; +https://sastamilaga.com/)';
 const googUA='Googlebot/2.1 (+http://www.google.com/bot.html)';
 const all=new Map(), errors=[], sitemapUrls=new Set(), duplicateCounts=new Map();
@@ -37,7 +38,7 @@ function parseXML(xml){
   const state={root:null,locs:[],error:null,depth:0,capturing:false,loc:''};
   parser.on('opentag',node=>{
     state.depth++;
-    if(state.depth===1)state.root=node.local;
+    if(state.depth===1){state.root=node.local;if(node.uri!==SITEMAP_NS)state.error='incorrect sitemap namespace';}
     if(node.local==='loc'&&state.depth===3){state.capturing=true;state.loc=''}
   });
   parser.on('text',s=>{if(state.capturing)state.loc+=s});
@@ -56,7 +57,7 @@ function parseXML(xml){
 async function visit(url,depth=0){
   const absolute=new URL(url,SITE).href;
   if(all.has(absolute))return;
-  if(all.size>=MAX_CHILDREN||depth>5){errors.push({url:absolute,error:'child limit/depth exceeded'});return}
+  if(all.size>=MAX_CHILDREN||depth>1){errors.push({url:absolute,error:'child limit/depth exceeded'});return}
   const row={url:absolute,depth,status:null,contentType:null,bytes:null,root:null,locs:0,sample:[]};
   all.set(absolute,row);
   try{
@@ -67,16 +68,20 @@ async function visit(url,depth=0){
     if(!/\b(xml|text\/plain)\b/i.test(r.contentType))throw Error('non-XML content-type: '+r.contentType);
     const x=parseXML(r.text);
     row.root=x.root;row.locs=x.locs.length;
+    if(depth===0&&x.root!=='sitemapindex')throw Error('master must be a sitemap index');
+    if(depth>0&&x.root!=='urlset')throw Error('nested sitemap indexes are not supported');
+    if(x.locs.length===0)throw Error('empty submitted sitemap');
+    if(new Set(x.locs).size!==x.locs.length)throw Error('duplicate loc entries within sitemap');
     if(x.root==='sitemapindex'){
       for(const loc of x.locs){
         const u=new URL(loc);
-        if(u.protocol!=='https:'||u.hostname!==expectedHost)throw Error('off-domain child '+loc);
+        if(u.origin!==SITE.origin||u.href===absolute||u.search||u.hash||!u.pathname.endsWith('.xml'))throw Error('invalid child '+loc);
         await visit(u.href,depth+1);
       }
     }else{
       for(const loc of x.locs){
         const u=new URL(loc);
-        if(u.protocol!=='https:'||u.hostname!==expectedHost)throw Error('off-domain product '+loc);
+        if(u.origin!==SITE.origin||u.search||u.hash)throw Error('noncanonical sitemap URL '+loc);
         duplicateCounts.set(u.href,(duplicateCounts.get(u.href)||0)+1);
         sitemapUrls.add(u.href);
       }
@@ -118,6 +123,8 @@ if(args.includes('--self-test')){
   assert.ok(destinationErrors(u,{...good,url:u+'redirect/'}).failures.length);
   assert.ok(destinationErrors(u,{...good,text:good.text.replace('</head>','<link rel="canonical" href="https://example.org/"></head>')}).failures.length);
   assert.ok(destinationErrors(u,{...good,text:good.text.replace('</head>','<meta name="googlebot" content="none"></head>')}).failures.length);
+  assert.equal(parseXML('<urlset xmlns="'+SITEMAP_NS+'"><url><loc>'+u+'</loc></url></urlset>').root,'urlset');
+  assert.throws(()=>parseXML('<urlset xmlns="urn:wrong"></urlset>'));
   console.log('PASS: head order, header noindex, redirects, conflicting canonical and Googlebot directives');
   process.exit(0);
 }
@@ -133,14 +140,16 @@ async function verifyDestination(url){
 }
 await Promise.all(ROOTS.map(u=>visit(u)));
 const childRows=[...all.values()].filter(x=>x.root==='urlset');
-const targets=[...new Set(childRows.flatMap(x=>x.sample).filter(x=>typeof x==='string'&&x.length>0))];
+const allTargets=[...new Set(childRows.flatMap(x=>x.sample).filter(x=>typeof x==='string'&&x.length>0))];
+// Bound landing-page probes, not XML coverage, as the catalog grows.
+const targets=allTargets.length<=700?allTargets:Array.from({length:700},(_,i)=>allTargets[Math.floor(i*allTargets.length/700)]);
 const destination=[];
 for(let i=0;i<targets.length;i+=5)destination.push(...await Promise.all(targets.slice(i,i+5).map(verifyDestination)));
 let robots;
 try{
   const r=await retrieve('/robots.txt');
-  robots={status:r.status,valid:r.status===200&&r.text.includes('User-agent:'),sitemapDeclared:/Sitemap:\s*https:\/\/sastamilaga\.com\/sitemap\.xml/i.test(r.text)};
-  if(!robots.valid)errors.push({url:SITE.href+'robots.txt',error:'invalid robots.txt'});
+  robots={status:r.status,valid:r.status===200&&r.text.includes('User-agent:'),sitemapDeclared:r.text.split(/\r?\n/).some(line=>line.trim()==='Sitemap: '+new URL('/sitemap_index.xml',SITE).href)};
+  if(!robots.valid||!robots.sitemapDeclared)errors.push({url:SITE.href+'robots.txt',error:'invalid robots.txt or missing canonical sitemap declaration'});
 }catch(e){robots={error:String(e)};errors.push({url:SITE.href+'robots.txt',error:String(e)})}
 const head=[];
 for(const p of ['/sitemap.xml','/sitemap_index.xml','/sitemap-global-qualified.xml']){
@@ -152,7 +161,7 @@ for(const p of ['/sitemap.xml','/sitemap_index.xml','/sitemap-global-qualified.x
 }
 const duplicates=[...duplicateCounts].filter(([,n])=>n>1).map(([url,count])=>({url,count}));
 const qualified=all.get(new URL('/sitemap-global-qualified.xml',SITE).href);
-const qualifiedStatus=!qualified||qualified.error?'UNVERIFIED':qualified.locs===0?'EMPTY_HOLD_NOT_PUBLICATION_COMPLETE':'NONEMPTY_REQUIRES_DESTINATION_VERIFICATION';
+const qualifiedStatus=!qualified?'NOT_IN_MASTER_INDEX':qualified.error?'UNVERIFIED':qualified.locs===0?'EMPTY_HOLD_NOT_PUBLICATION_COMPLETE':'NONEMPTY_REQUIRES_DESTINATION_VERIFICATION';
 const report={qualifiedStatus,qualifiedSitemapSource:qualified?.sitemapSource||null,generatedAt:new Date().toISOString(),source:'Independent GitHub runner',note:'UA string does not prove authentic Googlebot identity; only authenticated Search Console or Cloudflare verified bot logs can do that',roots:ROOTS,sitemapChecks:[...all.values()],count:{sitemapFiles:all.size,uniqueURLs:sitemapUrls.size,duplicateURLs:duplicates.length,failedChecks:errors.length,sampledPages:destination.length,passingSampledPages:destination.filter(x=>x.ok).length},duplicates:duplicates.slice(0,100),destination,robots,googlebotUaHeads:head,errors};
 fs.mkdirSync(path.dirname(REPORT),{recursive:true});
 fs.writeFileSync(REPORT,JSON.stringify(report,null,2)+'\n');
