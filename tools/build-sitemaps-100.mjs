@@ -134,7 +134,23 @@ for (const c of candidates) {
   urls.add(c.url);
 }
 
-const sorted = [...urls].sort();
+// Specialized feeds own their URLs; preserve their image/video metadata and
+// existing URL paths. Keep the original static shard boundaries to avoid churn.
+const owned = new Set();
+for (const rel of KEPT_FEEDS) {
+  const xml = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  const matches = [...xml.matchAll(/<url(?:\s[^>]*)?>[\s\S]*?<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g)];
+  if (!matches.length) throw new Error('No URL entries in specialized sitemap: '+rel);
+  for (const m of matches) {
+    const value = m[1].trim().replace(/&amp;/g,'&');
+    const u = new URL(value);
+    if (u.origin !== SITE || u.search || u.hash) throw new Error('Invalid specialized sitemap URL: '+value);
+    if (owned.has(value)) throw new Error('Duplicate across specialized sitemap feeds: '+value);
+    owned.add(value);
+  }
+}
+const allStatic = [...urls].sort();
+const sorted = allStatic.filter(u => !owned.has(u));
 
 /* ---------- verification ---------- */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -180,19 +196,21 @@ function sample(list, n) {
 }
 
 /* ---------- output ---------- */
-const totalShards = Math.ceil(sorted.length / SITEMAP_URLS_PER_FILE);
-const shards = Array.from({ length: totalShards }, (_, i) => `sitemap-static-${String(i + 1).padStart(5, '0')}.xml`);
+const totalShards = Math.ceil(allStatic.length / SITEMAP_URLS_PER_FILE);
+const shardNames = Array.from({ length: totalShards }, (_, i) => `sitemap-static-${String(i + 1).padStart(5, '0')}.xml`);
 
-const plan = shards.map((name, i) => {
-  const chunk = sorted.slice(i * SITEMAP_URLS_PER_FILE, (i + 1) * SITEMAP_URLS_PER_FILE);
-  return {
+const plan = shardNames.flatMap((name, i) => {
+  const chunk = allStatic.slice(i * SITEMAP_URLS_PER_FILE, (i + 1) * SITEMAP_URLS_PER_FILE).filter(u=>!owned.has(u));
+  if (!chunk.length) return [];
+  return [{
     file: path.join(OUT_DIR, name),
     body: '<?xml version="1.0" encoding="UTF-8"?>\n' +
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       chunk.map((u) => `<url><loc>${u.replace(/&/g, '&amp;')}</loc></url>`).join('\n') +
       '\n</urlset>\n'
-  };
+  }];
 });
+const shards = plan.map(p=>path.basename(p.file));
 
 // The master is published only after all leaf artifacts have been checked.
 // Dates describe actual XML changes, never fabricated product freshness.
@@ -275,6 +293,7 @@ console.log(JSON.stringify({
   shards: shards.length,
   per_file: SITEMAP_URLS_PER_FILE,
   dropped: dropped.noindexOrCanonical,
+  specialized_overlap_removed: allStatic.length-sorted.length,
   index: 'sitemap_index.xml (+ sitemap.xml)',
   kept_feeds: KEPT_FEEDS
 }, null, 2));
