@@ -64,7 +64,7 @@ jobs:
             -X PUT "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/sasta-static-sitemap-delivery-v1" \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             -F 'metadata=@.tmp/metadata.json;type=application/json' \
-            -F 'worker.mjs=@.tmp/static-sitemap-worker.mjs;type=application/javascript+module')
+            -F 'worker.mjs=@.tmp/static-sitemap-worker.mjs;filename=worker.mjs;type=application/javascript+module')
           if [[ "$upload_status" != 2* ]] || ! jq -e '.success == true' .tmp/deploy-result.json >/dev/null; then
             echo "::error::Cloudflare sitemap Worker upload HTTP $upload_status"
             jq -c '{success,errors:[.errors[]? | {code,message:(.message|tostring|.[0:300])}]}' .tmp/deploy-result.json || true
