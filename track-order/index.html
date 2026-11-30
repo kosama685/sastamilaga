@@ -14,20 +14,56 @@
 <meta property="og:url" content="https://sastamilaga.com/track-order/">
 <meta name="theme-color" content="#0F7A3B">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/portal/assets/css/portal.css">
+<link rel="stylesheet" href="/portal/assets/css/portal.v2.css">
 </head>
 <body>
 <a class="sm-skip" href="#main">Skip to content</a>
-<header class="sm-top">
-  <a class="sm-brand" href="/" aria-label="Sasta Milaga home">
-    <img src="/assets/brand/logo-46.png" srcset="/assets/brand/logo-92.png 2x" width="171" height="46" alt="Sasta Milaga">
-  </a>
-  <nav class="sm-nav" aria-label="Account">
-    <a href="/track/">Tracking</a>
-    <a href="/account/">Account</a>
-    <a href="/login/">Sign in</a>
-  </nav>
+<div class="sm-topbar">
+  <div class="sm-hwrap sm-topbar__in">
+    <p><a href="/global/">Worldwide delivery on global items</a></p>
+    <p class="sm-topbar__meta">
+      <span class="sm-topbar__chip">Pakistan &middot; PKR</span>
+      <a href="https://wa.me/923343582295" target="_blank" rel="noopener">WhatsApp +92 334 358 2295</a>
+    </p>
+  </div>
+</div>
+<header class="sm-header">
+  <div class="sm-hwrap sm-header__in">
+    <a class="sm-logo" href="/" aria-label="Sasta Milaga home">
+      <img src="/assets/brand/logo-46.png" srcset="/assets/brand/logo-92.png 2x" width="171" height="46" alt="Sasta Milaga">
+    </a>
+    <form class="sm-search" role="search" method="get" action="/search/">
+      <label class="sm-sr" for="sm-q">Search products</label>
+      <input class="sm-search__input" id="sm-q" type="search" name="q" placeholder="Search products, brands, categories" autocomplete="off">
+      <button class="sm-search__btn" type="submit">Search</button>
+    </form>
+    <div class="sm-tools">
+      <a class="sm-tool" href="/account/"><span class="sm-tool__k">Account</span><span class="sm-tool__v">Sign in</span></a>
+      <a class="sm-tool" href="/cart/"><span class="sm-tool__k">Basket</span><span class="sm-tool__v">View cart</span></a>
+      <a class="sm-tool sm-tool--cta" href="/track/"><span class="sm-tool__k">Orders</span><span class="sm-tool__v">Track order</span></a>
+    </div>
+    <button class="sm-burger" type="button" aria-controls="sm-nav" aria-expanded="false" data-sm-burger>
+      <span></span><span></span><span></span><span class="sm-sr">Menu</span>
+    </button>
+  </div>
 </header>
+<nav class="sm-navrow" id="sm-nav" aria-label="Main">
+  <div class="sm-hwrap">
+    <ul class="sm-navlist" role="list">
+      <li><a href="/shop/">Shop</a></li>
+      <li><a href="/flights/">Flight deals</a></li>
+      <li><a href="/travel/">Budget hotels</a></li>
+      <li><a href="/tours/">Group tours</a></li>
+      <li><a href="/visa/">Visa destinations</a></li>
+      <li><a href="/deals/">Deals</a></li>
+      <li><a href="/rewards/">Rewards</a></li>
+      <li><a href="/refer/">Refer &amp; earn</a></li>
+      <li><a href="/partner/">Partner</a></li>
+      <li><a href="/track/">Track order</a></li>
+      <li><a href="/faq/">Help</a></li>
+    </ul>
+  </div>
+</nav>
 
 <main class="sm-main" id="main">
   <p class="sm-crumb"><a href="/">Home</a> / Track order</p>
@@ -67,12 +103,80 @@
   </div>
 </main>
 
-<footer class="sm-foot">
-  <div>Sasta Milaga — online shopping in Pakistan, travel and Live TV.</div>
-  <nav aria-label="Footer">
-    <a href="/">Shop</a><a href="/rewards/">Rewards</a><a href="/account/">Account</a><a href="/refer/">Refer a friend</a>
-  </nav>
+<footer class="sm-footer">
+  <div class="smf-promise">
+    <div class="sm-hwrap">
+      <ul class="smf-promise__list" role="list">
+        <li><strong>Your shopping destination</strong><span>Pakistan &middot; PKR</span></li>
+        <li><strong>Delivery</strong><span>Depends on product and destination</span></li>
+        <li><strong>7-day returns</strong><span>Free for damaged or wrong items</span></li>
+        <li><strong>WhatsApp support</strong><span>+92 334 358 2295</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="smf-main">
+    <div class="sm-hwrap smf-grid">
+      <div class="smf-brand">
+        <a class="sm-logo" href="/" aria-label="Sasta Milaga home">
+          <img src="/assets/brand/logo-46.png" srcset="/assets/brand/logo-92.png 2x" width="171" height="46" alt="Sasta Milaga">
+        </a>
+        <p>Everything you need, for less. Shopping in Pakistan, travel and Live TV, with local cash-on-delivery and worldwide shipping.</p>
+        <p class="smf-contact"><a href="https://wa.me/923343582295" target="_blank" rel="noopener">WhatsApp +92 334 358 2295</a></p>
+      </div>
+      <nav class="smf-col" aria-labelledby="smf-travel">
+        <h2 id="smf-travel">Travel &amp; shop</h2>
+        <ul role="list">
+          <li><a href="/shop/">All products</a></li>
+          <li><a href="/flights/">Flight deals</a></li>
+          <li><a href="/travel/">Budget hotels</a></li>
+          <li><a href="/tours/">Group tours</a></li>
+          <li><a href="/visa/">Visa destinations</a></li>
+          <li><a href="/c/home-and-living.html">Home &amp; Living</a></li>
+        </ul>
+      </nav>
+      <nav class="smf-col" aria-labelledby="smf-prog">
+        <h2 id="smf-prog">Programmes</h2>
+        <ul role="list">
+          <li><a href="/refer/">Refer &amp; earn</a></li>
+          <li><a href="/rewards/">Rewards &amp; points</a></li>
+          <li><a href="/daily-spin/">Daily spin</a></li>
+          <li><a href="/partner/">Become a partner</a></li>
+          <li><a href="/resale/">Resale</a></li>
+          <li><a href="/dropshipping/">Dropshipping</a></li>
+          <li><a href="/seller-rules/">Seller rules</a></li>
+        </ul>
+      </nav>
+      <nav class="smf-col" aria-labelledby="smf-help">
+        <h2 id="smf-help">Help</h2>
+        <ul role="list">
+          <li><a href="/faq/">Help centre &amp; FAQs</a></li>
+          <li><a href="/how-to-order/">How to order</a></li>
+          <li><a href="/shipping/">Shipping &amp; delivery</a></li>
+          <li><a href="/returns/">Returns &amp; refunds</a></li>
+          <li><a href="/track/">Track your order</a></li>
+        </ul>
+      </nav>
+      <nav class="smf-col" aria-labelledby="smf-co">
+        <h2 id="smf-co">Company</h2>
+        <ul role="list">
+          <li><a href="/about/">About Sasta Milaga</a></li>
+          <li><a href="/b/">Guides</a></li>
+          <li><a href="/videos/">Product videos</a></li>
+          <li><a href="/login/">Sign in</a></li>
+          <li><a href="/register/">Create account</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="smf-bottom">
+    <div class="sm-hwrap smf-bottom__in">
+      <p>&copy; 2026 Sasta Milaga. All rights reserved.</p>
+      <p class="smf-legal"><a href="/terms/">Terms &amp; conditions</a><a href="/privacy/">Privacy policy</a></p>
+    </div>
+  </div>
 </footer>
+
+<script src="/portal/assets/js/chrome.v1.js" defer></script>
 
 <script>
 (function () {
@@ -80,9 +184,15 @@
   // /track-order/ is the short link printed in emails. The full screen lives at /track/,
   // so pass the lookup straight through when the visitor arrives with a number.
   var params = new URLSearchParams(location.search);
-  if (params.get('order')) {
+  var order = params.get('order');
+  if (order) {
     location.replace('/track/?' + params.toString());
+    return;
   }
+  document.getElementById('track-form').addEventListener('submit', function () {
+    var contact = this.elements.contact;
+    if (contact) contact.name = 'contact';
+  });
 })();
 </script>
 </body>
