@@ -60,12 +60,17 @@ jobs:
           set -euo pipefail
           test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN"
           printf '%s' '{"main_module":"worker.mjs","compatibility_date":"2026-11-16"}' > .tmp/metadata.json
-          curl --fail-with-body --silent --show-error --max-time 90 \
+          upload_status=$(curl --silent --show-error --max-time 90 -w '%{http_code}' -o .tmp/deploy-result.json \
             -X PUT "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/sasta-static-sitemap-delivery-v1" \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             -F 'metadata=@.tmp/metadata.json;type=application/json' \
-            -F 'worker.mjs=@.tmp/static-sitemap-worker.mjs;type=application/javascript+module' > .tmp/deploy-result.json
-          jq -e '.success == true' .tmp/deploy-result.json >/dev/null
+            -F 'worker.mjs=@.tmp/static-sitemap-worker.mjs;type=application/javascript+module')
+          if [[ "$upload_status" != 2* ]] || ! jq -e '.success == true' .tmp/deploy-result.json >/dev/null; then
+            echo "::error::Cloudflare sitemap Worker upload HTTP $upload_status"
+            jq -c '{success,errors:[.errors[]? | {code,message:(.message|tostring|.[0:300])}]}' .tmp/deploy-result.json || true
+            exit 1
+          fi
+          echo "Cloudflare sitemap Worker upload HTTP $upload_status succeeded"
           ZONE_ID=$(curl --fail --silent --show-error --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=sastamilaga.com" | jq -er '.result[0].id')
           curl --fail --silent --show-error --max-time 30 -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' \
