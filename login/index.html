@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Sasta Milaga</title>
+<meta name="description" content="Sign in to your Sasta Milaga account to see orders, reward points and referral credit.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://sastamilaga.com/login/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sasta Milaga">
+<meta property="og:title" content="Sign in | Sasta Milaga">
+<meta property="og:description" content="Sign in to your Sasta Milaga account.">
+<meta property="og:url" content="https://sastamilaga.com/login/">
+<meta property="og:image" content="https://sastamilaga.com/assets/brand/og-default-1200x630.jpg">
+<meta name="theme-color" content="#0F7A3B">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/portal/assets/css/portal.css">
+</head>
+<body>
+<a class="sm-skip" href="#main">Skip to content</a>
+<header class="sm-top">
+  <a class="sm-brand" href="/" aria-label="Sasta Milaga home">
+    <img src="/assets/brand/logo-46.png" srcset="/assets/brand/logo-92.png 2x" width="171" height="46" alt="Sasta Milaga">
+  </a>
+  <nav class="sm-nav" aria-label="Account">
+    <a href="/rewards/">Rewards</a>
+    <a href="/track/">Track order</a>
+    <a href="/register/">Create account</a>
+  </nav>
+</header>
+
+<main class="sm-main" id="main">
+  <p class="sm-crumb"><a href="/">Home</a> / Sign in</p>
+  <div class="sm-hero">
+    <h1 class="sm-title">Sign in to Sasta Milaga</h1>
+    <p class="sm-lede">Access your orders, reward points and referral credit. Your password is only ever sent to sastamilaga.com.</p>
+  </div>
+
+  <div class="sm-grid">
+    <section class="sm-card" aria-labelledby="login-h">
+      <h2 id="login-h">Email or username</h2>
+      <p class="sm-alert" id="login-alert" hidden role="status" aria-live="polite"></p>
+      <form class="sm-form" id="login-form" method="post" action="https://sastamilaga.com/wp-login.php" autocomplete="on">
+        <div class="sm-field">
+          <label class="sm-label" for="log">Email or username</label>
+          <input class="sm-input" id="log" name="log" type="text" autocomplete="username" required autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="sm-field">
+          <label class="sm-label" for="pwd">Password</label>
+          <input class="sm-input" id="pwd" name="pwd" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="sm-actions">
+          <label class="sm-help"><input type="checkbox" name="rememberme" value="forever"> Keep me signed in</label>
+        </div>
+        <input type="hidden" name="redirect_to" value="https://sastamilaga.com/account/">
+        <input type="hidden" name="testcookie" value="1">
+        <div class="sm-actions">
+          <button class="sm-btn" type="submit" name="wp-submit" value="Log In">Sign in</button>
+          <a class="sm-btn sm-btn--ghost" href="/register/">Create an account</a>
+        </div>
+      </form>
+      <p class="sm-help" style="margin-top:1rem">Forgot your password? <a href="https://sastamilaga.com/wp-login.php?action=lostpassword">Reset it by email</a>.</p>
+    </section>
+
+    <aside class="sm-card" aria-labelledby="why-h">
+      <h2 id="why-h">Why sign in</h2>
+      <ul class="sm-steps">
+        <li>See every order and its delivery status in one place.</li>
+        <li>Check reward points earned on completed orders.</li>
+        <li>Get your personal referral link and track who joined.</li>
+        <li>Apply for partner, resale or dropshipping programmes.</li>
+      </ul>
+      <p class="sm-help" style="margin-top:1rem">Rewards balances load from the store bridge; if the programme is paused the page tells you instead of showing a blank card.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="sm-foot">
+  <div>Sasta Milaga — online shopping in Pakistan, travel and Live TV.</div>
+  <nav aria-label="Footer">
+    <a href="/">Shop</a><a href="/rewards/">Rewards</a><a href="/track/">Track order</a><a href="/partner/">Partner</a><a href="/dropshipping/">Dropshipping</a>
+  </nav>
+</footer>
+
+<script src="/portal/assets/js/sm-bridge.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('login-form');
+  var alertBox = document.getElementById('login-alert');
+  var params = new URLSearchParams(location.search);
+  var redirect = params.get('redirect_to') || params.get('next');
+  if (redirect && /^\/(?!\/)/.test(redirect)) {
+    form.elements.redirect_to.value = 'https://sastamilaga.com' + redirect;
+  }
+  if (params.get('loggedout') === '1') {
+    alertBox.textContent = 'You have been signed out.';
+    alertBox.dataset.state = 'ok';
+    alertBox.hidden = false;
+  }
+  // WordPress core handles the sign-in itself, so this page works even while the
+  // rewards bridge is still being activated.
+  if (window.SMBridge) {
+    window.SMBridge.session().then(function (s) {
+      if (s && s.loggedIn) {
+        alertBox.textContent = 'You are already signed in. Continue to your account.';
+        alertBox.dataset.state = 'ok';
+        alertBox.hidden = false;
+        var link = document.createElement('a');
+        link.href = '/account/';
+        link.className = 'sm-btn';
+        link.style.marginTop = '.8rem';
+        link.textContent = 'Go to my account';
+        form.parentNode.insertBefore(link, form);
+        form.hidden = true;
+      }
+    }).catch(function () {});
+  }
+  form.addEventListener('submit', function () {
+    var btn = form.querySelector('[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Signing in…';
+  });
+})();
+</script>
+</body>
+</html>

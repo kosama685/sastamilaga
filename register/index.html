@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account | Sasta Milaga</title>
+<meta name="description" content="Create a Sasta Milaga account to track orders, collect reward points and share a referral link.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://sastamilaga.com/register/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sasta Milaga">
+<meta property="og:title" content="Create your account | Sasta Milaga">
+<meta property="og:description" content="Create a Sasta Milaga account.">
+<meta property="og:url" content="https://sastamilaga.com/register/">
+<meta property="og:image" content="https://sastamilaga.com/assets/brand/og-default-1200x630.jpg">
+<meta name="theme-color" content="#0F7A3B">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/portal/assets/css/portal.css">
+</head>
+<body>
+<a class="sm-skip" href="#main">Skip to content</a>
+<header class="sm-top">
+  <a class="sm-brand" href="/" aria-label="Sasta Milaga home">
+    <img src="/assets/brand/logo-46.png" srcset="/assets/brand/logo-92.png 2x" width="171" height="46" alt="Sasta Milaga">
+  </a>
+  <nav class="sm-nav" aria-label="Account">
+    <a href="/login/">Sign in</a>
+    <a href="/rewards/">Rewards</a>
+    <a href="/track/">Track order</a>
+  </nav>
+</header>
+
+<main class="sm-main" id="main">
+  <p class="sm-crumb"><a href="/">Home</a> / Create account</p>
+  <div class="sm-hero">
+    <h1 class="sm-title">Create your Sasta Milaga account</h1>
+    <p class="sm-lede">One account for orders, reward points and referrals. It takes about a minute.</p>
+  </div>
+
+  <div class="sm-grid">
+    <section class="sm-card" aria-labelledby="reg-h">
+      <h2 id="reg-h">Your details</h2>
+      <p class="sm-alert" id="reg-alert" hidden role="status" aria-live="polite"></p>
+      <form class="sm-form" id="reg-form" method="post" action="https://sastamilaga.com/wp-login.php?action=register" autocomplete="on">
+        <div class="sm-field">
+          <label class="sm-label" for="user_login">Username</label>
+          <input class="sm-input" id="user_login" name="user_login" type="text" autocomplete="username" required minlength="3" autocapitalize="none" spellcheck="false">
+          <p class="sm-help">Letters, numbers and underscores. This is what you sign in with.</p>
+        </div>
+        <div class="sm-field">
+          <label class="sm-label" for="user_email">Email address</label>
+          <input class="sm-input" id="user_email" name="user_email" type="email" autocomplete="email" required>
+          <p class="sm-help">We send order updates here. Your password setup link also goes to this address.</p>
+        </div>
+        <input type="hidden" name="redirect_to" value="https://sastamilaga.com/account/">
+        <div class="sm-actions">
+          <button class="sm-btn" type="submit" name="wp-submit" value="Register">Create account</button>
+          <a class="sm-btn sm-btn--ghost" href="/login/">I already have an account</a>
+        </div>
+      </form>
+      <p class="sm-help" style="margin-top:1rem" id="reg-closed" hidden>
+        Self-service sign-up is currently closed on the store. <a href="/partner/">Send us a message</a> and we will create the account for you.
+      </p>
+    </section>
+
+    <aside class="sm-card" aria-labelledby="perk-h">
+      <h2 id="perk-h">What you get</h2>
+      <ul class="sm-steps">
+        <li>Reward points on every completed order, credited once.</li>
+        <li>A referral link that pays out on your friend's first completed order.</li>
+        <li>Cash-on-delivery tracking across Pakistan.</li>
+        <li>Early access to resale and dropshipping applications.</li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="sm-foot">
+  <div>Sasta Milaga — online shopping in Pakistan, travel and Live TV.</div>
+  <nav aria-label="Footer">
+    <a href="/">Shop</a><a href="/rewards/">Rewards</a><a href="/track/">Track order</a><a href="/partner/">Partner</a><a href="/refer/">Refer a friend</a>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('reg-form');
+  var alertBox = document.getElementById('reg-alert');
+  var closed = document.getElementById('reg-closed');
+  var params = new URLSearchParams(location.search);
+  var ref = params.get('ref');
+  if (ref) {
+    try { localStorage.setItem('sm_ref', ref); } catch (e) {}
+    var field = document.createElement('input');
+    field.type = 'hidden';
+    field.name = 'sm_ref';
+    field.value = ref;
+    form.appendChild(field);
+  }
+  if (params.get('checkemail') === 'confirm') {
+    alertBox.textContent = 'Check your inbox — we sent a link to finish creating your account.';
+    alertBox.dataset.state = 'ok';
+    alertBox.hidden = false;
+    form.hidden = true;
+  }
+  // WordPress answers 200 with a notice when registration is disabled; detect it before
+  // someone fills the form and hits a dead end.
+  fetch('/wp-login.php?action=register', { credentials: 'include', headers: { Accept: 'text/html' } })
+    .then(function (r) { return r.text(); })
+    .then(function (html) {
+      if (/registration (is )?(currently )?(not allowed|disabled)|user registration is disabled/i.test(html)) {
+        form.hidden = true;
+        closed.hidden = false;
+      }
+    })
+    .catch(function () {});
+  form.addEventListener('submit', function () {
+    var btn = form.querySelector('[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Creating…';
+  });
+})();
+</script>
+<script src="/portal/assets/js/sm-bridge.js" defer></script>
+</body>
+</html>
