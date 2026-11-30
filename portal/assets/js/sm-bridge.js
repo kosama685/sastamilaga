@@ -1,26 +1,25 @@
 /* Sasta Milaga — customer bridge client.
- * One object: window.SMBridge. It is the only thing the static shells (/login/, /register/,
- * /refer/, /partner/, /resale/, /dropshipping/) call, so the WordPress plugin can change
- * shape without the pages changing.
+ * One object: window.SMBridge. The static shells call only this object.
  *
- * Contract (namespace is discovered, see resolve()):
- *   GET  <ns>/session                       -> { loggedIn, userId, nonce }
- *   GET  <ns>/rewards/summary               -> { points, lifetimeEarned, lifetimeSpent, tier, referralCount }
- *   GET  <ns>/rewards/history?page&per_page -> { items, total, pages }
- *   GET  <ns>/spin/config                   -> { segments, dailyLimit, claimedToday, nextSpinAt }
- *   POST <ns>/spin/claim                    -> { prize, ledgerId }
- *   GET  <ns>/referrals/summary             -> { code, shareToken, invited, paid, pending, paysOnFirstOrder }
- *   POST <ns>/share/claim                   -> { attributed, referralId }
- *   POST <ns>/partner/apply                 -> { applicationId, status }
- *   GET  <ns>/partner/status                -> { status, appliedAt, program }
+ * Contract (namespace discovered once from the store's own /wp-json/ index):
+ *   GET  <ns>/session | /rewards/summary | /rewards/history | /spin/config
+ *   POST <ns>/spin/claim | /share/claim | /partner/apply
+ *   GET  <ns>/referrals/summary | /partner/status
+ *
+ * Auth: WordPress cookie + X-WP-Nonce (from <ns>/session or a meta tag).
+ * While the plugin is absent the index has no bridge namespace, every call rejects
+ * with kind "unavailable", and the pages say so instead of hanging.
  */
 (function (window, document) {
   'use strict';
+
   var CONFIG = window.SM_CONFIG || {};
   var ROOT = String(CONFIG.wpRoot || 'https://sastamilaga.com/wp-json').replace(/\/+$/, '');
   var CANDIDATES = ['sm-bridge/v1', 'sastamilaga/v1', 'sm/v1', 'sm-earn/v1'];
-  var TIMEOUT = 15000;
-  var state = { namespace: null, nonce: null, session: null };
+  var TIMEOUT = 12000;
+  var RETRY_AFTER = 60000;
+
+  var state = { namespace: null, nonce: null, session: null, probing: null, failedAt: 0 };
 
   function nonceFromDocument() {
     var m = document.querySelector('meta[name="sm-rest-nonce"]');
@@ -79,7 +78,9 @@
     return fetch(url(path, opts.query), init).then(function (res) {
       if (timer) clearTimeout(timer);
       var type = res.headers.get('content-type') || '';
-      var parse = /json/.test(type) ? res.json().catch(function () { return null; }) : res.text().then(function (t) { return { message: t }; });
+      var parse = /json/.test(type)
+        ? res.json().catch(function () { return null; })
+        : res.text().then(function (t) { return { message: t }; });
       return parse.then(function (data) {
         if (res.ok) return data;
         var code = (data && (data.code || data.error)) || '';
@@ -99,22 +100,47 @@
     });
   }
 
+  // One index lookup decides whether the bridge is installed. The promise is shared
+  // while in flight and the failure is cached, so widgets never re-probe in a burst.
   function resolve() {
     if (state.namespace) return Promise.resolve(state.namespace);
-    var attempt = function (i) {
-      if (i >= CANDIDATES.length) {
-        return Promise.reject(BridgeError('unavailable', 'Rewards and referral services are not enabled on this store yet.'));
+    if (state.probing) return state.probing;
+    if (state.failedAt && Date.now() - state.failedAt < RETRY_AFTER) {
+      return Promise.reject(BridgeError('unavailable', 'Rewards and referral services are not enabled on this store yet.'));
+    }
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, TIMEOUT) : null;
+    state.probing = fetch(ROOT + '/', {
+      credentials: 'include',
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (res) {
+      return res.json();
+    }).then(function (index) {
+      var names = (index && index.namespaces) || [];
+      var ns = null;
+      for (var i = 0; i < CANDIDATES.length && !ns; i++) {
+        if (names.indexOf(CANDIDATES[i]) !== -1) ns = CANDIDATES[i];
       }
-      var ns = CANDIDATES[i];
-      return fetch(ROOT + '/' + ns + '/rewards/summary', { method: 'GET', credentials: 'include', cache: 'no-store', headers: { Accept: 'application/json' } })
-        .then(function (res) {
-          if (res.status === 404) return attempt(i + 1);
-          state.namespace = ns;
-          return ns;
-        })
-        .catch(function () { return attempt(i + 1); });
-    };
-    return attempt(0);
+      if (!ns) throw BridgeError('unavailable', 'Rewards and referral services are not enabled on this store yet.');
+      state.namespace = ns;
+      state.failedAt = 0;
+      return ns;
+    }).catch(function (err) {
+      state.failedAt = Date.now();
+      if (err && err.name === 'SMBridgeError') throw err;
+      throw BridgeError('unavailable', 'Could not reach the rewards service on this store.');
+    }).then(function (ns) {
+      if (timer) clearTimeout(timer);
+      state.probing = null;
+      return ns;
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      state.probing = null;
+      throw err;
+    });
+    return state.probing;
   }
 
   function call(method, path, opts) {
@@ -135,15 +161,16 @@
   }
 
   window.SMBridge = {
-    version: '1.0.0',
+    version: '1.1.0',
     config: CONFIG,
     isResolved: function () { return !!state.namespace; },
     namespace: function () { return state.namespace; },
     session: session,
     setNonce: function (n) { state.nonce = n || null; },
-    reset: function () { state.namespace = null; state.session = null; state.nonce = nonceFromDocument(); },
+    reset: function () { state.namespace = null; state.session = null; state.probing = null; state.failedAt = 0; state.nonce = nonceFromDocument(); },
     idempotencyKey: idempotencyKey,
     clearIdempotency: clearIdempotency,
+
     rewardsSummary: function () { return call('GET', '/rewards/summary'); },
     rewardsHistory: function (page, perPage) {
       return call('GET', '/rewards/history', { query: { page: page || 1, per_page: perPage || 20 } });
