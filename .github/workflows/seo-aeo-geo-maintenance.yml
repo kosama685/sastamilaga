@@ -29,32 +29,37 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             /*
             !products-csv
           sparse-checkout-cone-mode: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "24"
+          package-manager-cache: false
 
-      # Node 20 is enough; the audit has no dependencies on purpose.
+      # Audit uses the repository-supported Node runtime; no package cache needed.
       - name: Run audit
-        run: node scripts/seo-aeo-geo-audit.mjs --limit=${{ github.event.inputs.limit || '600' }}
+        env:
+          AUDIT_LIMIT: ${{ inputs.limit || '600' }}
+        run: |
+          [[ "$AUDIT_LIMIT" =~ ^[1-9][0-9]{0,5}$ ]] || { echo "Invalid audit limit"; exit 1; }
+          node scripts/seo-aeo-geo-audit.mjs --limit="$AUDIT_LIMIT"
 
       - name: Check llms.txt and sitemap entry points exist
         run: |
           set -e
-          for f in llms.txt sitemap.xml robots.txt index.html; do
+          for f in llms.txt sitemap_index.xml robots.txt index.html; do
             if [ -f "$f" ]; then echo "ok   $f ($(wc -c < "$f") bytes)"; else echo "MISS $f"; missing=1; fi
           done
           [ -z "${missing:-}" ] || { echo "::warning::A discovery file is missing"; }
 
       - name: Publish report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: seo-aeo-geo-${{ github.run_number }}
           path: reports/seo-aeo-geo-latest.json
@@ -67,7 +72,7 @@ jobs:
     needs: audit
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1
 
