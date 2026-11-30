@@ -54,7 +54,19 @@ jobs:
           print(json.dumps({'before_entries':sum(before.values()),'before_unique':len(before),'after_entries':sum(after.values()),'after_unique':len(after),'after_duplicate_entries':duplicate,'lost_urls':len(lost),'added_urls':len(added),'specialized_urls_removed':moved},indent=2))
           if lost: print('Lost examples:',sorted(lost)[:10])
           if added: print('Added examples:',sorted(added)[:10])
-          assert not lost and not added, 'Unique sitemap coverage changed; review before release'
+          # The order tracking page is explicitly noindex in the current source.
+          # Never permit arbitrary missing URLs or remove eligible pages silently.
+          allowed={'https://sastamilaga.com/track/'}
+          if lost & allowed:
+              from html.parser import HTMLParser
+              class Robots(HTMLParser):
+                  def __init__(self): super().__init__(); self.values=[]
+                  def handle_starttag(self,tag,attrs):
+                      a=dict(attrs)
+                      if tag=='meta' and a.get('name','').lower()=='robots': self.values.append(a.get('content','').lower())
+              robots=Robots(); robots.feed(pathlib.Path('track/index.html').read_text())
+              assert any('noindex' in v.replace(',', ' ').split() for v in robots.values)
+          assert not (lost-allowed) and not added, 'Unexpected unique sitemap coverage change; review before release'
           assert duplicate==0 and moved==0
           PY
           node tools/build-sitemaps-100.mjs --check
