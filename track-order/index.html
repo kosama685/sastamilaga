@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track your order | Sasta Milaga</title>
+<meta name="description" content="Track a Sasta Milaga order with your order number and the email or phone you ordered with.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://sastamilaga.com/track/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sasta Milaga">
+<meta property="og:title" content="Track your order | Sasta Milaga">
+<meta property="og:description" content="Track a Sasta Milaga order.">
+<meta property="og:url" content="https://sastamilaga.com/track-order/">
+<meta name="theme-color" content="#0F7A3B">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/portal/assets/css/portal.css">
+</head>
+<body>
+<a class="sm-skip" href="#main">Skip to content</a>
+<header class="sm-top">
+  <a class="sm-brand" href="/" aria-label="Sasta Milaga home">
+    <img src="/assets/brand/logo-46.png" srcset="/assets/brand/logo-92.png 2x" width="171" height="46" alt="Sasta Milaga">
+  </a>
+  <nav class="sm-nav" aria-label="Account">
+    <a href="/track/">Tracking</a>
+    <a href="/account/">Account</a>
+    <a href="/login/">Sign in</a>
+  </nav>
+</header>
+
+<main class="sm-main" id="main">
+  <p class="sm-crumb"><a href="/">Home</a> / Track order</p>
+  <div class="sm-hero">
+    <h1 class="sm-title">Track your order</h1>
+    <p class="sm-lede">Enter the order number from your confirmation and the email or phone you used. You can also open the full tracking screen.</p>
+  </div>
+
+  <div class="sm-grid">
+    <section class="sm-card" aria-labelledby="form-h">
+      <h2 id="form-h">Order lookup</h2>
+      <form class="sm-form" id="track-form" method="get" action="/track/">
+        <div class="sm-field">
+          <label class="sm-label" for="order">Order number</label>
+          <input class="sm-input" id="order" name="order" placeholder="e.g. SM-1042" required autocomplete="off">
+        </div>
+        <div class="sm-field">
+          <label class="sm-label" for="contact">Email or phone used on the order</label>
+          <input class="sm-input" id="contact" name="contact" required autocomplete="email">
+        </div>
+        <div class="sm-actions">
+          <button class="sm-btn" type="submit">Track order</button>
+          <a class="sm-btn sm-btn--ghost" href="/track/">Open tracking screen</a>
+        </div>
+      </form>
+      <p class="sm-help" style="margin-top:1rem">Cash-on-delivery orders show the rider status once dispatched. Prepaid global orders show the carrier reference.</p>
+    </section>
+
+    <aside class="sm-card" aria-labelledby="help-h">
+      <h2 id="help-h">Can't find your number?</h2>
+      <ul class="sm-steps">
+        <li>It is in the confirmation email and the SMS we sent.</li>
+        <li><a href="/account/">Sign in</a> to see every order on your account.</li>
+        <li>Still stuck? Message us on WhatsApp at <a href="https://wa.me/923343582295" rel="noopener">+92 334 3582295</a>.</li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="sm-foot">
+  <div>Sasta Milaga — online shopping in Pakistan, travel and Live TV.</div>
+  <nav aria-label="Footer">
+    <a href="/">Shop</a><a href="/rewards/">Rewards</a><a href="/account/">Account</a><a href="/refer/">Refer a friend</a>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  // /track-order/ is the short link printed in emails. The full screen lives at /track/,
+  // so pass the lookup straight through when the visitor arrives with a number.
+  var params = new URLSearchParams(location.search);
+  if (params.get('order')) {
+    location.replace('/track/?' + params.toString());
+  }
+})();
+</script>
+</body>
+</html>
