@@ -194,11 +194,46 @@ const plan = shards.map((name, i) => {
   };
 });
 
+// The master is published only after all leaf artifacts have been checked.
+// Dates describe actual XML changes, never fabricated product freshness.
+const oldIndexPath = path.join(ROOT, 'sitemap_index.xml');
+const oldIndex = fs.existsSync(oldIndexPath) ? fs.readFileSync(oldIndexPath, 'utf8') : '';
+const previousDates = new Map([...oldIndex.matchAll(/<sitemap>\s*<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>\s*<\/sitemap>/g)].map(m => [m[1],m[2]]));
+const today = new Date().toISOString().slice(0,10);
+const normalize = s => s.replace(/\r\n/g,'\n');
+function childDate(file, body) {
+  const rel = path.relative(ROOT,file).split(path.sep).join('/');
+  const url = SITE + '/' + rel;
+  let committed;
+  try { committed = execFileSync('git',['show','HEAD:'+rel],{cwd:ROOT,encoding:'utf8',maxBuffer:64*1024*1024}); } catch {}
+  if (committed == null || normalize(committed)!==normalize(body)) {
+    // A generated file actually changed in this run; keep an already generated
+    // same-content date when running --check against the working tree.
+    if (checkMode&&fs.existsSync(file)&&normalize(fs.readFileSync(file,'utf8'))===normalize(body)&&previousDates.has(url)) return previousDates.get(url);
+    return today;
+  }
+  if(previousDates.has(url)) return previousDates.get(url);
+  try {
+    const date=execFileSync('git',['log','-1','--format=%cs','--',rel],{cwd:ROOT,encoding:'utf8'}).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(date)?date:null;
+  } catch {return null;}
+}
+const entries = [...KEPT_FEEDS.map(rel => {
+  const file=path.join(ROOT,rel);
+  if(!fs.existsSync(file)) throw new Error('Missing required sitemap leaf: '+rel);
+  return {file,body:fs.readFileSync(file,'utf8')};
+}),...plan];
+if(entries.length>50000)throw new Error('Sitemap index exceeds 50,000 leaves');
 const indexBody = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  [...KEPT_FEEDS.map((f) => `${SITE}/${f}`), ...shards.map((s) => `${SITE}/sitemaps/${s}`)]
-    .map((u) => `<sitemap><loc>${u}</loc></sitemap>`).join('\n') +
-  '\n</sitemapindex>\n';
+  entries.map(({file,body}) => {
+    if(Buffer.byteLength(body,'utf8')>50*1024*1024)throw new Error('Oversized sitemap: '+file);
+    const locCount=(body.match(/<url(?:\s|>)/g)||[]).length;
+    if(!/<urlset\b/.test(body)||/<sitemapindex\b/.test(body)||!locCount||locCount>50000)throw new Error('Invalid leaf sitemap: '+file);
+    const rel=path.relative(ROOT,file).split(path.sep).join('/');
+    const date=childDate(file,body);
+    return '<sitemap><loc>'+SITE+'/'+rel+'</loc>'+(date?'<lastmod>'+date+'</lastmod>':'')+'</sitemap>';
+  }).join('\n') + '\n</sitemapindex>\n';
 
 // A CRLF checkout must compare equal to the LF we write.
 const lf = (s) => s.replace(/\r\n/g, '\n');
