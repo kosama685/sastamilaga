@@ -15,7 +15,10 @@ const check=(ok,status=400)=>{if(!ok)throw new Problem(status);};
 async function upstream(env,path,body){
  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),45000);
  try{
-  const r=await fetch('https://api.ktemia.com'+path,{method:body?'POST':'GET',headers:{'X-API-Key':env.KTEMIA_API_KEY,Accept:'application/json','User-Agent':'SastaMilaga-Travel/1.0',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:ctl.signal,redirect:'error'});
+  const r=await fetch('https://api.ktemia.com'+path,{method:body?'POST':'GET',headers:{'X-API-Key':env.KTEMIA_API_KEY,Accept:'application/json','User-Agent':'SastaMilaga-Travel/1.0',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:ctl.signal,redirect:'manual'});
+  // Workers with a November 1 compatibility date do not support redirect:error.
+  // Manual mode keeps the credentials on the fixed provider origin; never follow redirects.
+  if(r.status>=300&&r.status<400){const e=new Problem(502,'UPSTREAM_REDIRECT_REJECTED');e.upstreamStatus=r.status;throw e;}
   if(!r.ok){const e=new Problem([400,403,404,410,429].includes(r.status)?r.status:502,'UPSTREAM_HTTP');e.upstreamStatus=r.status;try{const d=await r.json();if(/^[A-Z_]{1,60}$/.test(d.error?.code||''))e.code=d.error.code;if(/^[A-Za-z0-9_.\[\]]{1,60}$/.test(d.error?.param||''))e.param=d.error.param;}catch{}throw e;}
   const data=await r.json();if(!data||data.success===false)throw new Problem(502,'UPSTREAM_ENVELOPE');return data.data??data;
  }finally{clearTimeout(timer);}
@@ -39,7 +42,7 @@ async function handle(req,env){
  const path=new URL(req.url).pathname;
  if(!path.startsWith(PREFIX))return json({error:'Not found'},404);
  if(req.method==='OPTIONS')return origins.has(req.headers.get('Origin'))?new Response(null,{status:204}):json({error:'Origin not allowed'},403);
- if(path===PREFIX+'health'&&req.method==='GET'){const ready=env.SEARCH_ENABLED==='true'&&!!env.TRAVEL_RATE_LIMIT&&!!env.TRAVEL_BUDGET;return json({enabled:ready&&!!env.KTEMIA_API_KEY,duffel:ready&&!!env.DUFFEL_LIVE_TOKEN,version:'20261201-3'});}
+ if(path===PREFIX+'health'&&req.method==='GET'){const ready=env.SEARCH_ENABLED==='true'&&!!env.TRAVEL_RATE_LIMIT&&!!env.TRAVEL_BUDGET;return json({enabled:ready&&!!env.KTEMIA_API_KEY,duffel:ready&&!!env.DUFFEL_LIVE_TOKEN,version:'20261201-4'});}
  if(req.method!=='POST')return json({error:'Method not allowed'},405);
  // Binding must be installed and explicitly enabled. Never run without limits.
  if(env.SEARCH_ENABLED!=='true'||!env.TRAVEL_RATE_LIMIT||!env.TRAVEL_BUDGET)return json({error:'Supplier gateway not enabled'},503);
@@ -65,7 +68,7 @@ async function handle(req,env){
   const budget=env.TRAVEL_BUDGET.get(env.TRAVEL_BUDGET.idFromName('global'));
   const reservation=await budget.fetch(new Request('https://budget.internal/reserve',{method:'POST',body:String(op==='search'&&!prepared.lookup?2:1)}));
   if(!reservation.ok)throw new Problem(reservation.status===429?429:503,'BUDGET_UNAVAILABLE');
-  if(op==='duffel'){stage='duffel';const result=await duffelSearch(env.DUFFEL_LIVE_TOKEN,b);if(result.status)return json({error:'Duffel search unavailable',stage,upstreamStatus:result.status},[400,403,429].includes(result.status)?result.status:502);return json(result);}
+  if(op==='duffel'){stage='duffel';const result=await duffelSearch(env.DUFFEL_LIVE_TOKEN,b);if(result.status)return json({error:'Duffel search unavailable',stage,code:result.code,upstreamStatus:result.upstreamStatus||result.status},[400,403,429].includes(result.status)?result.status:502);return json(result);}
   if(op==='search'){
    if(prepared.lookup){
     const p=new URLSearchParams({query:prepared.lookup,country:prepared.country,...(kind==='cars'?{type:'all'}:{})});
