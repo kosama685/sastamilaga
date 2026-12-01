@@ -1,4 +1,4 @@
-import { parseQuery, normalizeDuffel, normalizeMarket, normalizeKtemia, formatMoney } from './provider-model.mjs';
+import { parseQuery, normalizeDuffel, normalizeMarket, normalizeKtemia, normalizeSellerDetails, formatMoney } from './provider-model.mjs';
 const root = document.getElementById('sm-provider-results');
 const q = parseQuery(new URLSearchParams(location.search));
 const api = '/wp-json/sm-travel/v1/';
@@ -41,7 +41,16 @@ function render(group, rows, note='') {
       side.append(h('strong',r.price==null?'Price not supplied':formatMoney(r.price,r.currency)),h('small',r.basis||'Check with supplier'));
       if(r.url)side.append(anchor('View provider',r.url));
       else side.append(anchor('Request a quote',quote(r.title)));
-      if(r.options?.length){const details=h('details'), summary=h('summary','Compare '+r.options.length+' seller options');details.append(summary);for(const option of r.options){const line=h('div',null,'pc-option');line.append(h('span',option.name),h('strong',formatMoney(option.price,option.currency)));if(option.url)line.append(anchor('View seller',option.url));details.append(line);}body.append(details);}
+      if(r.options?.length||r.id){
+        const details=h('details'), summary=h('summary','Compare sellers and booking terms'), sellerList=h('div');
+        details.append(summary,sellerList);body.append(details);
+        function showOptions(options){
+          sellerList.replaceChildren();
+          for(const option of options){const line=h('div',null,'pc-option');line.append(h('span',option.name),h('strong',formatMoney(option.price,option.currency)),h('small',option.basis||r.basis));if(option.url)line.append(anchor('View seller',option.url));sellerList.append(line);}
+        }
+        showOptions(r.options||[]);
+        if(r.id&&r.token){const btn=h('button','Check current seller links','pc-action');btn.type='button';details.append(btn);btn.addEventListener('click',async()=>{btn.disabled=true;try{const fresh=await request(gateway+'details',{type:q.type,token:r.token,resultId:r.id});showOptions(normalizeSellerDetails(q.type,fresh));btn.textContent='Refresh seller links';}catch{sellerList.append(h('p','Seller details unavailable or search expired. Start a new search.'));}finally{btn.disabled=false;}});}
+      }
       card.append(body,side);group.list.append(card);
     }
     group.status.textContent=data.length?data.length+' result(s). '+note:note||'No matching supplier results.';
@@ -53,21 +62,22 @@ async function ktemia(g){
   try {
     let body={type:q.type,from:q.from,to:q.to,city:q.city,dep:q.dep,ret:q.ret,pax:q.pax,rooms:q.rooms,cabin:q.cabin,currency:q.currency};
     let response=await request(gateway+'search',body);
+    if(Array.isArray(response.locations)&&!response.locations.length){render(g,[],'No matching locations found. Try a different destination.');return;}
     if(response.locations?.length){
       g.status.textContent='Choose your exact destination or pickup location.';
       const pick=h('select');pick.setAttribute('aria-label','Supplier location');
       for(const loc of response.locations){const opt=h('option',loc.name);opt.value=loc.locationId;pick.append(opt);}
       const go=h('button','Search this location','pc-action');go.type='button';g.controls.append(pick,go);
-      go.addEventListener('click',async()=>{go.disabled=true;g.status.textContent='Checking selected location…';try{show(await request(gateway+'search',{...body,locationId:pick.value}));}catch{failed(g);}finally{go.disabled=false;}},{once:true});
+      go.addEventListener('click',async()=>{go.disabled=true;g.status.textContent='Checking selected location…';try{show(await request(gateway+'search',{...body,locationId:pick.value}));}catch{failed(g);}finally{go.disabled=false;}});
       return;
     }
     show(response);
     function show(r){
+      g.controls.replaceChildren();
       let rows=normalizeKtemia(q.type,r);
       function paint(){
         render(g,rows,'Prices and availability are supplied by external sellers; confirm on their site.');
         if(r.nextToken){const more=h('button','Load more supplier results','pc-action');more.type='button';g.controls.append(more);more.addEventListener('click',async()=>{more.disabled=true;try{r=await request(gateway+'results',{type:q.type,token:r.nextToken});rows.push(...normalizeKtemia(q.type,r));paint();}catch{g.status.textContent='Could not load the next page. Start a fresh search if the token expired.';more.disabled=false;}});}
-        for(const card of g.list.querySelectorAll('article')){const index=[...g.list.children].indexOf(card); void index;}
       }
       paint();
     }
@@ -75,13 +85,13 @@ async function ktemia(g){
 }
 if(root && q.valid){
   root.replaceChildren(h('h2','Compare your trip'),h('p',[q.type==='flights'?q.from+' → '+q.to:q.city,q.dep,q.ret,q.pax+' adult(s)',q.currency].filter(Boolean).join(' · '),'pc-trip'));
-  const links=h('div',null,'pc-controls');links.append(anchor('Request a written quote',quote()));root.append(links);
+  const links=h('div',null,'pc-controls');links.append(anchor('Request a written quote',quote()),anchor('Change search','/travel/'+q.type+'/'));root.append(links);
   if(q.type==='flights'){
     const live=group('Duffel · airline offers','Exact trip; total for all travellers. Airline price must be rechecked before payment.');
     const market=group('Travelpayouts · Aviasales','Recent market observations, per adult; not live bookable quotes.');
     const payload={kind:'flight',origin:q.from,destination:q.to,departure:q.dep,return:q.ret,oneway:!q.ret,cabin:q.cabin==='premium'?'premium_economy':q.cabin,adults:q.pax,children:0,ages:[],currency:q.currency,rooms:1};
     request(api+'booking/config',null,8000).then(cfg=>{
-      if(cfg.search&&cfg.mode==='duffel')request(api+'duffel/flights',payload).then(r=>render(live,normalizeDuffel(r.results,'flights'))).catch(()=>failed(live));else failed(live);
+      if(cfg.search)request(api+'duffel/flights',payload).then(r=>render(live,normalizeDuffel(r.results,'flights'))).catch(()=>failed(live));else failed(live);
       if(cfg.market&&q.cabin==='economy')request(api+'market-prices',payload,25000).then(r=>render(market,normalizeMarket(r.results,q),r.exact===false?'Nearby dates; not the selected departure date.':'Recent observations; prices can change.')).catch(()=>failed(market));else failed(market);
     }).catch(()=>{failed(live);failed(market);});
     ktemia(group('Ktemia · external sellers','Compare seller prices. Select a provider to complete booking externally when a link is available.'));
