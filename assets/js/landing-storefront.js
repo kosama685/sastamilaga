@@ -41,7 +41,7 @@
     matching.sort(function(a,b){if(sort.value==='az')return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent,locale);if(sort.value==='low')return Number(a.dataset.sxPrice)-Number(b.dataset.sxPrice);if(sort.value==='high')return Number(b.dataset.sxPrice)-Number(a.dataset.sxPrice);return ((Number(a.dataset.original)+seed+offset)%cards.length)-((Number(b.dataset.original)+seed+offset)%cards.length);});
     cards.forEach(function(c){c.hidden=true;});
     matching.forEach(function(c,i){grid.appendChild(c);c.hidden=i>=limit;});
-    count.textContent=count.dataset.template.replace('{n}',new Intl.NumberFormat(locale).format(matching.length));
+    count.textContent=count.dataset.template.replace('{n}',new Intl.NumberFormat('en-US',{numberingSystem:'latn'}).format(matching.length));
     empty.hidden=matching.length!==0;more.hidden=matching.length<=limit;
   }
   [search,sort,min,max].filter(Boolean).forEach(function(e){e.addEventListener(e===sort?'change':'input',function(){limit=8;update();});});
