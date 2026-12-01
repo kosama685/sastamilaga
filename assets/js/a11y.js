@@ -27,3 +27,26 @@
 
 /* Mobile app pass stylesheet: support icon above the app bar, voice-fill, app-like phone rules (assets/theme/mobile-app.css) */
 (function () { if (document.querySelector('link[href*="mobile-app.css"]')) return; var me = document.currentScript, src = ((me && me.src) || ''); if (!/a11y\.js/.test(src)) return; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = src.replace(/js\/a11y\.js.*$/, 'theme/mobile-app.css'); document.head.appendChild(l); })();
+
+/* Footer service links: keeps the account, referral and partner routes in the
+   Company column of every page's footer without editing 26k static files. */
+(function(){
+  if (window.__smFooterServices) return;
+  window.__smFooterServices = true;
+  var items = [['portal/','Customer portal'],['login/','Sign in'],['register/','Create account'],['refer/','Refer & earn'],['partner/','Partner programme'],['resale/','Resale'],['dropshipping/','Dropshipping']];
+  function add(){
+    var navs = document.querySelectorAll('footer.smf .smf-col');
+    for (var i = 0; i < navs.length; i++) {
+      var nav = navs[i], h = nav.querySelector('h2'), ul = nav.querySelector('ul');
+      if (!h || h.textContent.replace(/\s+/g,' ').trim() !== 'Company' || !ul) continue;
+      if (ul.querySelector('a[href="portal/"]')) continue;
+      for (var j = 0; j < items.length; j++) {
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = items[j][0]; a.textContent = items[j][1];
+        li.appendChild(a); ul.appendChild(li);
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add);
+  else add();
+})();
