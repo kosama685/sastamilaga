@@ -5,11 +5,11 @@
 (function () {
   'use strict';
 
-  var hub = document.getElementById('bl-hub');
+  var hub = document.querySelector('.bl-main[data-src]') || document.querySelector('[data-src]');
   if (!hub) return;
 
   var PER = 3;
-  var src = hub.getAttribute('data-src');
+  var src = hub.getAttribute('data-src') || '/blog/posts.json';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var results = document.getElementById('bl-results');
   var resultsGrid = results && results.querySelector('[data-results-grid]');
@@ -23,7 +23,6 @@
   var data = [];
   var bySec = Object.create(null);
   var shown = Object.create(null);
-  var active = null;
   var timer = null;
 
   function fmtDate(iso) {
@@ -75,14 +74,15 @@
     var more = sec.querySelector('.bl-more');
     var btn = more && more.querySelector('button');
     var items = bySec[key] || [];
-    var already = list.children.length;
-    var next = Math.min(already + (shown[key] == null ? PER : PER), items.length);
+    var target;
 
     if (!shown[key]) {
       list.textContent = '';
-      next = Math.min(PER, items.length);
+      target = Math.min(PER, items.length);
+    } else {
+      target = Math.min(list.children.length + PER, items.length);
     }
-    for (var i = list.children.length; i < next; i++) list.appendChild(card(items[i]));
+    for (var i = list.children.length; i < target; i++) list.appendChild(card(items[i]));
     shown[key] = list.children.length;
 
     if (more) {
@@ -100,8 +100,8 @@
   }
 
   function hydrate(json) {
+    var labels = { money: 'Buying strategy', home: 'Home & kitchen', tech: 'Tech & audio', beauty: 'Beauty & care', fashion: 'Fashion', travel: 'Travel', cities: 'City guide' };
     data = json.map(function (p) {
-      var labels = { money: 'Buying strategy', home: 'Home & kitchen', tech: 'Tech & audio', beauty: 'Beauty & care', fashion: 'Fashion', travel: 'Travel', cities: 'City guide' };
       p.label = labels[p.sec] || 'Guide';
       return p;
     });
