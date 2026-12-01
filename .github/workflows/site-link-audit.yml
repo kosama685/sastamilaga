@@ -10,6 +10,7 @@ on:
       - 'tools/test-worker-route-ownership.mjs'
       - '.github/workflows/workers.yml'
       - 'tools/audit-internal-urls.mjs'
+      - 'tools/audit-internal-urls.test.mjs'
       - '.github/workflows/site-link-audit.yml'
   pull_request:
     paths:
@@ -17,6 +18,7 @@ on:
       - 'app.js'
       - 'assets/**'
       - 'tools/audit-internal-urls.mjs'
+      - 'tools/audit-internal-urls.test.mjs'
       - 'tools/test-checkout-contract.mjs'
       - 'tools/test-worker-route-ownership.mjs'
       - '.github/workflows/workers.yml'
@@ -35,6 +37,7 @@ jobs:
           node-version: '22'
       - run: node tools/test-checkout-contract.mjs
       - run: node tools/test-worker-route-ownership.mjs
+      - run: node --test tools/audit-internal-urls.test.mjs
       - run: node tools/audit-internal-urls.mjs --strict
       - uses: actions/upload-artifact@v7
         with:
