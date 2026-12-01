@@ -4,7 +4,7 @@ import {countArticleWords,classifyArticle} from './blog-quality.mjs';
 const today='2026-12-01',legacy=new Set(['old']),previous=new Set(['old','new-live']);
 const decide=(slug,words,publish=today)=>classifyArticle({slug,words,publish,today,legacy,previous});
 test('counts substantive words and ignores template, script, hidden elements and attributes',()=>{
- assert.equal(countArticleWords('<h2>Useful guide</h2><p>One two three</p><script>fake extra words</script><nav>nav words</nav><div hidden>hidden words</div><p title="fake fake">Four &amp; five</p>'),7);
+ assert.equal(countArticleWords('<h1>Title not counted</h1><h2>Useful guide</h2><p>One two three</p><script>fake extra words</script><nav>nav words</nav><div hidden>hidden words</div><p title="fake fake">Four &amp; five</p>'),7);
 });
 test('exact minimum and maximum pass',()=>{for(const n of [2000,2500,3000])assert.equal(decide('new',n).publishable,true)});
 test('short and oversized due drafts do not publish',()=>{for(const n of [0,52,1999,3001])assert.equal(decide('new',n).status,'due-needs-expansion')});

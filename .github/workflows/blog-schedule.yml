@@ -75,7 +75,7 @@ jobs:
         run: node tools/verify-blog-publication.mjs --live
       - name: Record editorial quality backlog
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: blog-quality-report
           path: .blog-quality-report.json

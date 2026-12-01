@@ -3,7 +3,7 @@ export const MIN_WORDS=2000,MAX_WORDS=3000;
 export function countArticleWords(html){
   let text=String(html??'')
     .replace(/<!--[\s\S]*?-->/g,' ')
-    .replace(/<(script|style|template|noscript|nav|footer|header|svg)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ')
+    .replace(/<(script|style|template|noscript|nav|footer|header|svg|h1)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ')
     .replace(/<([a-z][\w-]*)\b[^>]*(?:\bhidden\b|aria-hidden\s*=\s*["']true["']|style\s*=\s*["'][^"']*(?:display\s*:\s*none|visibility\s*:\s*hidden))[^>]*>[\s\S]*?<\/\1\s*>/gi,' ')
     .replace(/<[^>]*>/g,' ')
     .replace(/&(?:nbsp|ensp|emsp|thinsp|#160|#xA0);/gi,' ')

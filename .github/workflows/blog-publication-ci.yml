@@ -46,3 +46,11 @@ jobs:
         run: |
           node tools/build-blog.mjs
           node tools/verify-blog-publication.mjs --local
+      - name: Preserve article word-count audit
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: blog-quality-ci-report
+          path: .blog-quality-report.json
+          include-hidden-files: true
+          if-no-files-found: warn
