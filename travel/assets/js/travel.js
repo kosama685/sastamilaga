@@ -1,7 +1,7 @@
 /* TravelHub — search, comparison, voice fill, quote hand-off.
    No API key required for anything in this file: partner comparison uses official
-   deep links, and indicative fares are generated locally and labelled DEMO.
-   Live supplier fares activate the moment a key is configured in the Worker. */
+   deep links, and prices on search results come from supplier responses only.
+   Supplier availability depends on the authenticated server integrations. */
 (function () {
   "use strict";
 
@@ -99,16 +99,33 @@
     if (!form) return;
     var trip = form.dataset.trip || "round";
     var type = form.dataset.type || "flights";
+    var params=new URLSearchParams(location.search);
+    var slugName=location.pathname.match(/\/destination\/([^/]+)\//);
+    var destinations={makkah:['JED','Makkah'],madinah:['MED','Madinah'],jeddah:['JED','Jeddah'],riyadh:['RUH','Riyadh'],dubai:['DXB','Dubai'],'abu-dhabi':['AUH','Abu Dhabi'],antalya:['AYT','Antalya'],baku:['GYD','Baku'],bangkok:['BKK','Bangkok'],cairo:['CAI','Cairo'],colombo:['CMB','Colombo'],doha:['DOH','Doha'],istanbul:['IST','Istanbul'],'kuala-lumpur':['KUL','Kuala Lumpur'],london:['LHR','London'],maldives:['MLE','Malé'],manchester:['MAN','Manchester'],muscat:['MCT','Muscat'],'new-york':['JFK','New York'],paris:['CDG','Paris'],singapore:['SIN','Singapore'],sydney:['SYD','Sydney'],tashkent:['TAS','Tashkent'],toronto:['YYZ','Toronto']};
+    var destination=slugName&&destinations[slugName[1]];
+    if(destination&&!form.elements.to.value)form.elements.to.value=destination[0];
+    var dl=form.querySelector('datalist#airports');
+    if(dl){dl.replaceChildren();var airportList=AIRPORTS.map(function(a){return [a.code,a.city];});Object.values(destinations).forEach(function(a){if(!airportList.some(function(x){return x[0]===a[0];}))airportList.push(a);});airportList.forEach(function(a){var o=document.createElement('option');o.value=a[0];o.textContent=a[1]+' ('+a[0]+')';dl.append(o);});}
+    if(params.has('city')&&!params.has('to')&&params.get('type')!=='flights')form.elements.to.value=params.get('city');
+    if(location.pathname.includes('/compare/')){['from','to','dep','ret','pax','cur','cabin'].forEach(function(k){if(params.has(k)&&form.elements[k])form.elements[k].value=params.get(k);});if(params.get('trip')==='one'){form.dataset.trip='one';trip='one';}}
+
 
     function syncFields() {
       var service = form.dataset.type;
       var isFlight = service === "flights";
       var hasEnd = isFlight || service === "stays" || service === "cars";
       form.elements.from.disabled = !isFlight;
+      form.elements.from.closest('.field').hidden=!isFlight;
+      var swap=form.querySelector('.swap');if(swap)swap.hidden=!isFlight;
+      form.classList.toggle('nonflight',!isFlight);
+      var tripRow=form.querySelector('.trip-row');if(tripRow){tripRow.style.display='';var seg=tripRow.querySelector('.seg');if(seg)seg.hidden=!isFlight;var cabinWrap=form.elements.cabin.closest('.chip-select');if(cabinWrap)cabinWrap.hidden=!isFlight;}var list=form.elements.to;if(isFlight)list.setAttribute('list','airports');else list.removeAttribute('list');
+      var paxLabel=form.elements.pax.closest('.field').querySelector('label');if(paxLabel)paxLabel.textContent=service==='stays'?'Adults':service==='cars'?'Travellers':'Passengers';
       form.elements.cabin.disabled = !isFlight;
       form.elements.ret.disabled = !hasEnd || (isFlight && form.dataset.trip === "one");
       form.elements.ret.closest(".field").style.opacity = isFlight && form.dataset.trip === "one" ? ".5" : "";
     }
+    var roomField=document.createElement('label');roomField.className='chip-select';roomField.textContent='Rooms ';var rooms=document.createElement('select');rooms.name='rooms';rooms.setAttribute('aria-label','Rooms');for(var i=1;i<=8;i++){var option=document.createElement('option');option.value=String(i);option.textContent=String(i);rooms.append(option);}rooms.value=params.get('rooms')||'1';roomField.append(rooms);var roomHost=form.querySelector('.trip-row');if(roomHost)roomHost.append(roomField);
+    var initialSync=syncFields;syncFields=function(){initialSync();roomField.hidden=form.dataset.type!=='stays';};
     syncFields();
 
     /* tabs on home */
@@ -116,8 +133,11 @@
       t.addEventListener("click", function () {
         $$("[data-tab]").forEach(function (x) { x.classList.toggle("on", x === t); });
         var v = t.getAttribute("data-tab");
+        var old=form.dataset.type;
         form.dataset.type = v;
         form.elements.type.value = v;
+        if(destination&&old!==v)form.elements.to.value=v==='flights'?destination[0]:destination[1];
+        else if(location.pathname.includes('/compare/')&&old!==v&&params.get('city')&&v!=='flights')form.elements.to.value=params.get('city');
         form.setAttribute("action", BASE + (v === "visa" || v === "umrah" ? "/" + v + "/" : "/compare/"));
         var flightOnly = ["from", "to", "dep", "ret", "pax", "cabin", "trip"];
         flightOnly.forEach(function (k) {
@@ -129,7 +149,7 @@
           wrap.style.display = hide ? "none" : "";
         });
         var tripRow = form.querySelector(".trip-row");
-        if (tripRow) tripRow.style.display = (v === "flights") ? "" : "none";
+        if(tripRow){tripRow.style.display='';var seg=tripRow.querySelector('.seg');if(seg)seg.hidden=v!=='flights';var cabin=tripRow.querySelector('[name="cabin"]');if(cabin)cabin.closest('.chip-select').hidden=v!=='flights';}
         var toLabel = form.querySelector('[name="to"]') && form.querySelector('[name="to"]').closest(".field");
         if (toLabel) {
           var lab = toLabel.querySelector("label");
@@ -154,7 +174,7 @@
         if (ret && form.dataset.trip === "one") ret.value = "";
       });
     });
-    if (form.dataset.trip === "one") {
+    if (form.dataset.trip === "one" && form.dataset.type==='flights') {
       var r = form.querySelector('[name="ret"]');
       if (r) r.value = "";
     }
@@ -173,6 +193,11 @@
     if (dep && !dep.value) dep.value = iso(addDays(today, 21));
     if (ret && !ret.value && form.dataset.trip !== "one") ret.value = iso(addDays(today, 28));
     if (dep) dep.min = iso(today);
+    function syncDates(){if(!dep||!ret||!dep.value)return;var d=new Date(dep.value+'T12:00:00');if(isNaN(d))return;ret.min=iso(addDays(d,form.dataset.type==='flights'?0:1));if(!ret.disabled&&(!ret.value||ret.value<ret.min))ret.value=iso(addDays(d,7));}
+    if(dep)dep.addEventListener('change',syncDates);
+    $$('[data-tab],[data-triptype]',form.closest('.searchcard')||document).forEach(function(t){t.addEventListener('click',syncDates);});
+    if(location.pathname.includes('/compare/')){var tab=$$('[data-tab]').find(function(t){return t.dataset.tab===params.get('type');});if(tab&&params.get('type')!=='flights')tab.click();if(params.get('trip')==='one'&&form.dataset.type==='flights'){var one=form.querySelector('[data-triptype="one"]');if(one)one.click();}}
+    syncDates();
 
     /* submit */
     form.addEventListener("submit", function (e) {
@@ -194,6 +219,8 @@
         var code = value.match(/^([A-Za-z]{3})(?:\s*[-\u2013(]|$)/);
         if (code) return code[1].toUpperCase();
         var city = value.toLowerCase();
+        if(/^(makkah|mecca)$/.test(city))return 'JED';
+        var alias=Object.values(destinations).find(function(a){return a[1].toLowerCase()===city;});if(alias)return alias[0];
         var match = AIRPORTS.find(function (a) { return a.city.toLowerCase() === city; });
         if (!match) {
           var matches = AIRPORTS.filter(function (a) { return a.city.toLowerCase().indexOf(city + " ") === 0; });
@@ -213,8 +240,9 @@
       }
       var q = new URLSearchParams({type: service, to: to, dep: departure.value});
       var place = cityOf(flight ? to : airport(to) || to.toUpperCase());
-      q.set("city", place.city === place.code ? destination.value.trim() : place.city);
+      q.set("city", !flight && /^(makkah|mecca)$/i.test(destination.value.trim()) ? "Makkah" : place.city === place.code ? destination.value.trim() : place.city);
       if (place.country) q.set("country", place.country);
+      if(form.elements.rooms&&!flight&&service==="stays")q.set("rooms",form.elements.rooms.value);
       if (flight) {
         q.set("from", from);
         q.set("trip", form.dataset.trip || trip);
@@ -227,7 +255,7 @@
         location.assign(BASE + "/" + service + "/?" + q + "#travel-quote");
         return;
       }
-      location.assign(BASE + "/compare/?" + q + "#" + service);
+      location.assign(BASE + "/compare/?" + q + "#sm-provider-results");
     });
 
     initVoice(form);
@@ -370,15 +398,14 @@
       .replace(/\{country\}/g, (q.country || "saudi-arabia").toLowerCase().replace(/\s+/g, "-"));
   }
 
-  // The legacy results route no longer invents prices, schedules or availability.
-  // Preserve the user's search and use the provider comparison page.
+  // Legacy result links route to the supplier comparison instead of fabricated fares.
   function initResults() {
-    if (!$("[data-results]")) return;
-    const incoming=new URLSearchParams(location.search), query=new URLSearchParams();
-    for(const key of ["type","from","to","city","country","dep","ret","pax","rooms","cur","trip","cabin","ages"]){
-      if(incoming.has(key)) query.set(key,incoming.get(key));
-    }
-    location.replace(BASE+"/compare/"+(query.size?"?"+query.toString():""));
+    if (!document.querySelector("[data-results]")) return;
+    var q = new URLSearchParams(location.search);
+    var kind = q.get("type") || "flights";
+    if (["flights","stays","cars","tours","esim"].indexOf(kind) < 0) kind = "flights";
+    q.set("type",kind);
+    location.replace(BASE + "/compare/?" + q.toString() + "#" + kind);
   }
 
   /* ---------- AI planner (rules engine, no key needed) ---------- */
@@ -434,7 +461,7 @@
       var leftValue = money(Math.abs(left));
       out.innerHTML = '<div class="card" style="border-color:#cfe0d5">' +
         "<h3>" + c.flag + " " + esc(c.city) + " · " + days + " days</h3>" +
-        '<p style="margin-bottom:10px">A starting plan built from your brief. Prices are indicative and become firm only after a supplier confirms.</p>' +
+        '<p style="margin-bottom:10px">A starting plan built from your brief. Budget figures below are illustrative planning assumptions, not supplier quotes or availability.</p>' +
         '<div class="grid-3" style="margin:14px 0">' +
         '<div><div class="hint">Flights (return)</div><b style="font-family:var(--display);font-size:1.1rem">' + money(fare) + "</b></div>" +
         '<div><div class="hint">Stay · ' + esc(plan.hotel) + "</div><b style=\"font-family:var(--display);font-size:1.1rem\">" + money(hotelTotal) + " total</b></div>" +
@@ -473,6 +500,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     $$("[data-search-form]").forEach(initSearchForm);
+    $$('[data-search-service]').forEach(function(a){a.addEventListener('click',function(){var t=$('[data-tab="'+a.dataset.searchService+'"]');if(t)t.click();});});
     initResults();
     initPlanner();
     initQuote();
