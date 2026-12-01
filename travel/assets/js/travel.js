@@ -1,7 +1,7 @@
 /* TravelHub — search, comparison, voice fill, quote hand-off.
    No API key required for anything in this file: partner comparison uses official
-   deep links, and indicative fares are generated locally and labelled DEMO.
-   Live supplier fares activate the moment a key is configured in the Worker. */
+   deep links, and prices on search results come from supplier responses only.
+   Supplier availability depends on the authenticated server integrations. */
 (function () {
   "use strict";
 
@@ -370,203 +370,14 @@
       .replace(/\{country\}/g, (q.country || "saudi-arabia").toLowerCase().replace(/\s+/g, "-"));
   }
 
-  function demoFlights(q) {
-    var seed = q.from + q.to + q.dep + q.cabin;
-    var rows = [];
-    var count = 7 + (hash(seed) % 4);
-    for (var i = 0; i < count; i++) {
-      var al = AIRLINES[(hash(seed + i) % AIRLINES.length)];
-      var depH = rnd(seed + "h" + i, 0, 23);
-      var depM = [0, 10, 15, 25, 35, 45, 55][rnd(seed + "m" + i, 0, 6)];
-      var durMin = rnd(seed + "d" + i, q.from && q.to && rnd(seed, 0, 1) ? 180 : 240, 900);
-      var stops = durMin > 600 ? 1 : (hash(seed + "s" + i) % 5 === 0 ? 1 : 0);
-      if (q.cabin === "business" || q.cabin === "first") durMin += 0;
-      var arrival = depH * 60 + depM + durMin;
-      var base = rnd(seed + "b" + i, 205, 780) + (stops ? -45 : 35);
-      if (q.cabin === "business") base *= 2.6;
-      if (q.cabin === "first") base *= 4.1;
-      if (q.cabin === "premium") base *= 1.7;
-      rows.push({
-        provider: al.name, code: al.code, dep: depH * 60 + depM, arr: arrival % 1440,
-        dur: durMin, stops: stops, base: Math.max(165, Math.round(base)),
-        price: price(Math.max(165, Math.round(base))),
-        bags: al.type === "low" ? "Cabin bag only" : "1 × 23kg + cabin",
-        refund: al.code === "EK" || al.code === "QR" || al.code === "SV"
-      });
-    }
-    return rows.sort(function (a, b) { return a.price - b.price; });
-  }
-
-  function demoStays(q) {
-    var seed = (q.to || q.city || "") + q.dep;
-    var names = ["City Centre Hotel", "Grand Residence", "Airport Suites", "Boutique Stay", "Business Tower Hotel", "Family Apartments", "Riverside Inn", "Metro Hotel"];
-    var rows = [];
-    for (var i = 0; i < 8; i++) {
-      var stars = 3 + (hash(seed + i) % 3);
-      var base = rnd(seed + "h" + i, 45, 260) * (stars - 1.4);
-      rows.push({
-        provider: names[i], stars: stars, dur: 0, stops: 0,
-        base: Math.round(base), price: price(Math.round(base)),
-        bags: stars >= 4 ? "Breakfast + free cancellation" : "Room only",
-        refund: stars >= 4, area: ["Downtown", "Marina", "Airport", "Old City"][hash(seed + "a" + i) % 4]
-      });
-    }
-    return rows.sort(function (a, b) { return a.price - b.price; });
-  }
-
-  function renderOffers(rows, vertical, q) {
-    if (!rows.length) return '<div class="empty">No indicative fares for this route. Try a different city pair or date.</div>';
-    return rows.map(function (r, i) {
-      var badge = vertical === "flights"
-        ? '<span class="badge ours">Our price · fee included</span>'
-        : '<span class="badge ours">Our rate · fee included</span>';
-      var logo = vertical === "flights" ? r.code : String(r.provider).slice(0, 2).toUpperCase();
-      var title = vertical === "flights"
-        ? '<div class="route">' + esc(q.from) + ' <span style="color:#9aa8a1">→</span> ' + esc(q.to) + '</div>'
-        : '<div class="route">' + esc(r.provider) + " " + "★".repeat(r.stars) + '</div>';
-      var times = vertical === "flights"
-        ? '<div class="times"><b>' + pad(Math.floor(r.dep / 60)) + ":" + pad(r.dep % 60) + '</b>' +
-          '<span class="dur">' + Math.floor(r.dur / 60) + "h " + (r.dur % 60) + "m</span>" +
-          '<b>' + pad(Math.floor(r.arr / 60)) + ":" + pad(r.arr % 60) + (r.arr < r.dep ? " +1" : "") + "</b></div>"
-        : '<div class="times"><span class="dur">' + esc(r.area) + '</span></div>';
-      var meta = '<div class="meta"><span>' + esc(r.bags) + "</span><span>" + (r.stops ? "1 stop" : "Direct") + "</span><span>" + (r.refund ? "Refundable" : "Non-refundable") + "</span><span>" + badge + "</span></div>";
-      if (vertical !== "flights") meta = '<div class="meta"><span>' + esc(r.bags) + "</span><span>" + (r.refund ? "Free cancellation" : "Non-refundable") + "</span><span>" + badge + "</span></div>";
-      var msg = waMessage(vertical, q, r);
-      return '<article class="offer" data-price="' + r.price + '" data-dur="' + r.dur + '" data-stops="' + r.stops + '" data-refund="' + (r.refund ? 1 : 0) + '">' +
-        '<div class="logo">' + esc(logo) + "</div>" +
-        "<div>" + title + times + meta + "</div>" +
-        '<div class="right"><div class="price">' + money(r.price) + '<small>per person, incl. service fee</small></div>' +
-        '<a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + WHATSAPP + "?text=" + encodeURIComponent(msg) + '">Book on WhatsApp</a></div>' +
-        "</article>";
-    }).join("");
-  }
-
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-
-  function waMessage(vertical, q, r) {
-    var lines = ["*TravelHub quote request*", ""];
-    if (vertical === "flights") {
-      lines.push("Route: " + q.from + " → " + q.to);
-      lines.push("Trip: " + (q.trip === "one" ? "One way" : "Round trip"));
-      lines.push("Depart: " + q.dep + (q.ret && q.trip !== "one" ? "  Return: " + q.ret : ""));
-      lines.push("Passengers: " + (q.pax || 1) + " · " + (q.cabin || "economy"));
-      lines.push("Selected: " + r.provider + (r.stops ? " (1 stop)" : " (direct)"));
-    } else if (vertical === "stays") {
-      lines.push("City: " + (q.to || q.city));
-      lines.push("Check-in: " + q.dep + "  Check-out: " + (q.ret || q.dep));
-      lines.push("Guests: " + (q.pax || 2));
-      lines.push("Selected: " + r.provider + " (" + r.stars + " star, " + r.area + ")");
-    } else {
-      lines.push("Service: " + vertical);
-      lines.push("Destination: " + (q.to || q.city || ""));
-      lines.push("Dates: " + (q.dep || "") + (q.ret ? " → " + q.ret : ""));
-    }
-    lines.push("Indicative price shown: " + money(r.price));
-    lines.push("");
-    lines.push("Please confirm availability and the final fare.");
-    return lines.join("\n");
-  }
-
+  // Legacy result links route to the supplier comparison instead of fabricated fares.
   function initResults() {
-    var host = $("[data-results]");
-    if (!host) return;
-    var q = {};
-    new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; });
-    q.type = q.type || "flights";
-    var vertical = q.type === "stays" ? "stays" : q.type === "cars" ? "cars" : "flights";
-
-    var rows = vertical === "stays" ? demoStays(q) : demoFlights(q);
-    var cheapest = rows.reduce(function (m, r) { return r.price < m ? r.price : m; }, Infinity);
-
-    /* header */
-    var title = $("[data-res-title]"), sub = $("[data-res-sub]");
-    if (vertical === "flights") {
-      title.textContent = cityOf(q.from).city + " → " + cityOf(q.to).city;
-      sub.innerHTML = "<span>" + fmtDate(q.dep) + (q.ret && q.trip !== "one" ? " – " + fmtDate(q.ret) : "") + "</span>" +
-        "<span>" + (q.pax || 1) + " passenger" + ((q.pax || 1) > 1 ? "s" : "") + "</span>" +
-        "<span>" + esc((q.cabin || "economy")) + "</span>" +
-        "<span>from <b>" + money(cheapest) + "</b></span>";
-    } else {
-      title.textContent = (q.to || "City") + " stays";
-      sub.innerHTML = "<span>" + fmtDate(q.dep) + " – " + fmtDate(q.ret || q.dep) + "</span><span>" + (q.pax || 2) + " guests</span><span>from <b>" + money(cheapest) + "</b></span>";
-    }
-
-    /* partner comparison (real, no key needed) */
-    var partners = vertical === "stays" ? HOTELS : vertical === "cars" ? CARS : FLIGHTS;
-    var pq = { from: q.from, to: q.to, city: cityOf(q.to).city, dep: q.dep, ret: q.ret, pax: q.pax, country: cityOf(q.to).country };
-    $("[data-partners]").innerHTML = partners.map(function (p) {
-      return '<a class="offer" style="grid-template-columns:44px minmax(0,1fr) auto;text-decoration:none" href="' + esc(partnerLink(p[1], pq)) + '" target="_blank" rel="noopener">' +
-        '<div class="logo" style="background:#fff;border:1px solid var(--line);font-size:.62rem">' + esc(p[0].slice(0, 6)) + "</div>" +
-        '<div><div class="route">' + esc(p[0]) + ' <span class="badge partner" style="margin-left:6px">Partner price</span></div>' +
-        '<div class="meta"><span>You pay ' + esc(p[0]) + ' directly — no fee added by us</span></div></div>' +
-        '<div class="right"><div class="price" style="font-size:1rem">Open</div><span class="btn btn-ghost btn-sm">Compare</span></div></a>';
-    }).join("");
-
-    $("[data-offers]").innerHTML = renderOffers(rows, vertical, q);
-    var cnt0 = $("[data-count]");
-    if (cnt0) cnt0.textContent = rows.length + " fares shown · cheapest " + money(cheapest);
-
-    /* sort + filters */
-    var sortSel = $("[data-sort]");
-    function applySort() {
-      var cards = $$("[data-offers] .offer");
-      var mode = sortSel.value;
-      cards.sort(function (a, b) {
-        if (mode === "price") return +a.dataset.price - +b.dataset.price;
-        if (mode === "duration") return +a.dataset.dur - +b.dataset.dur;
-        if (mode === "stops") return +a.dataset.stops - +b.dataset.stops;
-        if (mode === "refund") return +b.dataset.refund - +a.dataset.refund;
-        return 0;
-      });
-      var box = $("[data-offers]");
-      cards.forEach(function (c) { box.appendChild(c); });
-    }
-    if (sortSel) sortSel.addEventListener("change", applySort);
-    $$("[data-filter]").forEach(function (cb) {
-      cb.addEventListener("change", function () {
-        var cards = $$("[data-offers] .offer");
-        var direct = $('[data-filter="direct"]').checked;
-        var refund = $('[data-filter="refund"]').checked;
-        var maxEl = $('[data-filter="max"]');
-        var max = maxEl ? +maxEl.value || Infinity : Infinity;
-        var shown = 0;
-        cards.forEach(function (c) {
-          var hide = (direct && c.dataset.stops !== "0") || (refund && c.dataset.refund !== "1") || (+c.dataset.price > max);
-          c.style.display = hide ? "none" : "";
-          if (!hide) shown++;
-        });
-        var cnt = $("[data-count]");
-        if (cnt) cnt.textContent = shown + " of " + cards.length + " fares shown";
-      });
-    });
-
-    /* price calendar */
-    var calHost = $("[data-calendar]");
-    if (calHost) {
-      var base0 = new Date(q.dep + "T00:00:00");
-      if (isNaN(base0)) base0 = addDays(new Date(), 21);
-      var html = "";
-      for (var d = -2; d <= 5; d++) {
-        var dt = addDays(base0, d);
-        var p = price(rnd(q.from + q.to + iso(dt), 150, 720));
-        html += '<button type="button" class="' + (d === 0 ? "on" : "") + '" data-day="' + iso(dt) + '" data-price="' + p + '">' +
-          '<span class="d">' + dt.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short" }) + "</span>" +
-          '<span class="p">' + money(p) + "</span></button>";
-      }
-      calHost.innerHTML = html;
-      calHost.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-day]");
-        if (!b) return;
-        $$("[data-day]", calHost).forEach(function (x) { x.classList.toggle("on", x === b); });
-        var u = new URL(location.href);
-        u.searchParams.set("dep", b.getAttribute("data-day"));
-        location.href = u.toString();
-      });
-    }
-
-    var stamp = $("[data-stamp]");
-    if (stamp) stamp.textContent = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
-    if (window.TravelDemo) window.TravelDemo.done = true;
+    if (!document.querySelector("[data-results]")) return;
+    var q = new URLSearchParams(location.search);
+    var kind = q.get("type") || "flights";
+    if (["flights","stays","cars","tours","esim"].indexOf(kind) < 0) kind = "flights";
+    q.set("type",kind);
+    location.replace(BASE + "/compare/?" + q.toString() + "#" + kind);
   }
 
   /* ---------- AI planner (rules engine, no key needed) ---------- */
@@ -622,7 +433,7 @@
       var leftValue = money(Math.abs(left));
       out.innerHTML = '<div class="card" style="border-color:#cfe0d5">' +
         "<h3>" + c.flag + " " + esc(c.city) + " · " + days + " days</h3>" +
-        '<p style="margin-bottom:10px">A starting plan built from your brief. Prices are indicative and become firm only after a supplier confirms.</p>' +
+        '<p style="margin-bottom:10px">A starting plan built from your brief. Budget figures below are illustrative planning assumptions, not supplier quotes or availability.</p>' +
         '<div class="grid-3" style="margin:14px 0">' +
         '<div><div class="hint">Flights (return)</div><b style="font-family:var(--display);font-size:1.1rem">' + money(fare) + "</b></div>" +
         '<div><div class="hint">Stay · ' + esc(plan.hotel) + "</div><b style=\"font-family:var(--display);font-size:1.1rem\">" + money(hotelTotal) + " total</b></div>" +
