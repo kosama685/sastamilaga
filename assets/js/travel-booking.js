@@ -265,25 +265,27 @@
       const eb = head.querySelector('.sm-travel-eyebrow'), h3 = head.querySelector('h3'), pp = head.querySelector('p');
       if (eb) eb.textContent = 'COMPARE FARES';
       if (h3) h3.textContent = `${(payload.origin_label || payload.origin || '').split(/[–(,]/)[0].trim()} → ${(payload.destination_label || payload.destination || '').split(/[–(,]/)[0].trim()}`;
-      if (pp) pp.textContent = 'Live airline fares you can book with Sasta Milaga, next to recent prices travellers found on Aviasales.';
+      if (pp) pp.textContent = 'Compare live Duffel offers with recent Aviasales market observations. Price units and dates are kept separate.';
     }
     const n = travellers(payload);
-    const state = { live: null, market: null, liveErr: '', marketErr: '', meta: null, filter: 'all' };
+    const state = { live: null, market: null, liveErr: '', marketErr: '', meta: null, filter: 'all', sort: 'price', shown: 15 };
     const tile = (kind, title) => { const price = h('strong', { class: 'smc-tile__price', text: '…' }), sub = h('span', { class: 'smc-tile__sub', text: 'Checking…' }), extra = h('div', { class: 'smc-tile__extra' }); return { price, sub, extra, node: h('div', { class: `smc-tile smc-tile--${kind}` }, h('span', { class: 'smc-tile__k' }, h('i', { class: 'smc-dot', 'aria-hidden': 'true' }), title), price, sub, extra) }; };
-    const tLive = tile('live', cfg.search ? 'Live fare · book with Sasta Milaga' : 'Book with Sasta Milaga');
+    const tLive = tile('live', cfg.search ? 'Duffel · live supplier offers' : 'Travel team · request a quote');
     const tMarket = tile('market', 'Recent market price · Aviasales');
     const chip = (key, label) => h('button', { type: 'button', class: 'smc-chip', 'aria-pressed': String(key === 'all'), 'data-k': key, onclick: () => { state.filter = key; chips.querySelectorAll('.smc-chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.k === key))); render(); } }, label);
-    const chips = h('div', { class: 'smc-chips', role: 'group', 'aria-label': 'Show fares' }, chip('all', 'All'), chip('live', 'Bookable now'), chip('market', 'Market prices'));
+    const chips = h('div', { class: 'smc-chips', role: 'group', 'aria-label': 'Show fares' }, chip('all', 'All'), chip('live', 'Live offers'), chip('market', 'Market prices'));
     const strip = h('div', { class: 'smc-days', hidden: true });
     const out = h('div', { class: 'smc-list', 'aria-live': 'polite' });
+    const sort = h('select', {'aria-label':'Sort within provider groups', onchange:e=>{state.sort=e.target.value;state.shown=15;render();}}, h('option',{value:'price',text:'Price within currency'}),h('option',{value:'stops',text:'Fewest stops'}));
+    const controls=h('div',{class:'smc-compare-controls'},h('span',{text:'Compare like-for-like dates, currency and passenger totals.'}),sort,h('a',{class:'smc-link',href:'/travel/compare/?'+new URLSearchParams({type:'flights',from:payload.origin,to:payload.destination,dep:payload.departure,ret:payload.return||'',pax:String(payload.adults||1),cabin:payload.cabin||'economy',cur:payload.currency||'USD',trip:payload.oneway?'one':'round'}).toString(),text:'More travel providers ↗'}));
     const foot = h('div', { class: 'smc-foot' }, h('div', {}, h('strong', { text: 'Prefer a person to book it?' }), h('p', { text: 'Our travel team checks every airline, confirms the price and sends you a secure payment link (PayPal or debit / credit card).' })), h('button', { type: 'button', class: 'smtb-btn smtb-btn--go', text: 'Send my trip to the team', onclick: () => request('flight', payload) }));
-    list.replaceChildren(h('div', { class: 'smc' }, h('div', { class: 'smc-tiles' }, tLive.node, tMarket.node), chips, strip, out, foot));
+    list.replaceChildren(h('div', { class: 'smc' }, h('div', { class: 'smc-tiles' }, tLive.node, tMarket.node), controls, chips, strip, out, foot));
     if (note) note.textContent = 'Market prices come from recent Aviasales searches (economy, per adult) and can change. Live fares are checked with the airline again before you pay.';
     section.hidden = false; section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
     if (!cfg.search) {
-      tLive.price.textContent = 'Confirmed fare';
-      tLive.sub.textContent = 'Our team books any airline for you and sends a secure payment link.';
+      tLive.price.textContent = 'Request a quote';
+      tLive.sub.textContent = 'Our team checks availability and confirms the price before you pay.';
       tLive.extra.append(h('button', { type: 'button', class: 'smtb-btn smtb-btn--go smc-tile__btn', text: 'Get a confirmed fare', onclick: () => request('flight', payload) }));
       state.live = [];
     }
@@ -305,7 +307,7 @@
       if (cfg.booking && (cfg.currencies || []).includes(o.currency)) actions.append(h('button', { type: 'button', class: 'smtb-btn smtb-btn--go smc-btn', text: 'Book this fare', onclick: () => book(o, payload) }));
       actions.append(h('button', { type: 'button', class: 'smtb-btn smtb-btn--ghost smc-btn', text: cfg.booking ? 'Ask our team' : 'Request this fare', onclick: () => request('flight', payload, { id: o.id, price: o.price, currency: o.currency, summary }) }));
       return h('article', { class: 'smc-card smc-card--live' },
-        h('div', { class: 'smc-card__top' }, h('span', { class: 'smc-badge smc-badge--live', text: 'Live · airline price' }), h('span', { class: 'smc-card__air', text: (o.carriers || []).join(' · ') || 'Airline shown at booking' })),
+        h('div', { class: 'smc-card__top' }, h('span', { class: 'smc-badge smc-badge--live', text: 'Duffel · live supplier price' }), h('span', { class: 'smc-card__air', text: (o.carriers || []).join(' · ') || 'Airline shown at booking' })),
         h('div', { class: 'smc-legs' }, legs),
         h('div', { class: 'smc-card__bottom' }, h('div', { class: 'smc-price' }, h('strong', { text: money(o.price, o.currency) }), h('small', { text: `total · ${n} traveller${n > 1 ? 's' : ''} · taxes incl.` })), actions));
     }
@@ -313,21 +315,23 @@
       const back = r.returnAt ? h('small', { text: `Return ${localDay(r.returnAt)} ${localTime(r.returnAt)} · ${stopsText(r.returnStops)}` }) : null;
       const summary = `${r.airlineName}${r.flightNumber ? ' ' + r.airline + r.flightNumber : ''} · ${r.from} → ${r.to} · ${localDay(r.departureAt)}`;
       const actions = h('div', { class: 'smc-actions' },
-        h('button', { type: 'button', class: 'smtb-btn smtb-btn--go smc-btn', text: 'Book with our team', onclick: () => request('flight', { ...payload, departure: String(r.departureAt || payload.departure).slice(0, 10) || payload.departure, return: r.returnAt ? String(r.returnAt).slice(0, 10) : payload.return }, { price: r.price, currency: r.currency, summary: summary + ' (seen on Aviasales)' }) }),
+        h('button', { type: 'button', class: 'smtb-btn smtb-btn--go smc-btn', text: 'Request this itinerary', onclick: () => request('flight', { ...payload, departure: String(r.departureAt || payload.departure).slice(0, 10) || payload.departure, return: r.returnAt ? String(r.returnAt).slice(0, 10) : payload.return }, { price: r.price, currency: r.currency, summary: summary + ' (seen on Aviasales)' }) }),
         r.url ? h('a', { class: 'smc-link', href: r.url, target: '_blank', rel: 'nofollow sponsored noopener', text: 'See on Aviasales ↗' }) : null);
       return h('article', { class: 'smc-card smc-card--market' },
-        h('div', { class: 'smc-card__top' }, h('span', { class: 'smc-badge smc-badge--market', text: 'Recently seen · Aviasales' }), h('span', { class: 'smc-card__air', text: `${r.airlineName}${r.flightNumber ? ' · ' + r.airline + r.flightNumber : ''}` })),
+        h('div', { class: 'smc-card__top' }, h('span', { class: 'smc-badge smc-badge--market', text: 'Travelpayouts · Aviasales · recent price' }), h('span', { class: 'smc-card__air', text: `${r.airlineName}${r.flightNumber ? ' · ' + r.airline + r.flightNumber : ''}` })),
         h('div', { class: 'smc-legs' }, h('div', { class: 'smc-leg' }, h('span', { class: 'smc-leg__t', text: 'Out' }), h('strong', { text: `${localTime(r.departureAt)} ${r.from}` }), h('span', { class: 'smc-leg__line', 'aria-hidden': 'true' }), h('strong', { text: r.to }), h('small', { text: `${localDay(r.departureAt)} · ${stopsText(r.stops)}${r.durationTo ? ' · ' + mins(r.durationTo) : ''}` })), back),
         h('div', { class: 'smc-card__bottom' }, h('div', { class: 'smc-price' }, h('strong', { text: money(r.price, r.currency) }), h('small', { text: `${r.returnAt ? 'return trip, ' : ''}per adult · may have changed` })), actions));
     }
     function render() {
       const parts = [];
+      const sorted=(rows,live)=>[...rows].sort((a,b)=>{const currency=String(a.currency||'').localeCompare(String(b.currency||''));if(state.sort==='stops'){const n=o=>live?Math.max(0,...(o.journeys||[]).map(j=>j.length-1)):Number(o.stops??999);return n(a)-n(b)||currency||Number(a.price)-Number(b.price);}return currency||Number(a.price)-Number(b.price);});
       const showLive = state.filter !== 'market', showMarket = state.filter !== 'live';
-      if (showLive && cfg.search) parts.push(state.live === null ? group('Bookable now', [skeleton(), skeleton()], 'live') : state.live.length ? group(`Bookable now · ${state.live.length} live fare${state.live.length > 1 ? 's' : ''}`, state.live.slice(0, 15).map(liveCard), 'live') : h('p', { class: 'smc-empty', text: state.liveErr || 'No live airline fares for these exact dates. Try nearby dates or send the trip to our team.' }));
-      if (showMarket && cfg.market) parts.push(state.market === null ? group('Recent market prices', [skeleton(), skeleton()], 'market') : state.market.length ? group(state.meta && state.meta.exact === false ? `Recent prices on nearby dates (${new Intl.DateTimeFormat(undefined, { month: 'long' }).format(new Date(payload.departure + 'T12:00:00'))})` : `Recent market prices · ${state.market.length}`, state.market.map(marketCard), 'market') : h('p', { class: 'smc-empty', text: state.marketErr || (state.meta && state.meta.note) || 'No recent Aviasales prices for this route.' }));
+      if (showLive && cfg.search) parts.push(state.live === null ? group('Duffel · live offers', [skeleton(), skeleton()], 'live') : state.live.length ? group(`Duffel · ${state.live.length} live fare${state.live.length > 1 ? 's' : ''}`, sorted(state.live,true).slice(0,state.shown).map(liveCard), 'live') : h('p', { class: 'smc-empty', text: state.liveErr || 'No live airline fares for these exact dates. Try nearby dates or send the trip to our team.' }));
+      if (showMarket && cfg.market) parts.push(state.market === null ? group('Recent market prices', [skeleton(), skeleton()], 'market') : state.market.length ? group(state.meta && state.meta.exact === false ? `Recent prices on nearby dates (${new Intl.DateTimeFormat(undefined, { month: 'long' }).format(new Date(payload.departure + 'T12:00:00'))})` : `Recent market prices · ${state.market.length}`, sorted(state.market,false).slice(0,state.shown).map(marketCard), 'market') : h('p', { class: 'smc-empty', text: state.marketErr || (state.meta && state.meta.note) || 'No recent Aviasales prices for this route.' }));
       if (!parts.length) parts.push(h('p', { class: 'smc-empty', text: 'Nothing to show for this filter.' }));
+      if ((showLive && state.live && state.live.length>state.shown)||(showMarket && state.market && state.market.length>state.shown)) parts.push(h('button',{type:'button',class:'smtb-btn smtb-btn--ghost',text:'Show more results',onclick:()=>{state.shown+=15;render();}}));
       out.replaceChildren(...parts);
-      chips.querySelector('[data-k="live"]').textContent = `Bookable now${state.live && state.live.length ? ` (${state.live.length})` : ''}`;
+      chips.querySelector('[data-k="live"]').textContent = `Live offers${state.live && state.live.length ? ` (${state.live.length})` : ''}`;
       chips.querySelector('[data-k="market"]').textContent = `Market prices${state.market && state.market.length ? ` (${state.market.length})` : ''}`;
       chips.hidden = !(cfg.search && cfg.market);
     }
@@ -345,9 +349,9 @@
     render();
     if (cfg.search) call('duffel/flights', { method: 'POST', body: payload, timeout: 45000 }).then(r => {
       const seen = new Map();
-      state.live = (r.results || []).filter(o => { const k = [(o.carriers || []).join(), o.price, ((o.journeys || [])[0] || []).map(s => s.origin + s.departingAt).join()].join('|'); if (seen.has(k)) return false; seen.set(k, 1); return true; }).sort((a, b) => a.price - b.price);
+      state.live = (r.results || []).filter(o => { const k = o.id || JSON.stringify([o.currency,o.price,o.journeys,o.baggage,o.carriers]); if (seen.has(k)) return false; seen.set(k, 1); return true; }).sort((a,b)=>String(a.currency||'').localeCompare(String(b.currency||''))||a.price-b.price);
       const lo = state.live[0];
-      tLive.price.textContent = lo ? money(lo.price, lo.currency) : 'No live fares';
+      tLive.price.textContent = lo ? (new Set(state.live.map(x=>x.currency)).size===1 ? money(lo.price,lo.currency) : 'Multiple currencies') : 'No live fares';
       tLive.sub.textContent = lo ? `total for ${n} traveller${n > 1 ? 's' : ''} · airline-confirmed before you pay` : 'Try nearby dates, or our team finds one for you.';
     }).catch(e => { state.live = []; state.liveErr = e.status === 429 ? e.message : 'Live airline fares are unavailable right now.'; tLive.price.textContent = '—'; tLive.sub.textContent = state.liveErr; }).finally(render);
     if (cfg.market) call('market-prices', { method: 'POST', body: payload, timeout: 25000 }).then(r => {
