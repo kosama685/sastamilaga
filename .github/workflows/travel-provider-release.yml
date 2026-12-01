@@ -1,7 +1,7 @@
 name: Travel provider live verification and isolated gateway release
 on:
   push:
-    branches: [fix/travel-search-live-20261201, travel/provider-comparison-20261201, main]
+    branches: [fix/travel-search-live-20261201, travel/provider-comparison-20261201, fix/travel-public-gateway-502, main]
     paths: ['workers/travel-comparison/**', 'travel/assets/js/provider-model.mjs', 'tools/travel-provider-live.mjs', 'tools/duffel-live-readonly.mjs', '.github/workflows/travel-provider-release.yml']
   workflow_dispatch:
 permissions:
@@ -82,18 +82,28 @@ jobs:
           api='https://travel-api.sastamilaga.com/api/travel-comparison'
           ready=0
           for i in $(seq 1 18); do
-            if curl --connect-timeout 8 --max-time 12 -fsS "$api/health" | jq -e '.enabled==true and .duffel==true and .version=="20261201-2"' >/dev/null; then ready=1; break; fi
+            if curl --connect-timeout 8 --max-time 12 -fsS "$api/health" | jq -e '.enabled==true and .duffel==true and .version=="20261201-3"' >/dev/null; then ready=1; break; fi
             sleep 10
           done
           test "$ready" = 1
-          curl -fsS -D /tmp/travel-cors -o /dev/null -X OPTIONS "$api/search" -H 'Origin: https://sastamilaga.com' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type'
+          code=$(curl --max-time 30 -sS -D /tmp/travel-cors -o /tmp/travel-options -w '%{http_code}' -X OPTIONS "$api/search" -H 'Origin: https://sastamilaga.com' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type')
+          echo "Public CORS: HTTP $code"
+          test "$code" = 204
           grep -iq '^access-control-allow-origin: https://sastamilaga.com' /tmp/travel-cors
           dep=$(date -u -d '+21 days' +%F)
           ret=$(date -u -d '+28 days' +%F)
           body=$(jq -nc --arg dep "$dep" --arg ret "$ret" '{type:"flights",from:"KHI",to:"DMM",dep:$dep,ret:$ret,pax:1,rooms:1,cabin:"economy",currency:"USD"}')
+          failed=0
           for endpoint in search duffel; do
-            curl --max-time 110 -fsS -X POST "$api/$endpoint" -H 'Origin: https://sastamilaga.com' -H 'Content-Type: application/json' --data "$body" > /tmp/travel-response.json
-            jq -e '(.flights // .results) | type=="array"' /tmp/travel-response.json >/dev/null
-            jq -r --arg endpoint "$endpoint" '"Public "+$endpoint+": "+((.flights // .results)|length|tostring)+" results"' /tmp/travel-response.json
+            code=$(curl --max-time 110 -sS -X POST "$api/$endpoint" -H 'Origin: https://sastamilaga.com' -H 'Content-Type: application/json' --data "$body" -o /tmp/travel-response.json -w '%{http_code}') || code=000
+            echo "Public $endpoint: HTTP $code"
+            if [ "$code" = 200 ]; then
+              jq -e '(.flights // .results) | type=="array"' /tmp/travel-response.json >/dev/null || failed=1
+              jq -r --arg endpoint "$endpoint" '"Public "+$endpoint+": "+((.flights // .results)|length|tostring)+" results"' /tmp/travel-response.json
+            else
+              jq -c '{stage,code,upstreamStatus,failureType}' /tmp/travel-response.json 2>/dev/null || echo "Non-JSON response from edge"
+              failed=1
+            fi
           done
+          test "$failed" = 0
           echo "Public gateway, browser CORS and read-only flight searches verified."
