@@ -168,7 +168,7 @@
       .finally(function () { rateRequest = null; });
     return rateRequest;
   }
-  function fmt(v, cur) { try { return new Intl.NumberFormat(navigator.language || 'en', { style: 'currency', currency: cur, currencyDisplay: 'code' }).format(v); } catch (e) { return cur + ' ' + v.toFixed(2); } }
+  function fmt(v, cur) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, numberingSystem: 'latn', currencyDisplay: 'symbol' }).format(v); } catch (e) { return cur + ' ' + v.toFixed(2); } }
   /* Shows prices in the visitor's currency only: "Rs 1,234" / "$1.23 – $4.56" are replaced by "SAR 16.70".
      The original markup (with its PKR/USD schema.org microdata) stays in the DOM, hidden, and comes back on PKR. */
   var PRICE_SEL = '.cx-price, .ny-price, .seasonal-archive-price, .old-price, .sm-total__sum, #smvm-price, .sm-card__price, .big-price, .smhv-price, .smh-cart__total, .smtp-price, .cart-line .price, .summary-row b, .sm-cat__price, .sm-stack__price, .sm-total dd, .sm-related-price, .sm-static-links > li > span';
