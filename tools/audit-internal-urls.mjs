@@ -39,7 +39,11 @@ for(const filename of htmlFiles){
  let base=page;
  if(match)try{base=new URL(match[1],page)}catch{}
  const hasFallback=data.includes('sm-chrome-header'), hasFooterPlaceholder=data.includes('sm-chrome-footer');
- if((hasFallback||hasFooterPlaceholder)&&(!hasFallback||!hasFooterPlaceholder||!data.includes('chrome.js')))
+ // Travel intentionally uses its isolated storefront-chrome loader without commerce hooks.
+ const isTravel=filename.startsWith('travel/');
+ const hasTravelLoader=isTravel && validFiles.has('/travel/assets/js/chrome-travel.js') && /<script\b[^>]*\bsrc=["']\/travel\/assets\/js\/chrome-travel\.js(?:\?[^"']*)?["']/i.test(data);
+ const hasSharedLoader=data.includes('chrome.js')||hasTravelLoader;
+ if((hasFallback||hasFooterPlaceholder)&&(!hasFallback||!hasFooterPlaceholder||!hasSharedLoader))
   chromeIssues.push({source:filename,problem:'incomplete dynamic header/footer chrome'});
  // First party pages should contain either shared header and footer, or both placeholders.
  if(/^(p\/|c\/|b\/)/.test(filename) && !(hasFallback&&hasFooterPlaceholder) && !(/<header\b/i.test(data)&&/<footer\b/i.test(data)))
@@ -67,7 +71,7 @@ for(const filename of htmlFiles){
   if(p.startsWith('/#/'))continue;
   if(staticTarget(url))continue;
   // An extensionless route can be an intentional app route; report only exact asset/html references.
-  if(!/\.(?:html?|css|js|json|svg|png|jpe?g|gif|webp|ico|woff2?|xml|txt|webmanifest)(?:\/)?$/i.test(p))continue;
+  if(!/\.(?:html?|css|m?js|json|svg|png|jpe?g|gif|webp|ico|woff2?|xml|txt|webmanifest)(?:\/)?$/i.test(p))continue;
   if(problems.length<LIMIT)problems.push({source:filename,target:p,attribute:m[1]});
  }
 }
