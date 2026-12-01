@@ -54,14 +54,14 @@
         const t = totals();
         if (!t.rows.length) { fx.textContent = 'Your cart is empty.'; return; }
         const usd = Math.max(0.01, Math.round(t.total * r.v * 100) / 100).toFixed(2);
-        fx.textContent = `You pay US$${usd} (Rs ${t.total.toLocaleString()} including delivery, at today's rate of 1 PKR = ${r.v} USD).`;
+        fx.textContent = `You pay US$${usd} (Rs ${t.total.toLocaleString('en-US')} including delivery, at today's rate of 1 PKR = ${r.v} USD).`;
         rendered = true;
         paypal.Buttons({
           style: { layout: 'vertical', shape: 'pill', label: 'pay' },
           onClick: (data, actions) => form.reportValidity() ? actions.resolve() : actions.reject(),
           // The Worker prices the cart from the published price list and creates the PayPal order.
           createOrder: () => post('/api/paypal/orders', { items: A.getCart().map(x => ({ id: x.id, qty: x.qty })) }).then(o => {
-            fx.textContent = `You pay US$${o.usd} (Rs ${Number(o.pkr).toLocaleString()} including delivery, at today's rate of 1 PKR = ${o.rate} USD).`;
+            fx.textContent = `You pay US$${o.usd} (Rs ${Number(o.pkr).toLocaleString('en-US')} including delivery, at today's rate of 1 PKR = ${o.rate} USD).`;
             return o.id;
           }),
           // The Worker captures the payment, checks it with PayPal and records the order.

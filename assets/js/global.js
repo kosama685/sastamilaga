@@ -268,7 +268,7 @@
       const q = Math.max(1, Math.min(99, parseInt(f.qty.value, 10) || 1)), unit = (chosen.v ? chosen.v.price : (r[3] || 0)) * MARGIN, items = unit * q;
       if (!unit) { el.innerHTML = '<small>This item has no listed price yet. Order it on WhatsApp and we will quote it.</small>'; return; }
       const s = document.querySelector('.sm-ship-card [name=ship]:checked'), amt = s ? parseFloat(s.dataset.amt) : NaN, cur = s ? (s.dataset.cur || 'USD') : 'USD';
-      const money = (n, c) => { try { return new Intl.NumberFormat('en', { style: 'currency', currency: c }).format(n); } catch (e) { return `${c} ${n.toFixed(2)}`; } };
+      const money = (n, c) => { try { return new Intl.NumberFormat('en-US', { numberingSystem: 'latn', currencyDisplay: 'symbol', style: 'currency', currency: c }).format(n); } catch (e) { return `${c} ${n.toFixed(2)}`; } };
       const ship = isNaN(amt) ? '<dd>Shipping quote required</dd>' : `<dd>${money(amt, cur)}</dd>`;
       const total = isNaN(amt) ? 'Request a final shipping quote' : (cur === 'USD' ? USD.format(items + amt) : `${USD.format(items)} + ${money(amt, cur)}`);
       el.innerHTML = `<dl><div><dt>${USD.format(unit)} × ${q}${chosen.v && (chosen.v.key || chosen.v.name) ? ' · ' + esc(chosen.v.key || chosen.v.name) : ''}</dt><dd>${USD.format(items)}</dd></div><div><dt>Delivery to ${esc((document.getElementById('gship-to') || {}).textContent || (f.to.value || 'your country'))}</dt>${ship}</div><div class="sm-total__sum"><dt>Total</dt><dd>${total}</dd></div></dl><small>Estimated prices in US dollars. Stock and the final total are confirmed before you pay.</small>`;
@@ -362,7 +362,7 @@
           if ((go._tries = (go._tries || 0) + 1) <= 2) { out.textContent = 'The supplier is busy, trying again…'; go.disabled = false; setTimeout(() => { if (!stale()) go.click(); }, 2500 * go._tries); return; }
           go._tries = 0; out.textContent = 'Shipping prices could not be loaded just now. Please press "Get shipping cost" again in a moment, or place the order and we will confirm shipping on WhatsApp.'; return;
         }
-        const money = (n, cur) => { try { return new Intl.NumberFormat('en', { style: 'currency', currency: cur }).format(n); } catch (e) { return `${cur} ${n.toFixed(2)}`; } };
+        const money = (n, cur) => { try { return new Intl.NumberFormat('en-US', { numberingSystem: 'latn', currencyDisplay: 'symbol', style: 'currency', currency: cur }).format(n); } catch (e) { return `${cur} ${n.toFixed(2)}`; } };
         out.innerHTML = d.quotes.slice(0, 6).map((m, i) => { const val = `${neutral(m.service)}: ${money(m.cost, m.currency)}, ${m.estimate} days`; return `<label class="sm-ship__opt"><input type="radio" name="ship" value="${esc(val)}" data-amt="${esc(String(m.cost))}" data-cur="${esc(String(m.currency || 'USD'))}"${i ? '' : ' checked'}> <span>${esc(neutral(m.service))}</span> <b>${esc(money(m.cost, m.currency))}</b> <small>${esc(m.estimate)} days</small></label>`; }).join('') + `<p class="sm-ship__note">Carrier price for ${qty} item${qty > 1 ? 's' : ''} shipped from ${esc((d.origins && d.origins[0] && d.origins[0].name) || 'our supplier')}, before any customs duties. The final total is confirmed before you pay.</p>`;
       } catch (e) { out.textContent = 'Shipping prices could not be loaded just now. Please press "Get shipping cost" again in a moment.'; }
       finally { go.disabled = false; }

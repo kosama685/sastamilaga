@@ -27,7 +27,7 @@
   if(!r.saved)throw Error('Your destination could not be saved.');state={country:country,currency:currency,lang:'en',auto:false};try{localStorage.setItem('sm_market',JSON.stringify(state));}catch{}paint();return c;
  }
  function format(usd){var currency=state.currency,rate=rates[currency]&&Number(rates[currency].rate);if(currency==='USD')rate=1;if(!rate||!Number.isFinite(rate)||rate<=0){currency='USD';rate=1;if(!fxWarning){fxWarning=true;toast('A verified exchange rate is unavailable. Prices remain in USD.');}}
-  var formatter=formatters[currency]||(formatters[currency]=new Intl.NumberFormat('en',{style:'currency',currency:currency,maximumFractionDigits:2}));return formatter.format(Number(usd)*rate);
+  var formatter=formatters[currency]||(formatters[currency]=new Intl.NumberFormat('en-US', { numberingSystem: 'latn', currencyDisplay: 'symbol', style: 'currency',currency:currency,maximumFractionDigits:2}));return formatter.format(Number(usd)*rate);
  }
  function paintPrices(root){(root||document).querySelectorAll('[data-usd]').forEach(function(e){var amount=Number(e.dataset.usd);if(!Number.isFinite(amount)||amount<=0)return;if(e.tagName==='OPTION'){if(!e.dataset.optionLabel)e.dataset.optionLabel=e.textContent.split(' · ')[0];e.textContent=e.dataset.optionLabel+' · '+format(amount);}else e.textContent=format(amount);});}
  function paint(){

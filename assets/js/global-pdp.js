@@ -26,7 +26,7 @@
     if (!Number.isFinite(Number(n))) return 'Unavailable';
     cur = String(cur || 'USD').toUpperCase();
     if (cur === 'USD') return money(n);
-    try { return new Intl.NumberFormat('en', { style: 'currency', currency: cur, maximumFractionDigits: 2 }).format(n); }
+    try { return new Intl.NumberFormat('en-US', { numberingSystem: 'latn', currencyDisplay: 'symbol', style: 'currency', currency: cur, maximumFractionDigits: 2 }).format(n); }
     catch (e) { return cur + ' ' + Number(n).toFixed(2); }
   }
   function fxUsd(n, currency) {
