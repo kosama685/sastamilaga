@@ -91,3 +91,11 @@
 .sm-gpdp-page .gpdp-order-summary__note{font-size:.77rem;line-height:1.5;color:#5e7166;margin:11px 2px 0}
 @media(max-width:520px){.sm-gpdp-page .gpdp-ship-method{padding:10px 9px;gap:8px}.sm-gpdp-page .gpdp-ship-method__price{font-size:.88rem}.sm-gpdp-page .gpdp-order-summary{padding:13px}.sm-gpdp-page .gpdp-order-summary__row{gap:8px}}
 @media(prefers-reduced-motion:reduce){.sm-gpdp-page .gpdp-ship-method{transition:none}}
+
+/* Scoped supplier-recovery controls; existing shipping and purchase styles are untouched. */
+.sm-gpdp-page .gpdp-request-fallback{padding:12px;border:1px solid #E2E8E4;border-radius:12px;background:#F4FBF6;color:#0B3B20!important}
+.sm-gpdp-page .gpdp-request-fallback label{width:100%;color:#0B3B20;font-weight:650;line-height:1.5}
+.sm-gpdp-page .gpdp-request-fallback input{width:100%;min-height:44px;border:1px solid #E2E8E4;border-radius:8px;padding:9px;color:#1E1E1E;background:#fff}
+.sm-gpdp-page .gpdp-request-fallback button,.sm-gpdp-page button.gpdp-retry{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #0F7A3B;border-radius:9px;background:#0F7A3B!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:inherit;font-weight:700;cursor:pointer;margin:5px 5px 0 0}
+.sm-gpdp-page button.gpdp-retry{background:#fff!important;color:#0B5E2E!important;-webkit-text-fill-color:#0B5E2E!important}
+.sm-gpdp-page .gpdp-request-fallback button:focus-visible,.sm-gpdp-page button.gpdp-retry:focus-visible{outline:3px solid #FF8A00;outline-offset:3px}
