@@ -169,3 +169,17 @@ html.smtb-lock{overflow:hidden}
   .smtb-actions .smtb-btn{flex:1 1 100%}
   @keyframes smtb-in{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
 }
+
+/* Provider comparison: compact itinerary cards, accessible control row. */
+.smc-compare-controls{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--muted);font-size:.85rem}
+.smc-compare-controls span{flex:1 1 230px}
+.smc-compare-controls select{max-width:100%;min-height:42px;border:1px solid #b8cbbf;background:#fff;border-radius:8px;padding:0 10px;color:var(--forest);font:inherit}
+.smc-compare-controls select:focus-visible{outline:3px solid #8dbda0;outline-offset:2px}
+.smc-compare-controls .smc-link{color:var(--deep)}
+@media(min-width:900px){
+.smc-card:not(.smc-card--skel){grid-template-columns:minmax(0,1fr) minmax(220px,30%);gap:10px 24px;padding:18px 20px}
+.smc-card__top{grid-column:1;grid-row:1}
+.smc-legs{grid-column:1;grid-row:2}
+.smc-card__bottom{grid-column:2;grid-row:1/3;border-left:1px solid var(--line);padding-left:20px;align-items:flex-start;justify-content:center;flex-direction:column}
+.smc-actions{width:100%}.smc-actions .smc-btn{min-height:42px}
+}
