@@ -19,7 +19,9 @@ export function normalizeDuffelRaw(type,data){
 }
 export async function duffelSearch(key,b){
  const request=duffelBody(b);if(!request)return {unsupportedLocation:true,results:[]};
- const response=await fetch('https://api.duffel.com'+request.path,{method:'POST',headers:{Authorization:'Bearer '+key,'Duffel-Version':'v2',Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify({data:request.data}),signal:AbortSignal.timeout(60000),redirect:'error'});
+ const response=await fetch('https://api.duffel.com'+request.path,{method:'POST',headers:{Authorization:'Bearer '+key,'Duffel-Version':'v2',Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify({data:request.data}),signal:AbortSignal.timeout(60000),redirect:'manual'});
+ // Do not forward the bearer token to a redirect destination.
+ if(response.status>=300&&response.status<400)return {status:502,upstreamStatus:response.status,code:'UPSTREAM_REDIRECT_REJECTED'};
  if(!response.ok)return {status:response.status};
  const json=await response.json();
  if(!json.data||b.type==='flights'&&json.data.live_mode!==true)return {status:502};
