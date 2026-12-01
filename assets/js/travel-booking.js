@@ -28,7 +28,7 @@
     return n;
   };
   const uid = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12));
-  const money = (amount, cur) => { try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: cur || 'USD', maximumFractionDigits: 2 }).format(Number(amount)); } catch (_) { return `${cur || ''} ${amount}`; } };
+  const money = (amount, cur) => { try { return new Intl.NumberFormat('en-US', { numberingSystem: 'latn', currencyDisplay: 'symbol', style: 'currency', currency: cur || 'USD', maximumFractionDigits: 2 }).format(Number(amount)); } catch (_) { return `${cur || ''} ${amount}`; } };
   const day = d => { if (!d) return ''; const x = new Date(/T/.test(d) ? d : d + 'T12:00:00'); return Number.isNaN(x.getTime()) ? d : new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(x); };
   const clock = d => { const x = new Date(d); return Number.isNaN(x.getTime()) ? '' : new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' }).format(x); };
   const duration = iso => { const m = /PT?(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?/.exec(iso || ''); if (!m) return ''; const hrs = (Number(m[1] || 0) * 24) + Number(m[2] || 0); return [hrs ? hrs + 'h' : '', m[3] ? Number(m[3]) + 'm' : ''].filter(Boolean).join(' '); };
@@ -335,7 +335,7 @@
       const d = (meta && meta.days) || [];
       if (d.length < 2) return;
       const low = Math.min(...d.map(x => x.price));
-      let fmt; try { fmt = new Intl.NumberFormat(undefined, { style: 'currency', currency: meta.currency, maximumFractionDigits: 0, notation: 'compact' }); } catch (_) { fmt = { format: v => String(Math.round(v)) }; }
+      let fmt; try { fmt = new Intl.NumberFormat('en-US', { numberingSystem: 'latn', currencyDisplay: 'symbol', style: 'currency', currency: meta.currency, maximumFractionDigits: 0, notation: 'compact' }); } catch (_) { fmt = { format: v => String(Math.round(v)) }; }
       const row = h('div', { class: 'smc-days__row', role: 'group', 'aria-label': 'Cheapest day' }, d.map(x => h('button', { type: 'button', class: 'smc-day' + (x.price === low ? ' is-low' : '') + (x.date === payload.departure ? ' is-on' : ''), 'aria-pressed': String(x.date === payload.departure), onclick: () => opts.pickDate && opts.pickDate(x.date) },
         h('span', { text: new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(x.date + 'T12:00:00')) }), h('b', { text: fmt.format(x.price) }), x.price === low ? h('small', { text: 'Lowest' }) : null)));
       strip.replaceChildren(h('p', { class: 'smc-days__t', text: 'Cheapest one-way price by day on Aviasales. Tap a day to compare it.' }), row);

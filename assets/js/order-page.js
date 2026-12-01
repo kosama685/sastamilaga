@@ -59,7 +59,7 @@ function referenceHelp(id){
  if(helpRef){var number=String((window.SM_CONFIG||{}).whatsapp||'').replace(/\D/g,'');if(/^\d{8,15}$/.test(number)){helpRef.hidden=false;helpRef.href='https://wa.me/'+number+'?text='+encodeURIComponent('Please check my unpaid Sasta Milaga request '+id+'. Confirm whether staff received it.');}}
 }
 // Receipt records contain no customer contact details. A Formspree 2xx is an intake acknowledgment, not staff acceptance.
-function money(n,c){return new Intl.NumberFormat('en-US',{style:'currency',currency:c,currencyDisplay:'code'}).format(n)}
+function money(n,c){return new Intl.NumberFormat('en-US',{style:'currency',currency:c,numberingSystem:'latn',currencyDisplay:'symbol'}).format(n)}
 function reference(){if(ref)return ref;try{var saved=sessionStorage.getItem(REF_KEY);if(/^SM-REQ-[A-F0-9]{20}$/.test(saved||'')){ref=saved;return ref}}catch(e){}var a=new Uint8Array(10);crypto.getRandomValues(a);ref='SM-REQ-'+Array.from(a).map(function(x){return x.toString(16).padStart(2,'0')}).join('').toUpperCase();try{sessionStorage.setItem(REF_KEY,ref)}catch(e){}return ref}
 function element(tag,text){var e=document.createElement(tag);if(text!=null)e.textContent=String(text);return e}
 function render(){

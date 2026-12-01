@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const s=read('assets/js/market.js');
+const line=s.match(/function fmt\(v, cur\) \{[^\n]+/)[0];
+const cases=["USD","SAR","AED","EUR","GBP","PKR","INR","JPY","KWD","BHD","EGP","IQD","CNY","CAD","AUD","CHF","BDT","TRY","XCG","ZWG"];
+for(const locale of ['ar-SA','fa-IR','ur-PK','hi-IN','en-US','fr-FR'])test('price digits and precision independent of '+locale,()=>{const fmt=new Function('navigator',line+';return fmt;')({language:locale});for(const c of cases){const actual=fmt(1234.567,c),expected=new Intl.NumberFormat('en-US',{style:'currency',currency:c,currencyDisplay:'code'}).format(1234.567);assert.doesNotMatch(actual,/[\u0660-\u0669\u06f0-\u06f9]/);assert.equal(actual.replace(/[^\d.,]/g,''),expected.replace(/[^\d.,]/g,''));assert.equal(actual,new Intl.NumberFormat('en-US',{style:'currency',currency:c,numberingSystem:'latn',currencyDisplay:'symbol'}).format(1234.567));}});
+test('dynamic market script has cache version',()=>assert.match(read('assets/js/chrome.js'),/market\.js\?v=latin-currency-20261201/));
+test('standalone price formatters fixed',()=>{for(const p of ['assets/js/order-page.js','assets/js/travel-booking.js','travel/assets/js/provider-model.mjs']){const s=read(p);assert(s.includes("numberingSystem:'latn'")||s.includes("numberingSystem: 'latn'"));assert(!/Intl\.NumberFormat\(undefined,\s*\{[^}]*style:\s*['"]currency/.test(s));}});
