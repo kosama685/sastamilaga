@@ -61,8 +61,7 @@
   function autoDetect() {
     if (saved || IS_BOT) return Promise.resolve();
     var lang = browserLang();
-    var inferred = browserCountry();
-    return (inferred ? Promise.resolve(inferred) : geoCountry().catch(function () { return 'PK'; })).then(function (cc) {
+    return geoCountry().catch(function () { return browserCountry() || 'PK'; }).then(function (cc) {
       state = { country: cc, currency: CUR[cc] || 'PKR', lang: lang, auto: true };
       save(state); paintHeader(); clearFx(); localiseText(document.body); destinationHome();
       window.dispatchEvent(new CustomEvent('sm:market', { detail: state }));
@@ -170,7 +169,7 @@
   function fmt(v, cur) { try { return new Intl.NumberFormat(navigator.language || 'en', { style: 'currency', currency: cur, currencyDisplay: 'code' }).format(v); } catch (e) { return cur + ' ' + v.toFixed(2); } }
   /* Shows prices in the visitor's currency only: "Rs 1,234" / "$1.23 – $4.56" are replaced by "SAR 16.70".
      The original markup (with its PKR/USD schema.org microdata) stays in the DOM, hidden, and comes back on PKR. */
-  var PRICE_SEL = '.cx-price, .ny-price, .seasonal-archive-price, .sm-card__price, .big-price, .smhv-price, .smh-cart__total, .smtp-price, .cart-line .price, .summary-row b, .sm-cat__price, .sm-stack__price, .sm-total dd, .sm-related-price, .sm-static-links > li > span';
+  var PRICE_SEL = '.cx-price, .ny-price, .seasonal-archive-price, .old-price, .sm-total__sum, #smvm-price, .sm-card__price, .big-price, .smhv-price, .smh-cart__total, .smtp-price, .cart-line .price, .summary-row b, .sm-cat__price, .sm-stack__price, .sm-total dd, .sm-related-price, .sm-static-links > li > span';
   function convertIn(root) {
     if (!rates || !rates[state.currency]) return;
     var to = rates[state.currency], usd = rates.USD;
@@ -178,7 +177,7 @@
       if (el.dataset.fx === state.currency && el.querySelector(':scope > .sm-fx')) return;
       var orig = el.querySelector(':scope > .sm-fx-orig'), src = orig ? orig.innerHTML : el.innerHTML;
       var probe = document.createElement('div'); probe.innerHTML = src; var t = probe.textContent, out = [];
-      if (el.closest('form, [data-no-fx], [contenteditable], .sm-fx-orig')) return;
+      if (el.closest('[data-no-fx], [contenteditable], .sm-fx-orig, input, textarea, select')) return;
       var rs = t.match(/(?:Rs\.?|PKR)\s*([\d,]+(?:\.\d+)?)/gi), us = t.match(/(?:US\$|USD|\$)\s*([\d,]+(?:\.\d+)?)/gi);
       if (rs && state.currency === 'PKR') return;
       if (rs) rs.forEach(function (x) { out.push(fmt(parseFloat(x.replace(/[^\d.]/g, '')) * to, state.currency)); });
@@ -393,23 +392,36 @@
   function init() {
     paintHeader();
     document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-gdcs-market], [data-gdl-header-language], [data-gdl-header-currency]'); if (t) { e.preventDefault(); e.stopPropagation(); open(); } }, true);
-    // Always watch for newly rendered prices; convertIn() does nothing while the currency is PKR or rates are not loaded.
+    // Shared display-only FX: use one rate table, including USD items shown in PKR.
     var queued = false, again = function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; paintHeader(); convertIn(document); convertTagged(document); localiseText(document.body); destinationHome(); }); };
     localiseText(document.body); destinationHome();
-    if (document.querySelector('.gdcs-converted-price[data-currency]')) getRates().then(again).catch(function () {});
-    var mutationTimer = 0;
-    new MutationObserver(function (m) { if (!rates) { if (document.querySelector('.cx-price,.ny-price,.seasonal-archive-price') || /(?:^|\/)global(?:-shop)?(?:\/|$)/.test(location.pathname)) getRates().then(again).catch(function () {}); return; } for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { if (!mutationTimer) mutationTimer = setTimeout(function () { mutationTimer = 0; again(); }, 300); break; } }).observe(document.body, { childList: true, subtree: true });
-    window.addEventListener('load', again); document.addEventListener('sasta:rendered', again);
+
+    var mutationTimer = 0, nextFxRetry = 0;
+    function ensureDisplayRates() {
+      if (IS_BOT || rates || Date.now() < nextFxRetry) return;
+      if (!document.querySelector(PRICE_SEL + ',.gdcs-converted-price[data-currency]') && state.currency === 'PKR') return;
+      nextFxRetry = Date.now() + 60000;
+      getRates().then(again).catch(function () {});
+    }
+    new MutationObserver(function (records) {
+      if (!rates) { ensureDisplayRates(); return; }
+      for (var i = 0; i < records.length; i++) if (records[i].addedNodes.length) {
+        if (!mutationTimer) mutationTimer = setTimeout(function () { mutationTimer = 0; again(); }, 300);
+        break;
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('load', function () { ensureDisplayRates(); again(); });
+    document.addEventListener('sasta:rendered', function () { ensureDisplayRates(); again(); });
     // Keep long shopping sessions current, without changing source cart totals.
     if (typeof setInterval === 'function') setInterval(function () {
-      if (document.visibilityState === 'hidden') return;
+      if (IS_BOT || document.visibilityState === 'hidden') return;
       getRates(true).then(function () {
         clearFx();
         document.querySelectorAll('.gdcs-converted-price[data-currency]').forEach(function (el) { delete el.dataset.shown; });
         again();
       }).catch(function () {});
     }, 30 * 60 * 1000);
-    if (state.currency !== 'PKR' || document.querySelector('.cx-price,.ny-price,.seasonal-archive-price') || /\bglobal(?:-shop)?\b/.test(location.pathname)) getRates().then(again).catch(function () {});
+    ensureDisplayRates();
     // Visa tab of the travel box: every destination, popular ones first (the live form listed only 10).
     var dl = document.getElementById('smx-countries');
     if (dl) {

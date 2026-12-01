@@ -34,3 +34,6 @@
 @media(hover:hover){:is(.smxmas,.smny) :is(.cx-card,.ny-card):hover{box-shadow:0 8px 20px -10px #0B3B20;transform:translateY(-2px)}}
 @media(max-width:650px){:is(.smxmas,.smny) .seasonal-rail>article,:is(.smxmas,.smny) :is(.cx-featured,.ny-wide) .seasonal-rail>article{flex-basis:clamp(146px,45%,210px)}}
 @media(prefers-reduced-motion:reduce){:is(.smxmas,.smny) *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.smxmas a.cx-btn.cx-outline,.smny a.ny-btn.ny-outline{background:#fff!important;color:#0B5E2E!important;-webkit-text-fill-color:#0B5E2E!important;border-color:#0B5E2E!important}
+.smxmas a.cx-btn.cx-outline:hover,.smny a.ny-btn.ny-outline:hover{background:#EAF6EE!important}
