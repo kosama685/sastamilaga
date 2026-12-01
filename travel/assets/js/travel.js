@@ -99,12 +99,22 @@
     if (!form) return;
     var trip = form.dataset.trip || "round";
     var type = form.dataset.type || "flights";
+    var params=new URLSearchParams(location.search);
+    var slugName=location.pathname.match(/\/destination\/([^/]+)\//);
+    var destinations={makkah:['JED','Makkah'],madinah:['MED','Madinah'],jeddah:['JED','Jeddah'],riyadh:['RUH','Riyadh'],dubai:['DXB','Dubai'],'abu-dhabi':['AUH','Abu Dhabi'],antalya:['AYT','Antalya'],baku:['GYD','Baku'],bangkok:['BKK','Bangkok'],cairo:['CAI','Cairo'],colombo:['CMB','Colombo'],doha:['DOH','Doha'],istanbul:['IST','Istanbul'],'kuala-lumpur':['KUL','Kuala Lumpur'],london:['LHR','London'],maldives:['MLE','Malé'],manchester:['MAN','Manchester'],muscat:['MCT','Muscat'],'new-york':['JFK','New York'],paris:['CDG','Paris'],singapore:['SIN','Singapore'],sydney:['SYD','Sydney'],tashkent:['TAS','Tashkent'],toronto:['YYZ','Toronto']};
+    var destination=slugName&&destinations[slugName[1]];
+    if(destination&&!form.elements.to.value)form.elements.to.value=destination[0];
+    if(location.pathname.includes('/compare/')){['from','to','dep','ret','pax','cur','cabin'].forEach(function(k){if(params.has(k)&&form.elements[k])form.elements[k].value=params.get(k);});if(params.get('trip')==='one'){form.dataset.trip='one';trip='one';}}
+
 
     function syncFields() {
       var service = form.dataset.type;
       var isFlight = service === "flights";
       var hasEnd = isFlight || service === "stays" || service === "cars";
       form.elements.from.disabled = !isFlight;
+      form.elements.from.closest('.field').hidden=!isFlight;
+      var swap=form.querySelector('.swap');if(swap)swap.hidden=!isFlight;
+      form.classList.toggle('nonflight',!isFlight);
       form.elements.cabin.disabled = !isFlight;
       form.elements.ret.disabled = !hasEnd || (isFlight && form.dataset.trip === "one");
       form.elements.ret.closest(".field").style.opacity = isFlight && form.dataset.trip === "one" ? ".5" : "";
@@ -116,8 +126,11 @@
       t.addEventListener("click", function () {
         $$("[data-tab]").forEach(function (x) { x.classList.toggle("on", x === t); });
         var v = t.getAttribute("data-tab");
+        var old=form.dataset.type;
         form.dataset.type = v;
         form.elements.type.value = v;
+        if(destination&&old!==v)form.elements.to.value=v==='flights'?destination[0]:destination[1];
+        else if(location.pathname.includes('/compare/')&&old!==v&&params.get('city')&&v!=='flights')form.elements.to.value=params.get('city');
         form.setAttribute("action", BASE + (v === "visa" || v === "umrah" ? "/" + v + "/" : "/compare/"));
         var flightOnly = ["from", "to", "dep", "ret", "pax", "cabin", "trip"];
         flightOnly.forEach(function (k) {
@@ -129,7 +142,7 @@
           wrap.style.display = hide ? "none" : "";
         });
         var tripRow = form.querySelector(".trip-row");
-        if (tripRow) tripRow.style.display = (v === "flights") ? "" : "none";
+        if(tripRow){tripRow.style.display='';var seg=tripRow.querySelector('.seg');if(seg)seg.hidden=v!=='flights';var cabin=tripRow.querySelector('[name="cabin"]');if(cabin)cabin.closest('.chip-select').hidden=v!=='flights';}
         var toLabel = form.querySelector('[name="to"]') && form.querySelector('[name="to"]').closest(".field");
         if (toLabel) {
           var lab = toLabel.querySelector("label");
@@ -173,6 +186,11 @@
     if (dep && !dep.value) dep.value = iso(addDays(today, 21));
     if (ret && !ret.value && form.dataset.trip !== "one") ret.value = iso(addDays(today, 28));
     if (dep) dep.min = iso(today);
+    function syncDates(){if(!dep||!ret||!dep.value)return;var d=new Date(dep.value+'T12:00:00');if(isNaN(d))return;ret.min=iso(addDays(d,form.dataset.type==='flights'?0:1));if(!ret.disabled&&(!ret.value||ret.value<ret.min))ret.value=iso(addDays(d,7));}
+    if(dep)dep.addEventListener('change',syncDates);
+    $('[data-tab],[data-triptype]',form.closest('.searchcard')||document).forEach(function(t){t.addEventListener('click',syncDates);});
+    if(location.pathname.includes('/compare/')){var tab=$('[data-tab]').find(function(t){return t.dataset.tab===params.get('type');});if(tab&&params.get('type')!=='flights')tab.click();if(params.get('trip')==='one'&&form.dataset.type==='flights'){var one=form.querySelector('[data-triptype="one"]');if(one)one.click();}}
+    syncDates();
 
     /* submit */
     form.addEventListener("submit", function (e) {
@@ -194,6 +212,8 @@
         var code = value.match(/^([A-Za-z]{3})(?:\s*[-\u2013(]|$)/);
         if (code) return code[1].toUpperCase();
         var city = value.toLowerCase();
+        if(/^(makkah|mecca)$/.test(city))return 'JED';
+        var alias=Object.values(destinations).find(function(a){return a[1].toLowerCase()===city;});if(alias)return alias[0];
         var match = AIRPORTS.find(function (a) { return a.city.toLowerCase() === city; });
         if (!match) {
           var matches = AIRPORTS.filter(function (a) { return a.city.toLowerCase().indexOf(city + " ") === 0; });
@@ -227,7 +247,7 @@
         location.assign(BASE + "/" + service + "/?" + q + "#travel-quote");
         return;
       }
-      location.assign(BASE + "/compare/?" + q + "#" + service);
+      location.assign(BASE + "/compare/?" + q + "#sm-provider-results");
     });
 
     initVoice(form);
@@ -472,6 +492,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     $$("[data-search-form]").forEach(initSearchForm);
+    $('[data-search-service]').forEach(function(a){a.addEventListener('click',function(){var t=$('[data-tab="'+a.dataset.searchService+'"]');if(t)t.click();});});
     initResults();
     initPlanner();
     initQuote();

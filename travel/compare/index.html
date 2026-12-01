@@ -106,6 +106,75 @@
   </ul>
 </div></section>
 
+<section class="cmp-sec" aria-label="Edit travel search"><div class="wrap"><div class="searchcard">
+  <div class="sc-tabs" role="tablist" aria-label="Travel service">
+    <button type="button" class="sc-tab on" data-tab="flights"><span aria-hidden="true">✈</span>Flights</button><button type="button" class="sc-tab" data-tab="stays"><span aria-hidden="true">🛏</span>Stays</button><button type="button" class="sc-tab" data-tab="tours"><span aria-hidden="true">🧭</span>Tours</button><button type="button" class="sc-tab" data-tab="cars"><span aria-hidden="true">🚗</span>Cars</button><button type="button" class="sc-tab" data-tab="umrah"><span aria-hidden="true">🕋</span>Umrah</button><button type="button" class="sc-tab" data-tab="visa"><span aria-hidden="true">🛂</span>Visa</button><button type="button" class="sc-tab" data-tab="esim"><span aria-hidden="true">📶</span>eSIM</button>
+    <a class="sc-ai" href="/travel/ai-planner/"><span aria-hidden="true">✦</span> AI Trip Planner <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="sc-panel">
+    <form class="searchform" data-search-form data-type="flights" data-trip="round" action="/travel/results/" method="get" role="search">
+      <input type="hidden" name="type" value="flights">
+      <div class="voice-row">
+        <button type="button" class="voice-btn" data-voice><span aria-hidden="true">🎙</span> Fill this form by voice</button>
+        <span class="voice-hint" data-voice-hint>Say: <b>“Karachi to Dubai on 12 December, two adults, economy”</b></span>
+      </div>
+      <div class="trip-row">
+        <div class="seg" role="group" aria-label="Trip type">
+          <button type="button" data-triptype="one">One way</button>
+          <button type="button" class="on" data-triptype="round">Round trip</button>
+          <button type="button" disabled data-triptype="multi">Multi-city <span class="soon">Soon</span></button>
+        </div>
+        <span class="chip-select"><span class="ic" aria-hidden="true">👤</span>
+          <select name="cabin" aria-label="Cabin class">
+            <option value="economy">Economy</option><option value="premium">Premium economy</option>
+            <option value="business">Business</option><option value="first">First</option>
+          </select></span>
+        <span class="chip-select"><span class="ic" aria-hidden="true">💲</span>
+          <select name="cur" aria-label="Currency"><option value="USD">USD</option><option value="SAR">SAR</option>
+            <option value="AED">AED</option><option value="PKR">PKR</option></select></span>
+      </div>
+      <div class="fields">
+        <div class="field">
+          <label for="from">Departure from</label>
+          <input id="from" name="from" list="airports" placeholder="City or airport, e.g. Karachi" value="KHI" autocomplete="off">
+          <button type="button" class="mic" data-mic aria-label="Fill departure by voice"><span aria-hidden="true">🎙</span></button>
+        </div>
+        <button type="button" class="swap" aria-label="Swap departure and arrival"><span aria-hidden="true">⇄</span></button>
+        <div class="field">
+          <label for="to">Arrival to</label>
+          <input id="to" name="to" list="airports" placeholder="Where to? e.g. Dubai" autocomplete="off">
+          <button type="button" class="mic" data-mic aria-label="Fill destination by voice"><span aria-hidden="true">🎙</span></button>
+        </div>
+        <div class="field f-date">
+          <label for="dep">Departure date</label>
+          <input id="dep" name="dep" type="date">
+        </div>
+        <div class="field f-ret">
+          <label for="ret">Return date</label>
+          <input id="ret" name="ret" type="date">
+        </div>
+        <div class="field f-pax">
+          <label for="pax">Passengers</label>
+          <input id="pax" name="pax" type="number" min="1" max="9" value="1" step="1">
+        </div>
+        <button class="search-go" type="submit"><span aria-hidden="true">🔍</span> Search</button>
+      </div>
+      <p class="under-note">Search, then send your trip and your WhatsApp number in one step. Our travel team replies 9 AM to 9 PM Pakistan time, Monday to Saturday, with the confirmed fare or hotel rate and a secure payment link (PayPal or debit / credit card). Nothing is charged until you approve the price.</p>
+      <datalist id="airports"><option value="KHI">Karachi (KHI)</option><option value="LHE">Lahore (LHE)</option><option value="ISB">Islamabad (ISB)</option><option value="PEW">Peshawar (PEW)</option><option value="MUX">Multan (MUX)</option><option value="SKT">Sialkot (SKT)</option><option value="RUH">Riyadh (RUH)</option><option value="JED">Jeddah (JED)</option><option value="DXB">Dubai (DXB)</option><option value="DOH">Doha (DOH)</option><option value="DXB">Dubai (DXB)</option><option value="JED">Jeddah (JED)</option><option value="RUH">Riyadh (RUH)</option><option value="IST">Istanbul (IST)</option><option value="BKK">Bangkok (BKK)</option><option value="LHR">London (LHR)</option><option value="KUL">Kuala Lumpur (KUL)</option><option value="DOH">Doha (DOH)</option><option value="AUH">Abu Dhabi (AUH)</option><option value="SIN">Singapore (SIN)</option></datalist>
+    </form>
+    <div class="bottom-pills">
+      <a class="bottom-pill" href="/travel/group-tours/"><span aria-hidden="true">👥</span> Group tours</a>
+      <a class="bottom-pill" href="/travel/esim/"><span aria-hidden="true">📶</span> eSIM</a>
+    </div>
+  </div>
+</div>
+  <div class="quick"><span>Popular now:</span>
+    <a href="/travel/results/?type=flights&from=KHI&to=DXB&trip=round&cabin=economy&pax=1">Karachi → Dubai</a>
+    <a href="/travel/results/?type=flights&from=LHE&to=JED&trip=round&cabin=economy&pax=1">Lahore → Jeddah</a>
+    <a href="/travel/destination/makkah/">Umrah hotels</a>
+    <a href="/travel/results/?type=stays&to=IST&pax=2">Istanbul stays</a>
+    <a href="/travel/visa/">Saudi eVisa</a>
+  </div></div></section>
 <section class="cmp-sec" aria-labelledby="sm-provider-title"><div class="wrap" id="sm-provider-results"><h2 id="sm-provider-title">Supplier price comparison</h2><p>Start a dated search for flights, stays or rental cars. Live supplier offers, recent market observations and partner links are distinct.</p><noscript><p>JavaScript is needed for supplier searches. Use the partner links below to check current prices.</p></noscript></div></section>
 <section class="cmp-sec"><div class="wrap">
   <h2 id="flights">Your search, carried into every site</h2>
@@ -386,5 +455,6 @@
 })();
 </script>
 <script src="/travel/assets/js/chrome-travel.js?v=20261128-chrome4" defer></script>
-<script type="module" src="/travel/assets/js/provider-comparison.mjs?v=1"></script>
+<script type="module" src="/travel/assets/js/provider-comparison.mjs?v=20261201-repair"></script>
+<script src="/travel/assets/js/travel.js?v=20261201-repair" defer></script>
 </body></html>
