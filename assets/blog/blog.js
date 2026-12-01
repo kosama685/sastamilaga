@@ -200,11 +200,34 @@
     sections.forEach(function (s) { io.observe(s); });
   }
 
-  fetch(src, { credentials: 'same-origin' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(hydrate)
-    .catch(function () {
-      /* Static HTML keeps working: show every seed, hide pagination. */
-      hub.querySelectorAll('.bl-more').forEach(function (m) { m.hidden = true; });
-    });
+  function staticOnly() {
+    /* Never leave a dead control behind. */
+    hub.querySelectorAll('.bl-more').forEach(function (m) { m.hidden = true; });
+    hub.querySelectorAll('[data-all]').forEach(function (b) { b.hidden = true; });
+  }
+
+  function loadScriptFallback() {
+    if (window.SM_POSTS && window.SM_POSTS.length) return hydrate(window.SM_POSTS);
+    var s = document.createElement('script');
+    s.src = '/assets/blog/posts.js';
+    s.onload = function () {
+      if (window.SM_POSTS && window.SM_POSTS.length) hydrate(window.SM_POSTS);
+      else staticOnly();
+    };
+    s.onerror = staticOnly;
+    document.head.appendChild(s);
+  }
+
+  /* Preferred: JSON via XHR. Fallback: the same dataset as a script, for hosts
+     that do not serve .json from nested paths. */
+  if (window.SM_POSTS && window.SM_POSTS.length) {
+    hydrate(window.SM_POSTS);
+  } else if (window.fetch) {
+    fetch(src, { credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(hydrate)
+      .catch(loadScriptFallback);
+  } else {
+    loadScriptFallback();
+  }
 })();
