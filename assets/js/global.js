@@ -492,6 +492,7 @@
   async function search(qs) {
     const params = new URLSearchParams(qs || ''), q = (params.get('q') || '').trim(), groupSlug = params.get('group') || '';
     if (/^(christmas|xmas|x-mas)$/i.test(q) && !groupSlug && !params.has('plain')) { location.replace(new URL('christmas/', document.baseURI).href); return; }
+    if (/^(?:happy\s+)?new[\s-]+year(?:['’]s)?(?:\s+(?:eve|2027))?$/i.test(q) && !groupSlug && !params.has('plain')) { location.replace(new URL('new-year/', document.baseURI).href); return; }
     const token = ++searchToken; let m; try { m = await manifest(); } catch(e) { if (token === searchToken) renderApp('<section class="sm-page"><h1>Global search</h1><p role="status">The catalogue is temporarily unavailable. Please reload to retry.</p></section>'); return; } if(token !== searchToken) return;
     const groupMatch = m.groups.find(g => g.s === groupSlug);
     if (!q && groupMatch) return group(groupMatch.s);
