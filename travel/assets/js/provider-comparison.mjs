@@ -6,11 +6,11 @@ const gateway = '/api/travel-comparison/';
 const wa = 'https://wa.me/966510451995?text=';
 const h = (tag, text, cls) => { const n = document.createElement(tag); if(text != null)n.textContent=text; if(cls)n.className=cls; return n; };
 const anchor = (text,url) => { const a=h('a',text,'pc-action'); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; return a; };
-async function request(url, body, ms=45000) {
+async function request(url, body, ms=100000) {
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),ms);
   try {
     const res=await fetch(url,{method:body?'POST':'GET',headers:{Accept:'application/json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:ctl.signal,credentials:'omit'});
-    if(!res.ok)throw Error('HTTP '+res.status);
+    if(!res.ok){let detail={};try{detail=await res.json()}catch{}const e=Error('HTTP '+res.status);e.status=res.status;e.code=detail.code;throw e;}
     return await res.json();
   } finally { clearTimeout(timer); }
 }
@@ -57,10 +57,11 @@ function render(group, rows, note='') {
   }
   select.addEventListener('change',redraw);sort.addEventListener('change',redraw);redraw();
 }
-function failed(g){g.status.textContent='Supplier unavailable or not enabled. Try the partner links or request a written quote.';g.controls.replaceChildren(anchor('Ask our travel team',quote()));}
+function failed(g,e){g.status.textContent=e?.status===404?'No published offers for this search. Try other dates.':e?.status===429?'Supplier search limit reached. Try again later.':e?.status===410?'Search expired. Start a new search.':'Supplier unavailable or not enabled. Try the partner links or request a written quote.';g.controls.replaceChildren(anchor('Ask our travel team',quote()));}
 async function ktemia(g){
   try {
     let body={type:q.type,from:q.from,to:q.to,city:q.city,dep:q.dep,ret:q.ret,pax:q.pax,rooms:q.rooms,cabin:q.cabin,currency:q.currency};
+    if(q.currency==='PKR')g.section.querySelector('.pc-note').append(' Ktemia uses the USD market for PKR requests; actual currency is displayed.');
     let response=await request(gateway+'search',body);
     if(Array.isArray(response.locations)&&!response.locations.length){render(g,[],'No matching locations found. Try a different destination.');return;}
     if(response.locations?.length){
@@ -68,7 +69,7 @@ async function ktemia(g){
       const pick=h('select');pick.setAttribute('aria-label','Supplier location');
       for(const loc of response.locations){const opt=h('option',loc.name);opt.value=loc.locationId;pick.append(opt);}
       const go=h('button','Search this location','pc-action');go.type='button';g.controls.append(pick,go);
-      go.addEventListener('click',async()=>{go.disabled=true;g.status.textContent='Checking selected location…';try{show(await request(gateway+'search',{...body,locationId:pick.value}));}catch{failed(g);}finally{go.disabled=false;}});
+      go.addEventListener('click',async()=>{go.disabled=true;g.status.textContent='Checking selected location…';try{show(await request(gateway+'search',{...body,locationId:pick.value}));}catch(e){failed(g,e);}finally{go.disabled=false;}});
       return;
     }
     show(response);
@@ -77,11 +78,11 @@ async function ktemia(g){
       let rows=normalizeKtemia(q.type,r);
       function paint(){
         render(g,rows,'Prices and availability are supplied by external sellers; confirm on their site.');
-        if(r.nextToken){const more=h('button','Load more supplier results','pc-action');more.type='button';g.controls.append(more);more.addEventListener('click',async()=>{more.disabled=true;try{r=await request(gateway+'results',{type:q.type,token:r.nextToken});rows.push(...normalizeKtemia(q.type,r));paint();}catch{g.status.textContent='Could not load the next page. Start a fresh search if the token expired.';more.disabled=false;}});}
+        if(r.nextToken){const more=h('button','Load more supplier results','pc-action');more.type='button';g.controls.append(more);more.addEventListener('click',async()=>{more.disabled=true;try{r=await request(gateway+'results',{type:q.type,token:r.nextToken});const added=normalizeKtemia(q.type,r);const seen=new Set(rows.map(x=>x.id).filter(Boolean));rows.push(...added.filter(x=>!x.id||!seen.has(x.id)));paint();}catch{g.status.textContent='Could not load the next page. Start a fresh search if the token expired.';more.disabled=false;}});}
       }
       paint();
     }
-  }catch{failed(g);}
+  }catch(e){failed(g,e);}
 }
 if(root && q.valid){
   root.replaceChildren(h('h2','Compare your trip'),h('p',[q.type==='flights'?q.from+' → '+q.to:q.city,q.dep,q.ret,q.pax+' adult(s)',q.currency].filter(Boolean).join(' · '),'pc-trip'));

@@ -272,3 +272,5 @@ ul,ol{margin:0 0 1rem;padding-left:1.2rem}
   .sec{padding:36px 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.searchform [hidden]{display:none!important}.searchform.nonflight .fields{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) auto}.sc-panel .bottom-pill{background:#eaf5ed;border-color:#c8e0d0;color:#165b37}.sc-panel .bottom-pill:hover{background:#d7eddf;color:#103d29}.searchcard .field:focus-within{outline:2px solid #25834c;outline-offset:2px}.searchcard .search-go{min-height:48px}.searchcard .fields input{min-width:0}@media(max-width:720px){.searchform.nonflight .fields{grid-template-columns:1fr 1fr}.searchform.nonflight .fields>*{grid-column:auto}.searchform.nonflight .fields>.search-go{grid-column:1/-1}}@media(max-width:420px){.searchform.nonflight .fields{grid-template-columns:1fr}.searchform.nonflight .fields>*{grid-column:1/-1!important}}

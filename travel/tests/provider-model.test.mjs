@@ -4,3 +4,5 @@ test('valid exact one way and invalid round trip',()=>{const p=new URLSearchPara
 test('unknown or unsafe links are not bookable',()=>{const r=normalizeMarket([{price:147,currency:'USD',url:'javascript:alert(1)',departureAt:future}],{dep:future});assert.equal(r[0].url,null);assert.equal(r[0].basis,'Recent price per adult');});
 test('missing price never becomes zero',()=>{assert.equal(normalizeDuffel([{name:'Hotel',price:null,currency:'USD'}],'stays')[0].price,null);assert.equal(formatMoney(null,'USD'),'Price unavailable');});
 test('Ktemia flight seller options retain exact currency and total',()=>{const rows=normalizeKtemia('flights',{flights:[{legs:[],bookingOptions:[{providerCode:'X',price:100,totalPrice:200,currency:'USD'}]}]});assert.equal(rows[0].price,200);assert.equal(rows[0].options[0].price,200);});
+
+test('Ktemia chooses lowest same-currency seller total, not the first seller',()=>{const rows=normalizeKtemia('flights',{flights:[{legs:[],bookingOptions:[{providerCode:'A',totalPrice:200,currency:'USD'},{providerCode:'B',totalPrice:120,currency:'USD'}]}]});assert.equal(rows[0].price,120);});

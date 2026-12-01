@@ -4,7 +4,7 @@ const num = x => x!==null && x!=='' && x!==undefined && Number.isFinite(Number(x
 const currency = x => /^[A-Z]{3}$/.test(x||'') ? x:'';
 const safeLink = x => {try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password ? u.href:null;}catch{return null;}};
 export function parseQuery(p){
- const type=p.get('type')||'flights',from=(p.get('from')||'').toUpperCase(),to=(p.get('to')||'').toUpperCase(),city=(p.get('city')||p.get('to')||'').trim().slice(0,80),dep=p.get('dep')||'',ret=p.get('trip')==='one'?'':p.get('ret')||'',pax=Number(p.get('pax')||1),rooms=Number(p.get('rooms')||1),cabin=p.get('cabin')||'economy',cur=currency(p.get('cur')||'USD');
+ const type=p.get('type')||'flights',from=(p.get('from')||'').toUpperCase(),to=(p.get('to')||'').toUpperCase(),city=(p.get('city')||p.get('to')||'').trim().slice(0,80),dep=p.get('dep')||'',ret=type==='flights'&&p.get('trip')==='one'?'':p.get('ret')||'',pax=Number(p.get('pax')||1),rooms=Number(p.get('rooms')||1),cabin=p.get('cabin')||'economy',cur=currency(p.get('cur')||'USD');
  const valid=['flights','stays','cars','tours','esim'].includes(type)&&day(dep)&&dep>=new Date().toISOString().slice(0,10)&&Number.isInteger(pax)&&pax>=1&&pax<=9&&Number.isInteger(rooms)&&rooms>=1&&rooms<=8&&!!cur&&['economy','premium','premium_economy','business','first'].includes(cabin)&&(type==='flights'?code(from)&&code(to)&&from!==to&&(!ret||day(ret)&&ret>=dep)&&(p.get('trip')!=='round'||!!ret):!!city&&(!['stays','cars'].includes(type)||day(ret)&&ret>dep));
  return {type,from,to,city,dep,ret,pax,rooms,cabin,currency:cur,valid};
 }
@@ -17,7 +17,7 @@ export function normalizeKtemia(type,data){
  return (Array.isArray(source)?source:[]).map(r=>{
   if(type==='flights'){
    const options=(r.bookingOptions||[]).filter(x=>num(x.totalPrice)!==null&&currency(x.currency)).map(x=>({name:data.providers?.[x.providerCode]?.name||x.providerCode,price:num(x.totalPrice),currency:x.currency,url:safeLink(x.providerUrl)}));
-   const best=options[0]||{};
+   const best=options.length?options.reduce((a,b)=>a.currency===b.currency&&b.price<a.price?b:a):{};
    const legs=(r.legs||[]).map(l=>{const s=l.segments||[];return [s[0]?.origin,l.departure,'→',s.at(-1)?.destination,l.arrival,l.stops+' stop(s)',s.map(x=>x.airline+' '+x.flightNumber).join(', ')].filter(Boolean).join(' ');});
    return {...row(legs[0]||'Flight itinerary',legs.slice(1).join(' / '),best.price,best.currency,'Seller total for travellers',best.url,options),id:r.id,token:data.searchToken};
   }
