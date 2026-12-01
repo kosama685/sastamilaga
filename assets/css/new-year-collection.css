@@ -37,3 +37,5 @@
 
 .smxmas a.cx-btn.cx-outline,.smny a.ny-btn.ny-outline{background:#fff!important;color:#0B5E2E!important;-webkit-text-fill-color:#0B5E2E!important;border-color:#0B5E2E!important}
 .smxmas a.cx-btn.cx-outline:hover,.smny a.ny-btn.ny-outline:hover{background:#EAF6EE!important}
+
+:is(.smxmas,.smny) .seasonal-fx-note{background:#EAF6EE;color:#0B3B20!important;font-size:13px;font-weight:650;border-radius:8px;padding:10px 14px;margin:10px 0}
