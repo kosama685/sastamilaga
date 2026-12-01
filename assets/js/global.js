@@ -491,8 +491,19 @@
   /* Search every category: likely categories first, results stream in, stops at 120 unless asked for more. */
   async function search(qs) {
     const params = new URLSearchParams(qs || ''), q = (params.get('q') || '').trim(), groupSlug = params.get('group') || '';
-    if (/^(christmas|xmas|x-mas)$/i.test(q) && !groupSlug && !params.has('plain')) { location.replace(new URL('christmas/', document.baseURI).href); return; }
-    if (/^(?:happy\s+)?new[\s-]+year(?:['’]s)?(?:\s+(?:eve|2027))?$/i.test(q) && !groupSlug && !params.has('plain')) { location.replace(new URL('new-year/', document.baseURI).href); return; }
+    const campaign = /^(christmas|xmas|x-mas)$/i.test(q) ? 'christmas' : /^(?:happy\s+)?new[\s-]+year(?:['’]s)?(?:\s+(?:eve|2027))?$/i.test(q) ? 'new-year' : '';
+    if (campaign && !groupSlug && !params.has('plain')) {
+      // Fail open to ordinary search if the frontend route is not deployed; never send a shopper into a 404 loop.
+      const ticket = ++searchToken, url = new URL(campaign + '/', document.baseURI);
+      try {
+        const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 3500);
+        let response;
+        try { response = await fetch(url, { signal: controller.signal, credentials: 'same-origin' }); } finally { clearTimeout(timer); }
+        if (ticket !== searchToken) return;
+        if (response.ok && (await response.text()).includes('data-static="' + campaign + '"')) { if (ticket === searchToken) location.replace(url.href); return; }
+      } catch (_) {}
+      if (ticket !== searchToken) return;
+    }
     const token = ++searchToken; let m; try { m = await manifest(); } catch(e) { if (token === searchToken) renderApp('<section class="sm-page"><h1>Global search</h1><p role="status">The catalogue is temporarily unavailable. Please reload to retry.</p></section>'); return; } if(token !== searchToken) return;
     const groupMatch = m.groups.find(g => g.s === groupSlug);
     if (!q && groupMatch) return group(groupMatch.s);

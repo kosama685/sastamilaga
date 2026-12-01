@@ -119,8 +119,9 @@ const APP_BASE = (() => { try { return new URL('.', document.currentScript.src).
 const CLEAN_SECTIONS = ['shop', 'deals', 'videos', 'travel', 'live-tv', 'global', 'about', 'faq', 'contact', 'how-to-order', 'shipping',
   'returns', 'return-policy', 'privacy', 'terms', 'cookies', 'track', 'seller', 'earn-points', 'daily-spin', 'seller-rules', 'careers', 'press', 'sitemap',
   'cart', 'checkout', 'wishlist', 'account', 'thank-you',   /* private pages: real URLs but noindex and not in the sitemap */
-  'visa', 'rewards', 'search', 'global/all', 'global/videos', 'global/search', 'safe-shopping', 'tours', 'global-shop'];
+  'visa', 'rewards', 'search', 'global/all', 'global/videos', 'global/search', 'safe-shopping', 'tours', 'global-shop', 'christmas', 'new-year', 'christmas/catalog', 'new-year/catalog'];
 /* Content pages whose text is in the page HTML itself (about/, faq/, ur/about/ …): the browser loads them as real pages; the app does not render them. */
+const SEASONAL_STATIC = /^(?:christmas|new-year)(?:\/catalog)?$/;
 const STATIC_PAGES = new Set(['earn-points', 'daily-spin', 'seller-rules', 'about', 'contact', 'faq', 'how-to-order', 'privacy', 'terms', 'safe-shopping', 'tours']);
 /* Sections whose real URL may carry a query string (search text, page number, travel tab) without becoming another page. */
 const QUERY_OK = new Set(['search', 'travel', 'shop', 'deals', 'videos', 'visa', 'rewards', 'global/all', 'global/search']);
@@ -148,6 +149,7 @@ function hashToClean(hash) {
   if (parts[0] === 'global' && parts.length === 2 && CLEAN_SECTIONS.includes(`global/${parts[1]}`)) return withQuery(`global/${parts[1]}/`);
   if (parts[0] === 'blog' && parts.length === 1) return 'b/';
   if (parts[0] === 'blog' && parts[1]) return blogPublished(parts[1]) ? `b/${parts[1]}.html` : null;
+  if (SEASONAL_STATIC.test(parts.join('/'))) return qs ? null : parts.join('/') + '/';
   if (parts.length === 1 && WP_OWNED_PATHS.has(parts[0])) return null;   /* /cart/ and /checkout/ are WordPress pages on the live domain: keep #/cart, #/checkout */
   if (parts.length === 1 && CLEAN_SECTIONS.includes(parts[0])) return withQuery(`${parts[0]}/`);
   return null;
@@ -176,10 +178,11 @@ function go(routeStr, replace) {
   const url = clean !== null ? APP_BASE + clean : APP_BASE + '#/' + routeStr;
   // Product pages are authoritative static documents; do not swap SPA DOM on click.
   // A full same-origin navigation preserves cookies, localStorage and the Woo cart.
+  if (!replace && clean && SEASONAL_STATIC.test(clean.replace(/\/$/, ''))) { location.assign(url); return; }
   if (!replace && clean && /^p\/[a-z0-9-]+\.html$/i.test(clean)) { location.assign(url); return; }
   // Content pages (about, contact, faq …) carry no product data: leaving them is a normal page load, which brings the data in.
   const appEl0 = document.getElementById('app');
-  if (!window.SASTA_PRODUCTS && appEl0 && appEl0.dataset.static && !replace) { location.assign(url); return; }
+  if (appEl0 && appEl0.dataset.static && (!window.SASTA_PRODUCTS || /^(?:christmas|new-year)$/.test(appEl0.dataset.static)) && !replace) { location.assign(url); return; }
   history[replace ? 'replaceState' : 'pushState']({ r: routeStr }, '', url);
   route();
 }
@@ -625,7 +628,7 @@ function bindEvents() {
     // otherwise renders a different gallery than a direct reload.
     if (/^\/p\/[a-z0-9-]+\.html$/i.test(u.pathname)) return;
     const r = a.dataset.route || (u.search ? null : cleanToRoute(u.pathname));
-    if (r && STATIC_PAGES.has(String(r).split('?')[0])) return;    // real content page: let the browser load it
+    if (r && (STATIC_PAGES.has(String(r).split('?')[0]) || SEASONAL_STATIC.test(String(r)))) return;    // real content page: let the browser load it
     if (r) { e.preventDefault(); go(r); }
   });
   /* Keep rendered links clean as views change. */
@@ -767,6 +770,8 @@ function route() {
     if (target) { if (!$('#home-view') || !$('#home-view').hidden) { target.scrollIntoView({ behavior: 'smooth' }); return; } }
   }
   const appEl = document.getElementById('app');
+  if (appEl && /^(?:christmas|new-year)$/.test(appEl.dataset.static || '') && !location.hash.startsWith('#/') && SEASONAL_STATIC.test(cleanToRoute(location.pathname) || '')) { showView('app'); return; }
+  if (appEl && /^(?:christmas|new-year)$/.test(appEl.dataset.static || '') && location.hash.startsWith('#/')) { const cl = hashToClean(location.hash); location.replace(cl !== null ? APP_BASE + cl : APP_BASE + location.hash); return; }
   if (appEl && appEl.dataset.static) {     // a content page already in the HTML (about/, ur/faq/ …)
     if (!window.__staticShown) { window.__staticShown = 1; showView('app'); return; }
     // Another route on a content page that has no product data (header search, a #/ link): load the real page, which brings the data.
@@ -781,6 +786,7 @@ function route() {
     if (c !== null) history.replaceState({ r: raw }, '', APP_BASE + c);
   } else {
     raw = cleanToRoute(location.pathname);
+    if (document.documentElement.hasAttribute('data-nf') && SEASONAL_STATIC.test(raw || '')) { const q = raw.startsWith('christmas') ? 'christmas' : 'new year'; location.replace(APP_BASE + 'global/search/?q=' + encodeURIComponent(q) + '&plain=1'); return; }
     if (!raw && document.documentElement.hasAttribute('data-nf')) { renderNotFound(); return; }   /* 404.html: unknown address */
     raw = raw || 'home';
     // Query string of a clean URL (/search/?q=x, /global/all/?page=2, /travel/?tab=flights); the language switch param is not part of the route.
@@ -792,6 +798,7 @@ function route() {
   if (parts[0] === 'global-shop') parts[0] = 'global';   // the old WordPress address of the global shop shows the same page
   window.__route = parts[0] || 'home';
 
+  if (SEASONAL_STATIC.test(path)) { location.replace(APP_BASE + path + '/'); return; }
   if (STATIC_PAGES.has(parts[0])) { location.replace(APP_BASE + parts[0] + '/'); return; }   // old #/about bookmark etc.: load the real page
   state.limit = 60;
   state.view  = 'grid';

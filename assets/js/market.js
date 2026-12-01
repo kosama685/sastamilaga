@@ -61,7 +61,8 @@
   function autoDetect() {
     if (saved || IS_BOT) return Promise.resolve();
     var lang = browserLang();
-    return geoCountry().catch(function () { return browserCountry() || 'PK'; }).then(function (cc) {
+    var inferred = browserCountry();
+    return (inferred ? Promise.resolve(inferred) : geoCountry().catch(function () { return 'PK'; })).then(function (cc) {
       state = { country: cc, currency: CUR[cc] || 'PKR', lang: lang, auto: true };
       save(state); paintHeader(); clearFx(); localiseText(document.body); destinationHome();
       window.dispatchEvent(new CustomEvent('sm:market', { detail: state }));
@@ -78,7 +79,7 @@
     var active = (new URLSearchParams(location.search).get('gdcs_lang') || '').toLowerCase() === state.lang;   /* say "language" only when it is really applied */
     var langTxt = state.lang !== 'en' && active ? ' · ' + ((langName && langName.of(state.lang)) || state.lang) + ' (machine translation)' : '';
     var n = document.createElement('div'); n.id = 'sm-auto'; n.className = 'sm-auto'; n.setAttribute('role', 'status');
-    n.innerHTML = '<span>Set for you: <b>' + esc(cname(state.country)) + ' · ' + esc(state.currency) + '</b>' + esc(langTxt) + ', from your approximate location.</span><button type="button" data-a="change">Change</button><button type="button" data-a="ok" aria-label="Dismiss this notice">OK</button>';
+    n.innerHTML = '<span>Set for you: <b>' + esc(cname(state.country)) + ' · ' + esc(state.currency) + '</b>' + esc(langTxt) + ', from your browser or approximate location.</span><button type="button" data-a="change">Change</button><button type="button" data-a="ok" aria-label="Dismiss this notice">OK</button>';
     n.addEventListener('click', function (e) { var a = e.target.getAttribute && e.target.getAttribute('data-a'); if (!a) return; try { localStorage.setItem('sm_auto_ack', '1'); } catch (x) { } n.remove(); if (a === 'change') open(); });
     document.body.appendChild(n);
   }
@@ -166,18 +167,20 @@
       .finally(function () { rateRequest = null; });
     return rateRequest;
   }
-  function fmt(v, cur) { try { return new Intl.NumberFormat('en', { style: 'currency', currency: cur, maximumFractionDigits: v >= 100 ? 0 : 2 }).format(v); } catch (e) { return cur + ' ' + v.toFixed(2); } }
+  function fmt(v, cur) { try { return new Intl.NumberFormat(navigator.language || 'en', { style: 'currency', currency: cur, currencyDisplay: 'code' }).format(v); } catch (e) { return cur + ' ' + v.toFixed(2); } }
   /* Shows prices in the visitor's currency only: "Rs 1,234" / "$1.23 – $4.56" are replaced by "SAR 16.70".
      The original markup (with its PKR/USD schema.org microdata) stays in the DOM, hidden, and comes back on PKR. */
-  var PRICE_SEL = '.sm-card__price, .big-price, .smhv-price, .smh-cart__total, .smtp-price, .cart-line .price, .summary-row b, .sm-cat__price, .sm-stack__price, .sm-total dd, .sm-related-price, .sm-static-links > li > span';
+  var PRICE_SEL = '.cx-price, .ny-price, .seasonal-archive-price, .sm-card__price, .big-price, .smhv-price, .smh-cart__total, .smtp-price, .cart-line .price, .summary-row b, .sm-cat__price, .sm-stack__price, .sm-total dd, .sm-related-price, .sm-static-links > li > span';
   function convertIn(root) {
-    if (!rates || state.currency === 'PKR' || !rates[state.currency]) return;
+    if (!rates || !rates[state.currency]) return;
     var to = rates[state.currency], usd = rates.USD;
     (root || document).querySelectorAll(PRICE_SEL).forEach(function (el) {
       if (el.dataset.fx === state.currency && el.querySelector(':scope > .sm-fx')) return;
       var orig = el.querySelector(':scope > .sm-fx-orig'), src = orig ? orig.innerHTML : el.innerHTML;
       var probe = document.createElement('div'); probe.innerHTML = src; var t = probe.textContent, out = [];
-      var rs = t.match(/Rs\.?\s?([\d,]+(?:\.\d+)?)/g), us = t.match(/\$\s?([\d,]+(?:\.\d+)?)/g);
+      if (el.closest('form, [data-no-fx], [contenteditable], .sm-fx-orig')) return;
+      var rs = t.match(/(?:Rs\.?|PKR)\s*([\d,]+(?:\.\d+)?)/gi), us = t.match(/(?:US\$|USD|\$)\s*([\d,]+(?:\.\d+)?)/gi);
+      if (rs && state.currency === 'PKR') return;
       if (rs) rs.forEach(function (x) { out.push(fmt(parseFloat(x.replace(/[^\d.]/g, '')) * to, state.currency)); });
       else if (us && usd) { if (state.currency === 'USD') return; us.forEach(function (x) { out.push(fmt(parseFloat(x.replace(/[^\d.]/g, '')) / usd * to, state.currency)); }); }
       if (!out.length) return;
@@ -395,7 +398,7 @@
     localiseText(document.body); destinationHome();
     if (document.querySelector('.gdcs-converted-price[data-currency]')) getRates().then(again).catch(function () {});
     var mutationTimer = 0;
-    new MutationObserver(function (m) { if (state.country === 'PK' && state.currency === 'PKR') return; for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { if (!mutationTimer) mutationTimer = setTimeout(function () { mutationTimer = 0; again(); }, 300); break; } }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(function (m) { if (!rates) { if (document.querySelector('.cx-price,.ny-price,.seasonal-archive-price') || /(?:^|\/)global(?:-shop)?(?:\/|$)/.test(location.pathname)) getRates().then(again).catch(function () {}); return; } for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { if (!mutationTimer) mutationTimer = setTimeout(function () { mutationTimer = 0; again(); }, 300); break; } }).observe(document.body, { childList: true, subtree: true });
     window.addEventListener('load', again); document.addEventListener('sasta:rendered', again);
     // Keep long shopping sessions current, without changing source cart totals.
     if (typeof setInterval === 'function') setInterval(function () {
@@ -406,7 +409,7 @@
         again();
       }).catch(function () {});
     }, 30 * 60 * 1000);
-    if (state.currency !== 'PKR') getRates().then(again).catch(function () {});
+    if (state.currency !== 'PKR' || document.querySelector('.cx-price,.ny-price,.seasonal-archive-price') || /\bglobal(?:-shop)?\b/.test(location.pathname)) getRates().then(again).catch(function () {});
     // Visa tab of the travel box: every destination, popular ones first (the live form listed only 10).
     var dl = document.getElementById('smx-countries');
     if (dl) {
