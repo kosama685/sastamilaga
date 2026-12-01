@@ -48,4 +48,4 @@ jobs:
           node --check app.js
           node --check assets/js/digital-wallets.js
       - name: CJ carrier and price regression tests
-        run: node --test tools/cj-shipping-product-ux.test.mjs tools/checkout-delivery-recovery.test.mjs tools/digital-wallets.test.mjs
+        run: node --test tools/cj-shipping-product-ux.test.mjs tools/checkout-delivery-recovery.test.mjs tools/digital-wallets.test.mjs tools/global-supplier-recovery.test.mjs

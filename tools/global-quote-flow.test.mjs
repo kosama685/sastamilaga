@@ -95,5 +95,5 @@ test('checkout auto-prefills chosen shipping destination and remains unpaid',()=
 });
 test('production page loads cache-busted global product handler',()=>{
  const s=read('index.html');
- assert.match(s,/assets\/js\/global\.js\?v=store-20261122/);
+ assert.match(s,/<script\b[^>]*\bsrc=["'][^"']*assets\/js\/global\.js\?v=[A-Za-z0-9._-]+["'][^>]*>/);
 });
