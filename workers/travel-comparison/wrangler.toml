@@ -2,7 +2,7 @@ name = "sasta-travel-comparison"
 main = "worker.mjs"
 compatibility_date = "2026-11-01"
 workers_dev = false
-# Intentionally no production route. Attach only after approved staging smoke tests.
+# The GitHub release workflow attaches only the dedicated route after live read-only checks.
 [vars]
 SEARCH_ENABLED = "false"
 DAILY_REQUEST_CAP = "100"

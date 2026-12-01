@@ -1,7 +1,7 @@
 name: Travel comparison branch validation
 on:
   push:
-    branches: [feature/travel-comparison-experience]
+    branches: [feature/travel-comparison-experience, fix/travel-search-live-20261201, main]
     paths: ['travel/**', 'workers/travel-comparison/**', 'assets/js/travel-booking.js', '.github/workflows/travel-comparison-ci.yml']
   pull_request:
     paths: ['travel/**', 'workers/travel-comparison/**', 'assets/js/travel-booking.js', '.github/workflows/travel-comparison-ci.yml']
