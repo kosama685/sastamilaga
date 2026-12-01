@@ -4,13 +4,18 @@ on:
     branches: [fix/travel-search-live-20261201, travel/provider-comparison-20261201, fix/travel-public-gateway-502, fix/travel-worker-fetch-compatibility, main]
     paths: ['workers/travel-comparison/**', 'travel/assets/js/provider-model.mjs', 'tools/travel-provider-live.mjs', 'tools/duffel-live-readonly.mjs', '.github/workflows/travel-provider-release.yml']
   workflow_dispatch:
+    inputs:
+      full_provider_audit:
+        description: 'Run additional authenticated flight, hotel and car inventory tests (uses provider quota)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
   group: travel-provider-release-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  live-read-only:
+  contracts:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -22,11 +27,23 @@ jobs:
           node-version: '22'
       - name: Validate contracts
         run: node --test travel/tests/provider-model.test.mjs workers/travel-comparison/*.test.mjs
+  live-read-only:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_provider_audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
       - name: Check real provider searches without bookings or payments
         env:
           KTEMIA_API_KEY: ${{ secrets.KTEMIA_API_KEY }}
         run: node tools/travel-provider-live.mjs
   duffel-live-read-only:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_provider_audit
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -42,7 +59,7 @@ jobs:
         run: node tools/duffel-live-readonly.mjs
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: [live-read-only, duffel-live-read-only]
+    needs: contracts
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
@@ -75,7 +92,7 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@4.169.1 deploy --var SEARCH_ENABLED:true
           node -e 'process.stdout.write(JSON.stringify({KTEMIA_API_KEY:process.env.KTEMIA_API_KEY,DUFFEL_LIVE_TOKEN:process.env.DUFFEL_LIVE_TOKEN}))' | npx --yes wrangler@4.169.1 secret bulk
-      - name: Verify dedicated custom domain, CORS and real public results
+      - name: Verify dedicated custom domain and CORS
         shell: bash
         run: |
           set -euo pipefail
@@ -90,20 +107,49 @@ jobs:
           echo "Public CORS: HTTP $code"
           test "$code" = 204
           grep -iq '^access-control-allow-origin: https://sastamilaga.com' /tmp/travel-cors
+          echo "Public gateway health and CORS verified."
+  public-duffel:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify live Duffel flight inventory through deployed Worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          api='https://travel-api.sastamilaga.com/api/travel-comparison'
           dep=$(date -u -d '+21 days' +%F)
           ret=$(date -u -d '+28 days' +%F)
           body=$(jq -nc --arg dep "$dep" --arg ret "$ret" '{type:"flights",from:"KHI",to:"DMM",dep:$dep,ret:$ret,pax:1,rooms:1,cabin:"economy",currency:"USD"}')
-          failed=0
-          for endpoint in search duffel; do
-            code=$(curl --max-time 110 -sS -X POST "$api/$endpoint" -H 'Origin: https://sastamilaga.com' -H 'Content-Type: application/json' --data "$body" -o /tmp/travel-response.json -w '%{http_code}') || code=000
-            echo "Public $endpoint: HTTP $code"
-            if [ "$code" = 200 ]; then
-              jq -e '(.flights // .results) | type=="array" and length>0' /tmp/travel-response.json >/dev/null || failed=1
-              jq -r --arg endpoint "$endpoint" '"Public "+$endpoint+": "+((.flights // .results)|length|tostring)+" results"' /tmp/travel-response.json
-            else
-              jq -c '{stage,code,upstreamStatus,failureType}' /tmp/travel-response.json 2>/dev/null || echo "Non-JSON response from edge"
-              failed=1
+          code=$(curl --max-time 110 -sS -X POST "$api/duffel" -H 'Origin: https://sastamilaga.com' -H 'Content-Type: application/json' --data "$body" -o /tmp/duffel.json -w '%{http_code}')
+          echo "Public Duffel: HTTP $code"
+          if [ "$code" != 200 ]; then
+            jq -c '{stage,code,upstreamStatus,failureType}' /tmp/duffel.json || true
+            exit 1
+          fi
+          jq -e '.results | type=="array" and length>0' /tmp/duffel.json >/dev/null
+          jq -r '"Public Duffel: "+(.results|length|tostring)+" live offers"' /tmp/duffel.json
+  public-ktemia:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify live Ktemia flights through deployed Worker (single attempt)
+        shell: bash
+        run: |
+          set -euo pipefail
+          api='https://travel-api.sastamilaga.com/api/travel-comparison'
+          dep=$(date -u -d '+21 days' +%F)
+          ret=$(date -u -d '+28 days' +%F)
+          body=$(jq -nc --arg dep "$dep" --arg ret "$ret" '{type:"flights",from:"KHI",to:"DMM",dep:$dep,ret:$ret,pax:1,rooms:1,cabin:"economy",currency:"USD"}')
+          code=$(curl --max-time 110 -sS -X POST "$api/search" -H 'Origin: https://sastamilaga.com' -H 'Content-Type: application/json' --data "$body" -o /tmp/ktemia.json -w '%{http_code}')
+          echo "Public Ktemia: HTTP $code"
+          if [ "$code" != 200 ]; then
+            jq -c '{stage,code,upstreamStatus,failureType}' /tmp/ktemia.json || true
+            if [ "$code" = 429 ]; then
+              echo "::error::Ktemia quota or rate limit reached. Do not retry automatically. Check provider allowance."
             fi
-          done
-          test "$failed" = 0
-          echo "Public gateway, browser CORS and read-only flight searches verified."
+            exit 1
+          fi
+          jq -e '.flights | type=="array" and length>0' /tmp/ktemia.json >/dev/null
+          jq -r '"Public Ktemia: "+(.flights|length|tostring)+" flight results"' /tmp/ktemia.json
