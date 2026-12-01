@@ -9,7 +9,8 @@
   'use strict';
   if (window.SMMarket) return;
   var KEY = 'sm_market', RATE_KEY = 'sm_fx_pkr_v2', RATE_TTL = 12 * 3600e3;
-  var CUR = {AD:'EUR',AE:'AED',AF:'AFN',AG:'XCD',AI:'XCD',AL:'ALL',AM:'AMD',AO:'AOA',AR:'ARS',AS:'USD',AT:'EUR',AU:'AUD',AW:'AWG',AX:'EUR',AZ:'AZN',BA:'BAM',BB:'BBD',BD:'BDT',BE:'EUR',BF:'XOF',BG:'BGN',BH:'BHD',BI:'BIF',BJ:'XOF',BL:'EUR',BM:'BMD',BN:'BND',BO:'BOB',BQ:'USD',BR:'BRL',BS:'BSD',BT:'BTN',BW:'BWP',BY:'BYN',BZ:'BZD',CA:'CAD',CC:'AUD',CD:'CDF',CF:'XAF',CG:'XAF',CH:'CHF',CI:'XOF',CK:'NZD',CL:'CLP',CM:'XAF',CN:'CNY',CO:'COP',CR:'CRC',CU:'CUP',CV:'CVE',CW:'ANG',CX:'AUD',CY:'EUR',CZ:'CZK',DE:'EUR',DJ:'DJF',DK:'DKK',DM:'XCD',DO:'DOP',DZ:'DZD',EC:'USD',EE:'EUR',EG:'EGP',EH:'MAD',ER:'ERN',ES:'EUR',ET:'ETB',FI:'EUR',FJ:'FJD',FK:'FKP',FM:'USD',FO:'DKK',FR:'EUR',GA:'XAF',GB:'GBP',GD:'XCD',GE:'GEL',GF:'EUR',GG:'GBP',GH:'GHS',GI:'GIP',GL:'DKK',GM:'GMD',GN:'GNF',GP:'EUR',GQ:'XAF',GR:'EUR',GT:'GTQ',GU:'USD',GW:'XOF',GY:'GYD',HK:'HKD',HN:'HNL',HR:'EUR',HT:'HTG',HU:'HUF',ID:'IDR',IE:'EUR',IL:'ILS',IM:'GBP',IN:'INR',IO:'USD',IQ:'IQD',IR:'IRR',IS:'ISK',IT:'EUR',JE:'GBP',JM:'JMD',JO:'JOD',JP:'JPY',KE:'KES',KG:'KGS',KH:'KHR',KI:'AUD',KM:'KMF',KN:'XCD',KP:'KPW',KR:'KRW',KW:'KWD',KY:'KYD',KZ:'KZT',LA:'LAK',LB:'LBP',LC:'XCD',LI:'CHF',LK:'LKR',LR:'LRD',LS:'LSL',LT:'EUR',LU:'EUR',LV:'EUR',LY:'LYD',MA:'MAD',MC:'EUR',MD:'MDL',ME:'EUR',MF:'EUR',MG:'MGA',MH:'USD',MK:'MKD',ML:'XOF',MM:'MMK',MN:'MNT',MO:'MOP',MP:'USD',MQ:'EUR',MR:'MRU',MS:'XCD',MT:'EUR',MU:'MUR',MV:'MVR',MW:'MWK',MX:'MXN',MY:'MYR',MZ:'MZN',NA:'NAD',NC:'XPF',NE:'XOF',NF:'AUD',NG:'NGN',NI:'NIO',NL:'EUR',NO:'NOK',NP:'NPR',NR:'AUD',NU:'NZD',NZ:'NZD',OM:'OMR',PA:'PAB',PE:'PEN',PF:'XPF',PG:'PGK',PH:'PHP',PK:'PKR',PL:'PLN',PM:'EUR',PN:'NZD',PR:'USD',PS:'ILS',PT:'EUR',PW:'USD',PY:'PYG',QA:'QAR',RE:'EUR',RO:'RON',RS:'RSD',RU:'RUB',RW:'RWF',SA:'SAR',SB:'SBD',SC:'SCR',SD:'SDG',SE:'SEK',SG:'SGD',SH:'SHP',SI:'EUR',SJ:'NOK',SK:'EUR',SL:'SLE',SM:'EUR',SN:'XOF',SO:'SOS',SR:'SRD',SS:'SSP',ST:'STN',SV:'USD',SX:'ANG',SY:'SYP',SZ:'SZL',TC:'USD',TD:'XAF',TF:'EUR',TG:'XOF',TH:'THB',TJ:'TJS',TK:'NZD',TL:'USD',TM:'TMT',TN:'TND',TO:'TOP',TR:'TRY',TT:'TTD',TV:'AUD',TW:'TWD',TZ:'TZS',UA:'UAH',UG:'UGX',UM:'USD',US:'USD',UY:'UYU',UZ:'UZS',VA:'EUR',VC:'XCD',VE:'VES',VG:'USD',VI:'USD',VN:'VND',VU:'VUV',WF:'XPF',WS:'WST',XK:'EUR',YE:'YER',YT:'EUR',ZA:'ZAR',ZM:'ZMW',ZW:'ZWL'};
+  var CUR = {AD:'EUR',AE:'AED',AF:'AFN',AG:'XCD',AI:'XCD',AL:'ALL',AM:'AMD',AO:'AOA',AR:'ARS',AS:'USD',AT:'EUR',AU:'AUD',AW:'AWG',AX:'EUR',AZ:'AZN',BA:'BAM',BB:'BBD',BD:'BDT',BE:'EUR',BF:'XOF',BG:'EUR',BH:'BHD',BI:'BIF',BJ:'XOF',BL:'EUR',BM:'BMD',BN:'BND',BO:'BOB',BQ:'USD',BR:'BRL',BS:'BSD',BT:'BTN',BW:'BWP',BY:'BYN',BZ:'BZD',CA:'CAD',CC:'AUD',CD:'CDF',CF:'XAF',CG:'XAF',CH:'CHF',CI:'XOF',CK:'NZD',CL:'CLP',CM:'XAF',CN:'CNY',CO:'COP',CR:'CRC',CU:'CUP',CV:'CVE',CW:'XCG',CX:'AUD',CY:'EUR',CZ:'CZK',DE:'EUR',DJ:'DJF',DK:'DKK',DM:'XCD',DO:'DOP',DZ:'DZD',EC:'USD',EE:'EUR',EG:'EGP',EH:'MAD',ER:'ERN',ES:'EUR',ET:'ETB',FI:'EUR',FJ:'FJD',FK:'FKP',FM:'USD',FO:'DKK',FR:'EUR',GA:'XAF',GB:'GBP',GD:'XCD',GE:'GEL',GF:'EUR',GG:'GBP',GH:'GHS',GI:'GIP',GL:'DKK',GM:'GMD',GN:'GNF',GP:'EUR',GQ:'XAF',GR:'EUR',GT:'GTQ',GU:'USD',GW:'XOF',GY:'GYD',HK:'HKD',HN:'HNL',HR:'EUR',HT:'HTG',HU:'HUF',ID:'IDR',IE:'EUR',IL:'ILS',IM:'GBP',IN:'INR',IO:'USD',IQ:'IQD',IR:'IRR',IS:'ISK',IT:'EUR',JE:'GBP',JM:'JMD',JO:'JOD',JP:'JPY',KE:'KES',KG:'KGS',KH:'KHR',KI:'AUD',KM:'KMF',KN:'XCD',KP:'KPW',KR:'KRW',KW:'KWD',KY:'KYD',KZ:'KZT',LA:'LAK',LB:'LBP',LC:'XCD',LI:'CHF',LK:'LKR',LR:'LRD',LS:'LSL',LT:'EUR',LU:'EUR',LV:'EUR',LY:'LYD',MA:'MAD',MC:'EUR',MD:'MDL',ME:'EUR',MF:'EUR',MG:'MGA',MH:'USD',MK:'MKD',ML:'XOF',MM:'MMK',MN:'MNT',MO:'MOP',MP:'USD',MQ:'EUR',MR:'MRU',MS:'XCD',MT:'EUR',MU:'MUR',MV:'MVR',MW:'MWK',MX:'MXN',MY:'MYR',MZ:'MZN',NA:'NAD',NC:'XPF',NE:'XOF',NF:'AUD',NG:'NGN',NI:'NIO',NL:'EUR',NO:'NOK',NP:'NPR',NR:'AUD',NU:'NZD',NZ:'NZD',OM:'OMR',PA:'PAB',PE:'PEN',PF:'XPF',PG:'PGK',PH:'PHP',PK:'PKR',PL:'PLN',PM:'EUR',PN:'NZD',PR:'USD',PS:'ILS',PT:'EUR',PW:'USD',PY:'PYG',QA:'QAR',RE:'EUR',RO:'RON',RS:'RSD',RU:'RUB',RW:'RWF',SA:'SAR',SB:'SBD',SC:'SCR',SD:'SDG',SE:'SEK',SG:'SGD',SH:'SHP',SI:'EUR',SJ:'NOK',SK:'EUR',SL:'SLE',SM:'EUR',SN:'XOF',SO:'SOS',SR:'SRD',SS:'SSP',ST:'STN',SV:'USD',SX:'XCG',SY:'SYP',SZ:'SZL',TC:'USD',TD:'XAF',TF:'EUR',TG:'XOF',TH:'THB',TJ:'TJS',TK:'NZD',TL:'USD',TM:'TMT',TN:'TND',TO:'TOP',TR:'TRY',TT:'TTD',TV:'AUD',TW:'TWD',TZ:'TZS',UA:'UAH',UG:'UGX',UM:'USD',US:'USD',UY:'UYU',UZ:'UZS',VA:'EUR',VC:'XCD',VE:'VES',VG:'USD',VI:'USD',VN:'VND',VU:'VUV',WF:'XPF',WS:'WST',XK:'EUR',YE:'YER',YT:'EUR',ZA:'ZAR',ZM:'ZMW',ZW:'ZWG',AQ:'USD',BV:'USD',GS:'GBP',HM:'USD'};
+  // AQ, BV and HM have no regular local shopping currency; USD is a display default, not an official local currency or shipping promise.
   var LANGS = 'en ur ar af az bg bn ca cs da de el es et fa fi fr ga gu he hi hr hu id is it ja kn ko lt lv ml mr ms nb nl pl ps pt ro ru sd sk sl sq sr sv sw ta th tr uk vi zh ak am as ast av ay ba be bo bs bua ce ceb ch ckb cy dv dz ee eu ff fil fy gd gl ht hy ilo ka kg kha kk kl km kok kv ky lb ln lo lua mai mg mh mi mk mn mt my ne no nr nso ny oc or os pa pag pap si sn so sr-cyrl ss st tn uz war wo xh yo zh-hans zu'.split(' ');
   var dn = function (type) { try { return new Intl.DisplayNames(['en'], { type: type }); } catch (e) { return null; } };
   var regionName = dn('region'), langName = dn('language'), curName = dn('currency');
@@ -23,6 +24,7 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function save(m) { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {} }
   var saved = load();
+  if (saved && saved.country && ({BG:'BGN',CW:'ANG',SX:'ANG',ZW:'ZWL'})[saved.country] === saved.currency) { saved.currency = CUR[saved.country]; save(saved); }
   var state = saved || { country: 'PK', currency: 'PKR', lang: (new URLSearchParams(location.search).get('gdcs_lang') || cookie('sm_lang') || 'en').toLowerCase(), auto: false };
   var IS_BOT = /bot|crawl|spider|slurp|mediapartners|lighthouse|pagespeed|facebookexternalhit/i.test(navigator.userAgent || '');
 
@@ -78,7 +80,7 @@
     var active = (new URLSearchParams(location.search).get('gdcs_lang') || '').toLowerCase() === state.lang;   /* say "language" only when it is really applied */
     var langTxt = state.lang !== 'en' && active ? ' · ' + ((langName && langName.of(state.lang)) || state.lang) + ' (machine translation)' : '';
     var n = document.createElement('div'); n.id = 'sm-auto'; n.className = 'sm-auto'; n.setAttribute('role', 'status');
-    n.innerHTML = '<span>Set for you: <b>' + esc(cname(state.country)) + ' · ' + esc(state.currency) + '</b>' + esc(langTxt) + ', from your approximate location.</span><button type="button" data-a="change">Change</button><button type="button" data-a="ok" aria-label="Dismiss this notice">OK</button>';
+    n.innerHTML = '<span>Set for you: <b>' + esc(cname(state.country)) + ' · ' + esc(state.currency) + '</b>' + esc(langTxt) + ', from your browser or approximate location.</span><button type="button" data-a="change">Change</button><button type="button" data-a="ok" aria-label="Dismiss this notice">OK</button>';
     n.addEventListener('click', function (e) { var a = e.target.getAttribute && e.target.getAttribute('data-a'); if (!a) return; try { localStorage.setItem('sm_auto_ack', '1'); } catch (x) { } n.remove(); if (a === 'change') open(); });
     document.body.appendChild(n);
   }
@@ -166,18 +168,20 @@
       .finally(function () { rateRequest = null; });
     return rateRequest;
   }
-  function fmt(v, cur) { try { return new Intl.NumberFormat('en', { style: 'currency', currency: cur, maximumFractionDigits: v >= 100 ? 0 : 2 }).format(v); } catch (e) { return cur + ' ' + v.toFixed(2); } }
+  function fmt(v, cur) { try { return new Intl.NumberFormat(navigator.language || 'en', { style: 'currency', currency: cur, currencyDisplay: 'code' }).format(v); } catch (e) { return cur + ' ' + v.toFixed(2); } }
   /* Shows prices in the visitor's currency only: "Rs 1,234" / "$1.23 – $4.56" are replaced by "SAR 16.70".
      The original markup (with its PKR/USD schema.org microdata) stays in the DOM, hidden, and comes back on PKR. */
-  var PRICE_SEL = '.sm-card__price, .big-price, .smhv-price, .smh-cart__total, .smtp-price, .cart-line .price, .summary-row b, .sm-cat__price, .sm-stack__price, .sm-total dd, .sm-related-price, .sm-static-links > li > span';
+  var PRICE_SEL = '.cx-price, .ny-price, .seasonal-archive-price, .old-price, .sm-total__sum, #smvm-price, .sm-card__price, .big-price, .smhv-price, .smh-cart__total, .smtp-price, .cart-line .price, .summary-row b, .sm-cat__price, .sm-stack__price, .sm-total dd, .sm-related-price, .sm-static-links > li > span';
   function convertIn(root) {
-    if (!rates || state.currency === 'PKR' || !rates[state.currency]) return;
+    if (!rates || !rates[state.currency]) return;
     var to = rates[state.currency], usd = rates.USD;
     (root || document).querySelectorAll(PRICE_SEL).forEach(function (el) {
       if (el.dataset.fx === state.currency && el.querySelector(':scope > .sm-fx')) return;
       var orig = el.querySelector(':scope > .sm-fx-orig'), src = orig ? orig.innerHTML : el.innerHTML;
       var probe = document.createElement('div'); probe.innerHTML = src; var t = probe.textContent, out = [];
-      var rs = t.match(/Rs\.?\s?([\d,]+(?:\.\d+)?)/g), us = t.match(/\$\s?([\d,]+(?:\.\d+)?)/g);
+      if (el.closest('[data-no-fx], [contenteditable], .sm-fx-orig, input, textarea, select')) return;
+      var rs = t.match(/(?:Rs\.?|PKR)\s*([\d,]+(?:\.\d+)?)/gi), us = t.match(/(?:US\$|USD|\$)\s*([\d,]+(?:\.\d+)?)/gi);
+      if (rs && state.currency === 'PKR') return;
       if (rs) rs.forEach(function (x) { out.push(fmt(parseFloat(x.replace(/[^\d.]/g, '')) * to, state.currency)); });
       else if (us && usd) { if (state.currency === 'USD') return; us.forEach(function (x) { out.push(fmt(parseFloat(x.replace(/[^\d.]/g, '')) / usd * to, state.currency)); }); }
       if (!out.length) return;
@@ -387,26 +391,48 @@
     getRates().then(function () { convertIn(document); convertTagged(document); }).catch(function () {});
   }
 
+  function seasonalFxNote() {
+    var root = document.querySelector('.smxmas,.smny'); if (!root) return;
+    var el = root.querySelector('[data-seasonal-fx-note]');
+    if (!el) { el = document.createElement('p'); el.className = 'seasonal-fx-note'; el.setAttribute('data-seasonal-fx-note',''); el.setAttribute('role','status'); var hero = root.querySelector('.cx-hero,.ny-hero'); if (hero) hero.after(el); else root.prepend(el); }
+    var msg = state.currency === 'USD' ? 'Prices shown in USD · estimates; delivery and checkout confirm the final total.' : rates && rates[state.currency] && rates.USD ? 'Display currency: ' + state.currency + ' · approximate conversion from USD' + (staleRates ? ' using cached rates' : '') + '. Delivery and checkout confirm the final total.' : 'Display currency: ' + state.currency + ' · exchange rates not available yet; original USD estimates remain visible.';
+    if (el.textContent !== msg) el.textContent = msg;
+  }
   function init() {
-    paintHeader();
+    paintHeader(); seasonalFxNote();
     document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-gdcs-market], [data-gdl-header-language], [data-gdl-header-currency]'); if (t) { e.preventDefault(); e.stopPropagation(); open(); } }, true);
-    // Always watch for newly rendered prices; convertIn() does nothing while the currency is PKR or rates are not loaded.
-    var queued = false, again = function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; paintHeader(); convertIn(document); convertTagged(document); localiseText(document.body); destinationHome(); }); };
+    // Shared display-only FX: use one rate table, including USD items shown in PKR.
+    var queued = false, again = function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; paintHeader(); convertIn(document); convertTagged(document); seasonalFxNote(); localiseText(document.body); destinationHome(); }); };
     localiseText(document.body); destinationHome();
-    if (document.querySelector('.gdcs-converted-price[data-currency]')) getRates().then(again).catch(function () {});
-    var mutationTimer = 0;
-    new MutationObserver(function (m) { if (state.country === 'PK' && state.currency === 'PKR') return; for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { if (!mutationTimer) mutationTimer = setTimeout(function () { mutationTimer = 0; again(); }, 300); break; } }).observe(document.body, { childList: true, subtree: true });
-    window.addEventListener('load', again); document.addEventListener('sasta:rendered', again);
+
+    var mutationTimer = 0, nextFxRetry = 0;
+    function ensureDisplayRates() {
+      if (IS_BOT || rates || Date.now() < nextFxRetry) return;
+      if (!document.querySelector(PRICE_SEL + ',.gdcs-converted-price[data-currency]') && state.currency === 'PKR') return;
+      nextFxRetry = Date.now() + 60000;
+      getRates().then(again).catch(function () { seasonalFxNote(); });
+    }
+    new MutationObserver(function (records) {
+      if (!rates) { ensureDisplayRates(); return; }
+      for (var i = 0; i < records.length; i++) if (records[i].addedNodes.length) {
+        if (!mutationTimer) mutationTimer = setTimeout(function () { mutationTimer = 0; again(); }, 300);
+        break;
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('sm:market', again);
+    window.addEventListener('sm:fx-rates', again);
+    window.addEventListener('load', function () { ensureDisplayRates(); again(); });
+    document.addEventListener('sasta:rendered', function () { ensureDisplayRates(); again(); });
     // Keep long shopping sessions current, without changing source cart totals.
     if (typeof setInterval === 'function') setInterval(function () {
-      if (document.visibilityState === 'hidden') return;
+      if (IS_BOT || document.visibilityState === 'hidden') return;
       getRates(true).then(function () {
         clearFx();
         document.querySelectorAll('.gdcs-converted-price[data-currency]').forEach(function (el) { delete el.dataset.shown; });
         again();
       }).catch(function () {});
     }, 30 * 60 * 1000);
-    if (state.currency !== 'PKR') getRates().then(again).catch(function () {});
+    ensureDisplayRates();
     // Visa tab of the travel box: every destination, popular ones first (the live form listed only 10).
     var dl = document.getElementById('smx-countries');
     if (dl) {
