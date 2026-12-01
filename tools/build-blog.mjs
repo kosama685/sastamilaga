@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { countArticleWords, classifyArticle } from './blog-quality.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..');
 const SITE = 'https://sastamilaga.com';
@@ -23,7 +24,22 @@ if (fs.existsSync(path.join(ROOT, 'assets/data/blog-wp.js'))) vm.runInContext(fs
   }
   if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 }
-const posts = (ctx.window.SM_BLOG || []).filter(p => p.publish <= today).sort((a, b) => b.publish.localeCompare(a.publish));
+// Legacy URLs are grandfathered only to avoid breaking existing inbound links.
+const legacy=new Set(JSON.parse(fs.readFileSync(path.join(ROOT,'tools/blog-legacy-published.json'),'utf8')));
+const previousFile=path.join(ROOT,'b-published.txt');
+const previous=new Set((fs.existsSync(previousFile)?fs.readFileSync(previousFile,'utf8'):'').split(/\r?\n/).map(u=>u.match(/\/b\/([a-z0-9-]+)\.html$/)?.[1]).filter(Boolean));
+const all=ctx.window.SM_BLOG||[], quality=all.map(p=>{
+  const html=p.static?fs.readFileSync(path.join(ROOT,'data/wp/posts',p.slug+'.html'),'utf8'):p.body;
+  const words=countArticleWords(html);
+  return {slug:p.slug,publish:p.publish,words,...classifyArticle({slug:p.slug,publish:p.publish,words,today,legacy,previous})};
+});
+const report={date:today,total:quality.length,ready:quality.filter(x=>x.status==='ready').length,legacyNeedsExpansion:quality.filter(x=>x.status==='legacy-needs-expansion').length,dueBlocked:quality.filter(x=>x.status==='due-needs-expansion').length,futureBlocked:quality.filter(x=>x.status==='scheduled-needs-expansion').length,regressions:quality.filter(x=>x.status==='published-regression').length,articles:quality};
+fs.writeFileSync(path.join(ROOT,'.blog-quality-report.json'),JSON.stringify(report,null,2)+'\n');
+console.log('Blog quality: '+JSON.stringify({...report,articles:undefined}));
+for(const item of quality.filter(x=>!['ready','scheduled-ready'].includes(x.status)))console.warn('Blog editorial review: '+item.slug+' '+item.words+' words '+item.status);
+if(report.regressions)throw Error('A previously published non-legacy article failed the length gate; existing release preserved.');
+const allowed=new Set(quality.filter(x=>x.publishable).map(x=>x.slug));
+const posts=all.filter(p=>allowed.has(p.slug)).sort((a,b)=>b.publish.localeCompare(a.publish));
 // Remove pages of posts that are no longer due or no longer listed (e.g. a date moved later), so nothing is published early.
 {
   const dir = path.join(ROOT, 'b'), keep = new Set(['index.html', ...Array.from({ length: 12 }, (_, i) => `page-${i + 2}.html`), ...posts.map(p => `${p.slug}.html`)]);

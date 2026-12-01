@@ -13,6 +13,10 @@ on:
     paths:
       - '.github/workflows/blog-schedule.yml'
       - 'tools/build-blog.mjs'
+      - 'tools/blog-quality.mjs'
+      - 'tools/blog-legacy-published.json'
+      - 'tools/check-blog-quality-report.mjs'
+      - 'docs/scheduled-blog-prompt.md'
       - 'tools/verify-blog-publication.mjs'
       - 'assets/data/blog.js'
       - 'assets/data/blog-wp.js'
@@ -69,6 +73,16 @@ jobs:
       - name: Verify existing production articles when no new posts were published
         if: steps.commit.outputs.changed != 'true'
         run: node tools/verify-blog-publication.mjs --live
+      - name: Record editorial quality backlog
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: blog-quality-report
+          path: .blog-quality-report.json
+          include-hidden-files: true
+          if-no-files-found: warn
+      - name: Flag any due articles held for editorial expansion
+        run: node tools/check-blog-quality-report.mjs
       - name: Report publishing failure without blocking cleanup
         if: failure()
         env:
