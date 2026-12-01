@@ -467,106 +467,15 @@
     return lines.join("\n");
   }
 
+  // The legacy results route no longer invents prices, schedules or availability.
+  // Preserve the user's search and use the provider comparison page.
   function initResults() {
-    var host = $("[data-results]");
-    if (!host) return;
-    var q = {};
-    new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; });
-    q.type = q.type || "flights";
-    var vertical = q.type === "stays" ? "stays" : q.type === "cars" ? "cars" : "flights";
-
-    var rows = vertical === "stays" ? demoStays(q) : demoFlights(q);
-    var cheapest = rows.reduce(function (m, r) { return r.price < m ? r.price : m; }, Infinity);
-
-    /* header */
-    var title = $("[data-res-title]"), sub = $("[data-res-sub]");
-    if (vertical === "flights") {
-      title.textContent = cityOf(q.from).city + " → " + cityOf(q.to).city;
-      sub.innerHTML = "<span>" + fmtDate(q.dep) + (q.ret && q.trip !== "one" ? " – " + fmtDate(q.ret) : "") + "</span>" +
-        "<span>" + (q.pax || 1) + " passenger" + ((q.pax || 1) > 1 ? "s" : "") + "</span>" +
-        "<span>" + esc((q.cabin || "economy")) + "</span>" +
-        "<span>from <b>" + money(cheapest) + "</b></span>";
-    } else {
-      title.textContent = (q.to || "City") + " stays";
-      sub.innerHTML = "<span>" + fmtDate(q.dep) + " – " + fmtDate(q.ret || q.dep) + "</span><span>" + (q.pax || 2) + " guests</span><span>from <b>" + money(cheapest) + "</b></span>";
+    if (!$("[data-results]")) return;
+    const incoming=new URLSearchParams(location.search), query=new URLSearchParams();
+    for(const key of ["type","from","to","city","country","dep","ret","pax","rooms","cur","trip","cabin","ages"]){
+      if(incoming.has(key)) query.set(key,incoming.get(key));
     }
-
-    /* partner comparison (real, no key needed) */
-    var partners = vertical === "stays" ? HOTELS : vertical === "cars" ? CARS : FLIGHTS;
-    var pq = { from: q.from, to: q.to, city: cityOf(q.to).city, dep: q.dep, ret: q.ret, pax: q.pax, country: cityOf(q.to).country };
-    $("[data-partners]").innerHTML = partners.map(function (p) {
-      return '<a class="offer" style="grid-template-columns:44px minmax(0,1fr) auto;text-decoration:none" href="' + esc(partnerLink(p[1], pq)) + '" target="_blank" rel="noopener">' +
-        '<div class="logo" style="background:#fff;border:1px solid var(--line);font-size:.62rem">' + esc(p[0].slice(0, 6)) + "</div>" +
-        '<div><div class="route">' + esc(p[0]) + ' <span class="badge partner" style="margin-left:6px">Partner price</span></div>' +
-        '<div class="meta"><span>You pay ' + esc(p[0]) + ' directly — no fee added by us</span></div></div>' +
-        '<div class="right"><div class="price" style="font-size:1rem">Open</div><span class="btn btn-ghost btn-sm">Compare</span></div></a>';
-    }).join("");
-
-    $("[data-offers]").innerHTML = renderOffers(rows, vertical, q);
-    var cnt0 = $("[data-count]");
-    if (cnt0) cnt0.textContent = rows.length + " fares shown · cheapest " + money(cheapest);
-
-    /* sort + filters */
-    var sortSel = $("[data-sort]");
-    function applySort() {
-      var cards = $$("[data-offers] .offer");
-      var mode = sortSel.value;
-      cards.sort(function (a, b) {
-        if (mode === "price") return +a.dataset.price - +b.dataset.price;
-        if (mode === "duration") return +a.dataset.dur - +b.dataset.dur;
-        if (mode === "stops") return +a.dataset.stops - +b.dataset.stops;
-        if (mode === "refund") return +b.dataset.refund - +a.dataset.refund;
-        return 0;
-      });
-      var box = $("[data-offers]");
-      cards.forEach(function (c) { box.appendChild(c); });
-    }
-    if (sortSel) sortSel.addEventListener("change", applySort);
-    $$("[data-filter]").forEach(function (cb) {
-      cb.addEventListener("change", function () {
-        var cards = $$("[data-offers] .offer");
-        var direct = $('[data-filter="direct"]').checked;
-        var refund = $('[data-filter="refund"]').checked;
-        var maxEl = $('[data-filter="max"]');
-        var max = maxEl ? +maxEl.value || Infinity : Infinity;
-        var shown = 0;
-        cards.forEach(function (c) {
-          var hide = (direct && c.dataset.stops !== "0") || (refund && c.dataset.refund !== "1") || (+c.dataset.price > max);
-          c.style.display = hide ? "none" : "";
-          if (!hide) shown++;
-        });
-        var cnt = $("[data-count]");
-        if (cnt) cnt.textContent = shown + " of " + cards.length + " fares shown";
-      });
-    });
-
-    /* price calendar */
-    var calHost = $("[data-calendar]");
-    if (calHost) {
-      var base0 = new Date(q.dep + "T00:00:00");
-      if (isNaN(base0)) base0 = addDays(new Date(), 21);
-      var html = "";
-      for (var d = -2; d <= 5; d++) {
-        var dt = addDays(base0, d);
-        var p = price(rnd(q.from + q.to + iso(dt), 150, 720));
-        html += '<button type="button" class="' + (d === 0 ? "on" : "") + '" data-day="' + iso(dt) + '" data-price="' + p + '">' +
-          '<span class="d">' + dt.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short" }) + "</span>" +
-          '<span class="p">' + money(p) + "</span></button>";
-      }
-      calHost.innerHTML = html;
-      calHost.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-day]");
-        if (!b) return;
-        $$("[data-day]", calHost).forEach(function (x) { x.classList.toggle("on", x === b); });
-        var u = new URL(location.href);
-        u.searchParams.set("dep", b.getAttribute("data-day"));
-        location.href = u.toString();
-      });
-    }
-
-    var stamp = $("[data-stamp]");
-    if (stamp) stamp.textContent = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
-    if (window.TravelDemo) window.TravelDemo.done = true;
+    location.replace(BASE+"/compare/"+(query.size?"?"+query.toString():""));
   }
 
   /* ---------- AI planner (rules engine, no key needed) ---------- */
