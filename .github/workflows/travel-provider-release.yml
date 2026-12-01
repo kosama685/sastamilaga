@@ -72,4 +72,7 @@ jobs:
             jq -e '[.result[] | select(.pattern=="sastamilaga.com/api/travel-comparison/*" and .script=="sasta-travel-comparison")] | length==1' <<< "$routes" >/dev/null
           fi
           curl --retry 3 --retry-delay 3 -fsS 'https://sastamilaga.com/api/travel-comparison/health' | jq -e '.enabled==true'
-          echo "Dedicated travel comparison gateway active; no payment routes changed."
+          dep=$(date -u -d '+21 days' +%F)
+          body=$(jq -nc --arg dep "$dep" '{type:"flights",from:"DMM",to:"KHI",dep:$dep,ret:"",pax:1,rooms:1,cabin:"economy",currency:"USD"}')
+          curl --max-time 110 -fsS -X POST 'https://sastamilaga.com/api/travel-comparison/search' -H 'Origin: https://sastamilaga.com' -H 'Content-Type: application/json' --data "$body" | jq -e '(.flights | type=="array") and (.flights | length>0)'
+          echo "Public flight search and dedicated travel gateway verified; no payment routes changed."

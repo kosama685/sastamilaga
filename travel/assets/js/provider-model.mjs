@@ -17,7 +17,7 @@ export function normalizeKtemia(type,data){
  return (Array.isArray(source)?source:[]).map(r=>{
   if(type==='flights'){
    const options=(r.bookingOptions||[]).filter(x=>num(x.totalPrice)!==null&&currency(x.currency)).map(x=>({name:data.providers?.[x.providerCode]?.name||x.providerCode,price:num(x.totalPrice),currency:x.currency,url:safeLink(x.providerUrl)}));
-   const best=options[0]||{};
+   const best=options.length?options.reduce((a,b)=>a.currency===b.currency&&b.price<a.price?b:a):{};
    const legs=(r.legs||[]).map(l=>{const s=l.segments||[];return [s[0]?.origin,l.departure,'→',s.at(-1)?.destination,l.arrival,l.stops+' stop(s)',s.map(x=>x.airline+' '+x.flightNumber).join(', ')].filter(Boolean).join(' ');});
    return {...row(legs[0]||'Flight itinerary',legs.slice(1).join(' / '),best.price,best.currency,'Seller total for travellers',best.url,options),id:r.id,token:data.searchToken};
   }

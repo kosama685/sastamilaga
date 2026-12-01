@@ -104,6 +104,8 @@
     var destinations={makkah:['JED','Makkah'],madinah:['MED','Madinah'],jeddah:['JED','Jeddah'],riyadh:['RUH','Riyadh'],dubai:['DXB','Dubai'],'abu-dhabi':['AUH','Abu Dhabi'],antalya:['AYT','Antalya'],baku:['GYD','Baku'],bangkok:['BKK','Bangkok'],cairo:['CAI','Cairo'],colombo:['CMB','Colombo'],doha:['DOH','Doha'],istanbul:['IST','Istanbul'],'kuala-lumpur':['KUL','Kuala Lumpur'],london:['LHR','London'],maldives:['MLE','Malé'],manchester:['MAN','Manchester'],muscat:['MCT','Muscat'],'new-york':['JFK','New York'],paris:['CDG','Paris'],singapore:['SIN','Singapore'],sydney:['SYD','Sydney'],tashkent:['TAS','Tashkent'],toronto:['YYZ','Toronto']};
     var destination=slugName&&destinations[slugName[1]];
     if(destination&&!form.elements.to.value)form.elements.to.value=destination[0];
+    var dl=form.querySelector('datalist#airports');
+    if(dl){dl.replaceChildren();var airportList=AIRPORTS.map(function(a){return [a.code,a.city];});Object.values(destinations).forEach(function(a){if(!airportList.some(function(x){return x[0]===a[0];}))airportList.push(a);});airportList.forEach(function(a){var o=document.createElement('option');o.value=a[0];o.textContent=a[1]+' ('+a[0]+')';dl.append(o);});}
     if(params.has('city')&&!params.has('to')&&params.get('type')!=='flights')form.elements.to.value=params.get('city');
     if(location.pathname.includes('/compare/')){['from','to','dep','ret','pax','cur','cabin'].forEach(function(k){if(params.has(k)&&form.elements[k])form.elements[k].value=params.get(k);});if(params.get('trip')==='one'){form.dataset.trip='one';trip='one';}}
 
