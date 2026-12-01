@@ -425,24 +425,33 @@
      (MARGIN in global.js); the request cart treats every CJ price as a quote that staff confirm before payment. */
   function supplierOptions() {
     var C = window.SM_CONFIG || {}, W = String(C.cjShippingWorker || C.cjImageWorker || 'https://sastamilaga-cj-shipping.usamaestonia.workers.dev').replace(/\/$/, '');
-    return fetch(W + '/api/cj/product?pid=' + encodeURIComponent(P.pid)).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(function (d) {
-      return (d && Array.isArray(d.variants) ? d.variants : []).filter(function (v) { return v && v.vid; }).map(function (v) {
+    var path='/api/cj/product?pid='+encodeURIComponent(P.pid);
+    function get(url) { var ctl=new AbortController(),t=setTimeout(function(){ctl.abort();},12000); return fetch(url,{signal:ctl.signal,credentials:'omit',headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw Error(String(r.status));return r.json();}).finally(function(){clearTimeout(t);}); }
+    function usable(d){return d && String(d.pid)===String(P.pid) && d.currency==='USD' && Array.isArray(d.variants) && d.variants.some(function(v){return v&&v.vid&&Number.isFinite(Number(v.price))&&Number(v.price)>0;});}
+    return get(path).catch(function(){return null;}).then(function(d){return usable(d)?d:get(W+path);}).then(function (d) {
+      return (d && String(d.pid) === String(P.pid) && d.currency === 'USD' && Array.isArray(d.variants) ? d.variants : []).filter(function (v) { return v && v.vid && Number.isFinite(Number(v.price)) && Number(v.price)>0; }).map(function (v) {
         var supplier = Number(v.price), usd = supplier > 0 ? Math.round(supplier * 1.2 * 100) / 100 : 0;
         return { vid: String(v.vid), sku: String(v.sku || ''), name: String(v.key || v.name || v.sku || 'Option'), image: /^https:\/\//i.test(v.image || '') ? v.image : '', usd: usd, estimate: true };
       });
     });
   }
   var supplierShown = false;
+  function supplierRetry(reason) {
+    if (state.option || state.data) return;
+    supplierShown = false; setOrderable(false); els.price.textContent = 'Price pending supplier verification'; requestFallback(reason);
+    if (els.status.querySelector('[data-gpdp-retry]')) return;
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('data-gpdp-retry',''); b.textContent='Retry live availability'; b.addEventListener('click',function(){say('Checking supplier options…','info');load();}); els.status.appendChild(b);
+  }
   function useSupplier(reason) {
     if (supplierShown || state.data) return;
     supplierShown = true;
-    supplierOptions().then(function (list) {
+    return supplierOptions().then(function (list) {
       if (state.data) return;   // WordPress answered in the meantime: its options are already shown
-      if (!list.length) { requestFallback(reason); return; }
+      if (!list.length) { supplierRetry(reason); return; }
       renderOptions(list); els.qtyWrap.hidden = false;
       choose(state.option && list.filter(function (o) { return o.vid === state.option.vid; })[0] || list[0]);
       say('Showing the supplier\'s live options with estimated prices. Staff confirm the final price and shipping before you pay.', 'info');
-    }).catch(function () { if (!state.data) requestFallback(reason); });
+    }).catch(function () { if (!state.data) supplierRetry(reason); });
   }
   function load() {
     var slow = setTimeout(function () { useSupplier('Live supplier options are slow to load right now.'); }, 6000);
@@ -450,12 +459,12 @@
       clearTimeout(slow);
       if (!r.ok) {
         renderDescription('');
-        if (r.status === 404) { els.price.textContent = 'Not available'; say('Supplier availability is unconfirmed; contact support for a quote.', 'warn'); return; }
+        if (r.status === 404) { if (!state.option) els.price.textContent = 'Checking supplier options…'; return useSupplier('The store could not confirm this product. Checking the supplier directly.'); }
         if (!state.option) els.price.textContent = 'Price confirmed on WhatsApp';
         useSupplier('Live supplier options are unavailable right now.');
         return;
       }
-      var d = r.j; state.data = d; state.country = (d.country || state.country || '').toUpperCase(); if(typeof state.deliveryCountry!=='string')countrySelect.value=destination();
+      var d = r.j; if (!Array.isArray(d.options) || !d.options.some(function(o){return o && o.vid && Number(o.usd)>0;})) return useSupplier('The store returned no priced options.'); state.data = d; state.country = (d.country || state.country || '').toUpperCase(); if(typeof state.deliveryCountry!=='string')countrySelect.value=destination();
       buildGallery([P.image].concat(d.images || []));
       renderDescription(d.description);
       els.dest.textContent = 'Global supplier item · quote before payment' + (state.country ? ' · delivering to ' + countryName(state.country) : '');
