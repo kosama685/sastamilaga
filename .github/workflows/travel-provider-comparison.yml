@@ -1,0 +1,117 @@
+name: Travel provider comparison verification
+on:
+  push:
+    branches: ['travel/provider-comparison-20261201']
+    paths: ['.github/workflows/travel-provider-comparison.yml']
+  pull_request:
+    paths:
+      - 'travel/**'
+      - 'assets/js/travel-booking.js'
+      - 'assets/css/travel-booking.css'
+      - 'wordpress/mu-plugins/sm-ktemia-compare.php'
+      - '.github/workflows/travel-provider-comparison.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check travel-only implementation
+        run: |
+          node --check assets/js/travel-booking.js
+          node --check travel/assets/js/travel.js
+          node --check travel/assets/js/provider-compare.js
+          php -l wordpress/mu-plugins/sm-ktemia-compare.php
+          git diff --check HEAD^ HEAD
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('travel/results/index.html').read_text()
+          assert 'data-results' in s and 'data-offers' not in s
+          assert 'noindex,follow' in s
+          s=Path('travel/compare/index.html').read_text()
+          assert s.count('data-provider-compare')==1
+          assert '/travel/assets/js/provider-compare.js' in s
+          assert 'KTEMIA_API_KEY' not in s
+          PY
+  live-read-only:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/travel/provider-comparison-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify provider access and Ktemia search, results and details
+        env:
+          KTEMIA_API_KEY: ${{ secrets.KTEMIA_API_KEY }}
+          DUFFEL_LIVE_TOKEN: ${{ secrets.DUFFEL_LIVE_TOKEN }}
+          DUFFEL_TEST_TOKEN: ${{ secrets.DUFFEL_TEST_TOKEN }}
+          TP_TOKEN: ${{ secrets.TRAVELPAYOUTS_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, urllib.request, urllib.parse, urllib.error
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k): return None
+          op=urllib.request.build_opener(NoRedirect())
+          def request(label,base,path,headers,body=None,query=None):
+              url=base+path+('?' + urllib.parse.urlencode(query) if query else '')
+              req=urllib.request.Request(url,data=None if body is None else json.dumps(body).encode(),headers={'Accept':'application/json','Content-Type':'application/json',**headers})
+              try:
+                  with op.open(req,timeout=50) as res:
+                      data=json.loads(res.read(5_000_000))
+                      print(f'{label}: HTTP {res.status}')
+                      return data
+              except urllib.error.HTTPError as e:
+                  print(f'::error::{label}: HTTP {e.code}')
+              except Exception as e:
+                  print(f'::error::{label}: {type(e).__name__}')
+              return None
+          failed=[]
+          def check(ok,label):
+              print(f'{label}: {"PASS" if ok else "FAIL"}')
+              if not ok: failed.append(label)
+          start=(datetime.date.today()+datetime.timedelta(days=21)).isoformat()
+          end=(datetime.date.today()+datetime.timedelta(days=26)).isoformat()
+          key=os.environ.get('KTEMIA_API_KEY','')
+          if key:
+              kh={'X-API-Key':key}
+              def k(label,path,body=None,query=None):
+                  return request(label,'https://api.ktemia.com',path,kh,body,query)
+              for typ in ['flights','hotels','cars']:
+                  if typ=='flights':
+                      body={'origin':'DMM','destination':'KHI','departureDate':start,'passengers':{'adults':1},'currency':'USD','cabin':'economy','sortBy':'price'}
+                  else:
+                      d=k(typ+' lookup','/'+typ+'/locations',query={'query':'Dubai'})
+                      rows=(d or {}).get('locations',[])
+                      loc=next((v.get('locationId') for v in rows if v.get('locationId') and v.get('locationType')=='city' and 'Dubai' in v.get('name','')),None)
+                      if not loc:
+                          check(False,typ+' exact location'); continue
+                      body={'location':str(loc),'checkin':start,'checkout':end,'adults':1,'rooms':1} if typ=='hotels' else {'pickupLocation':str(loc),'pickupDate':start,'dropoffDate':end,'driverAge':35,'pickupTime':'12:00','dropoffTime':'12:00','priceMode':'total'}
+                  d=k(typ+' search','/'+typ+'/search',body=body)
+                  token=(d or {}).get('searchToken')
+                  if not token:
+                      check(False,typ+' search token');continue
+                  page=k(typ+' page','/'+typ+'/results',query={'token':token})
+                  rows=(page or {}).get(typ,[])
+                  print(f'{typ}: {len(rows)} first-page results; next page available: {bool((page or {}).get("nextToken"))}')
+                  check(bool(rows),typ+' results')
+                  if rows and rows[0].get('id'):
+                      detail=k(typ+' detail','/'+typ+'/details',query={'token':token,'resultId':rows[0]['id']})
+                      check(isinstance(detail,dict) and bool(detail),typ+' detail response')
+          else: check(False,'Ktemia key present')
+          for mode in ['LIVE','TEST']:
+              token=os.environ.get('DUFFEL_'+mode+'_TOKEN','')
+              if not token: check(False,'Duffel '+mode+' token present');continue
+              d=request('Duffel '+mode,'https://api.duffel.com','/air/airlines',{'Authorization':'Bearer '+token,'Duffel-Version':'v2'},query={'limit':1})
+              check(isinstance((d or {}).get('data'),list),'Duffel '+mode+' read access')
+          token=os.environ.get('TP_TOKEN','')
+          if token:
+              d=request('Travelpayouts','https://api.travelpayouts.com','/aviasales/v3/prices_for_dates',{'X-Access-Token':token},query={'origin':'DMM','destination':'KHI','departure_at':start[:7],'one_way':'true','currency':'usd','limit':5})
+              check(isinstance(d,dict) and d.get('success') is not False and isinstance(d.get('data'),list),'Travelpayouts read access')
+              if d: print('Travelpayouts recent rows:',len(d.get('data',[])))
+          else: check(False,'Travelpayouts token present')
+          print('No booking, ticket, payment, or order created.')
+          raise SystemExit(bool(failed))
+          PY
