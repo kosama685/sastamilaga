@@ -2,7 +2,7 @@ import { parseQuery, normalizeDuffel, normalizeMarket, normalizeKtemia, normaliz
 const root = document.getElementById('sm-provider-results');
 const q = parseQuery(new URLSearchParams(location.search));
 const api = '/wp-json/sm-travel/v1/';
-const gateway = '/api/travel-comparison/';
+const gateway = location.hostname==='sastamilaga.com'||location.hostname==='www.sastamilaga.com'?'https://travel-api.sastamilaga.com/api/travel-comparison/':'/api/travel-comparison/';
 const wa = 'https://wa.me/966510451995?text=';
 const h = (tag, text, cls) => { const n = document.createElement(tag); if(text != null)n.textContent=text; if(cls)n.className=cls; return n; };
 const anchor = (text,url) => { const a=h('a',text,'pc-action'); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; return a; };
@@ -57,7 +57,7 @@ function render(group, rows, note='') {
   }
   select.addEventListener('change',redraw);sort.addEventListener('change',redraw);redraw();
 }
-function failed(g,e){g.status.textContent=e?.status===404?'No published offers for this search. Try other dates.':e?.status===429?'Supplier search limit reached. Try again later.':e?.status===410?'Search expired. Start a new search.':'Supplier unavailable or not enabled. Try the partner links or request a written quote.';g.controls.replaceChildren(anchor('Ask our travel team',quote()));}
+function failed(g,e){g.status.textContent=e?.status===404?'No published offers for this search. Try other dates.':e?.status===429?'Supplier search limit reached. Try again later.':e?.status===410?'Search expired. Start a new search.':'Supplier could not return results for this request'+(e?.status?' (HTTP '+e.status+')':'')+'. Try other dates or use the partner links.';g.controls.replaceChildren(anchor('Ask our travel team',quote()));}
 async function ktemia(g){
   try {
     let body={type:q.type,from:q.from,to:q.to,city:q.city,dep:q.dep,ret:q.ret,pax:q.pax,rooms:q.rooms,cabin:q.cabin,currency:q.currency};
@@ -90,16 +90,19 @@ if(root && q.valid){
   if(q.type==='flights'){
     const live=group('Duffel · airline offers','Exact trip; total for all travellers. Airline price must be rechecked before payment.');
     const market=group('Travelpayouts · Aviasales','Recent market observations, per adult; not live bookable quotes.');
+    const direct={type:'flights',from:q.from,to:q.to,dep:q.dep,ret:q.ret,pax:q.pax,rooms:1,cabin:q.cabin,currency:q.currency};
+    const directFlight=()=>request(gateway+'duffel',direct).then(r=>render(live,normalizeDuffel(r.results,'flights'),'Raw supplier total; any agency service fee and final fare confirmed separately.')).catch(e=>failed(live,e));
     const payload={kind:'flight',origin:q.from,destination:q.to,departure:q.dep,return:q.ret,oneway:!q.ret,cabin:q.cabin==='premium'?'premium_economy':q.cabin,adults:q.pax,children:0,ages:[],currency:q.currency,rooms:1};
     request(api+'booking/config',null,8000).then(cfg=>{
-      if(cfg.search)request(api+'duffel/flights',payload).then(r=>render(live,normalizeDuffel(r.results,'flights'))).catch(()=>failed(live));else failed(live);
+      if(cfg.search)request(api+'duffel/flights',payload).then(r=>render(live,normalizeDuffel(r.results,'flights'))).catch(directFlight);else directFlight();
       if(cfg.market&&q.cabin==='economy')request(api+'market-prices',payload,25000).then(r=>render(market,normalizeMarket(r.results,q),r.exact===false?'Nearby dates; not the selected departure date.':'Recent observations; prices can change.')).catch(()=>failed(market));else failed(market);
-    }).catch(()=>{failed(live);failed(market);});
+    }).catch(()=>{directFlight();failed(market);});
     ktemia(group('Ktemia · external sellers','Compare seller prices. Select a provider to complete booking externally when a link is available.'));
   }else if(q.type==='stays'){
     const live=group('Duffel · accommodation','Supplier total for the stay, subject to availability.');
     const payload={kind:'hotel',city:q.city,city_label:q.city,departure:q.dep,return:q.ret,adults:q.pax,children:0,ages:[],rooms:q.rooms,currency:q.currency};
-    request(api+'duffel/stays',payload).then(r=>render(live,normalizeDuffel(r.results,'stays'))).catch(()=>failed(live));
+    const directStay=()=>request(gateway+'duffel',{type:'stays',city:q.city,dep:q.dep,ret:q.ret,pax:q.pax,rooms:q.rooms,cabin:q.cabin,currency:q.currency}).then(r=>render(live,normalizeDuffel(r.results,'stays'),r.unsupportedLocation?'Direct Duffel location not supported; use Ktemia or partner links.':'Supplier stay total; confirm agency fees and terms.')).catch(e=>failed(live,e));
+    request(api+'duffel/stays',payload).then(r=>Array.isArray(r.results)&&r.results.length?render(live,normalizeDuffel(r.results,'stays')):directStay()).catch(directStay);
     ktemia(group('Ktemia · hotel sellers','Compare available accommodation and seller prices; check taxes and room terms.'));
   }else if(q.type==='cars') ktemia(group('Ktemia · rental car sellers','Compare full rental prices; check insurance, deposits and pickup conditions.'));
   else root.append(h('p','Live price feeds are not connected for this service. Use the external partner search or request a quote.'));

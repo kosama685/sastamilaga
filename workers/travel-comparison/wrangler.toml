@@ -2,6 +2,7 @@ name = "sasta-travel-comparison"
 main = "worker.mjs"
 compatibility_date = "2026-11-01"
 workers_dev = false
+routes = [{ pattern = "travel-api.sastamilaga.com", custom_domain = true }, { pattern = "sastamilaga.com/api/travel-comparison/*", zone_name = "sastamilaga.com" }]
 # The GitHub release workflow attaches only the dedicated route after live read-only checks.
 [vars]
 SEARCH_ENABLED = "false"

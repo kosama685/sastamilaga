@@ -26,7 +26,8 @@ jobs:
           node --check travel/assets/js/provider-model.mjs
           node --check assets/js/travel-booking.js
           node --check workers/travel-comparison/worker.mjs
-          node --test travel/tests/provider-model.test.mjs workers/travel-comparison/worker.test.mjs
+          node --check workers/travel-comparison/duffel.mjs
+          node --test travel/tests/provider-model.test.mjs workers/travel-comparison/*.test.mjs
       - name: Test travel destination search in Chromium
         run: |
           npm install --prefix "$RUNNER_TEMP/travel-browser" puppeteer-core@24 --no-audit --no-fund

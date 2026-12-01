@@ -1,12 +1,15 @@
+import {duffelSearch,duffelBody} from './duffel.mjs';
 // Isolated read-only Ktemia gateway. No booking, payment, credential disclosure or arbitrary proxy.
 const PREFIX='/api/travel-comparison/';
 const kinds={flights:'flights',stays:'hotels',cars:'cars'};
 const markets={USD:'US',SAR:'SA',AED:'AE',GBP:'GB',EUR:'DE',CAD:'CA',AUD:'AU',INR:'IN',TRY:'TR',JPY:'JP'};
 const day=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
 const code=x=>typeof x==='string'&&/^[A-Z]{3}$/.test(x);
-const token=x=>typeof x==='string'&&x.length<=2048&&/^[A-Za-z0-9_.~=-]+$/.test(x);
-const id=x=>typeof x==='string'&&x.length<=120&&/^[A-Za-z0-9_-]+$/.test(x);
+const token=x=>typeof x==='string'&&x.length<=4096&&/^[A-Za-z0-9_.~=-]+$/.test(x);
+const id=x=>typeof x==='string'&&x.length<=200&&/^[A-Za-z0-9_.:-]+$/.test(x);
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow'}});
+const origins=new Set(['https://sastamilaga.com','https://www.sastamilaga.com']);
+function cors(req,res){const origin=req.headers.get('Origin');if(!origins.has(origin))return res;const h=new Headers(res.headers);h.set('Access-Control-Allow-Origin',origin);h.set('Access-Control-Allow-Methods','GET, POST, OPTIONS');h.set('Access-Control-Allow-Headers','Content-Type');h.set('Access-Control-Max-Age','600');h.set('Vary','Origin');return new Response(res.body,{status:res.status,headers:h});}
 class Problem extends Error{constructor(status){super('Supplier request unavailable');this.status=status;}}
 const check=(ok,status=400)=>{if(!ok)throw new Problem(status);};
 async function upstream(env,path,body){
@@ -32,14 +35,15 @@ export function searchBody(b){
  check(id(b.locationId));
  return {kind,country,body:kind==='hotels'?{location:b.locationId,checkin:b.dep,checkout:b.ret,adults:b.pax,rooms:b.rooms,country}:{pickupLocation:b.locationId,pickupDate:b.dep,dropoffDate:b.ret,pickupTime:'12:00',dropoffTime:'12:00',driverAge:35,priceMode:'total',country}};
 }
-export default {async fetch(req,env){
+async function handle(req,env){
  const path=new URL(req.url).pathname;
  if(!path.startsWith(PREFIX))return json({error:'Not found'},404);
- if(path===PREFIX+'health'&&req.method==='GET')return json({enabled:env.SEARCH_ENABLED==='true'&&!!env.KTEMIA_API_KEY&&!!env.TRAVEL_RATE_LIMIT&&!!env.TRAVEL_BUDGET});
+ if(req.method==='OPTIONS')return origins.has(req.headers.get('Origin'))?new Response(null,{status:204}):json({error:'Origin not allowed'},403);
+ if(path===PREFIX+'health'&&req.method==='GET'){const ready=env.SEARCH_ENABLED==='true'&&!!env.TRAVEL_RATE_LIMIT&&!!env.TRAVEL_BUDGET;return json({enabled:ready&&!!env.KTEMIA_API_KEY,duffel:ready&&!!env.DUFFEL_LIVE_TOKEN,version:'20261201-2'});}
  if(req.method!=='POST')return json({error:'Method not allowed'},405);
  // Binding must be installed and explicitly enabled. Never run without limits.
- if(env.SEARCH_ENABLED!=='true'||!env.KTEMIA_API_KEY||!env.TRAVEL_RATE_LIMIT||!env.TRAVEL_BUDGET)return json({error:'Supplier gateway not enabled'},503);
- if(req.headers.get('Origin')!=='https://sastamilaga.com')return json({error:'Origin not allowed'},403);
+ if(env.SEARCH_ENABLED!=='true'||!env.TRAVEL_RATE_LIMIT||!env.TRAVEL_BUDGET)return json({error:'Supplier gateway not enabled'},503);
+ if(!origins.has(req.headers.get('Origin')))return json({error:'Origin not allowed'},403);
  if(!/^application\/json(?:;|$)/i.test(req.headers.get('Content-Type')||''))return json({error:'Expected JSON'},415);
  try{
   const ip=req.headers.get('CF-Connecting-IP');check(ip,403);
@@ -48,14 +52,17 @@ export default {async fetch(req,env){
   let b;try{b=JSON.parse(raw);}catch{throw new Problem(400);}
   check(b&&typeof b==='object'&&!Array.isArray(b)&&kinds[b.type]);
   const kind=kinds[b.type],op=path.slice(PREFIX.length);
-  check(['search','results','details'].includes(op),404);
+  check(['search','results','details','duffel'].includes(op),404);
+  if(op==='duffel'){check(env.DUFFEL_LIVE_TOKEN,503);searchBody(b);check(b.type==='flights'||b.type==='stays');if(!duffelBody(b))return json({results:[],unsupportedLocation:true});}
+  else check(env.KTEMIA_API_KEY,503);
   let prepared;
   if(op==='search')prepared=searchBody(b);
-  else{check(token(b.token));if(op==='details')check(id(b.resultId));}
+  else if(op!=='duffel'){check(token(b.token));if(op==='details')check(id(b.resultId));}
   // Durable Object reserves a conservative daily allowance before any paid upstream call.
   const budget=env.TRAVEL_BUDGET.get(env.TRAVEL_BUDGET.idFromName('global'));
   const reservation=await budget.fetch('https://budget.internal/reserve',{method:'POST',body:String(op==='search'&&!prepared.lookup?2:1)});
   check(reservation.ok,429);
+  if(op==='duffel'){const result=await duffelSearch(env.DUFFEL_LIVE_TOKEN,b);if(result.status)return json({error:'Duffel search unavailable'},[400,403,429].includes(result.status)?result.status:502);return json(result);}
   if(op==='search'){
    if(prepared.lookup){
     const p=new URLSearchParams({query:prepared.lookup,country:prepared.country,...(kind==='cars'?{type:'all'}:{})});
@@ -71,7 +78,8 @@ export default {async fetch(req,env){
   const data=await upstream(env,'/'+kind+'/'+op+'?'+params);
   return json({...data,searchToken:b.token});
  }catch(e){return json({error:'Supplier request unavailable',code:e.code||undefined,param:e.param||undefined},e instanceof Problem?e.status:502);}
-}};
+}
+export default {async fetch(req,env){try{return cors(req,await handle(req,env));}catch{return cors(req,json({error:'Supplier request unavailable'},502));}}};
 export class TravelBudget{
  constructor(state,env){this.state=state;this.env=env;}
  async fetch(req){
