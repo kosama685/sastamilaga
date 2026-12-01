@@ -4,3 +4,5 @@ test('flight payload maps currency to market, never sends currency',()=>{const p
 test('hotel lookup requires explicit selected location',()=>{const b={type:'stays',city:'Dubai',dep,ret,pax:2,rooms:1,currency:'USD'};assert.equal(searchBody(b).lookup,'Dubai');assert.equal(searchBody({...b,locationId:'123'}).body.location,'123');});
 test('invalid dates and unsupported market fail closed',()=>{assert.throws(()=>searchBody({type:'flights',from:'DMM',to:'KHI',dep:'2027-02-30',pax:1,cabin:'economy',currency:'PKR'}));});
 test('gateway disabled by default and non-POST rejected',async()=>{const url='https://sastamilaga.com/api/travel-comparison/search';assert.equal((await worker.fetch(new Request(url,{method:'POST'}),{})).status,503);assert.equal((await worker.fetch(new Request(url),{})).status,405);});
+
+test('PKR uses the labelled USD market without an unsupported currency field',()=>{const r=searchBody({type:'flights',from:'DMM',to:'KHI',dep,pax:1,cabin:'economy',currency:'PKR'});assert.equal(r.body.country,'US');assert.equal(r.body.currency,undefined);});

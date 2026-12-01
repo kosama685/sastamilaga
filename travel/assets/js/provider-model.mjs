@@ -4,7 +4,7 @@ const num = x => x!==null && x!=='' && x!==undefined && Number.isFinite(Number(x
 const currency = x => /^[A-Z]{3}$/.test(x||'') ? x:'';
 const safeLink = x => {try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password ? u.href:null;}catch{return null;}};
 export function parseQuery(p){
- const type=p.get('type')||'flights',from=(p.get('from')||'').toUpperCase(),to=(p.get('to')||'').toUpperCase(),city=(p.get('city')||p.get('to')||'').trim().slice(0,80),dep=p.get('dep')||'',ret=p.get('trip')==='one'?'':p.get('ret')||'',pax=Number(p.get('pax')||1),rooms=Number(p.get('rooms')||1),cabin=p.get('cabin')||'economy',cur=currency(p.get('cur')||'USD');
+ const type=p.get('type')||'flights',from=(p.get('from')||'').toUpperCase(),to=(p.get('to')||'').toUpperCase(),city=(p.get('city')||p.get('to')||'').trim().slice(0,80),dep=p.get('dep')||'',ret=type==='flights'&&p.get('trip')==='one'?'':p.get('ret')||'',pax=Number(p.get('pax')||1),rooms=Number(p.get('rooms')||1),cabin=p.get('cabin')||'economy',cur=currency(p.get('cur')||'USD');
  const valid=['flights','stays','cars','tours','esim'].includes(type)&&day(dep)&&dep>=new Date().toISOString().slice(0,10)&&Number.isInteger(pax)&&pax>=1&&pax<=9&&Number.isInteger(rooms)&&rooms>=1&&rooms<=8&&!!cur&&['economy','premium','premium_economy','business','first'].includes(cabin)&&(type==='flights'?code(from)&&code(to)&&from!==to&&(!ret||day(ret)&&ret>=dep)&&(p.get('trip')!=='round'||!!ret):!!city&&(!['stays','cars'].includes(type)||day(ret)&&ret>dep));
  return {type,from,to,city,dep,ret,pax,rooms,cabin,currency:cur,valid};
 }

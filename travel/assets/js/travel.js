@@ -119,6 +119,8 @@
       form.elements.ret.disabled = !hasEnd || (isFlight && form.dataset.trip === "one");
       form.elements.ret.closest(".field").style.opacity = isFlight && form.dataset.trip === "one" ? ".5" : "";
     }
+    var roomField=document.createElement('label');roomField.className='chip-select';roomField.textContent='Rooms ';var rooms=document.createElement('select');rooms.name='rooms';rooms.setAttribute('aria-label','Rooms');for(var i=1;i<=8;i++){var option=document.createElement('option');option.value=String(i);option.textContent=String(i);rooms.append(option);}rooms.value=params.get('rooms')||'1';roomField.append(rooms);var roomHost=form.querySelector('.trip-row');if(roomHost)roomHost.append(roomField);
+    var initialSync=syncFields;syncFields=function(){initialSync();roomField.hidden=form.dataset.type!=='stays';};
     syncFields();
 
     /* tabs on home */
@@ -167,7 +169,7 @@
         if (ret && form.dataset.trip === "one") ret.value = "";
       });
     });
-    if (form.dataset.trip === "one") {
+    if (form.dataset.trip === "one" && form.dataset.type==='flights') {
       var r = form.querySelector('[name="ret"]');
       if (r) r.value = "";
     }
@@ -233,8 +235,9 @@
       }
       var q = new URLSearchParams({type: service, to: to, dep: departure.value});
       var place = cityOf(flight ? to : airport(to) || to.toUpperCase());
-      q.set("city", place.city === place.code ? destination.value.trim() : place.city);
+      q.set("city", !flight && /^(makkah|mecca)$/i.test(destination.value.trim()) ? "Makkah" : place.city === place.code ? destination.value.trim() : place.city);
       if (place.country) q.set("country", place.country);
+      if(form.elements.rooms&&!flight&&service==="stays")q.set("rooms",form.elements.rooms.value);
       if (flight) {
         q.set("from", from);
         q.set("trip", form.dataset.trip || trip);
