@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Sasta Milaga *Blog*
 
-> Guides from Sasta Milaga: how to order, cash on delivery, buying guides, Umrah and travel planning, and Live TV.
+> Guides from Sasta Milaga: how to order, cash on delivery, buying guides, Umrah and travel planning, and Live TV. A Sasta Milaga guide. Sasta Milaga guide.
 
 Shopping guides, travel planning and how-tos from the Sasta Milaga team.
 

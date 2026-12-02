@@ -4,7 +4,7 @@ Published: 2026-10-31
 
 # Shopping from the CJ supplier collection
 
-> Choose product options, check delivery to your destination and review the final total before paying Sasta Milaga.
+> Choose product options, check delivery to your destination and review the final total before paying Sasta Milaga. Read more on Sasta Milaga.
 
 31 October 2026By Sasta Milaga team2 min read
 
