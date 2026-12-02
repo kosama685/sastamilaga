@@ -24,6 +24,11 @@ export default {
     target.protocol = 'https:';
     target.hostname = PUBLIC_HOST;
     target.port = '';
+    // The live host routes /wp-json/ to WordPress, while front-end paths are
+    // served by Pages. The 1.1.0 plugin exposes these handlers on REST routes.
+    target.pathname = consent
+      ? '/wp-json/smcs/v1/oauth/authorize'
+      : `/wp-json/smcs/v1${url.pathname.replace(/\/$/, '')}`;
     let response;
     try {
       const upstream = new Request(target, request);

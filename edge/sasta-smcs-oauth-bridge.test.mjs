@@ -15,7 +15,8 @@ test('discovery and consent go only to the WordPress origin', async () => {
       assert.equal(response.status, 200);
       assert.equal(response.headers.get('cache-control'), 'private, no-store, max-age=0');
       const call = calls.at(-1);
-      assert.equal(new URL(call.url).pathname, path);
+      assert.equal(new URL(call.url).pathname, path === '/smcs-oauth/authorize'
+        ? '/wp-json/smcs/v1/oauth/authorize' : `/wp-json/smcs/v1${path}`);
       assert.equal(new URL(call.url).searchParams.get('state'), 'opaque');
       assert.equal(call.origin, 'origin.sastamilaga.com');
       assert.equal(call.spoofed, null);
