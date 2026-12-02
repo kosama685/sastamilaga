@@ -24,6 +24,7 @@ on:
       - 'editorial/feed.json'
       - 'tools/master-blog-feed.mjs'
       - 'tools/build-llms.mjs'
+      - 'tools/seo-meta-normalize.mjs'
       - 'assets/img/blog/**'
       - 'data/wp/posts/**'
 
@@ -52,6 +53,9 @@ jobs:
         run: node tools/build-blog.mjs
       - name: Validate every due post locally
         run: node tools/verify-blog-publication.mjs --local
+      # build-blog.mjs rebuilds b/ from scratch: re-apply the SEO title and description limits before the markdown copies are made.
+      - name: Enforce SEO title and description limits on the blog
+        run: node tools/seo-meta-normalize.mjs b
       # build-blog.mjs rebuilds b/ from scratch, so the markdown copies and llms files are regenerated here.
       - name: Rebuild markdown copies and llms files for the published set
         run: |

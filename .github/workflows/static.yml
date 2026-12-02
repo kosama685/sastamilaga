@@ -84,6 +84,8 @@ jobs:
         run: node tools/build-blog.mjs
       - name: Clean URLs (section pages, clean links, sitemap entries)
         run: node tools/build-sections.mjs
+      - name: Verify the 18 global hub pages carry CollectionPage and ItemList schema that matches their visible list
+        run: node tools/verify-global-hub-schema.mjs
       - name: Refresh World TV crawlable discovery from the published snapshot
         run: |
           node tools/build-livetv-discovery.mjs
@@ -118,6 +120,19 @@ jobs:
         run: node tools/build-sitemaps-100.mjs --no-verify
       - name: Build and validate quota-safe CJ product recovery index from all 451812 snapshot rows
         run: node tools/build-cj-static-lookup.mjs
+      - name: Enforce SEO limits - titles up to 60 characters, descriptions 140-160 - on every indexable page
+        run: |
+          node --test tools/seo-meta-normalize.test.mjs
+          node tools/seo-meta-normalize.mjs --report "$RUNNER_TEMP/seo-meta-changes.csv"
+          # Idempotent: a second pass must change nothing. The budget covers hand-written pages (other languages) that need an editor.
+          node tools/seo-meta-normalize.mjs --check --budget 100 | tee -a "$GITHUB_STEP_SUMMARY"
+          git add -u -- p/
+      - name: Preserve SEO change log
+        uses: actions/upload-artifact@v7
+        with:
+          name: seo-meta-changes
+          path: ${{ runner.temp }}/seo-meta-changes.csv
+          retention-days: 30
       - name: Persist validated supplier categories, storefront entrypoints and CJ lookup for both Pages paths
         run: |
           git config user.name "github-actions[bot]"
