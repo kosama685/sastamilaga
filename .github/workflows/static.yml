@@ -176,6 +176,11 @@ jobs:
               exit 1
             fi
           fi
+      - name: Rebuild llms.txt, llms-full.txt and the markdown copies of the key pages, posts and categories
+        run: |
+          node --test tools/build-llms.test.mjs
+          node tools/build-llms.mjs
+          node tools/validate-ai-site-index.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Stage the public site within the Pages size budget

@@ -65,7 +65,9 @@ function page({ title, desc, url, image, schema, body, type = 'article' }) {
 <meta name="description" content="${e(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
+${url === `${SITE}/b/` ? `<link rel="alternate" type="text/markdown" href="${SITE}/b.md">
+` : /\/b\/(?!page-\d)[a-z0-9-]+\.html$/.test(url) ? `<link rel="alternate" type="text/markdown" href="${url}.md">
+` : ''}<link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Sasta Milaga"><meta property="og:locale" content="en_PK">
 <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(title)}"><meta name="twitter:description" content="${e(desc)}"><meta name="twitter:image" content="${image}">
