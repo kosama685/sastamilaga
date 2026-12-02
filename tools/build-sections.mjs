@@ -64,6 +64,19 @@ const PRODUCTION_PRIVATE = k => PRIVATE.has(k);
 const PRIVATE = new Set(['cart', 'checkout', 'wishlist', 'account', 'thank-you', 'search', 'global/search']);
 // One page per global group (Fashion & Apparel, Electronics …), indexable.
 const GROUPS = M.groups.map(g => ({ key: `global/g/${g.s}`, title: `${g.n} – global shop`, desc: `${fmt(g.c)} ${g.n} products in ${M.cats.filter(c => c.g === g.n).length} categories with destination-dependent delivery from CJ suppliers.` }));
+/* Crawlable listing for the global hub pages (all products, one group, videos). The same items feed the visible list and the
+   CollectionPage / ItemList JSON-LD, so the markup always matches what a visitor sees. */
+const collectionFor = key => {
+  const row = (name, url, note) => ({ name, url, note });
+  if (key === 'global/all') return { heading: 'Browse by group', items: M.groups.map(g => row(g.n, `${SITE}/global/g/${g.s}/`, `${fmt(g.c)} products`)) };
+  const g = M.groups.find(x => `global/g/${x.s}` === key);
+  if (g) return { heading: `${g.n} categories`, items: M.cats.filter(c => c.g === g.n).sort((x, y) => y.c - x.c || x.n.localeCompare(y.n)).map(c => row(c.n, `${SITE}/c/global/${c.s}.html`, `${fmt(c.c)} products`)) };
+  if (key === 'global/videos') return { heading: 'Categories with product videos', items: M.cats.filter(c => c.v > 0).sort((x, y) => y.v - x.v || x.n.localeCompare(y.n)).slice(0, 24).map(c => row(c.n, `${SITE}/c/global/${c.s}.html`, `${fmt(c.v)} videos`)) };
+  return null;
+};
+const listingHtml = coll => `<section class="sm-page sm-page--wide"><h2>${esc(coll.heading)}</h2><ul class="sm-prose">${coll.items.map(i => `<li><a href="${i.url}">${esc(i.name)}</a> · ${esc(i.note)}</li>`).join('')}</ul></section>`;
+const collectionLd = (coll, name, desc, url) => ({ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${url}#webpage`, url, name, description: desc,
+  mainEntity: { '@type': 'ItemList', numberOfItems: coll.items.length, itemListElement: coll.items.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.name, url: i.url })) } });
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const wpArticle = rec => `<article class="sm-page sm-page--wide"><header class="sm-page-head"><h1>${esc(rec.title)}</h1></header><div class="sm-prose">${rec.body}</div></article>`;
 const titleTag = t => (/Sasta Milaga/i.test(t) ? t : `${t} | Sasta Milaga`);
@@ -111,7 +124,7 @@ function emptyDiv(h, openRe) {
   while ((x = re.exec(h))) { depth += x[0] === '</div>' ? -1 : 1; if (depth === 0) return h.slice(0, m.index) + m[0] + '</div>' + h.slice(re.lastIndex); }
   return h;
 }
-function shell({ key, keepTv = false, lang = 'en', dir = 'ltr', base, title, desc, url, robots, body, isStatic, alts, locale, after = '' }) {
+function shell({ key, keepTv = false, lang = 'en', dir = 'ltr', base, title, desc, url, robots, body, isStatic, alts, locale, after = '', collection = null }) {
   let h = index
     .replace('<html lang="en" dir="ltr">', () => `<html lang="${lang}" dir="${dir}"${lang !== 'en' ? ' data-native' : ''}>`)
     .replace(/<head>/, () => `<head>\n<base href="${base}">`);
@@ -143,6 +156,10 @@ function shell({ key, keepTv = false, lang = 'en', dir = 'ltr', base, title, des
     const trail = [[lang === 'ur' ? 'ہوم' : 'Home', `${SITE}/`], ...(/^global\/g\//.test(key) ? [['Global shop', `${SITE}/c/global/index.html`]] : []), [nm(title), url]];
     const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
     h = h.replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
+    if (collection) {
+      const cld = collectionLd(collection, nm(title), desc, url);
+      h = h.replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(cld).replace(/</g, '\\u003c')}</script>\n</head>`);
+    }
   }
   return h;
 }
@@ -164,10 +181,11 @@ for (const { key, title, desc } of pages) {
   const rec = WP[key], pure = rec && PURE.has(key), urRec = WP['ur/' + key];
   const intro = `<section class="sm-page"><header class="sm-page-head"><h1>${esc(title.replace(/ \| Sasta Milaga$/, ''))}</h1><p>${esc(desc)}</p></header></section>`;
   // content pages use the cloned text and its own SEO title/description; shipping and returns keep the country-wise app and add the full policy under it
-  const body = pure ? (key === 'contact' ? wpArticle(rec).replace('</header>', () => '</header>' + waDirectory('page')) : wpArticle(rec)) : rec ? intro + `<div class="sm-page sm-page--wide"><div class="sm-prose">${rec.body}</div></div>` : intro;
+  const coll = collectionFor(key);
+  const body = pure ? (key === 'contact' ? wpArticle(rec).replace('</header>', () => '</header>' + waDirectory('page')) : wpArticle(rec)) : rec ? intro + `<div class="sm-page sm-page--wide"><div class="sm-prose">${rec.body}</div></div>` : intro + (coll ? listingHtml(coll) : '');
   // visa/: the country and visa-type guides directory built by tools/build-visa-pages.mjs (data/visa/hub.html)
   const after = key === 'visa' && fs.existsSync(path.join(ROOT, 'data/visa/hub.html')) ? read('data/visa/hub.html') : '';
-  const h = shell({ key, keepTv: key === 'live-tv', base: '../'.repeat(key.split('/').length), title: pure ? titleTag(rec.seoTitle) : titleTag(title), desc: pure ? rec.description : desc, url, robots: priv ? 'noindex, nofollow' : 'index, follow, max-image-preview:large', body, isStatic: pure, alts: alt1(url, urRec ? `${SITE}/ur/${key}/` : ''), after });
+  const h = shell({ key, collection: coll, keepTv: key === 'live-tv', base: '../'.repeat(key.split('/').length), title: pure ? titleTag(rec.seoTitle) : titleTag(title), desc: pure ? rec.description : desc, url, robots: priv ? 'noindex, nofollow' : 'index, follow, max-image-preview:large', body, isStatic: pure, alts: alt1(url, urRec ? `${SITE}/ur/${key}/` : ''), after });
   fs.mkdirSync(path.join(ROOT, key), { recursive: true });
   fs.writeFileSync(path.join(ROOT, key, 'index.html'), h); made++;
 }
