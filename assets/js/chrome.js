@@ -71,7 +71,7 @@
     var h = document.createElement('div'); h.innerHTML = c.header; fixLinks(h);
     holder.replaceWith.apply(holder, Array.prototype.slice.call(h.childNodes));
     var fh = document.getElementById('sm-chrome-footer');
-    if (fh) { var f = document.createElement('div'); f.innerHTML = c.footer; fixLinks(f); fh.replaceWith.apply(fh, Array.prototype.slice.call(f.childNodes)); }
+    if (fh) { var f = document.createElement('div'); f.innerHTML = c.footer; fixLinks(f); fh.replaceWith.apply(fh, Array.prototype.slice.call(f.childNodes)); if (window.smEnsureFooterServices) window.smEnsureFooterServices(); }
     runScripts(c.smh);
     /* Header search goes to the full catalogue search */
     var form = document.querySelector('form.smh-search');
