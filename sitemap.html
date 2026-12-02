@@ -141,6 +141,7 @@
   </style>
 </head>
 <body>
+<div id="sm-chrome-header" data-prefix="./"><header class="sm-fallback-head"><a href="./"><img src="./assets/brand/logo-46.png" width="171" height="46" alt="Sasta Milaga"></a></header></div>
 
 <!-- HEADER -->
 <div class="header">
@@ -401,7 +402,9 @@ async function downloadHtmlSitemap(){
     html += `</ul>`;
   }
 
-  html += `</body></html>`;
+  html += `<div id="sm-chrome-footer" data-prefix="./"></div>
+<script src="./assets/js/chrome.js" defer></script>
+</body></html>`;
 
   $('progressBar').style.width = '100%';
   $('progressText').textContent = `✅ HTML sitemap ready!`;
