@@ -125,7 +125,8 @@ jobs:
           node --test tools/seo-meta-normalize.test.mjs
           node tools/seo-meta-normalize.mjs --report "$RUNNER_TEMP/seo-meta-changes.csv"
           # Idempotent: a second pass must change nothing. The budget covers hand-written pages (other languages) that need an editor.
-          node tools/seo-meta-normalize.mjs --check --budget 100 | tee -a "$GITHUB_STEP_SUMMARY"
+          node tools/seo-meta-normalize.mjs --check --budget 100 > "$RUNNER_TEMP/seo-gate.json"   # no pipe: the exit code must fail the build
+          cat "$RUNNER_TEMP/seo-gate.json" >> "$GITHUB_STEP_SUMMARY"
           git add -u -- p/
       - name: Preserve SEO change log
         uses: actions/upload-artifact@v7
