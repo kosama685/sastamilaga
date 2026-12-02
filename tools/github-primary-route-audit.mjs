@@ -29,5 +29,9 @@ const protectedRoutes=CART.map(p=>routes.find(r=>r.pattern===HOST+'/'+p));
 check('Private WooCommerce paths remain fail-closed',protectedRoutes.every(r=>r&&r.script==='sasta-woo-namecheap-bridge-v1'&&r.request_limit_fail_open===false),CART.length+' required dedicated routes');
 const authRoute=routes.find(r=>r.pattern===HOST+'/'+AUTH_ROUTE);
 check('WooCommerce app authorization reaches WordPress and fails closed',authRoute?.script==='sasta-woo-auth-bridge-v1'&&authRoute?.request_limit_fail_open===false,AUTH_ROUTE+' -> '+(authRoute?.script||'(missing)'));
+for(const path of ['.well-known/oauth-protected-resource*','.well-known/oauth-authorization-server*','smcs-oauth/*']){
+ const route=routes.find(r=>r.pattern===HOST+'/'+path);
+ check('MCP OAuth path '+path,route?.script==='sasta-smcs-oauth-bridge-v1'&&route?.request_limit_fail_open===false,route?.script||'(missing)');
+}
 for(const p of ['shop','shop/*','p/*','c/global/*'])check('Static GitHub route '+p,!routes.some(r=>r.pattern===HOST+'/'+p),'No interfering Worker');
 console.log('GitHub static primary route audit complete. Database/paid-checkout functionality is a separate verification.');
