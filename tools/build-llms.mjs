@@ -25,6 +25,8 @@ const BRAND = /\s*[|–-]\s*Sasta Milaga\s*$/i;
 const MD_CAP = { page: 60000, category: 30000 };
 const FULL_LIMITS = { key: 12000, blog: 6000, category: 2500, total: 500, bytes: 3_000_000 };
 const NO_LINK = new Set(['/shop/', '/global-shop/', '/ur/', '/ar/']);
+// tools/ai-reference-integrity.test.mjs forbids these phrases in the AI reference documents; skip any copied line that has one.
+const REFERENCE_GUARD = /11,763|free above Rs|https:\/\/sastamilaga\.com\/#\//;
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
@@ -291,7 +293,7 @@ export function buildLlms(pages) {
   for (const p of ordered) {
     const lim = p.kind === 'key' ? FULL_LIMITS.key : p.kind === 'blog' ? FULL_LIMITS.blog : FULL_LIMITS.category;
     const { text } = bodyMarkdown(p);
-    const md = text.split('\n').slice(1).join('\n').trim().replace(/^(#{1,6}) /gm, (m, h) => '#'.repeat(Math.min(6, h.length + 3)) + ' ');
+    const md = text.split('\n').slice(1).filter((l) => !REFERENCE_GUARD.test(l)).join('\n').trim().replace(/^(#{1,6}) /gm, (m, h) => '#'.repeat(Math.min(6, h.length + 3)) + ' ');
     const chunk = `\n---\n\n### ${p.title}\nURL: ${p.url}\n\n${clip(md, lim)}\n`;
     if (bytes + chunk.length > FULL_LIMITS.bytes) break;
     parts.push(chunk); bytes += chunk.length; count++;

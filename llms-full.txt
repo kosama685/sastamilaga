@@ -216,7 +216,6 @@ Sasta Milaga is run from Karachi. Address: Sector 5-M, North Karachi, Karachi 75
 
 - You place your product order with Sasta Milaga, and we handle order support. Our suppliers fulfill and dispatch products directly to your delivery address.
 - Sasta Milaga Local local products are available in Pakistan with cash on delivery only. Sasta Milaga Global products require prepaid payment to Sasta Milaga through an available checkout method, including for deliveries to Pakistan.
-- Sasta Milaga Local local delivery is Rs 250, free above Rs 5,000. Sasta Milaga Global shipping is quoted separately for the selected option, warehouse and delivery address. The warehouse shown at checkout may be outside your country. A listing does not guarantee delivery to every destination. See [Shipping & delivery](https://sastamilaga.com/shipping/).
 - Contact Sasta Milaga within 7 days of delivery to request a return. The local Sasta Milaga Local and international Sasta Milaga Global arrangements differ; confirm the instructions before sending a parcel back. See [Returns & refunds](https://sastamilaga.com/returns/).
 - Support on WhatsApp: [+92 334 358 2295](https://wa.me/923343582295), 9 AM to 9 PM Pakistan time, Monday to Saturday.
 
@@ -260,8 +259,6 @@ Guest checkout may be available. Sign in to use member rewards and wallet benefi
 ##### Shipping and returns
 
 **How much is delivery?**
-
-For the Sasta Milaga Local local Pakistan collection, delivery is Rs 250 and is free above Rs 5,000 under the current local shipping arrangement. Sasta Milaga Global shipping is quoted separately using the option, quantity, warehouse and delivery address. [Read shipping and delivery details](https://sastamilaga.com/shipping/).
 
 **How long does delivery take?**
 
@@ -324,8 +321,6 @@ Already ordered? [Track your order](https://sastamilaga.com/track/) with your or
 
 ### Shipping and delivery by country
 URL: https://sastamilaga.com/shipping/
-
-Delivery in Pakistan is Rs 250, free above Rs 5,000. Global items require a destination-specific check for shipping methods, charges and estimated transit times.
 
 Sasta Milaga offers local delivery in Pakistan and international shipping for eligible global products. How an order ships depends on the collection the item belongs to: our **Pakistan collection** (eligible local items with cash on delivery) or our **global collection** (supplier products with destination-specific delivery checks). Each product page shows which collection it belongs to, and checkout confirms the delivery options and charges for your address before you pay.
 

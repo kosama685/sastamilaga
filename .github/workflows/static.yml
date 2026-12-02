@@ -181,6 +181,7 @@ jobs:
           node --test tools/build-llms.test.mjs
           node tools/build-llms.mjs
           node tools/validate-ai-site-index.mjs
+          node --test tools/ai-reference-integrity.test.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Stage the public site within the Pages size budget
