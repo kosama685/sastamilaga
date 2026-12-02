@@ -4,6 +4,7 @@
 const HOST='sastamilaga.com';
 const GITHUB=new Set(['185.199.108.153','185.199.109.153','185.199.110.153','185.199.111.153']);
 const CART=['cart*','checkout*','my-account*','order-pay*','order-received*','wp-login.php*','wp-admin*','wp-json*','wp-content*','wp-includes*','wc-api*'];
+const AUTH_ROUTE='wc-auth/*';
 async function api(path){
  const token=process.env.CLOUDFLARE_API_TOKEN;
  if(!token)throw new Error('CLOUDFLARE_API_TOKEN not configured');
@@ -26,5 +27,7 @@ check('Email MX records retained',records.filter(r=>r.name===HOST&&r.type==='MX'
 check('Legacy global Worker not intercepting GitHub static',!routes.some(r=>r.pattern===HOST+'/*'||r.pattern==='www.'+HOST+'/*'),'No global Worker routes');
 const protectedRoutes=CART.map(p=>routes.find(r=>r.pattern===HOST+'/'+p));
 check('Private WooCommerce paths remain fail-closed',protectedRoutes.every(r=>r&&r.script==='sasta-woo-namecheap-bridge-v1'&&r.request_limit_fail_open===false),CART.length+' required dedicated routes');
+const authRoute=routes.find(r=>r.pattern===HOST+'/'+AUTH_ROUTE);
+check('WooCommerce app authorization reaches WordPress and fails closed',authRoute?.script==='sasta-woo-auth-bridge-v1'&&authRoute?.request_limit_fail_open===false,AUTH_ROUTE+' -> '+(authRoute?.script||'(missing)'));
 for(const p of ['shop','shop/*','p/*','c/global/*'])check('Static GitHub route '+p,!routes.some(r=>r.pattern===HOST+'/'+p),'No interfering Worker');
 console.log('GitHub static primary route audit complete. Database/paid-checkout functionality is a separate verification.');

@@ -9,7 +9,7 @@
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
-const PROTECTED_PATH = /^sastamilaga\.com\/(?:api\/|smcs-oauth\/|account(?:\/|$)|__ops-health(?:\.|\/)|__cj-preview\/|cart(?:\/|$)|checkout(?:\/|$)|my-account(?:\/|$)|wp-admin\/|wp-login|wp-json\/|wc-api\/|auth\/|oauth\/|login\/|billing\/|payment\/|orders?\/|webhooks?\/)/i;
+const PROTECTED_PATH = /^sastamilaga\.com\/(?:api\/|smcs-oauth\/|account(?:\/|$)|__ops-health(?:\.|\/)|__cj-preview\/|cart(?:\/|$)|checkout(?:\/|$)|my-account(?:\/|$)|wp-admin\/|wp-login|wp-json\/|wc-api\/|wc-auth\/|auth\/|oauth\/|login\/|billing\/|payment\/|orders?\/|webhooks?\/)/i;
 const HOST = /^(?:www\.)?sastamilaga\.com\//i;
 
 export function isSafePublicRoute(route) {

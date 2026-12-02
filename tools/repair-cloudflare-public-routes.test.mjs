@@ -8,7 +8,7 @@ test('public shop/catalog/media routes are fail-open candidates',()=>{
  assert.equal(publicFailClosed([route('sastamilaga.com/shop/*'),route('sastamilaga.com/blog/*',true)]).length,1);
 });
 test('account, checkout, OAuth, API and operational routes are always excluded',()=>{
- for(const p of ['sastamilaga.com/api/cj/*','sastamilaga.com/smcs-oauth/*','sastamilaga.com/account/*','sastamilaga.com/__ops-health.json','sastamilaga.com/__cj-preview/*','sastamilaga.com/cart/','sastamilaga.com/checkout/','sastamilaga.com/wp-login.php','sastamilaga.com/payment/*','sastamilaga.com/webhook/*'])
+ for(const p of ['sastamilaga.com/api/cj/*','sastamilaga.com/smcs-oauth/*','sastamilaga.com/account/*','sastamilaga.com/__ops-health.json','sastamilaga.com/__cj-preview/*','sastamilaga.com/cart/','sastamilaga.com/checkout/','sastamilaga.com/wc-auth/*','sastamilaga.com/wp-login.php','sastamilaga.com/payment/*','sastamilaga.com/webhook/*'])
   assert.equal(isSafePublicRoute(route(p)),false,p);
  assert.equal(isSafePublicRoute(route('other-site.com/shop/*')),false);
  assert.equal(isSafePublicRoute({...route('sastamilaga.com/shop/*'),id:'bad'}),false);
