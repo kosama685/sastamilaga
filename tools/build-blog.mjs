@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { countArticleWords, classifyArticle } from './blog-quality.mjs';
+import { loadMasterPosts } from './master-blog-feed.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..');
 const SITE = 'https://sastamilaga.com';
@@ -13,6 +14,7 @@ const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/blog.js'), 'utf8'), ctx);
 // Posts cloned from sastamilaga.com (metadata here, body in data/wp/posts/<slug>.html)
 if (fs.existsSync(path.join(ROOT, 'assets/data/blog-wp.js'))) vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/data/blog-wp.js'), 'utf8'), ctx);
+ctx.window.SM_BLOG.push(...loadMasterPosts(ROOT));
 // Validation: unique slugs and titles, real ISO dates. A bad entry stops the build instead of publishing duplicates.
 {
   const all = ctx.window.SM_BLOG || [], seen = new Set(), titles = new Set(), bad = [];
@@ -31,7 +33,9 @@ const previous=new Set((fs.existsSync(previousFile)?fs.readFileSync(previousFile
 const all=ctx.window.SM_BLOG||[], quality=all.map(p=>{
   const html=p.static?fs.readFileSync(path.join(ROOT,'data/wp/posts',p.slug+'.html'),'utf8'):p.body;
   const words=countArticleWords(html);
-  return {slug:p.slug,publish:p.publish,words,...classifyArticle({slug:p.slug,publish:p.publish,words,today,legacy,previous})};
+  const result=classifyArticle({slug:p.slug,publish:p.publish,words,today,legacy,previous});
+  if(p.master && Date.parse(p.publishAt)>Date.now()) return {slug:p.slug,publish:p.publish,words,status:'scheduled-ready',publishable:false};
+  return {slug:p.slug,publish:p.publish,words,...result};
 });
 const report={date:today,total:quality.length,ready:quality.filter(x=>x.status==='ready').length,legacyNeedsExpansion:quality.filter(x=>x.status==='legacy-needs-expansion').length,dueBlocked:quality.filter(x=>x.status==='due-needs-expansion').length,futureBlocked:quality.filter(x=>x.status==='scheduled-needs-expansion').length,regressions:quality.filter(x=>x.status==='published-regression').length,articles:quality};
 fs.writeFileSync(path.join(ROOT,'.blog-quality-report.json'),JSON.stringify(report,null,2)+'\n');

@@ -37,6 +37,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      HAS_SM_BLOG_SECRET: ${{ secrets.SM_BLOG_SECRET != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -180,7 +182,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/sasta-pages"
-          rsync -a --exclude '/backup/' --exclude '/.git/' --exclude '/.github/' --exclude '/.tmp/' ./ "$RUNNER_TEMP/sasta-pages/"
+          rsync -a --exclude '/backup/' --exclude '/.git/' --exclude '/.github/' --exclude '/.tmp/' --exclude '/editorial/' ./ "$RUNNER_TEMP/sasta-pages/"
           du -sh "$RUNNER_TEMP/sasta-pages"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
@@ -217,3 +219,9 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Sync scheduled posts to WordPress after images are public
+        if: ${{ env.HAS_SM_BLOG_SECRET == 'true' }}
+        env:
+          SM_BLOG_SECRET: ${{ secrets.SM_BLOG_SECRET }}
+          WP_SITE_URL: https://sastamilaga.com
+        run: node tools/push-master-blog-to-wordpress.mjs

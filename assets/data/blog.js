@@ -173,36 +173,5 @@ window.SM_BLOG = [
 <h2>If a stream doesn't play</h2><p>Broadcasters sometimes change or pause their streams. Try again later or choose another channel. Some streams only work in certain countries.</p>`,
     faq: [{ q: 'Is Live TV free?', a: 'Yes. Channels play in your browser without an account.' }],
     links: [['Open Live TV', '#/live-tv']]
-  },
-  {
-    slug: 'car-care-essentials',
-    title: 'Car care essentials every driver should keep',
-    description: 'A short list of car care items worth keeping in your boot: tyre inflator, jump starter, microfibre cloths, phone holder and an emergency kit.',
-    publish: '2026-12-03', updated: '2026-12-03', author: 'Sasta Milaga team', category: 'Automotive',
-    tags: ['car accessories', 'car care', 'automotive'],
-    image: 'assets/brand/og-default-1200x630.jpg',
-    body: `<ul><li><strong>Portable tyre inflator</strong> to keep tyres at the right pressure.</li>
-<li><strong>Jump starter or jumper cables</strong> for a flat battery.</li>
-<li><strong>Microfibre cloths</strong> for glass and dashboards without scratches.</li>
-<li><strong>Phone holder</strong> so navigation stays in view.</li>
-<li><strong>First-aid kit, torch and reflective triangle</strong> for emergencies.</li></ul>
-<p>Check tyre pressure and fluids monthly, and before long journeys.</p>`,
-    faq: [{ q: 'How often should I check tyre pressure?', a: 'At least once a month and before long trips, when the tyres are cold.' }],
-    links: [['Automotive', '#/category/automotive'], ['Global automotive parts', '#/global/g/automotive']]
-  },
-  {
-    slug: 'hajj-umrah-luggage-tips',
-    title: 'Hajj and Umrah luggage tips',
-    description: 'Pack light and smart for Hajj and Umrah: luggage size, a small day bag, labelling, and items to keep in your hand luggage.',
-    publish: '2026-12-07', updated: '2026-12-07', author: 'Sasta Milaga travel team', category: 'Travel',
-    tags: ['Hajj', 'Umrah', 'luggage'],
-    image: 'assets/brand/og-default-1200x630.jpg',
-    body: `<ul><li><strong>Check your airline's baggage allowance</strong> for checked and hand luggage before you buy bags.</li>
-<li><strong>Use a small cross-body bag</strong> for your passport, phone and money while in the Haram.</li>
-<li><strong>Label every bag</strong> with your name, phone number and hotel.</li>
-<li><strong>Keep essentials in hand luggage:</strong> medicines, one change of clothes, ihram, chargers and documents.</li>
-<li><strong>Leave space</strong> for Zamzam and gifts on the way back, within the airline's rules.</li></ul>`,
-    faq: [{ q: 'What should go in hand luggage for Umrah?', a: 'Passport and visa, medicines, ihram, a change of clothes, chargers and valuables.' }],
-    links: [['Search travel bags', '#/search?q=travel bag'], ['Plan Umrah travel', '#/travel']]
   }
 ];
