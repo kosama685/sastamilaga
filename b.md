@@ -7,15 +7,25 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Shopping guides, travel planning and how-tos from the Sasta Milaga team.
 
+Automotive
+
+## [Car care essentials every driver should keep](https://sastamilaga.com/b/car-care-essentials.html)
+
+Compare practical car care essentials, from tyre checks and cleaning supplies to emergency gear, with fit, safety and value questions before you buy.
+
+By Sasta Milaga15 min read
+
+[Read more](https://sastamilaga.com/b/car-care-essentials.html)
+
 Home & living
 
-## [Cash on Delivery Online Shopping: How It Works and What to Check Before You Pay](https://sastamilaga.com/b/cash-on-delivery-online-shopping.html)
+### [Cash on Delivery Online Shopping: How It Works and What to Check Before You Pay](https://sastamilaga.com/b/cash-on-delivery-online-shopping.html)
 
 How cash on delivery online shopping works, which markets support it, what to inspect before paying, and how returns work when the parcel is wrong.
 
 By Sasta Milaga15 min read
 
-[Read more](https://sastamilaga.com/b/cash-on-delivery-online-shopping.html)
+[Read the guide](https://sastamilaga.com/b/cash-on-delivery-online-shopping.html)
 
 Live TV
 
@@ -126,13 +136,3 @@ A practical Umrah checklist: passport and visa documents, what to pack for Makka
 By Sasta Milaga1 min read
 
 [Read the guide](https://sastamilaga.com/b/umrah-travel-checklist.html)
-
-Shopping guides
-
-### [Air conditioners (split) size fit compatibility Pakistan: Size, Fit and Compatibility Checklist](https://sastamilaga.com/b/air-conditioners-split-in-pakistan-size-fit-and-compatibility-checklist.html)
-
-Compare Air Conditioners (Split) in Pakistan: listing details, fit and delivered costs. Read product, delivery and return information before ordering.
-
-By Sasta Milaga15 min read
-
-[Read the guide](https://sastamilaga.com/b/air-conditioners-split-in-pakistan-size-fit-and-compatibility-checklist.html)
