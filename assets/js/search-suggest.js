@@ -11,6 +11,35 @@
   var BASE = SELF.replace(/assets\/js\/search-suggest\.js.*$/, '') || (location.origin + '/');
   var MARGIN = 1.2, USD = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
   var manP = null, idxP = null, own = new Map(), pend = new Map(), inFlight = new Map();
+  var localP = null;
+  var PKR = new Intl.NumberFormat('en-PK', { style: 'currency', currency: 'PKR', maximumFractionDigits: 0 });
+  // The shared header is also used on static product/category pages without SMApp.
+  // Reuse the already-loaded catalogue; otherwise load the existing listing data only on demand.
+  function localCatalogue() {
+    if (window.SMApp && Array.isArray(window.SMApp.products) && window.SMApp.products.length) return Promise.resolve(window.SMApp.products);
+    if (Array.isArray(window.SASTA_PRODUCTS)) return Promise.resolve(window.SASTA_PRODUCTS);
+    return localP || (localP = load(BASE + 'assets/data/products-lite.js').then(function () {
+      if (!Array.isArray(window.SASTA_PRODUCTS)) throw Error('Invalid Pakistan catalogue');
+      return window.SASTA_PRODUCTS;
+    }).catch(function (e) { localP = null; throw e; }));
+  }
+  function localMatches(rows, ws, q) {
+    var query = q.toLowerCase(), hits = [];
+    rows.forEach(function (p, i) {
+      if (!p || !p.id || !p.n || p.status === 'draft' || p.status === 'trash' || p.pub === false) return;
+      var name = String(p.n).toLowerCase();
+      var text = [name, p._search, p.id, p.sku, p.h, p.m, p.leaf, p.path, p.store, (p.tags || []).join(' '), p.sd, p.seoT].join(' ').toLowerCase();
+      if (!ws.every(function (w) { return text.indexOf(w) >= 0; })) return;
+      var score = name === query ? 0 : name.indexOf(query) === 0 ? 1 : name.indexOf(query) >= 0 ? 2 : ws.every(function (w) { return name.indexOf(w) >= 0; }) ? 3 : 4;
+      hits.push({ p: p, score: score, i: i });
+    });
+    return hits.sort(function (a, b) { return a.score - b.score || a.i - b.i; }).slice(0, 5).map(function (h) { return h.p; });
+  }
+  function localPrice(p) {
+    if (window.SMApp && typeof window.SMApp.price === 'function') return window.SMApp.price(p);
+    var value = p.fp ? Number(p.fp) : Math.ceil(Number(p.bp || p.sp) * 1.2);
+    return Number.isFinite(value) ? value : 0;
+  }
   var prevShard = window.SM_CJ_SHARD;
   window.SM_CJ_SHARD = function (s, rows) { own.set(s, rows); var p = pend.get(s); if (p) { p(rows); pend.delete(s); } if (prevShard) prevShard(s, rows); };
   function load(src) { return new Promise(function (res, rej) { var el = document.createElement('script'); el.src = src; el.async = true; var timer = setTimeout(function(){el.remove();rej(new Error('Timeout: '+src));},20000); el.onload = function(){clearTimeout(timer);res();}; el.onerror = function () { clearTimeout(timer); el.remove(); rej(new Error(src)); }; document.head.appendChild(el); }); }
@@ -91,37 +120,48 @@
     var token = 0, timer = null, cur = -1;
     var hl = function (text, ws) { var s = esc(text); ws.forEach(function (w) { s = s.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); }); return s; };
     var opts = function () { return Array.prototype.slice.call(box.querySelectorAll('a[role=option]')); };
-    function close() { box.hidden = true; if (headerMain) headerMain.classList.remove('smss-open'); input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); cur = -1; }
+    function close() { clearTimeout(timer); token++; box.hidden = true; if (headerMain) headerMain.classList.remove('smss-open'); input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); cur = -1; }
     function mark(i) { var o = opts(); if (!o.length) return; cur = (i + o.length) % o.length; o.forEach(function (a, k) { a.setAttribute('aria-selected', k === cur ? 'true' : 'false'); }); input.setAttribute('aria-activedescendant', o[cur].id); o[cur].scrollIntoView({ block: 'nearest' }); }
     function paint(q, ws, parts) {
       var n = 0, id = function () { return 'smss-o' + (n++); };
       var html = '';
       if (parts.words && parts.words.length) html += '<h3>Suggestions</h3><ul>' + parts.words.map(function (w) { return '<li><a role="option" id="' + id() + '" href="' + esc(L.search(w)) + '"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="t"><b>' + hl(w, ws) + '</b></span></a></li>'; }).join('') + '</ul>';
       if (parts.cats && parts.cats.length) html += '<h3>Global categories</h3><ul>' + parts.cats.map(function (c) { return '<li><a role="option" id="' + id() + '" href="' + esc(L.cat(c.s)) + '"><img src="' + esc(c.img) + '" alt="" width="44" height="44" loading="lazy"><span class="t"><b>' + hl(c.n, ws) + '</b><small>' + c.c.toLocaleString() + ' global products</small></span></a></li>'; }).join('') + '</ul>';
-      if ((!window.SMMarket || window.SMMarket.state().country === 'PK') && parts.local && parts.local.length) html += '<h3>Products in Pakistan</h3><ul>' + parts.local.map(function (p) { var im = p.img || (p.imgs && p.imgs[0]) || '';
+      if (parts.local && parts.local.length) html += '<h3>Products in Pakistan · Pakistan delivery only</h3><ul>' + parts.local.map(function (p) { var im = p.img || (p.imgs && p.imgs[0]) || '';
         // Existing locally stored media for the affected HHC product.
-        if (/3765680/.test(String(p.id) + ' ' + String(p.sku))) im = 'https://sastamilaga.com/wp-content/uploads/2026/10/zellbury-3-piece-embroidered-dhanak-suit-apparel-accessory-92632ca3be-scaled-420x420.webp'; return '<li><a role="option" id="' + id() + '" href="' + esc(L.lp(p)) + '" data-sm-product-id="' + esc(String(p.id || '').replace(/^hhc-/i, '')) + '" data-sm-product-image="' + esc(im) + '"><img src="' + esc(im) + '" alt="" width="44" height="44" loading="lazy"><span class="t"><b>' + hl(p.n, ws) + '</b></span><span class="p">' + esc(window.SMApp.PKR.format(window.SMApp.price(p))) + '</span></a></li>'; }).join('') + '</ul>';
+        if (/3765680/.test(String(p.id) + ' ' + String(p.sku))) im = 'https://sastamilaga.com/wp-content/uploads/2026/10/zellbury-3-piece-embroidered-dhanak-suit-apparel-accessory-92632ca3be-scaled-420x420.webp'; return '<li><a role="option" id="' + id() + '" href="' + esc(L.lp(p)) + '" data-sm-product-id="' + esc(String(p.id || '').replace(/^hhc-/i, '')) + '" data-sm-product-image="' + esc(im) + '"><img src="' + esc(im) + '" alt="" width="44" height="44" loading="lazy"><span class="t"><b>' + hl(p.n, ws) + '</b></span><span class="p">' + esc(localPrice(p) > 0 ? PKR.format(localPrice(p)) : 'Price on product page') + '</span></a></li>'; }).join('') + '</ul>';
       if (parts.glob && parts.glob.length) html += '<h3>Global products</h3><ul>' + parts.glob.map(function (h) { var r = h.r; return '<li><a role="option" id="' + id() + '" href="' + esc(L.gp(h.cat, r[0], r[2])) + '"><img src="' + esc(r[5]) + '" alt="" width="44" height="44" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span class="t"><b>' + hl(r[2], ws) + '</b><small>Global item · estimate</small></span><span class="p">' + USD.format((r[3] || 0) * MARGIN) + '</span></a></li>'; }).join('') + '</ul>';
-      if (parts.loading) html += '<p class="st" role="status">Searching the global catalogue…</p>';
+      if (parts.loading || parts.localLoading) html += '<p class="st" role="status">Searching product catalogues…</p>';
+      else if (parts.globalError || parts.localError) html += '<p class="st" role="status">Some catalogue suggestions are temporarily unavailable. Press Enter to search everything.</p>';
       else if (!n) html += '<p class="st" role="status">No suggestions yet. Press Enter to search everything.</p>';
       html += '<div class="all"><a role="option" id="' + id() + '" href="' + esc(L.search(q)) + '">See all results for “' + esc(q) + '”</a></div>';
       box.innerHTML = html; box.hidden = false; if (headerMain) headerMain.classList.add('smss-open'); input.setAttribute('aria-expanded', 'true'); cur = -1;
     }
     function run() {
       var q = input.value.trim(), ws = words(q); if (q.length < 2 || !ws.length) { close(); return; }
-      var my = ++token, parts = { loading: true };
+      var my = ++token, parts = { loading: true, localLoading: true };
       var last = ws[ws.length - 1];
-      if (window.SMApp && window.SMApp.products) { try { parts.local = window.SMApp.products.filter(function (p) { return ws.every(function (w) { return p._search.indexOf(w) >= 0; }); }).slice(0, 3); } catch (e) { } }
       paint(q, ws, parts);
+      // Do not let a failing global index suppress the independent Pakistan catalogue.
+      localCatalogue().then(function (rows) {
+        if (my !== token) return;
+        parts.local = localMatches(rows, ws, q);
+        parts.localLoading = false;
+        paint(q, ws, parts);
+      }).catch(function () {
+        if (my !== token) return;
+        parts.localLoading = false; parts.localError = true;
+        paint(q, ws, parts);
+      });
       Promise.all([manifest(), index()]).then(function (a) {
         if (my !== token) return; var man = a[0], ix = a[1];
-        parts.words = ix.w.filter(function (w) { return w.indexOf(last) === 0 && w !== last; }).slice(0, 4).map(function (w) { return ws.slice(0, -1).concat(w).join(' '); });
+        parts.words = (Array.isArray(ix.w) ? ix.w : []).filter(function (w) { return w.indexOf(last) === 0 && w !== last; }).slice(0, 4).map(function (w) { return ws.slice(0, -1).concat(w).join(' '); });
         parts.cats = man.cats.filter(function (c) { var nm = (c.n + ' ' + c.g).toLowerCase(); return ws.every(function (w) { return nm.indexOf(w) >= 0; }); }).sort(function (x, y) { return y.c - x.c; }).slice(0, 2);
         paint(q, ws, parts);
         return products(ws, 4, 3, function (hits) { if (my === token) { parts.glob = hits.slice(); paint(q, ws, parts); } });
-      }).then(function (hits) { if (my !== token) return; parts.glob = hits || parts.glob; parts.loading = false; paint(q, ws, parts); }).catch(function () { if (my !== token) return; parts.loading = false; paint(q, ws, parts); });
+      }).then(function (hits) { if (my !== token) return; parts.glob = hits || parts.glob; parts.loading = false; paint(q, ws, parts); }).catch(function () { if (my !== token) return; parts.loading = false; parts.globalError = true; paint(q, ws, parts); });
     }
-    input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 140); });
+    input.addEventListener('input', function () { clearTimeout(timer); token++; if (input.value.trim().length < 2) { close(); return; } timer = setTimeout(run, 140); });
     input.addEventListener('focus', function () { manifest().catch(function(){}); index().catch(function(){}); if (input.value.trim().length > 1 && box.hidden) run(); });
     input.addEventListener('keydown', function (e) {
       if (box.hidden) { if (e.key === 'ArrowDown' && input.value.trim().length > 1) { run(); } return; }
