@@ -1,0 +1,10 @@
+Fifty at Once — third-party assets
+
+Music samples (CC0 1.0, no attribution required):
+- VS Chamber Orchestra: Community Edition (Versilian Studios): cellos, cello pizzicato
+- Versilian Community Sample Library (Versilian Studios): vibraphone (soft and bowed), glockenspiel, marimba, frame drum, shaker
+Plucked "oud" tag: physically modelled synthesis (Lemo-Opuscar core/audio/pluck.py, no licence requirement)
+Foley and ambience: procedural synthesis (numpy), no third-party audio
+Fonts: none (the film has no text)
+Images: none; every picture is drawn in code
+Isometric engine: engine.js from the Lemo-Opuscar library, MIT
