@@ -109,9 +109,9 @@
   const ownUrl = (cat, r) => liveUrl(r);
   const fallback = window.fallbackImg || '';
 
-  function card(cat, r) {
+  function card(cat, r, searchResult = false) {
     return `<article class="sm-card" data-cj-video="${esc(String(r[0]))}" data-cj-video-hint="${r[6] ? '1' : '0'}"><a class="sm-card__media" href="${detailHash(cat, r)}" tabindex="-1" aria-hidden="true"><img src="${esc(r[5])}" alt="${esc(r[2])}" width="480" height="480" loading="lazy" decoding="async" onerror="this.src=window.fallbackImg">${r[6] ? '<span class="sm-card__badge">Video</span>' : ''}</a>
-      <div class="sm-card__body"><h3 class="sm-card__title"><a href="${detailHash(cat, r)}">${esc(r[2])}</a></h3><p class="sm-card__price">${est(r)} <small class="sm-est">est.</small></p>
+      <div class="sm-card__body"><h3 class="sm-card__title"><a href="${detailHash(cat, r)}">${esc(r[2])}</a></h3><p class="sm-card__price">${est(r)} <small class="sm-est">est.</small></p>${searchResult === true ? '<p class="sm-card__note">Delivery and final total confirmed before payment.</p>' : ''}
       <div class="smqb-actions"><a class="smqb-opt sm-btn--ghost" href="${detailHash(cat, r)}"><span>View options</span></a></div></div></article>`;
   }
   function globalNote() {
@@ -530,12 +530,12 @@
         if (token !== searchToken || !document.body.contains(grid)) return;
         scanned += rows.length;
         const hits = rows.filter(r => { const n = (r[2] + ' ' + r[1]).toLowerCase(); return words.every(w => n.includes(w)); }).slice(0, cap - found);
-        if (hits.length) { grid.insertAdjacentHTML('beforeend', hits.map(r => card(c.s, r)).join('')); found += hits.length; }
+        if (hits.length) { grid.insertAdjacentHTML('beforeend', hits.map(r => card(c.s, r, true)).join('')); found += hits.length; }
         stat.textContent = `${found.toLocaleString()} results · searched ${scanned.toLocaleString()} of ${total.toLocaleString()} products`;
         bar.style.transform = `scaleX(${total ? Math.min(1, scanned / total) : 0})`;
       }
       if (i < order.length) { more.hidden = false; more.onclick = () => { cap += 120; run(); }; }
-      else stat.textContent = `${found.toLocaleString()} results · ${scanned.toLocaleString()} products searched${failed ? ` · ${failed} categories unavailable; reload to retry` : ''}${groupMatch ? ' · ' + groupMatch.n : ''}`;
+      else { if (!found && !failed) grid.innerHTML = '<div class="empty-state"><h2>No products found</h2><p>Try fewer words or browse these categories:</p><p><a href="/c/home-and-living.html">Home &amp; Living</a> · <a href="/c/health-and-beauty.html">Health &amp; Beauty</a> · <a href="/c/fashion-and-apparel.html">Fashion &amp; Apparel</a> · <a href="/c/electronics-and-appliances.html">Electronics &amp; Appliances</a> · <a href="/shop/">All products</a></p></div>'; stat.textContent = `${found.toLocaleString()} results · ${scanned.toLocaleString()} products searched${failed ? ` · ${failed} categories unavailable; reload to retry` : ''}${groupMatch ? ' · ' + groupMatch.n : ''}`; }
     };
     run();
   }

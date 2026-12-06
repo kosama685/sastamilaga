@@ -1322,9 +1322,10 @@ function bindListingControls() {
     };
   });
 
+  let filterTimer;
   ['filterQ', 'minP', 'maxP', 'sortBy', 'storeFilter', 'stockOnly', 'videoOnly'].forEach(id => {
     const el = $('#' + id);
-    if (el) el.addEventListener('input', () => { state.limit = 60; drawResults(); });
+    if (el) el.addEventListener('input', () => { clearTimeout(filterTimer); const grid = $('#resultGrid'); filterTimer = setTimeout(() => { if (!grid || !grid.isConnected) return; state.limit = 60; drawResults(); }, id === 'filterQ' || id === 'minP' || id === 'maxP' ? 150 : 0); });
   });
 }
 
@@ -1389,8 +1390,8 @@ function drawResults() {
   if (gridEl) {
     gridEl.className = state.view === 'list' ? 'product-list' : 'products-row';
     gridEl.innerHTML = shown.length
-      ? shown.map(productCard).join('')
-      : '<div class="empty-state"><h2>No products found</h2><p>Try fewer filters or ask Sasta AI for help.</p></div>';
+      ? shown.map(p => productCard(p, state.searchMode)).join('')
+      : (invalid ? '<div class="empty-state"><p>Enter a valid price range.</p></div>' : '<div class="empty-state"><h2>No products found</h2><p>Try fewer words or filters, or browse these categories:</p><p><a href="/c/home-and-living.html">Home &amp; Living</a> · <a href="/c/health-and-beauty.html">Health &amp; Beauty</a> · <a href="/c/fashion-and-apparel.html">Fashion &amp; Apparel</a> · <a href="/c/electronics-and-appliances.html">Electronics &amp; Appliances</a> · <a href="/shop/">All products</a></p></div>');
   }
   if (loadMoreEl) loadMoreEl.style.display = arr.length > state.limit ? 'inline-flex' : 'none';
 }
@@ -1558,10 +1559,11 @@ function mediaElement(url, type, alt) {
  * Google supports Product rich results on dedicated /p/ pages; declaring these
  * 24 cards as standalone Product microdata caused 24 invalid homepage items.
  * Preserve all visible prices, images, links, interactions and CSS classes. */
-function productCard(p) {
+function productCard(p, searchResult = false) {
+  const deliveryNote = searchResult === true ? '<p class="sm-card__note">Delivery and payment options depend on product and destination.</p>' : '';
   if (!price(p)) {
     return `<article class="sm-card" data-local-videos="${esc(encodeURIComponent(JSON.stringify(p.vids || [])))}"><a class="sm-card__media" href="#/product/${p._slug}" tabindex="-1" aria-hidden="true"><img src="${esc(img(p))}" alt="${esc(p.n)}" width="480" height="480" loading="lazy" decoding="async" onerror="this.src=window.fallbackImg"></a>
-      <div class="sm-card__body"><h3 class="sm-card__title"><a href="#/product/${p._slug}">${esc(p.n)}</a></h3><p class="sm-card__price">Price on request</p>
+      <div class="sm-card__body"><h3 class="sm-card__title"><a href="#/product/${p._slug}">${esc(p.n)}</a></h3><p class="sm-card__price">Price on request</p>${deliveryNote}
       <div class="smqb-actions"><a class="smqb-opt sm-btn--ghost" href="${esc(waLink(`Assalam o Alaikum! What is the price of ${p.n} (SKU ${p.sku || p.id})?`))}" target="_blank" rel="noopener"><span>Ask price on WhatsApp</span></a></div></div></article>`;
   }
   const out = !(p.in || num(p.stock) > 0);
@@ -1572,7 +1574,7 @@ function productCard(p) {
     </a>
     <div class="sm-card__body">
       <h3 class="sm-card__title"><a href="#/product/${p._slug}">${esc(p.n)}</a></h3>
-      <p class="sm-card__price">${PKR.format(price(p))}</p>
+      <p class="sm-card__price">${PKR.format(price(p))}</p>${deliveryNote}
       <div class="smqb-actions">
         ${out ? `<a class="smqb-opt sm-btn--ghost" href="#/product/${p._slug}"><span>Check availability</span></a>`
               : `<button type="button" class="smqb-add" data-add-cart="${esc(p.id)}" aria-label="Add ${esc(p.n)} to cart"><span>Add to cart</span></button>`}
