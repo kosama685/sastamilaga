@@ -131,7 +131,7 @@
     return '<article class="sm-card" data-cj-video="' + esc(String(r[0])) + '">' +
       '<a class="sm-card__media" href="' + link + '" tabindex="-1" aria-hidden="true"><img src="' + esc(r[5]) + '" alt="' + esc(r[2]) + '" width="480" height="480" loading="lazy" decoding="async" onerror="this.src=window.fallbackImg"></a>' +
       '<div class="sm-card__body"><h3 class="sm-card__title"><a href="' + link + '">' + esc(r[2]) + '</a></h3>' +
-      '<p class="sm-card__price">' + USD.format(price) + ' <small class="sm-est">est.</small></p></div></article>';
+      '<p class="sm-card__price">' + USD.format(price) + ' <small class="sm-est">est.</small></p><p class="sm-card__note">Delivery and final total confirmed before payment.</p></div></article>';
   }
   function words(q) {
     return String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
@@ -155,7 +155,7 @@
         grid.innerHTML = hits.map(function (h) { return gcard(h.cat, h.r); }).join('');
         stat.innerHTML = hits.length
           ? '<b>' + hits.length + '</b> global items matched. Prices are supplier estimates in US dollars; delivery is confirmed per product before payment.'
-          : 'No global item matched all those words. Try fewer words.';
+          : 'No global item matched all those words. Try fewer words or browse: <a href="/c/home-and-living.html">Home &amp; Living</a> · <a href="/c/health-and-beauty.html">Health &amp; Beauty</a> · <a href="/c/fashion-and-apparel.html">Fashion &amp; Apparel</a> · <a href="/c/electronics-and-appliances.html">Electronics &amp; Appliances</a> · <a href="/shop/">All products</a>.';
       }).catch(function () {
         if (my === globalToken) stat.textContent = 'The global catalogue could not be searched just now. Try again in a moment.';
       });
