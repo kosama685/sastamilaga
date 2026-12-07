@@ -6,6 +6,7 @@
  * --site https://sastamilaga.com
  */
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import { SaxesParser } from 'saxes';
 
@@ -142,9 +143,19 @@ await Promise.all(ROOTS.map(u=>visit(u)));
 const childRows=[...all.values()].filter(x=>x.root==='urlset');
 const allTargets=[...new Set(childRows.flatMap(x=>x.sample).filter(x=>typeof x==='string'&&x.length>0))];
 // Bound landing-page probes, not XML coverage, as the catalog grows.
-const targets=allTargets.length<=700?allTargets:Array.from({length:700},(_,i)=>allTargets[Math.floor(i*allTargets.length/700)]);
+const rotating=args.includes('--rotate');
+const partitionCount=24;
+const partition=Number(opt('--partition',String(new Date().getUTCHours())));
+if(rotating&&(!Number.isInteger(partition)||partition<0||partition>=partitionCount))throw Error('invalid partition');
+const inventory=[...sitemapUrls].sort();
+const inventorySha=createHash('sha256').update(inventory.join('\n')).digest('hex');
+const targets=rotating?inventory.filter(u=>parseInt(createHash('sha256').update(u).digest('hex').slice(0,8),16)%partitionCount===partition):(allTargets.length<=700?allTargets:Array.from({length:700},(_,i)=>allTargets[Math.floor(i*allTargets.length/700)]));
 const destination=[];
-for(let i=0;i<targets.length;i+=5)destination.push(...await Promise.all(targets.slice(i,i+5).map(verifyDestination)));
+for(let i=0;i<targets.length;i+=5){
+  const started=Date.now();
+  destination.push(...await Promise.all(targets.slice(i,i+5).map(verifyDestination)));
+  if(rotating&&i+5<targets.length)await new Promise(r=>setTimeout(r,Math.max(0,1000-(Date.now()-started))));
+}
 let robots;
 try{
   const r=await retrieve('/robots.txt');
@@ -160,9 +171,10 @@ for(const p of ['/sitemap.xml','/sitemap_index.xml','/sitemap-global-qualified.x
   }catch(e){head.push({path:p,error:String(e)});errors.push({url:p,error:String(e)})}
 }
 const duplicates=[...duplicateCounts].filter(([,n])=>n>1).map(([url,count])=>({url,count}));
+if(duplicates.length)errors.push({error:'Duplicate URLs across sitemap leaves',count:duplicates.length});
 const qualified=all.get(new URL('/sitemap-global-qualified.xml',SITE).href);
 const qualifiedStatus=!qualified?'NOT_IN_MASTER_INDEX':qualified.error?'UNVERIFIED':qualified.locs===0?'EMPTY_HOLD_NOT_PUBLICATION_COMPLETE':'NONEMPTY_REQUIRES_DESTINATION_VERIFICATION';
-const report={qualifiedStatus,qualifiedSitemapSource:qualified?.sitemapSource||null,generatedAt:new Date().toISOString(),source:'Independent GitHub runner',note:'UA string does not prove authentic Googlebot identity; only authenticated Search Console or Cloudflare verified bot logs can do that',roots:ROOTS,sitemapChecks:[...all.values()],count:{sitemapFiles:all.size,uniqueURLs:sitemapUrls.size,duplicateURLs:duplicates.length,failedChecks:errors.length,sampledPages:destination.length,passingSampledPages:destination.filter(x=>x.ok).length},duplicates:duplicates.slice(0,100),destination,robots,googlebotUaHeads:head,errors};
+const report={coverage:{mode:rotating?'rotating-partition':'sample',partition:rotating?partition:null,partitionCount:rotating?partitionCount:null,inventorySha,inventoryTotal:inventory.length,expectedChecks:targets.length},qualifiedStatus,qualifiedSitemapSource:qualified?.sitemapSource||null,generatedAt:new Date().toISOString(),source:'Independent GitHub runner',note:'UA string does not prove authentic Googlebot identity; only authenticated Search Console or Cloudflare verified bot logs can do that',roots:ROOTS,sitemapChecks:[...all.values()],count:{sitemapFiles:all.size,uniqueURLs:sitemapUrls.size,duplicateURLs:duplicates.length,failedChecks:errors.length,sampledPages:destination.length,passingSampledPages:destination.filter(x=>x.ok).length},duplicates:duplicates.slice(0,100),destination,robots,googlebotUaHeads:head,errors};
 fs.mkdirSync(path.dirname(REPORT),{recursive:true});
 fs.writeFileSync(REPORT,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report.count));
