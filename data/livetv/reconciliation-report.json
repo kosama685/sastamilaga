@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-06T20:50:37.892Z",
+  "at": "2026-12-07T08:47:50.634Z",
   "sources": [
     {
       "name": "categories",
@@ -14,6 +14,12 @@
       "records": 250
     },
     {
+      "name": "regions",
+      "url": "https://iptv-org.github.io/api/regions.json",
+      "status": "ok",
+      "records": 42
+    },
+    {
       "name": "languages",
       "url": "https://iptv-org.github.io/api/languages.json",
       "status": "ok",
@@ -23,25 +29,19 @@
       "name": "streams",
       "url": "https://iptv-org.github.io/api/streams.json",
       "status": "ok",
-      "records": 19266
-    },
-    {
-      "name": "regions",
-      "url": "https://iptv-org.github.io/api/regions.json",
-      "status": "ok",
-      "records": 42
+      "records": 19374
     },
     {
       "name": "channels",
       "url": "https://iptv-org.github.io/api/channels.json",
       "status": "ok",
-      "records": 32036
+      "records": 32062
     },
     {
       "name": "feeds",
       "url": "https://iptv-org.github.io/api/feeds.json",
       "status": "ok",
-      "records": 45642
+      "records": 45669
     },
     {
       "name": "nexusHealth",
@@ -62,16 +62,16 @@
       "records": 1
     },
     {
-      "name": "nexusStreams",
-      "url": "https://dearbulut.github.io/iptv/api/v1/streams.json",
-      "status": "ok",
-      "records": 16157
-    },
-    {
       "name": "nexusCategories",
       "url": "https://dearbulut.github.io/iptv/api/v1/categories.json",
       "status": "ok",
       "records": 31
+    },
+    {
+      "name": "nexusStreams",
+      "url": "https://dearbulut.github.io/iptv/api/v1/streams.json",
+      "status": "ok",
+      "records": 16157
     },
     {
       "name": "nexusCountries",
@@ -137,9 +137,9 @@
     }
   ],
   "missingMetadataIds": [],
-  "metadataRecords": 32037,
-  "streamRows": 35423,
-  "streamRowsRetained": 35417,
+  "metadataRecords": 32064,
+  "streamRows": 35531,
+  "streamRowsRetained": 35525,
   "invalidStreamRows": 3,
   "quarantined": [
     {
@@ -1107,6 +1107,10 @@
       "reason": "Adult channel requires an age-controlled surface"
     },
     {
+      "id": "NicaPlus.ni",
+      "reason": "Adult channel requires an age-controlled surface"
+    },
+    {
       "id": "NightClub.ru",
       "reason": "Adult channel requires an age-controlled surface"
     },
@@ -1639,7 +1643,7 @@
       "reason": "Adult channel requires an age-controlled surface"
     }
   ],
-  "noSourceChannels": 20462,
-  "channels": 40806,
-  "uniqueURLs": 30349
+  "noSourceChannels": 20431,
+  "channels": 40889,
+  "uniqueURLs": 30519
 }
