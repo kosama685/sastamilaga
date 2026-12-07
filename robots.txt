@@ -33,7 +33,6 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Claude-SearchBot
 User-agent: Claude-User
-User-agent: Google-Extended
 Allow: /
 Disallow: /wp-admin/
 Disallow: /wp-login.php
@@ -65,6 +64,7 @@ User-agent: CCBot
 User-agent: Bytespider
 User-agent: Meta-ExternalAgent
 User-agent: Applebot-Extended
+User-agent: Google-Extended
 Disallow: /
 
 Sitemap: https://sastamilaga.com/sitemap_index.xml
