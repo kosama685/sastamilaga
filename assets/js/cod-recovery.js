@@ -1,5 +1,6 @@
 /* Sasta Milaga Pakistan COD request cart. This is NOT WooCommerce and does
- * NOT alter PayPal. Its direct Formspree submission bypasses Cloudflare Workers.
+ * NOT alter PayPal. Its direct submission (Formspree, or an OpnForm Form Bridge
+ * URL https://<api-host>/f/<slug> set in SM_CONFIG.orderEndpoint) bypasses Cloudflare Workers.
  * Prices and inventory are quotations only until independently confirmed. */
 (function () {
   'use strict';
@@ -147,10 +148,12 @@
       status.textContent='Sending your COD order request securely…';
       try{
         var c=window.SM_CONFIG||{},endpoint=c.orderEndpoint||'https://formspree.io/f/xwvzzjdl';
-        if(!/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint))throw new Error('The order receiver is not configured securely.');
+        var viaFormspree=/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint),viaBridge=/^https:\/\/[a-z0-9.-]+\/f\/[a-z0-9_-]+$/i.test(endpoint);
+        if(!viaFormspree&&!viaBridge)throw new Error('The order receiver is not configured securely.');
+        var receiver=viaFormspree?'Formspree':'our order inbox';
         var response=await fetch(endpoint,{method:'POST',body:fd,headers:{Accept:'application/json'},signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(18000):undefined});
-        if(!response.ok)throw new Error(response.status===429?'The order form is busy. Please try later.':'Formspree could not accept this request (HTTP '+response.status+').');
-        confirmed=true; status.textContent='COD request received by Formspree. Reference '+id+'. The team will confirm items, stock and final cost before accepting the order. No payment was collected.';
+        if(!response.ok)throw new Error(response.status===429?'The order form is busy. Please try later.':receiver+' could not accept this request (HTTP '+response.status+').');
+        confirmed=true; status.textContent='COD request received by '+receiver+'. Reference '+id+'. The team will confirm items, stock and final cost before accepting the order. No payment was collected.';
         form.hidden=true;clear();rowsEl.textContent='';totals.textContent='You can keep this reference for tracking: '+id;
       }catch(error){
         status.textContent='Request not confirmed: '+String(error.message||'Network failure')+'. Your details remain here. If you retry, use the same reference '+id+' and check for duplicates with support.';

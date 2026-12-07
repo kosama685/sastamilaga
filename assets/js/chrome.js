@@ -109,7 +109,7 @@
   var wa = document.createElement('script'); wa.src = prefix + 'assets/js/wa-cards.js'; wa.defer = true; document.head.appendChild(wa);
   /* Country / language / currency window (header "Shopping destination" button) */
   var mk = document.createElement('script'); mk.src = prefix + 'assets/js/market.js?v=latin-currency-20261201'; mk.defer = true; document.head.appendChild(mk);
-  var cd = document.createElement('script'); cd.src = prefix + 'assets/js/cod-recovery.js?v=cod-20261121-1'; cd.async = false; document.head.appendChild(cd);
+  var cd = document.createElement('script'); cd.src = prefix + 'assets/js/cod-recovery.js?v=cod-20261207-1'; cd.async = false; document.head.appendChild(cd);
   var wb = document.createElement('script'); wb.src = prefix + 'assets/js/woo-bridge.js?v=store-20261122b'; wb.async = false; document.head.appendChild(wb);
   var hb = document.createElement('script'); hb.src = prefix + 'assets/js/hhcbridge.js?v=20261118-4'; hb.defer = true; document.head.appendChild(hb);
   var ay = document.createElement('script'); ay.src = prefix + 'assets/js/a11y.js'; ay.defer = true; document.head.appendChild(ay);

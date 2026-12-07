@@ -29,6 +29,9 @@ window.SM_CONFIG = {
      the script property ORDER_TOKEN. Orders still go to orderEndpoint (Formspree) too. Leave empty to disable. */
   sheetEndpoint: '',
   sheetToken: '',
+  /* Order receiver. Formspree today. To move orders into OpnForm, set this to the Form Bridge URL
+     https://<opnform-api-host>/f/<form-slug> (see kosama685/opnform-deploy DEPLOY-VERCEL.md); app.js and
+     cod-recovery.js both accept it. Only https Formspree or /f/<slug> URLs are accepted by the COD checkout. */
   orderEndpoint: 'https://formspree.io/f/xwvzzjdl',
   whatsapp: '923343582295',
   deliveryFee: 250,
