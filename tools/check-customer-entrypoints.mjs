@@ -2,6 +2,7 @@
 // Read-only verification. Never turns unknown URLs into 200 or creates fake redirects.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 const page=fs.readFileSync('404.html','utf8');
 const route=fs.readFileSync('workers/redirects/worker.js','utf8');
 const workflow=fs.readFileSync('.github/workflows/workers.yml','utf8');
@@ -20,6 +21,7 @@ for(const alias of aliases)assert.ok(workflow.includes('"sastamilaga.com/'+alias
 for(const alias of ['privacy-policy','terms-conditions','returns-refunds','shipping-delivery','sell-with-us'])assert.ok(workflow.includes('"sastamilaga.com/ur/'+alias+'*"'),'Missing no-slash Urdu route '+alias);
 assert.match(route,/url\.pathname\.replace\(\/\\\/\+\$\/,\s*''\)/);
 console.log('PASS: 404 gives search, navigation and help; site remains noindex on missing URLs; 13 known aliases match slash and no-slash');
+execFileSync(process.execPath,['--test','tools/product-search-rescue.test.mjs'],{stdio:'inherit'});
 if(!process.argv.includes('--live'))process.exit(0);
 const checks=[
   ['/privacy-policy','/privacy/'],['/privacy-policy/','/privacy/'],
@@ -48,4 +50,19 @@ try{
   if(!pass)failed++;
 }catch(error){failed++;console.error('404 visitor fallback',error.message)}
 
+// Probe only read-only public paths, never checkout or mutating product queries.
+for(const [path,expected,pattern] of [
+  ['/',200,/<html/i],['/shop/',200,/<html/i],['/robots.txt',200,/User-agent:/i],
+  ['/sitemap_index.xml',200,/<sitemapindex\b/i],
+  ['/googleb636c5e5f7febaf2.html',200,/google-site-verification: googleb636c5e5f7febaf2\.html/],
+  ['/search/?q=running%20shoes',200,/Search results/i],
+  ['/visa/turkey/',200,/<html/i]
+]){
+  try{
+    const response=await fetch('https://sastamilaga.com'+path,{signal:AbortSignal.timeout(16000),headers:{'User-Agent':'Mozilla/5.0 (compatible; SastaMilaga-CustomerEntryMonitor/1.0)'}});
+    const body=await response.text(),pass=response.status===expected&&pattern.test(body);
+    console.log(JSON.stringify({page:path,status:response.status,pass,cfMitigated:response.headers.get('cf-mitigated')}));
+    if(!pass)failed++;
+  }catch(error){failed++;console.error(path,error.message);}
+}
 if(failed){console.error(failed+' customer entrypoints failed; inspect edge and origin routing.');process.exitCode=1;}
