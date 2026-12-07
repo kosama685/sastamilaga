@@ -11,6 +11,7 @@ on:
 permissions:
   contents: read
   actions: read
+  pages: read
 concurrency:
   group: edge-origin-stability
   cancel-in-progress: false
@@ -20,6 +21,25 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+      - name: Inspect GitHub Pages domain and origin certificate metadata (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{cname,https_enforced,https_certificate,status,build_type,html_url}' > artifacts/pages-settings.json; then
+            cat artifacts/pages-settings.json
+          else
+            printf '%s\n' '{"status":"Pages settings API unavailable to repository token"}' > artifacts/pages-settings.json
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/pages/health" --jq '{domain,alt_domain}' > artifacts/pages-domain-health.json; then
+            cat artifacts/pages-domain-health.json
+          else
+            printf '%s\n' '{"status":"Pages domain health API unavailable to repository token"}' > artifacts/pages-domain-health.json
+          fi
+          for ip in 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153; do
+            echo "Origin $ip" | tee -a artifacts/origin-certificates.txt
+            timeout 12 openssl s_client -connect "$ip:443" -servername sastamilaga.com </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName | tee -a artifacts/origin-certificates.txt || true
+          done
       - name: Validate diagnostic
         run: python3 -m py_compile tools/edge-origin-stability.py
       - name: Compare public edge and four TLS-verified GitHub origin addresses
@@ -29,7 +49,11 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: edge-origin-stability
-          path: artifacts/edge-origin-stability.json
+          path: |
+            artifacts/edge-origin-stability.json
+            artifacts/pages-settings.json
+            artifacts/pages-domain-health.json
+            artifacts/origin-certificates.txt
           if-no-files-found: error
           retention-days: 14
       - name: Assess scheduled sample coverage, never infer continuous uptime
