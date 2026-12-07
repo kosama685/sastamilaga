@@ -34,19 +34,34 @@ export default {
       }
       return json({ error: 'Not found' }, 404);
     } catch (e) {
+      if (e?.code === 'CJ_UPSTREAM_TEMPORARY') return new Response(JSON.stringify({error:'supplier_temporarily_unavailable',message:'Live supplier data is unavailable; please retry.'}), {status:503,headers:{'Content-Type':'application/json','Cache-Control':'no-store','Retry-After':'10',...cors}});
       return json({ error: 'Shipping service error', detail: String(e.message || e).slice(0, 200) }, 502);
     }
   }
 };
 
 /* CJ allows 1 request per second per account: wait and retry when it answers with its QPS limit. */
+// Bound supplier latency and retries; never substitute an estimated freight price.
 async function cj(path, init = {}) {
-  for (let attempt = 0; ; attempt++) {
-    const r = await fetch(CJ + path, init); const d = await r.json().catch(() => ({}));
+  const deadline = Date.now() + 6500;
+  const temporary = () => Object.assign(new Error('CJ temporarily unavailable'), {code:'CJ_UPSTREAM_TEMPORARY'});
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) throw temporary();
+    let r, d;
+    try {
+      r = await fetch(CJ + path, {...init, signal:AbortSignal.timeout(Math.min(4000, remaining))});
+      d = await r.json();
+    } catch { throw temporary(); }
     const limited = r.status === 429 || /QPS limit|Too Many Requests/i.test(d.message || '');
-    if (!limited || attempt >= 3) return { r, d };
-    await new Promise(res => setTimeout(res, 1100 * (attempt + 1)));
+    if (!limited) {
+      if (r.status >= 500) throw temporary();
+      return {r,d};
+    }
+    if (attempt !== 0 || deadline - Date.now() <= 1600) throw temporary();
+    await new Promise(res => setTimeout(res,1100));
   }
+  throw temporary();
 }
 
 async function cached(key) { const r = await caches.default.match(key); return r ? r.json() : null; }
