@@ -49,6 +49,13 @@ jobs:
             const h=await worker.fetch(new Request(url,{method:'HEAD'}));
             assert.equal(h.status,200); assert.equal(await h.text(),'');
           }
+          // A retired or unknown shard must return 404 without calling GitHub.
+          const retired='https://sastamilaga.com/sitemaps/sitemap-static-99999.xml';
+          const missing=await worker.fetch(new Request(retired));
+          assert.equal(missing.status,404);
+          assert.equal(missing.headers.get('cache-control'),'no-store');
+          assert.match(await missing.text(),/not-in-current-sitemap-release/);
+          assert.equal((await worker.fetch(new Request(retired,{method:'HEAD'}))).status,404);
           assert.equal((await worker.fetch(new Request('https://sastamilaga.com/cart/'))).status,404);
           assert.equal((await worker.fetch(new Request('https://sastamilaga.com/sitemap.xml'))).status,301);
           JS

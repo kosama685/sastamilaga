@@ -15,8 +15,10 @@ export default {async fetch(req){
  if(u.pathname==='/sitemap.xml')return new Response(null,{status:301,headers:{Location:'https://'+HOST+'/sitemap_index.xml','Cache-Control':'public, max-age=300'}});
  if(!EXACT.has(u.pathname)&&!STATIC.test(u.pathname))return err(404,m);
  if(Object.prototype.hasOwnProperty.call(SNAPSHOT,u.pathname))return xmlResponse(SNAPSHOT[u.pathname],m,'validated-github-snapshot-v2');
+ // A built release is authoritative: retired shards must not fetch a mutable branch or return stale XML.
+ if(Object.prototype.hasOwnProperty.call(SNAPSHOT,'/sitemap_index.xml'))return err(404,m,'not-in-current-sitemap-release');
  try{
- const upstream=await fetch(RAW+u.pathname,{redirect:'follow',headers:{Accept:'text/plain, */*','User-Agent':'SastaMilaga-Sitemap-Delivery/1.1'}});
+ const upstream=await fetch(RAW+u.pathname,{redirect:'follow',signal:AbortSignal.timeout(8000),headers:{Accept:'text/plain, */*','User-Agent':'SastaMilaga-Sitemap-Delivery/1.1'}});
  if(upstream.status===404)return err(404,m);
  if(upstream.status!==200)return err(503,m,'upstream-status-'+upstream.status);
  if(Number(upstream.headers.get('content-length')||0)>LIMIT)return err(503,m,'size-limit');
