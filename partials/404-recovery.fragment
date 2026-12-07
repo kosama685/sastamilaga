@@ -1,4 +1,4 @@
-<!-- Sasta Milaga 404 recovery — source of truth for tools/build-sections.mjs. Unknown URLs stay HTTP 404; no auto-redirect except exact legacy policies. -->
+<!-- Sasta Milaga 404 recovery — source of truth for tools/build-sections.mjs. Unknown URLs stay HTTP 404; browser rescue for descriptive product URLs and exact legacy policies. -->
 <style id="sm-recovery-style">
 .sm-recovery{box-sizing:border-box;max-width:1100px;margin:clamp(25px,5vw,70px) auto;padding:clamp(22px,5vw,50px);border:1px solid #dce7df;border-radius:26px;background:linear-gradient(137deg,#f5fbf7 0%,#fff 64%);box-shadow:0 16px 52px -36px rgba(11,59,32,.3);color:#173c2b;font-family:inherit}
 .sm-recovery *, .sm-recovery *::before,.sm-recovery *::after{box-sizing:border-box}
@@ -56,6 +56,24 @@
   };
   // Client rescue is secondary only: exact legacy pages are permanently redirected at Cloudflare.
   if(Object.prototype.hasOwnProperty.call(aliases,p)){location.replace(aliases[p]);return;}
+  // Product-only customer rescue: the origin still returns a genuine noindex 404.
+  // Never redirect unrelated, private, malformed or ID-only URLs.
+  var base=/\.github\.io$/i.test(location.hostname)?'/'+location.pathname.split('/')[1]:'';
+  var productPath=base?p.slice(base.length):p;
+  var match=/^\/(?:ur\/)?product\/(?:[0-9]{19}\/|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\/)?([^/]+)$/.exec(productPath)
+    || /^\/p\/([^/]+)\.html$/.exec(productPath)
+    || /^\/global-shop\/p\/(?:[0-9]{19}|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})\/([^/]+)$/.exec(productPath);
+  if(match && !location.search && /^[a-z0-9_-]{3,240}$/.test(match[1])){
+    var words=match[1].replace(/-(?:hhc|cj)-\d+$/,'').split(/[-_]+/).filter(function(w){
+      return /[a-z]/.test(w) && !/^(product|category|page|html|php|and|the|for|with|of|in|a|an|by|new)$/.test(w);
+    });
+    var unique=words.filter(function(w,i){return words.indexOf(w)===i;});
+    var term=unique.slice(0,4).join(' ').slice(0,80);
+    if(term.length>=3 && !/^[a-f0-9]{8}\b/.test(term)){
+      location.replace(base+'/search/?q='+encodeURIComponent(term));
+      return;
+    }
+  }
   function init(){
     var form=document.getElementById('sm-recovery-search'),input=document.getElementById('sm-recovery-query'),note=document.getElementById('sm-recovery-suggestion');
     if(!form||!input)return;
