@@ -48,7 +48,7 @@ const EXCLUDE_PREFIX = [
   'assets/', 'backup/', 'data/', 'docs/', 'reports/', 'staging/', 'tools/',
   'workers/', 'integrations/', 'partials/', '.github/', 'sitemaps/',
   'search/', 'cart/', 'checkout/', 'account/', 'my-account/', 'thank-you/',
-  'wishlist/'
+  'wishlist/', 'track/', 'ur/track/'
 ];
 const EXCLUDE_TOP = new Set([
   '404.html', 'sitemap.xml', 'sitemap_index.xml', 'llms.txt', 'robots.txt',
@@ -145,6 +145,7 @@ for (const rel of KEPT_FEEDS) {
     const value = m[1].trim().replace(/&amp;/g,'&');
     const u = new URL(value);
     if (u.origin !== SITE || u.search || u.hash) throw new Error('Invalid specialized sitemap URL: '+value);
+    if (/^\/(?:ur\/)?track(?:\/|$)/i.test(u.pathname)) throw new Error('Order tracking must not be listed in a specialized sitemap: '+value);
     if (owned.has(value)) throw new Error('Duplicate across specialized sitemap feeds: '+value);
     owned.add(value);
   }

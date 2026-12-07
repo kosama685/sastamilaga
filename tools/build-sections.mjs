@@ -61,7 +61,7 @@ const SECTIONS = {
   'global/search': ['Search the global shop', `Search ${fmt(M.total)} global products at Sasta Milaga.`],
 };
 const PRODUCTION_PRIVATE = k => PRIVATE.has(k);
-const PRIVATE = new Set(['cart', 'checkout', 'wishlist', 'account', 'thank-you', 'search', 'global/search']);
+const PRIVATE = new Set(['cart', 'checkout', 'wishlist', 'account', 'thank-you', 'search', 'global/search', 'track', 'ur/track']);
 // One page per global group (Fashion & Apparel, Electronics …), indexable.
 const GROUPS = M.groups.map(g => ({ key: `global/g/${g.s}`, title: `${g.n} – global shop`, desc: `${fmt(g.c)} ${g.n} products in ${M.cats.filter(c => c.g === g.n).length} categories with destination-dependent delivery from CJ suppliers.` }));
 /* Crawlable listing for the global hub pages (all products, one group, videos). The same items feed the visible list and the
