@@ -1,0 +1,55 @@
+name: Edge and origin 72-hour stability evidence
+on:
+  schedule:
+    - cron: '11 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/edge-origin-stability.py'
+      - '.github/workflows/edge-origin-stability.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: edge-origin-stability
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate diagnostic
+        run: python3 -m py_compile tools/edge-origin-stability.py
+      - name: Compare public edge and four TLS-verified GitHub origin addresses
+        run: python3 tools/edge-origin-stability.py
+      - name: Preserve all probe evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: edge-origin-stability
+          path: artifacts/edge-origin-stability.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Assess scheduled sample coverage, never infer continuous uptime
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/edge-origin-stability.yml/runs?event=schedule&per_page=100" --jq '.workflow_runs[] | {created_at,conclusion,status}' > /tmp/stability-runs.jsonl
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, datetime
+          now=datetime.datetime.now(datetime.timezone.utc)
+          runs=[json.loads(x) for x in open('/tmp/stability-runs.jsonl') if x.strip()]
+          recent=[r for r in runs if now-datetime.datetime.fromisoformat(r['created_at'].replace('Z','+00:00'))<=datetime.timedelta(hours=73)]
+          completed=[r for r in recent if r['status']=='completed']
+          times=sorted(datetime.datetime.fromisoformat(r['created_at'].replace('Z','+00:00')) for r in completed)
+          span=(times[-1]-times[0]).total_seconds()/3600 if len(times)>1 else 0
+          gaps=[(b-a).total_seconds()/60 for a,b in zip(times,times[1:])]
+          ok=span>=72 and all(r['conclusion']=='success' for r in completed) and max(gaps,default=999)<=90 and (now-times[-1]).total_seconds()<=5400
+          print('## 72-hour sampled evidence')
+          print(f'Completed runs: {len(completed)}; span: {span:.1f} hours; non-success: {sum(r["conclusion"]!="success" for r in completed)}.')
+          print('Sampled window PASSED' if ok else 'Sampled window NOT YET PROVEN')
+          print('Continuous availability and authenticated Google crawl require separate Cloudflare and Search Console evidence.')
+          PY
