@@ -81,7 +81,7 @@ ${ld(schema)}
 <div id="sm-chrome-header" data-prefix="../"><header class="sm-fallback-head"><a href="../"><img src="../assets/brand/logo-46.png" width="171" height="46" alt="Sasta Milaga"></a></header></div>
 <main id="main" class="sm-main"><div id="app" class="sm-app">${body}</div></main>
 <div id="sm-chrome-footer"></div>
-<script src="../assets/js/chrome.js" defer></script>
+<script src="../assets/js/chrome.js" defer></script>\n<link rel="stylesheet" href="../assets/css/blog-hub.css"><script src="../assets/js/blog-hub.js" defer></script>
 </body>
 </html>
 `;
@@ -141,6 +141,22 @@ const media = (p, loading) => (p.image ? `<a class="smb-media" href="${p.slug}.h
 const meta = p => `<p class="smb-meta"><span>${USER}By Sasta Milaga</span><span>${CLOCK}${readMin(p)} min read</span></p>`;
 const feature = p => `<article class="smb-feature">${media(p, 'eager')}<div class="smb-feature__body"><span class="smb-pill">${e(p.category)}</span><h2><a href="${p.slug}.html">${e(p.title)}</a></h2><p class="smb-excerpt">${e(p.description)}</p>${meta(p)}<a class="smb-btn" href="${p.slug}.html">Read more ${ARR}</a></div></article>`;
 const card = p => `<article class="smb-card">${media(p, 'lazy')}<div class="smb-card__body"><p class="smb-card__top"><span class="smb-pill">${e(p.category)}</span>${p.image ? '' : `<time datetime="${p.publish}">${fmt(p.publish)}</time>`}</p><h3><a href="${p.slug}.html">${e(p.title)}</a></h3><p class="smb-excerpt">${e(p.description)}</p>${meta(p)}<a class="smb-link" href="${p.slug}.html">Read the guide ${ARR}</a></div></article>`;
+
+const topics = [
+ ['technology','Technology & electronics',/electronics|audio|bluetooth|earbuds|gadgets|computers|laptops|cameras|tech/i],
+ ['home','Home & living',/home|kitchen|cookware|bakeware|furniture|bedding|bed sheets|cleaning|garden|air conditioner|air freshener/i],
+ ['gifting','Gifts & seasonal shopping',/gift|black friday|events/i],
+ ['style','Fashion & beauty',/beauty|skincare|face wash|soap|abayas|hijabs|dresses|wallets|bags/i],
+ ['travel','Travel & pilgrimage',/travel|flights|umrah|hajj|camping/i],
+ ['wellness','Fitness & everyday essentials',/fitness|first aid|medical devices|water bottles/i],
+ ['auto','Automotive',/automotive|car accessories|car care/i],
+ ['learning','Learning & entertainment',/books|educational|live tv/i],
+ ['shopping','Shopping & delivery',/./]
+];
+const groups = topics.map(([id,label,re])=>({id,label,items:posts.filter(p=>topics.find(t=>t[2].test(p.title))[0]===id)})).filter(g=>g.items.length);
+const hub = () => `<div class="smb-hub"><nav class="smb-topics" aria-label="Explore topics">${groups.map(g=>`<a href="#topic-${g.id}">${e(g.label)} <small>${g.items.length}</small></a>`).join('')}</nav><div class="smb-discovery"><h2>Find a guide</h2><label for="smb-find">Search published articles</label><input id="smb-find" type="search" placeholder="Try shipping, gifts or electronics"><div id="smb-results" aria-live="polite"></div></div>${groups.map(g=>`<section class="smb-topic" id="topic-${g.id}" data-topic="${g.id}"><header><h2>${e(g.label)}</h2><p>${g.items.length} published guides</p></header><div class="smb-grid" data-topic-grid>${g.items.slice(0,3).map(card).join('')}</div>${g.items.length>3?`<a class="smb-btn" data-blog-more href="archive.html#topic-${g.id}">Load more guides</a>`:''}<p role="status" data-topic-status></p></section>`).join('')}<section class="smb-topic"><h2>Shopping worldwide</h2><p>Compare the full cost, product compatibility, destination restrictions and delivery estimates before ordering. Some guides are specific to Pakistan; check their applicability to your own market.</p><p><a href="../global-shop/">Global shop</a> · <a href="../christmas/">Christmas collection</a> · <a href="../new-year/">New Year collection</a> · <a href="../shipping/">Delivery information</a> · <a href="../travel/">Travel planning</a></p></section><section class="smb-topic"><h2>Frequently asked questions</h2><details><summary>How do I find the right buying guide?</summary><p>Search by product or browse a topic. Check the article date and compare specifications before buying.</p></details><details><summary>Do guides apply to every country?</summary><p>General advice can be useful internationally, but local taxes, regulations, currencies and delivery options differ.</p></details><details><summary>Are prices and availability guaranteed?</summary><p>No. Confirm the current product option, shipping and final total before payment.</p></details><details><summary>Where can I find all articles?</summary><p>Use the <a href="archive.html">complete article archive</a> or the numbered pages below.</p></details></section></div>`;
+fs.writeFileSync(path.join(dir,'topics.json'),JSON.stringify(groups.map(g=>({id:g.id,label:g.label,items:g.items.map(p=>({title:p.title,description:p.description,html:card(p)}))}))));
+fs.writeFileSync(path.join(dir,'archive.html'),page({title:'All shopping and travel guides',desc:'Browse every published Sasta Milaga article by topic.',url:SITE+'/b/archive.html',image:SITE+'/assets/brand/og-default-1200x630.jpg',type:'website',schema:{'@context':'https://schema.org','@type':'CollectionPage',name:'All shopping and travel guides',url:SITE+'/b/archive.html'},body:`<section class="smb"><div class="smb-wrap"><h1>All published guides</h1><p><a href="./">Back to blog</a></p>${groups.map(g=>`<section id="topic-${g.id}"><h2>${e(g.label)}</h2><ul>${g.items.map(p=>`<li><a href="${p.slug}.html">${e(p.title)}</a> — ${fmt(p.publish)}</li>`).join('')}</ul></section>`).join('')}</div></section>`}));
 const pager = n => pageCount < 2 ? '' : `<nav class="smb-pager" aria-label="Blog pages">${n > 1 ? `<a class="smb-pager__a" href="${pageHref(n - 1)}" rel="prev" aria-label="Previous page">&lsaquo;</a>` : ''}${Array.from({ length: pageCount }, (_, i) => i + 1).map(i => i === n ? `<span class="smb-pager__a is-on" aria-current="page">${i}</span>` : `<a class="smb-pager__a" href="${pageHref(i)}" aria-label="Page ${i}">${i}</a>`).join('')}${n < pageCount ? `<a class="smb-pager__a" href="${pageHref(n + 1)}" rel="next" aria-label="Next page">&rsaquo;</a>` : ''}</nav>`;
 for (let n = 1; n <= pageCount; n++) {
   const first = n === 1, rest = posts.slice(1), chunk = rest.slice((n - 1) * PER, n * PER);
@@ -149,7 +165,7 @@ for (let n = 1; n <= pageCount; n++) {
     title: titleN, desc: first ? 'Guides from Sasta Milaga: how to order, cash on delivery, buying guides, Umrah and travel planning, and Live TV.' : `More guides from Sasta Milaga: shopping, buying guides, Umrah and travel planning. Page ${n} of ${pageCount}.`,
     url: pageUrl(n), image: `${SITE}/assets/brand/og-default-1200x630.jpg`, type: 'website',
     schema: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: titleN, url: pageUrl(n), isPartOf: { '@type': 'Blog', name: 'Sasta Milaga blog', url: listUrl }, mainEntity: { '@type': 'ItemList', itemListElement: (first ? [posts[0], ...chunk] : chunk).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/b/${p.slug}.html`, name: p.title })) } }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: 'Blog', item: listUrl }, ...(first ? [] : [{ '@type': 'ListItem', position: 3, name: `Page ${n}`, item: pageUrl(n) }])] }] },
-    body: `<section class="smb"><div class="smb-hero"><div class="smb-hero__in"><nav class="sm-crumbs" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true">/</span> ${first ? '<span aria-current="page">Blog</span>' : `<a href="index.html">Blog</a> <span aria-hidden="true">/</span> <span aria-current="page">Page ${n}</span>`}</nav><h1>Sasta Milaga <em>Blog</em></h1><p>Shopping guides, travel planning and how-tos from the Sasta Milaga team.</p><span class="smb-rule" aria-hidden="true"></span></div>${HERO_ART}</div><div class="smb-wrap">${first && posts[0] ? feature(posts[0]) : ''}<div class="smb-grid">${chunk.map(card).join('')}</div>${pager(n)}</div></section>`
+    body: `<section class="smb"><div class="smb-hero"><div class="smb-hero__in"><nav class="sm-crumbs" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true">/</span> ${first ? '<span aria-current="page">Blog</span>' : `<a href="index.html">Blog</a> <span aria-hidden="true">/</span> <span aria-current="page">Page ${n}</span>`}</nav><h1>Sasta Milaga <em>Blog</em></h1><p>Shopping guides, travel planning and how-tos from the Sasta Milaga team.</p><span class="smb-rule" aria-hidden="true"></span></div>${HERO_ART}</div><div class="smb-wrap">${first && posts[0] ? feature(posts[0]) : ''}<div class="smb-grid">${chunk.map(card).join('')}</div>${first ? hub() : ""}${pager(n)}</div></section>`
   }));
 }
 
@@ -270,7 +286,7 @@ const BLOG_CSS = `
 `;
 { const f = path.join(ROOT, 'assets/theme/static-bundle.css'); let c = fs.readFileSync(f, 'utf8'); c = c.replace(/\n?\/\*smblog:start\*\/[\s\S]*?\/\*smblog:end\*\//, ''); fs.writeFileSync(f, c.replace(/\s*$/, '\n') + '/*smblog:start*/' + BLOG_CSS + '/*smblog:end*/\n'); }
 
-const urls = [[listUrl, posts[0]?.updated || today], ...Array.from({ length: pageCount - 1 }, (_, i) => [pageUrl(i + 2), posts[0]?.updated || today]), ...posts.map(p => [`${SITE}/b/${p.slug}.html`, p.updated || p.publish])];
+const urls = [[SITE + "/b/archive.html", posts[0]?.publish || today], [listUrl, posts[0]?.updated || today], ...Array.from({ length: pageCount - 1 }, (_, i) => [pageUrl(i + 2), posts[0]?.updated || today]), ...posts.map(p => [`${SITE}/b/${p.slug}.html`, p.updated || p.publish])];
 fs.writeFileSync(path.join(ROOT, 'sitemap-blog.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 const idxPath = path.join(ROOT, 'sitemap.xml');
 let idx = fs.readFileSync(idxPath, 'utf8');
@@ -287,5 +303,8 @@ const INDEX_GLOBAL_PRODUCTS = false;
 fs.writeFileSync(idxPath, idx);
 // Keep the historical Search Console sitemap-index alias in parity with the canonical index.
 fs.writeFileSync(path.join(ROOT, 'sitemap_index.xml'), idx);
+// /blog/ is a static compatibility entry, not a second indexable archive.
+fs.mkdirSync(path.join(ROOT,'blog'),{recursive:true});
+fs.writeFileSync(path.join(ROOT,'blog','index.html'),'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sasta Milaga blog</title><link rel="canonical" href="'+SITE+'/b/"><meta http-equiv="refresh" content="0;url=../b/"></head><body><p><a href="../b/">Open the Sasta Milaga blog</a></p></body></html>');
 const scheduled = (ctx.window.SM_BLOG || []).filter(p => p.publish > today).map(p => `${p.publish} ${p.slug}`);
 console.log(`published ${posts.length} posts (today ${today}); scheduled: ${scheduled.length ? scheduled.join(', ') : 'none'}`);
