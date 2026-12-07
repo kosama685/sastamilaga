@@ -22,7 +22,14 @@ test('shopping mutation URLs remain distinct from indexable pages',()=>{
 
 test('robots policy allows product rendering resources and excludes shopping actions',()=>{
  const robots=fs.readFileSync('robots.txt','utf8');
- assert.match(robots,/Sitemap: https:\/\/sastamilaga\.com\/sitemap\.xml/);
+ const sitemaps=robots.split(/\r?\n/).filter(line=>/^\s*sitemap\s*:/i.test(line)).map(line=>line.trim());
+ assert.deepEqual(sitemaps,['Sitemap: https://sastamilaga.com/sitemap_index.xml']);
+ // Google-Extended is a policy token, not a Google Search crawler.
+ const groups=robots.split(/\r?\n\s*\r?\n/);
+ const extended=groups.filter(g=>/^User-agent:\s*Google-Extended\s*$/im.test(g));
+ assert.equal(extended.length,1);
+ assert.match(extended[0],/^Disallow:\s*\/\s*$/im);
+ assert.doesNotMatch(extended[0],/^Allow:\s*\/\s*$/im);
  assert.match(robots,/Disallow: \/\*\?add-to-cart=/);
  assert.match(robots,/Disallow: \/checkout\//);
  assert.match(robots,/Disallow: \/wp-login\.php/);
