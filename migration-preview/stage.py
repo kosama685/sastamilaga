@@ -46,7 +46,7 @@ for s in selected:
 # Public URLs not represented by a static file may belong to existing dynamic Workers.
 missing=sorted(inventory-set(copied))
 # Canary is deliberately a limited subset; no claim of full parity.
-canary=['index.html','404.html','shop/index.html','robots.txt','sitemap_index.xml','sitemap-blog.xml','sitemaps/sitemap-static-00001.xml','styles.css','app.js','assets/data/products-lite.js','assets/data/blog.js','assets/data/blog-wp.js','visa/turkey/index.html','travel/index.html','live-tv/index.html','b/budget-kitchen-gadgets-small-kitchens.html','p/car-seat-headrest-cushion-memory-foam-pillow-neck-support-pad-universal-headrest-hhc-1128355.html']
+canary=['index.html','404.html','shop/index.html','robots.txt','sitemap_index.xml','sitemap-blog.xml','sitemaps/sitemap-static-00001.xml','styles.css','app.js','assets/data/products-lite.js','assets/data/blog.js','assets/data/blog-wp.js','visa/guides/visit-visa/index.html','travel/index.html','live-tv/index.html','b/budget-kitchen-gadgets-small-kitchens.html','p/car-seat-headrest-cushion-memory-foam-pillow-neck-support-pad-universal-headrest-hhc-1128355.html']
 for s in canary:
     src=F/s
     if not src.is_file(): raise SystemExit('Missing canary file: '+s)
@@ -61,3 +61,31 @@ report={'source':subprocess.check_output(['git','rev-parse','HEAD'],text=True).s
 (P/'inventory.json').write_text(json.dumps(report,indent=2))
 (P/'urls.txt').write_text('\n'.join(urls)+'\n')
 print(json.dumps({**report,'sitemap_missing_static_files':missing[:20]},indent=2))
+
+# Audit every inventory path locally, preserving missing/dynamic and invalid cases.
+from html.parser import HTMLParser
+class Head(HTMLParser):
+    def __init__(self):super().__init__();self.in_head=False;self.canonical=[];self.robots=[]
+    def handle_starttag(self,t,a):
+        d=dict(a)
+        if t=='head':self.in_head=True
+        if not self.in_head:return
+        if t=='link' and 'canonical' in (d.get('rel') or '').lower().split():self.canonical.append(d.get('href'))
+        if t=='meta' and (d.get('name') or '').lower() in ('robots','googlebot'):self.robots.append(d.get('content') or '')
+    def handle_endtag(self,t):
+        if t=='head':self.in_head=False
+audit=[]
+for u in urls:
+    p=F/path_for(u)
+    row={'url':u,'source_file':path_for(u)}
+    if not p.is_file():row['result']='missing_static_or_dynamic_route'
+    else:
+        h=Head();h.feed(p.read_text(encoding='utf-8',errors='replace'))
+        row['canonical']=h.canonical;row['robots']=h.robots
+        row['result']='pass' if h.canonical==[u] and not re.search(r'\b(noindex|none)\b',','.join(h.robots),re.I) else 'metadata_mismatch'
+    audit.append(row)
+(P/'source-url-audit.json').write_text(json.dumps(audit,indent=2))
+report['local_url_audit']={k:sum(a['result']==k for a in audit) for k in ('pass','missing_static_or_dynamic_route','metadata_mismatch')}
+report['full_candidate_ready']=report['full_candidate_ready'] and report['local_url_audit']['pass']==len(urls)
+(P/'inventory.json').write_text(json.dumps(report,indent=2))
+print(json.dumps({'local_url_audit':report['local_url_audit'],'full_candidate_ready':report['full_candidate_ready']}))

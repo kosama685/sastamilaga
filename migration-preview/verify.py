@@ -27,7 +27,7 @@ def check(path,expected=200,auth=True,method='GET',release=None,canonical=False)
     return row
 if __name__=='__main__':
     release=os.environ.get('EXPECTED_RELEASE','canary-a')
-    paths=['/','/shop/','/visa/turkey/','/travel/','/live-tv/','/b/budget-kitchen-gadgets-small-kitchens.html','/p/car-seat-headrest-cushion-memory-foam-pillow-neck-support-pad-universal-headrest-hhc-1128355.html']
+    paths=['/','/shop/','/visa/guides/visit-visa/','/travel/','/live-tv/','/b/budget-kitchen-gadgets-small-kitchens.html','/p/car-seat-headrest-cushion-memory-foam-pillow-neck-support-pad-universal-headrest-hhc-1128355.html']
     rows=[check(p,release=release,canonical=True) for p in paths]
     rows.extend(check(p,release=release) for p in ['/styles.css','/app.js','/assets/data/products-lite.js','/sitemap_index.xml','/sitemap-blog.xml','/sitemaps/sitemap-static-00001.xml','/robots.txt'])
     rows.extend([check('/',401,False,release=release),check('/api/cj/shipping',403,release=release),check('/checkout/',403,release=release),check('/',405,method='POST',release=release),check('/__preview_missing__',404,release=release),check('/',method='HEAD',release=release)])
