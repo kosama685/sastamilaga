@@ -177,5 +177,11 @@ const qualifiedStatus=!qualified?'NOT_IN_MASTER_INDEX':qualified.error?'UNVERIFI
 const report={coverage:{mode:rotating?'rotating-partition':'sample',partition:rotating?partition:null,partitionCount:rotating?partitionCount:null,inventorySha,inventoryTotal:inventory.length,expectedChecks:targets.length},qualifiedStatus,qualifiedSitemapSource:qualified?.sitemapSource||null,generatedAt:new Date().toISOString(),source:'Independent GitHub runner',note:'UA string does not prove authentic Googlebot identity; only authenticated Search Console or Cloudflare verified bot logs can do that',roots:ROOTS,sitemapChecks:[...all.values()],count:{sitemapFiles:all.size,uniqueURLs:sitemapUrls.size,duplicateURLs:duplicates.length,failedChecks:errors.length,sampledPages:destination.length,passingSampledPages:destination.filter(x=>x.ok).length},duplicates:duplicates.slice(0,100),destination,robots,googlebotUaHeads:head,errors};
 fs.mkdirSync(path.dirname(REPORT),{recursive:true});
 fs.writeFileSync(REPORT,JSON.stringify(report,null,2)+'\n');
-console.log(JSON.stringify(report.count));
+console.log(JSON.stringify({coverage:report.coverage,...report.count}));
+// Preserve exact failure evidence in the job log, as well as the complete artifact.
+// No retry or successful sample can conceal a failed first observation.
+for(const error of errors.slice(0,100)){
+  console.error(JSON.stringify({auditFailure:error}));
+}
+if(errors.length>100)console.error(JSON.stringify({additionalFailures:errors.length-100,seeArtifact:REPORT}));
 if(errors.length)process.exitCode=1;
