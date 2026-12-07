@@ -38,9 +38,9 @@ Search earbuds Electronics & appliances Product videos
 
 ## Latest guides
 
+- [**Budget Kitchen Gadgets for Small Kitchens: What Is Worth Buying** 7 December 2026](https://sastamilaga.com/b/budget-kitchen-gadgets-small-kitchens.html)
+- [**Hajj and Umrah luggage tips** 7 December 2026](https://sastamilaga.com/b/hajj-umrah-luggage-tips.html)
 - [**Car care essentials every driver should keep** 3 December 2026](https://sastamilaga.com/b/car-care-essentials.html)
-- [**Cash on Delivery Online Shopping: How It Works and What to Check Before You Pay** 2 December 2026](https://sastamilaga.com/b/cash-on-delivery-online-shopping.html)
-- [**Watching Live TV on Sasta Milaga** 30 November 2026](https://sastamilaga.com/b/watching-live-tv-on-sasta-milaga.html)
 
 [Travel**Plan your next trip** Flights · Hotels · Umrah packagesStart planning](https://sastamilaga.com/travel/)
 
@@ -50,17 +50,17 @@ Search earbuds Electronics & appliances Product videos
 
 26 November 2026
 
+### [Budget Kitchen Gadgets for Small Kitchens: What Is Worth Buying](https://sastamilaga.com/b/budget-kitchen-gadgets-small-kitchens.html)
+
+7 December 2026
+
+### [Hajj and Umrah luggage tips](https://sastamilaga.com/b/hajj-umrah-luggage-tips.html)
+
+7 December 2026
+
 ### [Car care essentials every driver should keep](https://sastamilaga.com/b/car-care-essentials.html)
 
 3 December 2026
-
-### [Cash on Delivery Online Shopping: How It Works and What to Check Before You Pay](https://sastamilaga.com/b/cash-on-delivery-online-shopping.html)
-
-2 December 2026
-
-### [Watching Live TV on Sasta Milaga](https://sastamilaga.com/b/watching-live-tv-on-sasta-milaga.html)
-
-30 November 2026
 
 **Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
 
