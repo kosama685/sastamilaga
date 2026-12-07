@@ -30,6 +30,9 @@ export const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) =
   if (e[0] === '#') { const n = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : m; }
   return ENT[e.toLowerCase()] ?? m;
 });
+// V8 substring views can retain entire HTML backing strings across the 20k+ page scan.
+// Copy only small metadata strings before retaining them in maps and reports.
+const own = (s) => Buffer.from(s, 'utf8').toString('utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Cut to at most n characters on a word boundary; no dangling word, no open bracket, no trailing punctuation. */
@@ -165,7 +168,7 @@ export function inspect(html) {
   const robots = (head.match(/<meta\s+name="robots"\s+content="([^"]*)"/i) || [])[1] || '';
   if (/noindex/i.test(robots) || /http-equiv="refresh"/i.test(head)) return null;
   const canonical = (head.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i) || [])[1] || '';
-  return { head, rest: html.slice(end), title: decode(t[2]).trim(), desc: decode(d[2]).trim(), canonical };
+  return { head, rest: html.slice(end), title: own(decode(t[2]).trim()), desc: own(decode(d[2]).trim()), canonical: own(canonical) };
 }
 
 const kindOf = (rel) => rel.startsWith('p/') ? 'product' : rel.startsWith('live-tv/') ? 'livetv' : rel.startsWith('c/global/') || rel.startsWith('global/') ? 'global'
@@ -201,8 +204,8 @@ export function processPage(rel, html, { dropBrand = false } = {}) {
     const stem = decode(cutEntity[1]).trim();
     if (h1.startsWith(stem)) rawTitle = h1 + decode(cutEntity[2]);
   }
-  const title = fitTitle(rawTitle, { dropBrand });
-  const desc = fitDescription(info.desc, { kind: kindOf(rel), sentences: info.desc.length < DESC_MIN ? pageSentences(main) : [] });
+  const title = own(fitTitle(rawTitle, { dropBrand }));
+  const desc = own(fitDescription(info.desc, { kind: kindOf(rel), sentences: info.desc.length < DESC_MIN ? pageSentences(main) : [] }));
   let head = info.head;
   const changes = [];
   const apply = (pats, oldV, newV, field, reason) => {
@@ -234,7 +237,7 @@ function main() {
   for (const rel of files) {
     const info = inspect(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
     if (!info) continue;
-    const t = fitTitle(info.title);
+    const t = own(fitTitle(info.title));
     orig.set(rel, info.title);
     if (!proposed.has(t)) proposed.set(t, []);
     proposed.get(t).push(rel);
