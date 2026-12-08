@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Repair the checked-in local Merchant feed, using exact SKU landing-page media.
 Candidate only: never overwrite the production XML or invent product facts."""
-import argparse, collections, concurrent.futures, html, io, json, pathlib, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import argparse, collections, concurrent.futures, html, io, json, os, pathlib, re, time, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from PIL import Image
 G="http://base.google.com/ns/1.0"
 ET.register_namespace("g",G)
@@ -60,13 +60,47 @@ def page_product(raw,sku):
  matches=[n for n in nodes if isinstance(n,dict) and n.get("@type")=="Product" and str(n.get("sku"))==sku]
  if len(matches)!=1: raise ValueError("exact Product SKU absent or ambiguous")
  return matches[0]
-def media(p,raw):
+def media(p,raw,api_urls=()):
  # Schema is authoritative; gallery adds only product-specific image nodes.
  urls=values(p.get("image"))
  m=re.search(r'<div class="gallery-panel">(.*?)</div>\s*</div>',raw,re.S)
  if m:
   urls.extend(html.unescape(x) for x in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"',m[1],re.I))
+ urls.extend(api_urls)
  return list(dict.fromkeys(normalize_url(x) for x in urls if photo(x)))
+
+def api_products():
+ """Read local products by exact SKU; never use a numeric API id as a feed id."""
+ token=(os.environ.get("DEALSTREND_API_TOKEN") or os.environ.get("DEALSTREND_APIKEY") or "").strip()
+ if not token: return {},0
+ opener=urllib.request.build_opener(NoRedirect)
+ by_sku={};processed=0
+ for page in range(1,100001):
+  url="https://dealstrend.com/api/v1/products?basket=local&page="+str(page)+"&per_page=100"
+  req=urllib.request.Request(url,headers={"Authorization":"Bearer "+token,"Accept":"application/json"})
+  for attempt in range(4):
+   try:
+    with opener.open(req,timeout=20) as response:
+     if response.status!=200: raise ValueError("Deals Trend products HTTP "+str(response.status))
+     body=response.read(4*1024*1024+1)
+     if len(body)>4*1024*1024: raise ValueError("Deals Trend product page exceeds 4 MB")
+     result=json.loads(body)
+    break
+   except (urllib.error.URLError,TimeoutError):
+    if attempt==3: raise
+    time.sleep(0.5*2**attempt)
+  rows=result if isinstance(result,list) else next((result[k] for k in ("data","products","items") if isinstance(result.get(k),list)),None)
+  if not isinstance(rows,list): raise ValueError("Unrecognized Deals Trend products response")
+  for product in rows:
+   processed+=1
+   if not isinstance(product,dict): continue
+   urls=values(product.get("image"))+values(product.get("images"))
+   clean=list(dict.fromkeys(normalize_url(x) for x in urls if photo(x)))
+   for key in (product.get("sku"),product.get("source_id")):
+    if isinstance(key,str) and key and key not in by_sku: by_sku[key]=clean
+  total=result.get("total") if isinstance(result,dict) else None
+  if len(rows)<100 or (isinstance(total,int) and page*100>=total): return by_sku,processed
+ raise ValueError("Deals Trend pagination exceeded safety limit")
 def category(p,existing,official,overrides,sku):
  override=overrides.get(sku)
  if override: return override if override in official else None
@@ -108,6 +142,7 @@ def run(root,source,out,taxonomy,overrides,workers):
  if not rows: raise ValueError("empty source")
  official=read_taxonomy(taxonomy)
  if len(official)<1000: raise ValueError("official taxonomy missing/incomplete")
+ api_by_sku,api_count=api_products()
  records=[];held=[];seen=set();counts=collections.Counter();all_urls=set()
  for item in rows:
   sku=item.findtext(tag("id"),"");link=item.findtext(tag("link"),"");old=item.findtext(tag("image_link"),"")
@@ -118,7 +153,7 @@ def run(root,source,out,taxonomy,overrides,workers):
    if u.scheme!="https" or u.netloc!="sastamilaga.com" or not re.fullmatch(r"/p/[a-z0-9-]+\.html",u.path): raise ValueError("unexpected landing URL")
    raw=(root/u.path.lstrip("/")).read_text(encoding="utf-8")
    p=page_product(raw,sku)
-   photos=media(p,raw)
+   photos=media(p,raw,api_by_sku.get(sku,()))
    photos=list(dict.fromkeys(photos+[normalize_url(x) for x in [old]+[n.text for n in item.findall(tag("additional_image_link"))] if photo(x)]))
    if not photos: raise ValueError("no exact-SKU photo")
    cat=category(p,item.findtext(tag("google_product_category"),""),official,overrides,sku)
@@ -147,7 +182,7 @@ def run(root,source,out,taxonomy,overrides,workers):
   imgs=[item.findtext(tag("image_link"))]+[x.text for x in item.findall(tag("additional_image_link"))]
   assert len(imgs)<=11 and len(set(imgs))==len(imgs) and all(results.get(u,{}).get("ok") for u in imgs)
   assert item.findtext(tag("google_product_category")) in official
- report={"source_items":len(rows),"candidate_items":len(rows)-len(held),"held":held,"counts":dict(counts),"unique_image_urls_checked":len(all_urls),"release_ready":False,"reason":"Independent overlay review, commercial parity and explicit release approval still required; never auto-publish a reduced catalogue."}
+ report={"source_items":len(rows),"candidate_items":len(rows)-len(held),"held":held,"counts":dict(counts),"unique_image_urls_checked":len(all_urls),"api_products_read":api_count,"api_skus_matched":sum(sku in api_by_sku for _,sku,_,_,_ in records),"release_ready":False,"reason":"Independent overlay review, commercial parity and explicit release approval still required; never auto-publish a reduced catalogue."}
  (out/"report.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
  (out/"image-evidence.json").write_text(json.dumps(results,indent=2)+"\n",encoding="utf-8")
  if len(rows)>len(held): tree.write(out/"google-merchant-optimized.xml",encoding="utf-8",xml_declaration=True)
