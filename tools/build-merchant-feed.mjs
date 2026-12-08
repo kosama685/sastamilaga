@@ -21,13 +21,13 @@ for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.html')).sort()) {
   const id = String(p.sku || '').trim(), title = text(p.name), desc = text(p.description) || title, img = Array.isArray(p.image) ? p.image[0] : p.image;
   const price = Number(o.price), link = `${SITE}/p/${f}`;
   if (!id) why.push('missing id (sku)'); else if (seen.has(id)) why.push('duplicate id ' + id);
-  if (!title) why.push('missing title'); if (!(price > 0)) why.push('missing or zero price'); if (o.priceCurrency !== 'PKR') why.push('currency is not PKR');
+  if (!title) why.push('missing title'); if ([...title].length > 150 || /(?:\.{3}|…)\s*$/.test(title)) why.push('title requires review; never drop variant attributes by truncation'); if (!(price > 0)) why.push('missing or zero price'); if (o.priceCurrency !== 'PKR') why.push('currency is not PKR');
   if (!img || !/^https:\/\//.test(img)) why.push('no product image (a Merchant Center requirement)');
   if (why.length) { rejected.push({ page: f, id, reasons: why }); continue; }
   seen.add(id);
   const avail = /InStock/.test(o.availability || '') ? 'in stock' : /PreOrder/.test(o.availability || '') ? 'preorder' : 'out of stock';
   const type = (crumbs.length > 1 ? crumbs.slice(1) : []).join(' > ') || text(p.category);
-  items.push(`<item><g:id>${esc(id)}</g:id><g:title>${esc(cut(title, 150))}</g:title><g:description>${esc(cut(desc, 5000))}</g:description><g:link>${esc(link)}</g:link><g:image_link>${esc(img)}</g:image_link><g:availability>${avail}</g:availability><g:price>${price.toFixed(2)} PKR</g:price><g:condition>new</g:condition>${type ? `<g:product_type>${esc(type)}</g:product_type>` : ''}<g:identifier_exists>no</g:identifier_exists><g:shipping><g:country>PK</g:country><g:service>Standard</g:service><g:price>${price >= 5000 ? '0.00' : '250.00'} PKR</g:price></g:shipping></item>`);
+  items.push(`<item><g:id>${esc(id)}</g:id><g:title>${esc(title)}</g:title><g:description>${esc(cut(desc, 5000))}</g:description><g:link>${esc(link)}</g:link><g:image_link>${esc(img)}</g:image_link><g:availability>${avail}</g:availability><g:price>${price.toFixed(2)} PKR</g:price><g:condition>new</g:condition>${type ? `<g:product_type>${esc(type)}</g:product_type>` : ''}<g:identifier_exists>no</g:identifier_exists><g:shipping><g:country>PK</g:country><g:service>Standard</g:service><g:price>${price >= 5000 ? '0.00' : '250.00'} PKR</g:price></g:shipping></item>`);
 }
 fs.mkdirSync(path.join(ROOT, 'feeds'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'feeds/google-merchant.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Sasta Milaga</title><link>${SITE}/</link><description>Sasta Milaga Local products, prices in PKR, cash on delivery in Pakistan</description>\n${items.join('\n')}\n</channel></rss>\n`);
