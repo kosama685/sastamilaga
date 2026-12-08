@@ -10,7 +10,7 @@ PHOTO=re.compile(r"\.(?:jpe?g|png|webp)$",re.I)
 VIDEO=re.compile(r"\.(?:mp4|webm|mov|m4v|avi|mkv)$",re.I)
 HOSTS={"hhcnewapp.blr1.cdn.digitaloceanspaces.com","admin.yourmart.pk","sastamilaga.com"}
 MIME={"image/jpeg":"JPEG","image/png":"PNG","image/webp":"WEBP"}
-MAX_BYTES=32*1024*1024
+MAX_BYTES=16*1024*1024
 MAP={}
 for group, names in [
  ("Apparel & Accessories", "Fashion & Apparel|Men's Fashion|Women's Fashion|Apparel & Clothing|Kids & Baby Wear|Bags & Handbags"),
@@ -148,8 +148,8 @@ def run(root,source,out,taxonomy,overrides,workers):
   assert len(imgs)<=11 and len(set(imgs))==len(imgs) and all(results.get(u,{}).get("ok") for u in imgs)
   assert item.findtext(tag("google_product_category")) in official
  report={"source_items":len(rows),"candidate_items":len(rows)-len(held),"held":held,"counts":dict(counts),"unique_image_urls_checked":len(all_urls),"release_ready":False,"reason":"Independent overlay review, commercial parity and explicit release approval still required; never auto-publish a reduced catalogue."}
- (out/"report.json").write_text(json.dumps(report,indent=2)+"\n")
- (out/"image-evidence.json").write_text(json.dumps(results,indent=2)+"\n")
+ (out/"report.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+ (out/"image-evidence.json").write_text(json.dumps(results,indent=2)+"\n",encoding="utf-8")
  if len(rows)>len(held): tree.write(out/"google-merchant-optimized.xml",encoding="utf-8",xml_declaration=True)
  print(json.dumps({k:v for k,v in report.items() if k!="held"}))
  if held: print("HELD:",len(held),"See report.json; do not switch production source.")
