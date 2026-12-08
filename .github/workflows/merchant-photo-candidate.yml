@@ -1,7 +1,13 @@
 name: Merchant photo feed candidate audit
 on:
   push:
-    branches: [fix/merchant-photo-feed-20261208]
+    branches: [main, fix/merchant-photo-feed-20261208]
+    paths:
+      - 'tools/repair-merchant-photos.py'
+      - 'tools/test_merchant_photos.py'
+      - 'tools/check-dealstrend-contract.py'
+      - 'tools/audit-merchant-content.py'
+      - '.github/workflows/merchant-photo-candidate.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +31,13 @@ jobs:
           curl -fLsS --retry 3 --max-time 60 https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt -o "${RUNNER_TEMP}/google-taxonomy.txt"
       - name: Run regression tests
         run: python -m unittest discover -s tools -p 'test_merchant_photos.py'
+      - name: Verify Deals Trend product API (read only)
+        continue-on-error: true
+        env:
+          DEALSTREND_APIKEY: ${{ secrets.DEALSTREND_APIKEY }}
+        run: python tools/check-dealstrend-contract.py
+      - name: Audit all product content and exact IDs
+        run: python tools/audit-merchant-content.py
       - name: Audit original feed and generate isolated candidate
         run: python tools/repair-merchant-photos.py --taxonomy "${RUNNER_TEMP}/google-taxonomy.txt"
       - name: Retain exact candidate and evidence (no production changes)
@@ -32,5 +45,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: merchant-photo-candidate
-          path: artifacts/merchant-photo/
+          path: |
+            artifacts/merchant-photo/
+            artifacts/merchant-content-audit.json
+            artifacts/dealstrend-contract.json
           if-no-files-found: warn
