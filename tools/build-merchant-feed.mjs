@@ -10,11 +10,11 @@ const SITE = 'https://sastamilaga.com';
 const dir = path.join(ROOT, 'p');
 // This first-stage build is not a release. Run repair-merchant-photos.py for decoded image validation and official taxonomy.
 const outDir = path.join(ROOT, 'artifacts/merchant-unverified');
-const isPhoto = x => { try { const u = new URL(typeof x === 'string' ? x : x?.contentUrl || x?.url); return u.protocol === 'https:' && /\.(jpe?g|png|webp)$/i.test(u.pathname); } catch { return false; } };
+const isPhoto = x => { try { const u = new URL(typeof x === 'string' ? x : x?.contentUrl || x?.url); return u.protocol === 'https:' && !u.username && !u.password && /\.(jpe?g|png|webp)$/i.test(u.pathname); } catch { return false; } };
 const photoUrls = value => [...new Set((Array.isArray(value) ? value : [value]).filter(isPhoto).map(x => typeof x === 'string' ? x : x.contentUrl || x.url))];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const text = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, ' ').trim();
-const cut = (s, n) => { if (s.length <= n) return s; const c = s.slice(0, n + 1); return c.slice(0, c.lastIndexOf(' ')).replace(/[ ,;:\-–|(]+$/, ''); };
+const cut = (s, n) => { if (s.length <= n) return s; const c = s.slice(0, n + 1); return c.slice(0, c.lastIndexOf(' ') > 0 ? c.lastIndexOf(' ') : n).replace(/[ ,;:\-–|(]+$/, ''); };
 const LD = /<script type="application\/ld\+json">(.*?)<\/script>/gs;
 const items = [], rejected = [], seen = new Set(); let total = 0;
 for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.html')).sort()) {
@@ -30,7 +30,7 @@ for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.html')).sort()) {
   if (why.length) { rejected.push({ page: f, id, reasons: why }); continue; }
   seen.add(id);
   const avail = /InStock/.test(o.availability || '') ? 'in stock' : /PreOrder/.test(o.availability || '') ? 'preorder' : 'out of stock';
-  const type = (crumbs.length > 1 ? crumbs.slice(1) : []).join(' > ') || text(p.category);
+  const type = text(p.category) || crumbs.slice(1, -1).join(' > ');
   items.push(`<item><g:id>${esc(id)}</g:id><g:title>${esc(title)}</g:title><g:description>${esc(cut(desc, 5000))}</g:description><g:link>${esc(link)}</g:link><g:image_link>${esc(img)}</g:image_link>${photos.slice(1,11).map(u => `<g:additional_image_link>${esc(u)}</g:additional_image_link>`).join('')}<g:availability>${avail}</g:availability><g:price>${price.toFixed(2)} PKR</g:price><g:condition>new</g:condition>${type ? `<g:product_type>${esc(type)}</g:product_type>` : ''}<g:identifier_exists>no</g:identifier_exists><g:shipping><g:country>PK</g:country><g:service>Standard</g:service><g:price>${price >= 5000 ? '0.00' : '250.00'} PKR</g:price></g:shipping></item>`);
 }
 fs.mkdirSync(outDir, { recursive: true });
