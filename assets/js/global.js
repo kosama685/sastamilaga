@@ -93,7 +93,7 @@
   document.addEventListener('click', e => {
     const tb = e.target.closest && e.target.closest('.pdp .gallery-thumbs button[data-gallery]'); if (!tb) return;
     const main = document.querySelector('.pdp .gallery-main'); if (!main) return; const u = tb.dataset.gallery, poster = (document.querySelector('.pdp .gallery-thumbs button[data-type="img"]:not(.sm-var-thumb) img') || {}).src || '';
-    main.innerHTML = tb.dataset.type === 'video' ? `<video src="${esc(u)}" poster="${esc(poster)}" controls playsinline preload="metadata"></video>` : `<img src="${esc(u)}" alt="" width="800" height="800">`;
+    main.innerHTML = tb.dataset.type === 'video' ? `<video src="${esc(u)}" poster="${esc(poster)}" width="800" height="800" controls playsinline preload="metadata"></video>` : `<img src="${esc(u)}" alt="" width="800" height="800">`;
     document.querySelectorAll('.pdp .gallery-thumbs button').forEach(x => x.classList.toggle('active', x === tb));
   });
   window.SMGCart = { count: gcCount, html: gcHtml, bind: gcBind, get: gcGet, fmt: n => USD.format(n), clear: () => gcSet([]),
@@ -244,7 +244,7 @@
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${A.SITE_URL}/` }, { '@type': 'ListItem', position: 2, name: 'Global shop', item: `${A.SITE_URL}/c/global/index.html` }, { '@type': 'ListItem', position: 3, name: c.n, item: `${A.SITE_URL}/c/global/${cs}.html` }, { '@type': 'ListItem', position: 4, name: r[2] }] }] } });
     const related = rows.filter(x => x !== r).slice(0, 8);
     renderApp(`<nav class="sm-crumbs" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <a href="#/global">Global shop</a>${g ? ` <span aria-hidden="true">/</span> <a href="#/global/g/${g.s}">${esc(g.n)}</a>` : ''} <span aria-hidden="true">/</span> <a href="#/global/c/${cs}">${esc(c.n)}</a></nav>
-      <section class="pdp pdp3 sm-global-pdp" aria-label="Product detail"><div class="gallery-panel"><div class="gallery-main">${r[6] ? `<video src="${esc(r[6])}" poster="${esc(r[5])}" controls playsinline preload="none"></video>` : `<img src="${esc(r[5])}" alt="${esc(r[2])}" width="960" height="960" fetchpriority="high" decoding="async" onerror="this.src=window.fallbackImg">`}</div>
+      <section class="pdp pdp3 sm-global-pdp" aria-label="Product detail"><div class="gallery-panel"><div class="gallery-main">${r[6] ? `<video src="${esc(r[6])}" poster="${esc(r[5])}" width="960" height="960" controls playsinline preload="none"></video>` : `<img src="${esc(r[5])}" alt="${esc(r[2])}" width="960" height="960" fetchpriority="high" decoding="async" onerror="this.src=window.fallbackImg">`}</div>
         <p id="gvariant-photo-status" class="sm-global-photo-status" role="status" aria-live="polite">Select an option to view its supplier photo</p>${r[6] ? `<div class="gallery-thumbs"><button type="button" data-gallery="${esc(r[5])}" data-type="img" aria-label="Show image"><img src="${esc(r[5])}" alt=""></button><button type="button" class="active" data-gallery="${esc(r[6])}" data-type="video" aria-label="Play video"><img src="${esc(r[5])}" alt=""></button></div>` : ''}</div>
       <aside class="buy-panel" aria-label="Order options"><span class="eyebrow">${esc(c.n)}</span><h1>${esc(r[2])}</h1><p class="product-meta">SKU: ${esc(maskSku(r[1]))} · Global item</p>
         <div style="margin:12px 0"><span class="big-price">${est(r)}</span> <small class="sm-est">estimated</small></div>

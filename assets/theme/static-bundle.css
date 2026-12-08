@@ -1767,7 +1767,7 @@ body.lock { overflow: hidden; }
 .sm-home-global__head a:focus-visible { outline: 2px solid #1a5c2a; outline-offset: 2px; }
 
 /* static page extras */
-.sm-fallback-head{padding:12px clamp(16px,3vw,48px);border-bottom:1px solid #E2E8E4}
+.sm-fallback-head{padding:12px clamp(16px,3vw,48px);border-bottom:1px solid #E2E8E4;min-height:208px}
 .sm-static-thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid #E2E8E4;flex:none}
 .sm-static-video video{width:100%;margin-top:10px;border-radius:12px;background:#000}
 .sm-static-links{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}

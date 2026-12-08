@@ -947,7 +947,7 @@ function renderMega() {
     if (!megaMain) return;
     megaMain.innerHTML = `
       <div class="mega-feature">
-        <img src="${esc(img(featured))}" alt="${esc(c.name)}" onerror="this.src=window.fallbackImg" loading="lazy">
+        <img src="${esc(img(featured))}" alt="${esc(c.name)}" width="480" height="480" onerror="this.src=window.fallbackImg" loading="lazy">
         <div>
           <span class="eyebrow">Browse Category</span>
           <h2>${esc(c.name)}</h2>
@@ -1092,7 +1092,7 @@ function videoCards(list) {
 
 function categoryCard(c) {
   return `<a class="category-card" href="#/category/${c.slug}" title="${esc(c.name)} – ${c.count} products">
-    <img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" onerror="this.src=window.fallbackImg">
+    <img src="${esc(c.image)}" alt="${esc(c.name)}" width="300" height="300" loading="lazy" onerror="this.src=window.fallbackImg">
     <div><b>${esc(c.name)}</b><small>${c.count.toLocaleString()} products</small></div>
   </a>`;
 }
@@ -1193,7 +1193,7 @@ function renderListing(type, val, qs) {
         leafChips,
       '</div>',
       `<div class="blast-badge" aria-hidden="true">${base.length.toLocaleString()}<br>Items</div>`,
-      `<div class="hero-float-grid" aria-hidden="true"><span class="float-card" style="right:80px;top:40px"><img src="${esc(heroImg)}" onerror="this.src=window.fallbackImg" alt="${esc(title)}"><b>${esc(title)}</b></span></div>`,
+      `<div class="hero-float-grid" aria-hidden="true"><span class="float-card" style="right:80px;top:40px"><img src="${esc(heroImg)}" width="120" height="120" onerror="this.src=window.fallbackImg" alt="${esc(title)}"><b>${esc(title)}</b></span></div>`,
     '</section>',
 
     '<section class="section listing-shell">',
@@ -1352,19 +1352,20 @@ function filteredResults() {
   if (videoOnly)   arr = arr.filter(p => (p.vids || []).length > 0);
   if (selectedTags.length) arr = arr.filter(p => selectedTags.every(t => (p.tags || []).includes(t)));
 
+  const queryWords = q ? q.split(/\s+/) : [];
+  const relevance = state.searchMode && q && sort === 'relevant' ? new Map(arr.map(p => {
+    const name = String(p.n || '').toLowerCase();
+    const nameWords = name.split(/\s+/);
+    return [p, (name.startsWith(q) ? 120 : name.includes(q) ? 60 : 0)
+      + queryWords.filter(w => nameWords.some(t => t.startsWith(w))).length * 25];
+  })) : null;
   arr.sort((a, b) => {
     if (sort === 'low')      return (price(a) || Infinity) - (price(b) || Infinity);
     if (sort === 'high')     return price(b) - price(a);
     if (sort === 'discount') return discount(b) - discount(a);
     if (sort === 'new')      return String(b.updated || '').localeCompare(String(a.updated || ''));
     if (sort === 'media')    return ((b.imgs || []).length + (b.vids || []).length) - ((a.imgs || []).length + (a.vids || []).length);
-    if (state.searchMode && q) {
-      const score = p => { const n = String(p.n || '').toLowerCase(); let sc = 0;
-        if (n.startsWith(q)) sc += 120; else if (n.includes(q)) sc += 60;
-        q.split(/\s+/).filter(Boolean).forEach(w => { if (n.split(/\s+/).some(t => t.startsWith(w))) sc += 25; });
-        return sc; };
-      const d = score(b) - score(a); if (d) return d;
-    }
+    if (relevance) { const d = relevance.get(b) - relevance.get(a); if (d) return d; }
     return discount(b) - discount(a);
   });
   return arr;
@@ -1391,7 +1392,7 @@ function drawResults() {
     gridEl.className = state.view === 'list' ? 'product-list' : 'products-row';
     gridEl.innerHTML = shown.length
       ? shown.map(p => productCard(p, state.searchMode)).join('')
-      : (invalid ? '<div class="empty-state"><p>Enter a valid price range.</p></div>' : '<div class="empty-state"><h2>No products found</h2><p>Try fewer words or filters, or browse these categories:</p><p><a href="/c/home-and-living.html">Home &amp; Living</a> · <a href="/c/health-and-beauty.html">Health &amp; Beauty</a> · <a href="/c/fashion-and-apparel.html">Fashion &amp; Apparel</a> · <a href="/c/electronics-and-appliances.html">Electronics &amp; Appliances</a> · <a href="/shop/">All products</a></p></div>');
+      : (invalid ? '<div class="empty-state"><p>Enter a valid price range.</p></div>' : '<div class="empty-state"><h2>No products found</h2><p>Try fewer words or filters, or browse these categories:</p><p><a href="/c/home-and-living.html">Home &amp; Living</a> · <a href="/c/health-and-beauty.html">Health &amp; Beauty</a> · <a href="/c/fashion-and-apparel.html">Fashion &amp; Apparel</a> · <a href="/c/electronics-and-appliances.html">Electronics &amp; Appliances</a> · <a href="/c/automotive.html">Automotive</a> · <a href="/c/tools-and-diy.html">Tools &amp; DIY</a> · <a href="/c/travel-and-outdoor.html">Travel &amp; Outdoor</a> · <a href="/c/events-and-gifting.html">Events &amp; Gifting</a> · <a href="/shop/">All products</a></p></div>');
   }
   if (loadMoreEl) loadMoreEl.style.display = arr.length > state.limit ? 'inline-flex' : 'none';
 }
@@ -1548,8 +1549,8 @@ function setGallery(url, type) {
 }
 
 function mediaElement(url, type, alt) {
-  if (type === 'video') return `<video src="${esc(url)}" controls muted playsinline></video>`;
-  return `<img src="${esc(url || fallbackImg)}" alt="${esc(alt)}" loading="lazy" onerror="this.src=window.fallbackImg">`;
+  if (type === 'video') return `<video src="${esc(url)}" width="800" height="800" controls muted playsinline></video>`;
+  return `<img src="${esc(url || fallbackImg)}" alt="${esc(alt)}" width="800" height="800" loading="lazy" onerror="this.src=window.fallbackImg">`;
 }
 
 /* ============================================================
@@ -1560,7 +1561,7 @@ function mediaElement(url, type, alt) {
  * 24 cards as standalone Product microdata caused 24 invalid homepage items.
  * Preserve all visible prices, images, links, interactions and CSS classes. */
 function productCard(p, searchResult = false) {
-  const deliveryNote = searchResult === true ? '<p class="sm-card__note">Delivery and payment options depend on product and destination.</p>' : '';
+  const deliveryNote = searchResult === true ? '<p class="sm-card__note">Cash on delivery available in Pakistan. Delivery options are shown at checkout.</p>' : '';
   if (!price(p)) {
     return `<article class="sm-card" data-local-videos="${esc(encodeURIComponent(JSON.stringify(p.vids || [])))}"><a class="sm-card__media" href="#/product/${p._slug}" tabindex="-1" aria-hidden="true"><img src="${esc(img(p))}" alt="${esc(p.n)}" width="480" height="480" loading="lazy" decoding="async" onerror="this.src=window.fallbackImg"></a>
       <div class="sm-card__body"><h3 class="sm-card__title"><a href="#/product/${p._slug}">${esc(p.n)}</a></h3><p class="sm-card__price">Price on request</p>${deliveryNote}
@@ -1628,7 +1629,7 @@ function openQuick(id) {
   const body = $('#quickModalBody');
   if (body) {
     body.innerHTML = `<div class="quick-view">
-      <img src="${esc(img(p))}" alt="${esc(p.n)}" onerror="this.src=window.fallbackImg" loading="lazy">
+      <img src="${esc(img(p))}" alt="${esc(p.n)}" width="480" height="480" onerror="this.src=window.fallbackImg" loading="lazy">
       <div>
         <span class="eyebrow">${esc(p.m)}</span>
         <h2>${esc(p.n)}</h2>
@@ -1711,7 +1712,7 @@ function renderCart() {
 
 function cartLine(p, qty) {
   return `<div class="cart-line">
-    <img src="${esc(img(p))}" alt="${esc(p.n)}" onerror="this.src=window.fallbackImg">
+    <img src="${esc(img(p))}" alt="${esc(p.n)}" width="64" height="64" onerror="this.src=window.fallbackImg">
     <div>
       <b>${esc(p.n)}</b>
       <p style="color:var(--muted);margin:4px 0">${esc(p.m)} · ${esc(p.leaf || '')}</p>
