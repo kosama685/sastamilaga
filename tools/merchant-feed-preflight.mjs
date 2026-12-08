@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const xml=fs.readFileSync(path.join(root,'feeds/google-merchant.xml'),'utf8');
 const report=JSON.parse(fs.readFileSync(path.join(root,'feeds/merchant-report.json'),'utf8'));
+const isPhoto = value => { try { const u=new URL(value.replace(/&amp;/g,'&')); return u.protocol==='https:' && !u.username && !u.password && /\.(?:jpe?g|png|webp)$/i.test(u.pathname); } catch { return false; } };
 const problems=[],seen=new Set();
 if(!xml.startsWith('<?xml')||!xml.includes('xmlns:g="http://base.google.com/ns/1.0"'))problems.push('invalid_feed_envelope');
 const items=[...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m=>m[1]);
@@ -19,7 +20,9 @@ for(const row of items){
  if(!/^https:\/\/sastamilaga\.com\/p\/[a-z0-9-]+\.html$/.test(link))problems.push('unexpected_landing_url_'+id);
  else if(!fs.existsSync(path.join(root,new URL(link).pathname.slice(1))))problems.push('missing_landing_html_'+id);
  if(!/^[0-9]+(?:\.[0-9]{2}) PKR$/.test(price)||Number.parseFloat(price)<=0)problems.push('invalid_pkr_price_'+id);
- if(!/^https:\/\//.test(image))problems.push('missing_https_image_'+id);
+ if(!isPhoto(image))problems.push('invalid_photo_url_'+id);
+ const additional=[...row.matchAll(/<g:additional_image_link>([\s\S]*?)<\/g:additional_image_link>/g)].map(m=>m[1]);
+ if(additional.length>10||new Set([image,...additional]).size!==additional.length+1||additional.some(x=>!isPhoto(x)))problems.push('invalid_additional_images_'+id);
  if(!row.includes('<g:shipping>'))problems.push('missing_shipping_data_'+id);
  if(problems.length>60)break;
 }
