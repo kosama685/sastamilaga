@@ -18,13 +18,19 @@ const data = JSON.parse(fs.readFileSync(path.join(root, 'data/landing/markets.js
 const ORIGIN = data.siteOrigin, WA = data.whatsapp, FEE = data.pakistan.delivery_fee_pkr, FREE = data.pakistan.free_delivery_from_pkr;
 // The country pages are independent HTML documents, not cloned from index.html.
 // Emit one static Clarity project loader in each generated page's <head>.
-const CLARITY_SCRIPT = `<!-- Microsoft Clarity project zh6iif5boz -->
+const CLARITY_SCRIPT = `<!-- Microsoft Clarity project zh6iif5boz; loaded after the page is usable so it cannot delay taps -->
 <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zh6iif5boz");
+window.addEventListener("load", function(){
+    function loadClarity(){
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "zh6iif5boz");
+    }
+    if ("requestIdleCallback" in window) requestIdleCallback(loadClarity, {timeout: 3000});
+    else setTimeout(loadClarity, 0);
+}, {once:true});
 </script>
 `;
 

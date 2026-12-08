@@ -25,7 +25,7 @@ const countries=[['pakistan','Pakistan','/pakistan/'],['germany','Germany','/shi
 const categoriesLocal=[['Fashion & Apparel','/c/fashion-and-apparel.html','👗'],['Health & Beauty','/c/health-and-beauty.html','✨'],['Electronics','/c/electronics-and-appliances.html','💻'],['Home & Living','/c/home-and-living.html','🛋️'],['Automotive','/c/automotive.html','🚗']];
 const num=n=>Number(n).toLocaleString('en-PK',{maximumFractionDigits:0});
 function header(title,text,href,label){return '<div class="smx-title"><div><span class="smx-eyebrow">Sasta Milaga · Discover</span><h2>'+escape(title)+'</h2><p>'+escape(text)+'</p></div><a href="'+escape(href)+'" class="smx-link">'+escape(label)+' <span aria-hidden="true">↗</span></a></div>';}
-function photo(src,name){return '<img src="'+escape(src)+'" alt="'+escape(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.src=\'/assets/brand/no-image.svg\'">';}
+function photo(src,name){return '<img src="'+escape(src)+'" alt="'+escape(name)+'" width="480" height="480" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.src=\'/assets/brand/no-image.svg\'">';}
 function productCard(p,t,isLocal){
  let price=isLocal&&p.price>0?'<span class="smx-price">Rs '+num(p.price)+'</span>':'<span class="smx-quote">'+escape(t.verified)+'</span>';
  let link=escape(p.url);

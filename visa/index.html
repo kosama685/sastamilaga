@@ -951,7 +951,7 @@ End of comment */
 		<dialog class="smvm" id="smvm" aria-labelledby="smvm-name">
 		<div class="smvm-box">
 			<button type="button" class="smvm-x" data-smvm-close aria-label="Close">×</button>
-			<div class="smvm-player"><video id="smvm-video" controls playsinline preload="none"></video></div>
+			<div class="smvm-player"><video id="smvm-video" width="16" height="9" controls playsinline preload="none"></video></div>
 			<aside class="smvm-side">
 				<h2 class="smvm-name" id="smvm-name"></h2>
 				<p class="smvm-price" id="smvm-price" aria-live="polite"></p>
@@ -1171,7 +1171,7 @@ End of comment */
 					var f = file.files && file.files[0];
 					if (!f || !/^image\//.test(f.type)) { return; }
 					var url = URL.createObjectURL(f);
-					panel('<div class="smh-vis__row"><img class="smh-vis__img" alt="" src="' + url + '"><div class="smh-vis__tx"><strong>' + T.analysing + '</strong><small>' + T.firstTime + '</small><div class="smh-vis__bar"></div></div></div>');
+					panel('<div class="smh-vis__row"><img class="smh-vis__img" alt="" width="72" height="72" src="' + url + '"><div class="smh-vis__tx"><strong>' + T.analysing + '</strong><small>' + T.firstTime + '</small><div class="smh-vis__bar"></div></div></div>');
 					var img = new Image();
 					img.onload = function () {
 						getModel().then(function (m) { return m.classify(img, 5); }).then(function (preds) {
@@ -1181,12 +1181,12 @@ End of comment */
 								var t = String(p.className).split(',')[0].trim().toLowerCase();
 								if (t && !seen[t]) { seen[t] = 1; terms.push(t); }
 							});
-							if (!terms.length) { panel('<div class="smh-vis__row"><img class="smh-vis__img" alt="" src="' + url + '"><div class="smh-vis__tx"><strong>' + T.unsure + '</strong></div></div>'); return; }
+							if (!terms.length) { panel('<div class="smh-vis__row"><img class="smh-vis__img" alt="" width="72" height="72" src="' + url + '"><div class="smh-vis__tx"><strong>' + T.unsure + '</strong></div></div>'); return; }
 							var chips = terms.slice(0, 4).map(function (t) { return '<a href="#" data-term="' + esc(t) + '">' + esc(t) + '</a>'; }).join('');
-							panel('<div class="smh-vis__row"><img class="smh-vis__img" alt="" src="' + url + '"><div class="smh-vis__tx"><strong>' + T.found + '</strong><small>' + T.pick + '</small><div class="smh-vis__chips">' + chips + '</div></div></div>');
+							panel('<div class="smh-vis__row"><img class="smh-vis__img" alt="" width="72" height="72" src="' + url + '"><div class="smh-vis__tx"><strong>' + T.found + '</strong><small>' + T.pick + '</small><div class="smh-vis__chips">' + chips + '</div></div></div>');
 							vis.querySelectorAll('[data-term]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); go(a.getAttribute('data-term')); }); });
 						}).catch(function () {
-							panel('<div class="smh-vis__row"><img class="smh-vis__img" alt="" src="' + url + '"><div class="smh-vis__tx"><strong>' + T.failed + '</strong></div></div>');
+							panel('<div class="smh-vis__row"><img class="smh-vis__img" alt="" width="72" height="72" src="' + url + '"><div class="smh-vis__tx"><strong>' + T.failed + '</strong></div></div>');
 						});
 					};
 					img.src = url;
@@ -1283,7 +1283,7 @@ function place(p,silent){S.lat=p.lat;S.lon=p.lon;S.country=p.country||'';if(!sil
  wiki(p.name.split(',')[0]);}
 function wiki(t){var q=++seq;fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t)).then(function(r){return r.ok?r.json():null;}).then(function(j){
  if(q!==seq)return;if(!j||j.type==='disambiguation'||!j.extract){card.hidden=true;return;}
- card.innerHTML=(j.thumbnail?'<img alt="" loading="lazy" src="'+esc(j.thumbnail.source)+'">':'')+'<div><b>'+esc(j.title)+'</b><span>'+esc(j.extract)+'</span></div>';card.hidden=false;}).catch(function(){card.hidden=true;});}
+ card.innerHTML=(j.thumbnail?'<img alt="" loading="lazy" width="100" height="100" src="'+esc(j.thumbnail.source)+'">':'')+'<div><b>'+esc(j.title)+'</b><span>'+esc(j.extract)+'</span></div>';card.hidden=false;}).catch(function(){card.hidden=true;});}
 function reverse(lat,lon,rad){rad=rad||10;lon=((lon+540)%360)-180;
  fetch('https://photon.komoot.io/reverse?lang=en&lat='+lat+'&lon='+lon+'&radius='+rad).then(function(r){return r.json();}).then(function(j){
  var f=j.features&&j.features[0];if(!f){return rad<200?reverse(lat,lon,rad<50?50:200):fail('No place found there — try tapping closer to land or a city.');}
