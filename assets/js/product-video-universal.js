@@ -39,11 +39,23 @@
    const items=[];
    try{const x=JSON.parse(decodeURIComponent(el.dataset.localVideos||'[]'));if(Array.isArray(x))items.push(...x)}catch{}
    el.querySelectorAll('video[src],video source[src],[data-type="video"][data-gallery]').forEach(e=>items.push(e.getAttribute('src')||e.getAttribute('data-gallery')));
+   // Prerendered local pages keep supplier media in Product JSON-LD even when
+   // the visible gallery starts with a photo. Read it without changing markup.
+   if(location.pathname.startsWith('/p/'))document.querySelectorAll('script[type="application/ld+json"]').forEach(script=>{
+     try{const data=JSON.parse(script.textContent);const nodes=Array.isArray(data)?data:(data['@graph']||[data]);
+       nodes.filter(node=>node['@type']==='Product').forEach(node=>{
+         const images=Array.isArray(node.image)?node.image:[node.image];items.push(...images.filter(x=>typeof x==='string'));
+       });
+     }catch{}
+   });
    return items.filter(v=>typeof v==='string'&&safeLocal(v)&&/\.(mp4|webm|ogg)(?:$|[?#])/i.test(new URL(v,location.href).pathname));
  }
  function open(src,title,button){
    const d=getDialog();lastButton=button;d.querySelector('h2').textContent=title||'Product video';
-   d.querySelector('video').src=src;d.showModal();
+   const video=d.querySelector('video');video.src=src;
+   const poster=button.closest('.pdp')?.querySelector('.gallery-main img')?.src;
+   if(poster)video.poster=poster;else video.removeAttribute('poster');
+   d.showModal();
  }
  function create(card){
    const b=document.createElement('button');b.type='button';b.className='sm-vux-button'+(card?' sm-vux-card':'');

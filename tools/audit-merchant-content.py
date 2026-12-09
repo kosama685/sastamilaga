@@ -36,5 +36,5 @@ def audit(source):
  return {"source_items":len(rows),"counts":dict(counts),"issues":issues,"duplicate_title_groups":duplicates,"reported_id_reconciliation":matches,"release_ready":False,"notes":"Text patterns flag review only; not policy determinations. Exact numeric matches alone do not establish cross-catalog identity. Overlay and variant parity need visual or supplier evidence."}
 if __name__=="__main__":
  a=argparse.ArgumentParser();a.add_argument("--source",default="feeds/google-merchant.xml");a.add_argument("--out",default="artifacts/merchant-content-audit.json");v=a.parse_args()
- r=audit(v.source);p=pathlib.Path(v.out);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(r,ensure_ascii=False,indent=2)+"\n")
+ r=audit(v.source);p=pathlib.Path(v.out);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(r,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps({"source_items":r["source_items"],"counts":r["counts"],"duplicate_groups":len(r["duplicate_title_groups"]),"reported_id_reconciliation":r["reported_id_reconciliation"]}))

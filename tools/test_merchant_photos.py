@@ -12,6 +12,16 @@ class Response(io.BytesIO):
 class PhotoTests(unittest.TestCase):
  def test_video_first(self):
   self.assertEqual(r.media({"image":[HOST+"v.mp4",HOST+"a.webp",HOST+"a.webp",HOST+"b.jpg?size=large"]},""),[HOST+"a.webp",HOST+"b.jpg?size=large"])
+ def test_exact_sku_api_media(self):
+  payload={"page":1,"per_page":100,"total":1,"data":[{"id":123,"sku":"hhc-123","source_id":"supplier-123","image":HOST+"v.mp4","images":[HOST+"a.jpg"]}]}
+  response=Response(json.dumps(payload).encode())
+  with patch.dict(r.os.environ,{"DEALSTREND_API_TOKEN":"test"}),patch.object(r.urllib.request,"build_opener") as opener:
+   opener.return_value.open.return_value=response
+   found,count=r.api_products()
+  self.assertEqual(count,1)
+  self.assertEqual(found["hhc-123"],[HOST+"a.jpg"])
+  self.assertNotIn("123",found)
+  self.assertEqual(r.media({"image":[HOST+"v.mp4"]},"",found["hhc-123"]),[HOST+"a.jpg"])
  def test_not_image(self):
   for u in [HOST+"x.mp4?image.jpg",HOST+"x.avif","http://sastamilaga.com/a.png","https://evil.invalid/a.jpg"]:
    self.assertFalse(r.photo(u))

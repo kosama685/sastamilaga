@@ -29,6 +29,8 @@ window.SM_CONFIG = {
      the script property ORDER_TOKEN. Orders still go to orderEndpoint (Formspree) too. Leave empty to disable. */
   sheetEndpoint: '',
   sheetToken: '',
+  /* WordPress COD receiver (sm-cod-orders plugin): https://YOUR-WP-DOMAIN/wp-json/sm/v1/cod-order. When set, the order is saved there first; Formspree is a backup copy. */
+  codEndpoint: '',
   orderEndpoint: 'https://formspree.io/f/xwvzzjdl',
   whatsapp: '923343582295',
   deliveryFee: 250,

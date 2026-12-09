@@ -1,7 +1,7 @@
 name: Merchant photo feed candidate audit
 on:
   push:
-    branches: [main, fix/merchant-photo-feed-20261208]
+    branches: [main, fix/merchant-photo-feed-20261208, release/merchant-20261208]
     paths:
       - 'tools/repair-merchant-photos.py'
       - 'tools/test_merchant_photos.py'
@@ -34,13 +34,14 @@ jobs:
       - name: Run regression tests
         run: python -m unittest discover -s tools -p 'test_merchant_photos.py'
       - name: Verify Deals Trend product API (read only)
-        continue-on-error: true
         env:
           DEALSTREND_APIKEY: ${{ secrets.DEALSTREND_APIKEY }}
         run: python tools/check-dealstrend-contract.py
       - name: Audit all product content and exact IDs
         run: python tools/audit-merchant-content.py
       - name: Audit original feed and generate isolated candidate
+        env:
+          DEALSTREND_APIKEY: ${{ secrets.DEALSTREND_APIKEY }}
         run: python tools/repair-merchant-photos.py --taxonomy "${RUNNER_TEMP}/google-taxonomy.txt"
       - name: Retain exact candidate and evidence (no production changes)
         if: always()

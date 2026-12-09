@@ -23,7 +23,7 @@ function short(s,n=95){return s.length>n?s.slice(0,n+1).replace(/\s+\S*$/,'').re
 function tokens(s){return [...new Set(s.toLowerCase().replace(/[^a-z0-9]+/g,' ').split(/\s+/).filter(w=>w.length>=4&&!STOP.has(w)&&!(/^\d+$/.test(w))))].slice(0,23);}
 const files=fs.readdirSync(DIR).filter(x=>x.endsWith('.html')).sort();
 if(files.length<19000)throw Error('Static product tree unexpectedly small; refusing partial coverage');
-const records=[],groups=new Map(),byFile=new Map();
+const records=[],groups=new Map();
 const coverage={source_native_faq_sections:0,source_faq_schema_blocks:0,eligible_factual_answer_candidates:0,eligible_short_descriptions:0,excluded_factual_answer_candidates:0};
 for(const file of files){
  const original=fs.readFileSync(path.join(DIR,file),'utf8');
@@ -42,8 +42,8 @@ for(const file of files){
  if(/"@type"\s*:\s*"FAQPage"/.test(original))coverage.source_faq_schema_blocks++;
  if(description.length>=45){if(usable)coverage.eligible_factual_answer_candidates++;else coverage.excluded_factual_answer_candidates++;}
  else if(usable)coverage.eligible_short_descriptions++;
- const r={file,original,canonical,title,description,words:tokens(title),broad,group,usable};
- const ix=records.length;records.push(r);byFile.set(file,ix);
+ const r={file,canonical,title,description:description.slice(0,500),words:tokens(title),broad,group,usable};
+ const ix=records.length;records.push(r);
  if(usable){if(!groups.has(group))groups.set(group,[]);groups.get(group).push(ix);}
 }
 const postings=new Map();
@@ -72,19 +72,21 @@ function guide(r,rec){
   '<h2>More in '+esc(r.broad.replace(/-/g,' '))+'</h2>'+
   '<p>Explore similar items, compare product details and check the availability of the exact option before purchasing.</p>'+
   links+
-  '<p><a href="'+SITE+'/c/'+r.broad+'.html">Browse this category</a> · <a href="'+SITE+'/shipping/">Delivery information</a> · <a href="'+SITE+'/returns/">Returns information</a></p>'+
+  '<p><a href="'+SITE+'/c/'+r.broad+'.html">Browse this category</a> · <a href="'+SITE+'/deals/">Explore listed deals</a> · <a href="'+SITE+'/shipping/">Delivery information</a></p>'+
   '</div></section>';
 }
 let touched=0,withRelated=0,linked=0,unindexed=0,noCategory=0;
-const rx=new RegExp('<section id="'+MARK+'"[\\s\\S]*?<\\/section>\\s*','i');
+const rx=new RegExp('<section id="'+MARK+'"[\\s\\S]*?(?=<\\/main>)','i');
+const stale=new RegExp('<\\/script><\\/div><h2>More in [\\s\\S]*?(?=<section id="'+MARK+'")','i');
 for(const r of records){
  if(!r.usable){if(!r.broad)noCategory++;if(!r.usable)unindexed++;continue;}
  const peers=related(r);
- let s=r.original.replace(rx,'');
+ const original=fs.readFileSync(path.join(DIR,r.file),'utf8');
+ let s=original.replace(stale,'</script>').replace(rx,'');
  if(!s.includes('</main>'))throw Error('main missing '+r.file);
  s=s.replace(/<\/main>/,guide(r,peers)+'</main>');
  if((s.match(/<h1(?:\s|>)/gi)||[]).length!==1)throw Error('Incorrect headings '+r.file);
- if(s!==r.original){touched++;if(!CHECK)fs.writeFileSync(path.join(DIR,r.file),s);}
+ if(s!==original){touched++;if(!CHECK)fs.writeFileSync(path.join(DIR,r.file),s);}
  if(peers.length){withRelated++;linked+=peers.length;}
 }
 console.log(JSON.stringify({...coverage,mode:CHECK?'check':'deploy',total_products:records.length,indexable_with_category:records.length-unindexed,excluded_from_enhancement:unindexed,missing_category:noCategory,rewritten:touched,products_with_semantically_related_links:withRelated,product_to_product_links:linked,category_to_product_backlinks:records.length-unindexed,version:MARK}));
