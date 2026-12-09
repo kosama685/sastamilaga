@@ -151,7 +151,7 @@
         var wp=c.codEndpoint;
         if(wp){
           if(!/^https:\/\//i.test(wp))throw new Error('The order receiver is not configured securely.');
-          var saved=await fetch(wp,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(fd.entries())),signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(18000):undefined});
+          var saved=await fetch(wp,{method:'POST',headers:{Accept:'application/json'},body:fd,signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(18000):undefined});
           if(!saved.ok)throw new Error('The order could not be saved (HTTP '+saved.status+').');
           try{await fetch(endpoint,{method:'POST',body:fd,headers:{Accept:'application/json'}});}catch(e){}
           confirmed=true; status.textContent='COD request saved. Reference '+id+'. The team will confirm items, stock and final cost before accepting the order. No payment was collected.';
