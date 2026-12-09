@@ -6,11 +6,12 @@ from PIL import Image
 G="http://base.google.com/ns/1.0"
 ET.register_namespace("g",G)
 def tag(k): return "{"+G+"}"+k
-PHOTO=re.compile(r"\.(?:jpe?g|png|webp)$",re.I)
+PHOTO=re.compile(r"\.(?:jpe?g|png|webp|gif)$",re.I)
 VIDEO=re.compile(r"\.(?:mp4|webm|mov|m4v|avi|mkv)$",re.I)
 HOSTS={"hhcnewapp.blr1.cdn.digitaloceanspaces.com","admin.yourmart.pk","sastamilaga.com"}
-MIME={"image/jpeg":"JPEG","image/png":"PNG","image/webp":"WEBP"}
-MAX_BYTES=32*1024*1024
+MIME={"image/jpeg":"JPEG","image/png":"PNG","image/webp":"WEBP","image/gif":"GIF"}
+MAX_BYTES=16*1024*1024
+Image.MAX_IMAGE_PIXELS=64_000_000
 MAP={}
 for group, names in [
  ("Apparel & Accessories", "Fashion & Apparel|Men's Fashion|Women's Fashion|Apparel & Clothing|Kids & Baby Wear|Bags & Handbags"),
@@ -63,6 +64,11 @@ def page_product(raw,sku):
 def media(p,raw):
  # Schema is authoritative; gallery adds only product-specific image nodes.
  urls=values(p.get("image"))
+ for m in re.finditer(r'<meta\b[^>]*>',raw,re.I):
+  attrs=dict((k.lower(),html.unescape(v)) for k,_,v in re.findall(r"""([\w:-]+)\s*=\s*(["'])(.*?)\2""",m[0]))
+  if attrs.get("property")=="og:image" and attrs.get("content") in urls:
+   urls=[attrs["content"]]+urls
+   break
  m=re.search(r'<div class="gallery-panel">(.*?)</div>\s*</div>',raw,re.S)
  if m:
   urls.extend(html.unescape(x) for x in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"',m[1],re.I))
@@ -72,6 +78,7 @@ def category(p,existing,official,overrides,sku):
  if override: return override if override in official else None
  existing=existing.strip()
  if existing in official: return existing
+ if isinstance(official,dict) and existing in official.values(): return next(k for k,v in official.items() if v==existing)
  parts=[x.strip().casefold() for x in str(p.get("category","")).split(">")]
  for part in reversed(parts):
   if part in MAP and MAP[part] in official: return MAP[part]
@@ -83,7 +90,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def probe(url):
  try:
   if not photo(url): return {"ok":False,"reason":"not_allowed_photo_url"}
-  req=urllib.request.Request(normalize_url(url),headers={"User-Agent":"Sasta-Merchant-Image-QA/1.0","Accept":"image/jpeg,image/png,image/webp"})
+  req=urllib.request.Request(normalize_url(url),headers={"User-Agent":"Sasta-Merchant-Image-QA/1.0","Accept":"image/jpeg,image/png,image/webp,image/gif"})
   with urllib.request.build_opener(NoRedirect).open(req,timeout=15) as r:
    if r.status!=200: raise ValueError("HTTP "+str(r.status))
    mime=r.headers.get_content_type()
@@ -92,6 +99,7 @@ def probe(url):
    if len(data)>MAX_BYTES: raise ValueError("image exceeds probe size")
   with Image.open(io.BytesIO(data)) as im:
    w,h=im.size
+   if w*h>=64_000_000: raise ValueError("image exceeds megapixel limit")
    if im.format!=MIME[mime]: raise ValueError("decoded format differs from MIME")
    if getattr(im,"is_animated",False): raise ValueError("animated image")
    if w<500 or h<500: return {"ok":False,"reason":"undersized","width":w,"height":h}
@@ -99,7 +107,7 @@ def probe(url):
    return {"ok":True,"width":w,"height":h,"format":im.format}
  except Exception as e: return {"ok":False,"reason":str(e)[:180]}
 def read_taxonomy(file):
- return {x.split(" - ",1)[1].strip() for x in pathlib.Path(file).read_text(encoding="utf-8-sig").splitlines() if re.match(r"^\d+ - ",x)}
+ return {x.split(" - ",1)[1].strip():x.split(" - ",1)[0] for x in pathlib.Path(file).read_text(encoding="utf-8-sig").splitlines() if re.match(r"^\d+ - ",x)}
 def run(root,source,out,taxonomy,overrides,workers):
  root=pathlib.Path(root);out=pathlib.Path(out);out.mkdir(parents=True,exist_ok=True)
  tree=ET.parse(source);channel=tree.getroot().find("channel")
@@ -131,22 +139,25 @@ def run(root,source,out,taxonomy,overrides,workers):
   results=dict(zip(sorted(all_urls),pool.map(probe,sorted(all_urls))))
  for item,sku,old,photos,cat in records:
   good=[u for u in photos if results[u]["ok"]]
-  if not good or not cat:
+  if not good:
    held.append({"id":sku,"reason":"no_verified_500px_photo" if not good else "taxonomy_review_required","failed_images":[{"url":u,**results[u]} for u in photos if not results[u]["ok"]]})
    continue
   for k in ("image_link","additional_image_link","google_product_category"):
    for n in item.findall(tag(k)): item.remove(n)
   ET.SubElement(item,tag("image_link")).text=good[0]
   for url in good[1:11]: ET.SubElement(item,tag("additional_image_link")).text=url
-  ET.SubElement(item,tag("google_product_category")).text=cat
-  counts["main_changed"]+=old!=good[0];counts["video_main_repaired"]+=is_video(old);counts["additional_images"]+=len(good[1:11]);counts["categorized"]+=1
+  if cat: ET.SubElement(item,tag("google_product_category")).text=official[cat]
+  else: counts["taxonomy_unmapped"]+=1
+  counts["main_changed"]+=old!=good[0];counts["video_main_repaired"]+=is_video(old);counts["additional_images"]+=len(good[1:11]);counts["categorized"]+=bool(cat)
  rejected={x["id"] for x in held}
  for item in rows:
   if item.findtext(tag("id")) in rejected: channel.remove(item)
  for item in channel.findall("item"):
   imgs=[item.findtext(tag("image_link"))]+[x.text for x in item.findall(tag("additional_image_link"))]
   assert len(imgs)<=11 and len(set(imgs))==len(imgs) and all(results.get(u,{}).get("ok") for u in imgs)
-  assert item.findtext(tag("google_product_category")) in official
+  assert item.findtext(tag("google_product_category")) is None or item.findtext(tag("google_product_category")) in official.values()
+ failures=[{"id":sku,"url":u,"reason":results[u]["reason"]} for _,sku,_,photos,_ in records for u in photos if not results[u]["ok"]]
+ (out/"image-failures.json").write_text(json.dumps(failures,indent=2)+"\n")
  report={"source_items":len(rows),"candidate_items":len(rows)-len(held),"held":held,"counts":dict(counts),"unique_image_urls_checked":len(all_urls),"release_ready":False,"reason":"Independent overlay review, commercial parity and explicit release approval still required; never auto-publish a reduced catalogue."}
  (out/"report.json").write_text(json.dumps(report,indent=2)+"\n")
  (out/"image-evidence.json").write_text(json.dumps(results,indent=2)+"\n")
