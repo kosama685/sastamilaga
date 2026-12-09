@@ -8,6 +8,8 @@ on:
       - 'tools/check-dealstrend-contract.py'
       - 'tools/audit-merchant-content.py'
       - '.github/workflows/merchant-photo-candidate.yml'
+  schedule:
+    - cron: '0 20 * * *'
   workflow_dispatch:
 permissions:
   contents: read
