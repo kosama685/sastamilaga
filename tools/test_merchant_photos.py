@@ -13,8 +13,12 @@ class PhotoTests(unittest.TestCase):
  def test_video_first(self):
   self.assertEqual(r.media({"image":[HOST+"v.mp4",HOST+"a.webp",HOST+"a.webp",HOST+"b.jpg?size=large"]},""),[HOST+"a.webp",HOST+"b.jpg?size=large"])
  def test_not_image(self):
-  for u in [HOST+"x.mp4?image.jpg",HOST+"x.gif","http://sastamilaga.com/a.png","https://evil.invalid/a.jpg"]:
+  for u in [HOST+"x.mp4?image.jpg",HOST+"x.avif","http://sastamilaga.com/a.png","https://evil.invalid/a.jpg"]:
    self.assertFalse(r.photo(u))
+ def test_static_gif_url(self):
+  self.assertTrue(r.photo(HOST+"photo.gif"))
+ def test_numeric_taxonomy(self):
+  self.assertEqual(r.category({"category":"Fashion & Apparel"},"166",{"Apparel & Accessories":"166"},{},"a"),"Apparel & Accessories")
  def test_exact_identity(self):
   raw='<script type="application/ld+json">'+json.dumps({"@type":"Product","sku":"a","image":[HOST+"a.jpg"]})+'</script>'
   self.assertEqual(r.page_product(raw,"a")["sku"],"a")
