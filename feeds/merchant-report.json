@@ -1,13 +1,267 @@
 {
  "productPages": 20165,
- "inFeed": 19872,
- "excluded": 293,
+ "inFeed": 19846,
+ "excluded": 319,
  "excludedByReason": {
-  "no product image (a Merchant Center requirement)": 287,
+  "no product image (a Merchant Center requirement)": 269,
   "missing or zero price": 6,
-  "currency is not PKR": 6
+  "currency is not PKR": 6,
+  "ineligible: counterfeit risk": 19,
+  "no genuine photo available: main was mp4 and the product gallery has no other usable image": 2,
+  "ineligible: misleading healthcare claim": 5,
+  "ineligible: prescription medicine": 7,
+  "no genuine photo available: main was png and the product gallery has no other usable image": 2,
+  "no genuine photo available: main was none and the product gallery has no other usable image": 7,
+  "policy review: pain-relief oil sold with medicinal pain-relief wording; confirm it is allowed as a non-drug product before listing": 1,
+  "no genuine photo available: main was jpg and the product gallery has no other usable image": 1
  },
- "notIncluded": "brand, gtin, mpn, google_product_category, ratings and reviews are not in the catalogue and are not invented",
+ "images": {
+  "keptMain": 19396,
+  "replacedMain": 450,
+  "rehostedMain": 200,
+  "withExtras": 17265,
+  "extraLinks": 53787,
+  "byPrev": {
+   "mp4": 7,
+   "jfif": 376,
+   "none": 11,
+   "gif": 5,
+   "jpg": 4,
+   "avif": 3,
+   "no-extension": 9,
+   "webp": 1,
+   "jpeg": 34
+  },
+  "broadCategory": 6266,
+  "ruleCategory": 13580
+ },
+ "categories": {
+  "fromTitleRule": 13580,
+  "broadAncestorNeedsReview": 6266
+ },
+ "notIncluded": "brand, gtin, mpn, ratings and reviews are not in the catalogue and are not invented",
+ "heldFromFeed": [
+  {
+   "id": "hhc-3759712",
+   "page": "airpods-pro-2nd-generation-replica-wireless-earbuds-premium-bluetooth-earphones-hhc-3759712.html",
+   "reason": "ineligible: counterfeit risk (title says \"Replica\": \"AirPods Pro 2nd Generation Replica Wireless Earbuds – Premium Bluetooth Earphones with Cha\")"
+  },
+  {
+   "id": "hhc-3770522",
+   "page": "aneela-s-luxury-velvet-3-piece-unstitched-replica-suit-premium-sequence-work-wit-hhc-3770522.html",
+   "reason": "ineligible: counterfeit risk (title says \"Replica\": \"ANEELA’S Luxury Velvet 3-Piece Unstitched Replica Suit | Premium Sequence Work with Elegan\")"
+  },
+  {
+   "id": "hhc-3770861",
+   "page": "audionic-signature-s-350-wireless-neckband-hhc-3770861.html",
+   "reason": "no genuine photo available: main was mp4 and the product gallery has no other usable image"
+  },
+  {
+   "id": "hhc-3757466",
+   "page": "beevana-ultra-strength-pain-relief-cream-with-bee-venom-for-arthritis-and-inflam-hhc-3757466.html",
+   "reason": "ineligible: misleading healthcare claim (listing says \"Pain Relief Cream With Bee Venom For Arthritis\")"
+  },
+  {
+   "id": "hhc-3769949",
+   "page": "bin-saeed-embroidered-lawn-3-piece-unstitched-suit-premium-summer-designer-colle-hhc-3769949.html",
+   "reason": "ineligible: counterfeit risk (title says \"Replica\": \"Bin Saeed Embroidered Lawn 3-Piece Unstitched Suit – Premium Summer Designer Collection Re\")"
+  },
+  {
+   "id": "hhc-3769993",
+   "page": "bin-saeed-embroidered-lawn-3-piece-unstitched-suit-premium-summer-designer-colle-hhc-3769993.html",
+   "reason": "ineligible: counterfeit risk (title says \"Replica\": \"Bin Saeed Embroidered Lawn 3-Piece Unstitched Suit – Premium Summer Designer Collection Re\")"
+  },
+  {
+   "id": "hhc-3769994",
+   "page": "bin-saeed-embroidered-lawn-3-piece-unstitched-suit-premium-summer-designer-colle-hhc-3769994.html",
+   "reason": "ineligible: counterfeit risk (title says \"Replica\": \"Bin Saeed Embroidered Lawn 3-Piece Unstitched Suit – Premium Summer Designer Collection |R\")"
+  },
+  {
+   "id": "hhc-3288667",
+   "page": "creed-aventus-men-eau-de-parfum-100ml-best-quality-perfume-for-men-long-lasting-hhc-3288667.html",
+   "reason": "ineligible: counterfeit risk (title says \"replica\": \"Creed Aventus Men Eau De Parfum 100ml | Best Quality Perfume For Men | Long Lasting Perfum\")"
+  },
+  {
+   "id": "hhc-3767957",
+   "page": "dhanak-embroidered-3-piece-suit-blue-maria-b-replica-hhc-3767957.html",
+   "reason": "ineligible: counterfeit risk (title says \"replica\": \"Dhanak Embroidered 3-Piece Suit - Blue Maria.B replica\")"
+  },
+  {
+   "id": "hhc-3767955",
+   "page": "dhanak-embroidered-3-piece-suit-maria-b-replica-2-hhc-3767955.html",
+   "reason": "ineligible: counterfeit risk (title says \"replica\": \"Dhanak Embroidered 3-Piece Suit Maria.B replica\")"
+  },
+  {
+   "id": "hhc-3767963",
+   "page": "dhanak-embroidered-3-piece-suit-maria-b-replica-hhc-3767963.html",
+   "reason": "ineligible: counterfeit risk (title says \"replica\": \"Dhanak Embroidered 3-Piece Suit - Maria.B replica\")"
+  },
+  {
+   "id": "Pe-43-00-00-437",
+   "page": "dior-sauvage-edp-100ml-replica-long-lasting-men-s-perfume-masculine-fragrance-pe-43-00-00-437.html",
+   "reason": "ineligible: counterfeit risk (title says \"Replica\": \"Dior Sauvage EDP 100ml Replica | Long-Lasting Men’s Perfume, Masculine Fragrance\")"
+  },
+  {
+   "id": "hhc-3770374",
+   "page": "doxcil-100mg-capsule-10x10-s-hhc-3770374.html",
+   "reason": "ineligible: prescription medicine (title names the active ingredient with a dose form: \"Doxcil 100mg Capsule (10x10's)\")"
+  },
+  {
+   "id": "hhc-3469414",
+   "page": "elegant-twisted-pearl-necklace-with-large-pendant-classic-bridal-evening-jewelry-hhc-3469414.html",
+   "reason": "no genuine photo available: main was png and the product gallery has no other usable image"
+  },
+  {
+   "id": "hhc-3770383",
+   "page": "epodex-n-dexamethasone-neomycin-skin-cream-15g-hhc-3770383.html",
+   "reason": "ineligible: prescription medicine (title names the active ingredient with a dose form: \"Epodex-N (Dexamethasone + Neomycin) Skin Cream 15g\")"
+  },
+  {
+   "id": "hhc-3770376",
+   "page": "eponix-g-cream-gentamycin-betamethasone-15g-hhc-3770376.html",
+   "reason": "ineligible: prescription medicine (title names the active ingredient with a dose form: \"EPONIX-G Cream (Gentamycin + Betamethasone) 15g\")"
+  },
+  {
+   "id": "hhc-3770380",
+   "page": "eprofen-ibuprofen-400mg-tablets-hhc-3770380.html",
+   "reason": "ineligible: prescription medicine (title names the active ingredient with a dose form: \"Eprofen (Ibuprofen) 400mg Tablets\")"
+  },
+  {
+   "id": "hhc-3770375",
+   "page": "epthrocin-erythromycin-stearate-250mg-tablets-100-coated-hhc-3770375.html",
+   "reason": "ineligible: prescription medicine (title names the active ingredient with a dose form: \"EPTHROCIN (Erythromycin Stearate) 250mg Tablets - 100 Coated\")"
+  },
+  {
+   "id": "hhc-3756841",
+   "page": "fivfivgo-vitigo-bee-venom-correcting-cream-20g-support-for-skin-pigmentation-rec-hhc-3756841.html",
+   "reason": "ineligible: misleading healthcare claim (listing says \"Vitiligo\")"
+  },
+  {
+   "id": "hhc-3757588",
+   "page": "fivfivgo-vitigo-bee-venom-correcting-cream-20g-support-for-skin-pigmentation-rec-hhc-3757588.html",
+   "reason": "ineligible: misleading healthcare claim (listing says \"Vitiligo\")"
+  },
+  {
+   "id": "SHP-8EB6C95F86C65D59",
+   "page": "fivfivgo-vitigo-bee-venom-correcting-cream-30g-support-for-skin-pigmentation-rec-shp-8eb6c95f86c65d59.html",
+   "reason": "ineligible: misleading healthcare claim (listing says \"Vitiligo\")"
+  },
+  {
+   "id": "hhc-3770725",
+   "page": "flossie-unstitch-replica-chiffon-collection-hhc-3770725.html",
+   "reason": "ineligible: counterfeit risk (title says \"Replica\": \"FLOSSIE Unstitch Replica - Chiffon Collection\")"
+  },
+  {
+   "id": "hhc-3719676",
+   "page": "gardening-tools-set-3-pcs-for-kids-safe-durable-mini-shovel-rake-spade-for-outdo-hhc-3719676.html",
+   "reason": "no genuine photo available: main was png and the product gallery has no other usable image"
+  },
+  {
+   "id": "hhc-1382164",
+   "page": "hp-wireless-keyboard-mouse-combo-cs-700-high-copy-hhc-1382164.html",
+   "reason": "ineligible: counterfeit risk (title says \"High Copy\": \"Hp Wireless Keyboard Mouse Combo CS-700 (High Copy)\")"
+  },
+  {
+   "id": "hhc-3707898-3707899",
+   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3707898-3707899.html",
+   "reason": "no genuine photo available: main was none and the product gallery has no other usable image"
+  },
+  {
+   "id": "hhc-3707898-3707900",
+   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3707898-3707900.html",
+   "reason": "no genuine photo available: main was none and the product gallery has no other usable image"
+  },
+  {
+   "id": "hhc-3707898-3707901",
+   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3707898-3707901.html",
+   "reason": "no genuine photo available: main was none and the product gallery has no other usable image"
+  },
+  {
+   "id": "hhc-3752266-3752181",
+   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3752266-3752181.html",
+   "reason": "no genuine photo available: main was none and the product gallery has no other usable image"
+  },
+  {
+   "id": "hhc-3752266-3752182",
+   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3752266-3752182.html",
+   "reason": "no genuine photo available: main was none and the product gallery has no other usable image"
+  },
+  {
+   "id": "hhc-3752266-3752183",
+   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3752266-3752183.html",
+   "reason": "no genuine photo available: main was none and the product gallery has no other usable image"
+  },
+  {
+   "id": "hhc-3752266",
+   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3752266.html",
+   "reason": "no genuine photo available: main was none and the product gallery has no other usable image"
+  },
+  {
+   "id": "SHP-F2A93AD742F5C1F5",
+   "page": "karisma-rapid-relief-pain-relief-fast-acting-roll-on-for-headache-backache-arthr-shp-f2a93ad742f5c1f5.html",
+   "reason": "policy review: pain-relief oil sold with medicinal pain-relief wording; confirm it is allowed as a non-drug product before listing"
+  },
+  {
+   "id": "hhc-3770381",
+   "page": "leraquin-chloroquine-phosphate-250mg-tablets-hhc-3770381.html",
+   "reason": "ineligible: prescription medicine (title names the active ingredient with a dose form: \"LeraQuin (Chloroquine Phosphate) 250mg Tablets\")"
+  },
+  {
+   "id": "SHP-AA0B9B4213AB2D6F",
+   "page": "magic-drawing-doodle-water-color-painting-book-with-12-pages-and-1pc-brush-for-c-shp-aa0b9b4213ab2d6f.html",
+   "reason": "no genuine photo available: main was mp4 and the product gallery has no other usable image"
+  },
+  {
+   "id": "hhc-3690887",
+   "page": "marquis-pour-femme-first-copy-eau-de-parfum-for-women-100ml-hhc-3690887.html",
+   "reason": "ineligible: counterfeit risk (title says \"First Copy\": \"Marquis Pour Femme – First Copy Eau de Parfum for Women – 100ml\")"
+  },
+  {
+   "id": "hhc-3765029",
+   "page": "melodine-japanese-soothing-massage-gel-pack-of-2-hhc-3765029.html",
+   "reason": "ineligible: misleading healthcare claim (listing says \"for arthritis\")"
+  },
+  {
+   "id": "hhc-3302082",
+   "page": "pack-of-6-safit-shave-body-razor-safit-women-razor-women-soft-razor-disposable-r-hhc-3302082.html",
+   "reason": "no genuine photo available: main was jpg and the product gallery has no other usable image"
+  },
+  {
+   "id": "hhc-3226815",
+   "page": "premium-wireless-black-airpods-replica-sleek-design-superior-sound-affordable-lu-hhc-3226815.html",
+   "reason": "ineligible: counterfeit risk (title says \"Replica\": \"Premium Wireless Black AirPods Replica – Sleek Design, Superior Sound, Affordable Luxury\")"
+  },
+  {
+   "id": "hhc-3765201",
+   "page": "saya-premium-3-piece-printed-khaddar-suit-unstitched-winter-collection-saya-repl-hhc-3765201.html",
+   "reason": "ineligible: counterfeit risk (title says \"replica\": \"Saya Premium 3-Piece Printed Khaddar Suit – Unstitched winter Collection (saya replica)\")"
+  },
+  {
+   "id": "hhc-3765199",
+   "page": "saya-premium-3-piece-printed-khadder-suit-unstitched-winter-saya-replica-hhc-3765199.html",
+   "reason": "ineligible: counterfeit risk (title says \"replica\": \"Saya Premium 3-Piece Printed khadder Suit – Unstitched  winter (saya replica)\")"
+  },
+  {
+   "id": "hhc-3770379",
+   "page": "tanamol-paracetamol-500mg-tablets-hhc-3770379.html",
+   "reason": "ineligible: prescription medicine (title names the active ingredient with a dose form: \"Tanamol (Paracetamol) 500mg Tablets\")"
+  },
+  {
+   "id": "hhc-2345179",
+   "page": "white-new-apple-airpod-pro-2-hengxuan-tc-charging-high-copy-white-hhc-2345179.html",
+   "reason": "ineligible: counterfeit risk (title says \"High Copy\": \"White New Apple Airpod Pro 2 Hengxuan TC charging(High Copy) white\")"
+  },
+  {
+   "id": "hhc-1382033",
+   "page": "white-new-apple-airpod-pro-hengxuan-high-copy-with-popup-msg-locate-in-find-my-i-hhc-1382033.html",
+   "reason": "ineligible: counterfeit risk (title says \"High Copy\": \"White New Apple Airpod Pro Hengxuan (High Copy With Popup Msg/Locate In Find My Iphone)\")"
+  },
+  {
+   "id": "hhc-3767953",
+   "page": "winter-collection-dhanak-3-piece-suit-maria-b-replica-hhc-3767953.html",
+   "reason": "ineligible: counterfeit risk (title says \"replica\": \"Winter Collection Dhanak 3-Piece Suit Maria B replica\")"
+  }
+ ],
  "excludedProducts": [
   {
    "page": "1-pc-foldable-traveling-hanger-hhc-890653.html",
@@ -80,13 +334,6 @@
    ]
   },
   {
-   "page": "2-islamic-wall-decor-kaaba-wall-art-811-1pcs-size-inches-abstract-allah-muhammed-hhc-3723739.html",
-   "id": "hhc-3723739",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
    "page": "2-pcs-set-metal-stand-tap-without-bottle-hhc-766788.html",
    "id": "hhc-766788",
    "reasons": [
@@ -116,27 +363,6 @@
    ]
   },
   {
-   "page": "3d-wall-art-islamic-calligraphy-wall-decoration-wooden-wall-art-hhc-2126154.html",
-   "id": "hhc-2126154",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "3d-wall-art-islamic-calligraphy-wall-decoration-wooden-wall-art-hhc-2126472.html",
-   "id": "hhc-2126472",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "3d-wall-art-islamic-calligraphy-wall-decoration-wooden-wall-art-hhc-2126673.html",
-   "id": "hhc-2126673",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
    "page": "3d-wall-art-smile-elegant-smiley-calligraphy-wall-hanging-home-decor-hhc-2180309.html",
    "id": "hhc-2180309",
    "reasons": [
@@ -160,13 +386,6 @@
   {
    "page": "3d-wall-clock-i-wooden-wall-clock-hhc-2131059.html",
    "id": "hhc-2131059",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "3d-wall-clock-with-light-wooden-wall-clock-hhc-2126081.html",
-   "id": "hhc-2126081",
    "reasons": [
     "no product image (a Merchant Center requirement)"
    ]
@@ -874,55 +1093,6 @@
    ]
   },
   {
-   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3707898-3707899.html",
-   "id": "hhc-3707898-3707899",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3707898-3707900.html",
-   "id": "hhc-3707898-3707900",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3707898-3707901.html",
-   "id": "hhc-3707898-3707901",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3752266-3752181.html",
-   "id": "hhc-3752266-3752181",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3752266-3752182.html",
-   "id": "hhc-3752266-3752182",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3752266-3752183.html",
-   "id": "hhc-3752266-3752183",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "hy-boutique-lot-lining-screen-print-full-sleeve-t-shirt-premium-quality-smart-lo-hhc-3752266.html",
-   "id": "hhc-3752266",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
    "page": "hyaluronic-acid-serum-pore-reducing-skin-lifting-5ml-hhc-1879826.html",
    "id": "hhc-1879826",
    "reasons": [
@@ -1359,13 +1529,6 @@
    ]
   },
   {
-   "page": "racing-cars-jdm-honda-civic-lamborgini-supra-wall-posters-wall-decorations-for-a-hhc-3690022.html",
-   "id": "hhc-3690022",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
    "page": "raja-gidh-by-bano-qusia-book-hhc-705918.html",
    "id": "hhc-705918",
    "reasons": [
@@ -1492,20 +1655,6 @@
    ]
   },
   {
-   "page": "set-of-3-flowers-art-wooden-frames-for-wall-decoration-sticky-photo-tiles-hhc-3313376.html",
-   "id": "hhc-3313376",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "set-of-3-flowers-art-wooden-frames-for-wall-decoration-sticky-photo-tiles-hhc-3442541.html",
-   "id": "hhc-3442541",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
    "page": "set-of-3-gaming-text-neon-wall-frames-wall-frame-for-room-decoration-hhc-2654687.html",
    "id": "hhc-2654687",
    "reasons": [
@@ -1529,27 +1678,6 @@
   {
    "page": "set-of-6-motivational-art-wooden-frames-for-wall-decoration-sticky-photo-tiles-hhc-3302791.html",
    "id": "hhc-3302791",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "set-of-6-motivational-wooden-canvas-frames-for-wall-decore-8x11-inches-size-stic-hhc-3605640.html",
-   "id": "hhc-3605640",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "set-of-6-motivational-wooden-canvas-frames-for-wall-decore-8x11-inches-size-stic-hhc-3605649.html",
-   "id": "hhc-3605649",
-   "reasons": [
-    "no product image (a Merchant Center requirement)"
-   ]
-  },
-  {
-   "page": "set-of-6-motivational-wooden-canvas-frames-for-wall-decore-8x11-inches-size-stic-hhc-3606011.html",
-   "id": "hhc-3606011",
    "reasons": [
     "no product image (a Merchant Center requirement)"
    ]
