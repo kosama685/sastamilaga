@@ -399,11 +399,11 @@
 
     var matches = document.createElement('div');
     matches.className = 'smsx__matches'; matches.id = 'smsxMatches';
-    panel.insertBefore(matches, panel.querySelector('.listing-tools'));
+    panel.insertBefore(matches, panel.querySelector('.load-more-wrap'));
 
     var globalBox = document.createElement('div');
     globalBox.className = 'smsx__global'; globalBox.id = 'smsxGlobal'; globalBox.hidden = true;
-    panel.insertBefore(globalBox, panel.querySelector('.listing-tools'));
+    panel.insertBefore(globalBox, panel.querySelector('.load-more-wrap'));
 
     var input = document.getElementById('smsxQ');
     if (input && q) input.value = q;

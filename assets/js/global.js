@@ -595,7 +595,7 @@
     const old = document.getElementById('gext'); if (old) old.remove();
     const sec = document.createElement('section'); sec.id = 'gext'; sec.className = 'section sm-gext';
     sec.innerHTML = `<div class="section-head"><div><h2>Global shop results for “${esc(q)}”</h2><p id="gext-stat" role="status" aria-live="polite">Searching the global catalogue…</p></div><a class="ghost-btn" href="#/global/search?q=${encodeURIComponent(q)}">See all global results</a></div><div id="gext-grid" class="products-row"></div>`;
-    const shell = app.querySelector('.listing-shell'); if (shell && shell.parentNode) shell.parentNode.insertBefore(sec, shell); else app.appendChild(sec);
+    const shell = app.querySelector('.listing-shell'); if (shell && shell.parentNode) shell.parentNode.insertBefore(sec, shell.nextSibling); else app.appendChild(sec);
     const my = ++extToken, grid = sec.querySelector('#gext-grid'), stat = sec.querySelector('#gext-stat'), words = q.toLowerCase().split(/\s+/).filter(Boolean);
     let tries = 0;
     const go = () => {

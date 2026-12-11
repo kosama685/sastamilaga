@@ -317,6 +317,7 @@
     if(code==='invalid_shipping_request')return 'Check the selected destination, postcode and quantity.';
     if(code==='postcode_required')return 'Enter your delivery postcode and retry.';
     if(code==='no_cj_method')return 'No carrier returned a rate for this exact option and address. Request shipping confirmation.';
+    if(code==='shipping_quote_unavailable')return 'Enter your delivery postcode and retry, or request shipping confirmation.';
     return 'No verified carrier quote is available right now. Retry, change the destination or request shipping confirmation. No payment is due.';
   }
   function checkDelivery() {
@@ -339,14 +340,18 @@
       workerShip(scope,seq,controller.signal).finally(function(){clearTimeout(timeout);});
     },400);
   }
-  async function workerShip(scope,seq,signal) {
+  async function workerShip(scope,seq,signal,attempt) {
+    attempt = attempt || 0;
     try {
       // Use the same-domain D1-backed GET contract. No parallel WordPress/legacy POST requests.
       var u=new URL('/api/cj/shipping','https://sastamilaga.com');
-      Object.keys(scope).forEach(function(k){u.searchParams.set(k,String(scope[k]));});
+      Object.keys(scope).forEach(function(k){ if (k==='zip' && !String(scope[k]||'').trim()) return; u.searchParams.set(k,String(scope[k])); });
       var r=await fetch(u.href,{method:'GET',credentials:'omit',cache:'no-store',signal:signal,headers:{Accept:'application/json'}});
       var d=await r.json().catch(function(){return {};});
       if(seq!==dSeq)return false;
+      if (d.error === 'qps_wait' || r.status === 429) {
+        if (attempt === 0) { await new Promise(function(res){setTimeout(res,1200);}); if (seq !== dSeq) return false; return workerShip(scope,seq,signal,1); }
+      }
       if(!r.ok){shippingWarning(quoteError(d.error,r.status));return false;}
       var methods=parseScopedQuote(d,scope,Date.now());
       if(!methods.length){shippingWarning(quoteError(Array.isArray(d.rates)&&!d.rates.length?'no_cj_method':'invalid_quote',r.status));return false;}
