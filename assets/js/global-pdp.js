@@ -429,6 +429,49 @@
   window.addEventListener('sm:market', function () { state.preferredCarrier='';delete state.deliveryCountry;state.country='';countrySelect.value=destination();checkDelivery(); });
   window.addEventListener('sm:fx-rates', function () { renderPriceSummary(); updateWa(); });
 
+  /* ---- related products (browser fallback; the edge Worker already renders this strip server-side) ---- */
+  function slugifyRelated(t){try{return String(t||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80)||'product';}catch(e){return 'product';}}
+  function priceLabelRelated(lo,hi){var a=Number(lo)||0,b=Number(hi)||0;if(!(a>0))return 'Price on request';return b>a?('US$'+(a*1.2).toFixed(2)+' – US$'+(b*1.2).toFixed(2)):('US$'+(a*1.2).toFixed(2));}
+  function loadRelated(){
+    var slug=P.categorySlug; if(!slug) return;
+    var host=document.querySelector('[data-gpdp-related]'); if(!host||host.querySelector('.sm-card'))return;
+    fetch('/data/cj/c/'+encodeURIComponent(slug)+'.js',{credentials:'omit',cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(text){
+      var a=text.indexOf('['),b=text.lastIndexOf(']'); if(a<0)return;
+      var rows; try{rows=JSON.parse(text.slice(a,b+1));}catch(e){return;}
+      var stop={'with':1,'for':1,'and':1,'the':1,'pack':1,'size':1,'set':1,'piece':1,'inch':1,'inches':1,'new':1};
+      var toks=function(n){var o={};String(n||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').forEach(function(w){if(w.length>=3&&!stop[w])o[w]=1;});return o;};
+      var mine=toks(P.name), mineId=String(P.pid||'').toUpperCase();
+      var scored=(Array.isArray(rows)?rows:[]).map(function(r){
+        if(!Array.isArray(r)||String(r[0]).toUpperCase()===mineId)return null;
+        var name=String(r[2]||''), img=String(r[5]||'');
+        if(!name||!/^https:/i.test(img)||!(Number(r[3])>0))return null;
+        var sc=0,t=toks(name); Object.keys(t).forEach(function(w){if(mine[w])sc++;});
+        return {pid:String(r[0]),name:name,image:img,price:priceLabelRelated(r[3],r[4]),score:sc,url:'https://sastamilaga.com/global-shop/p/'+encodeURIComponent(String(r[0]))+'/'+slugifyRelated(name)+'/'} ;
+      }).filter(Boolean).sort(function(x,y){return y.score-x.score||x.name.localeCompare(y.name);}).slice(0,8);
+      if(!scored.length)return;
+      host.hidden=false;
+      var head=document.createElement('div'); head.className='section-head';
+      var left=document.createElement('div');
+      var h2=document.createElement('h2'); h2.textContent='More in '+(P.category||'this category'); left.appendChild(h2);
+      var sub=document.createElement('p'); sub.className='gpdp-related-sub'; sub.textContent='Related '+(P.category||'products')+' shoppers also viewed. Prices are US dollar estimates, confirmed before you pay.'; left.appendChild(sub);
+      head.appendChild(left);
+      if(P.categorySlug){var more=document.createElement('a');more.className='ghost-btn';more.href='/c/global/'+encodeURIComponent(P.categorySlug)+'.html';more.textContent='View all '+(P.category||'');head.appendChild(more);}
+      var grid=document.createElement('div'); grid.className='products-row gpdp-related-row';
+      scored.forEach(function(r){
+        var card=document.createElement('article'); card.className='sm-card gpdp-card';
+        var media=document.createElement('a'); media.className='sm-card__media'; media.href=r.url;
+        var im=document.createElement('img'); im.src=r.image; im.alt=r.name; im.width=480; im.height=480; im.loading='lazy'; im.decoding='async'; im.referrerPolicy='strict-origin-when-cross-origin'; media.appendChild(im); card.appendChild(media);
+        var body=document.createElement('div'); body.className='sm-card__body';
+        var h3=document.createElement('h3'); h3.className='sm-card__title'; var t1=document.createElement('a'); t1.href=r.url; t1.textContent=r.name; h3.appendChild(t1); body.appendChild(h3);
+        var pr=document.createElement('p'); pr.className='sm-card__price'; pr.textContent=r.price+' '; var sm=document.createElement('small'); sm.className='sm-est'; sm.textContent='est.'; pr.appendChild(sm); body.appendChild(pr);
+        var act=document.createElement('div'); act.className='smqb-actions'; var t2=document.createElement('a'); t2.className='smqb-opt sm-btn--ghost'; t2.href=r.url; var sp=document.createElement('span'); sp.textContent='View options'; t2.appendChild(sp); act.appendChild(t2); body.appendChild(act);
+        card.appendChild(body); grid.appendChild(card);
+      });
+      host.innerHTML=''; host.appendChild(head); host.appendChild(grid);
+    }).catch(function(){});
+  }
+  loadRelated();
+
   /* ---- load ---- */
   /* Supplier options straight from the CJ Worker (the same live variant list the global shop uses). Shown when WordPress is slow (over
      6 s) or unavailable, so Add to cart / Buy now never stay disabled behind a slow store server. Estimated price = supplier price + 20%
