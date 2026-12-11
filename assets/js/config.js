@@ -25,9 +25,12 @@ window.SM_CONFIG = {
   wpApi: 'https://sastamilaga.com/wp-json/gdcs/v1',
   /* Variation photos: the store's options list has names, SKUs and prices but no photos. This Worker returns each variant's own photo (read-only, CJ key stays on the Worker). */
   cjImageWorker: 'https://sastamilaga-cj-shipping.usamaestonia.workers.dev',
-  /* Google Sheets order log (apps-script/Code.gs). sheetEndpoint = the web app /exec URL; sheetToken = the same text as
-     the script property ORDER_TOKEN. Orders still go to orderEndpoint (Formspree) too. Leave empty to disable. */
-  sheetEndpoint: '',
+  /* Secure order API (Cloudflare Worker -> Google Apps Script). This is the primary order receiver when configured.
+     The ORDER_TOKEN stays in Cloudflare and is never placed in this file. */
+  orderApi: 'https://sastamilaga-order-intake.usamaestonia.workers.dev',
+  /* Google Sheets order log (apps-script/Code.gs). sheetEndpoint may point to the secure orderApi above.
+     sheetToken must stay empty in the browser; the proxy adds it. */
+  sheetEndpoint: 'https://sastamilaga-order-intake.usamaestonia.workers.dev',
   sheetToken: '',
   /* WordPress COD receiver (sm-cod-orders plugin): https://YOUR-WP-DOMAIN/wp-json/sm/v1/cod-order. When set, the order is saved there first; Formspree is a backup copy. */
   codEndpoint: '',

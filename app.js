@@ -2175,7 +2175,7 @@ window.placeOrder = function (e, landing, trigger) {
 
   // PayPal / card: charge in the visitor's chosen currency when PayPal supports it, otherwise USD.
   const payCur = payment ? payment.cur : paypalCurrency();
-  Promise.resolve().then(() => {
+  Promise.resolve().then(async () => {
     let usd = null, rate = payment?.rate;
     if (payPal) {
       if (!payment || !paymentReady() || !rate) throw new Error('shipping');
@@ -2185,14 +2185,25 @@ window.placeOrder = function (e, landing, trigger) {
       data.set('payment_status', `Awaiting PayPal payment of ${payCur} ${usd} (1 PKR = ${rate} ${payCur}). Confirm receipt in PayPal before dispatch.`);
       data.set('payment_currency', payCur);
     }
-    // Google Sheets order log (apps-script/Code.gs), in parallel; never blocks the order. no-cors: Apps Script redirects.
-    if (C.sheetEndpoint) {
+    // Primary order receiver: secure Cloudflare -> Google Apps Script proxy.
+    const primaryEndpoint = C.orderApi || C.sheetEndpoint;
+    if (primaryEndpoint) {
       const sd = new FormData(); data.forEach((v, k) => sd.append(k, v));
-      sd.set('sheet_token', C.sheetToken || ''); sd.set('page', location.href.slice(0, 300));
-      fetch(C.sheetEndpoint, { method: 'POST', body: sd, mode: 'no-cors' }).catch(() => {});
+      sd.set('page', location.href.slice(0, 300));
+      try {
+        const primaryResponse = await fetch(primaryEndpoint, { method: 'POST', body: sd, headers: { 'Accept': 'application/json' } });
+        const primaryJson = await primaryResponse.json().catch(() => null);
+        if (primaryResponse.ok && primaryJson && primaryJson.ok) {
+          const response = new Response(JSON.stringify(primaryJson), { status: 200, headers: { 'Content-Type': 'application/json' } });
+          response.usd = usd;
+          return response;
+        }
+      } catch (e) { /* fall through to Formspree fallback */ }
     }
-    return fetch(C.orderEndpoint || 'https://formspree.io/f/xwvzzjdl', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
-      .then(response => { response.usd = usd; return response; });
+    // Fallback order receiver.
+    const response = await fetch(C.orderEndpoint || 'https://formspree.io/f/xwvzzjdl', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+    response.usd = usd;
+    return response;
   })
   .then(response => {
     if (response.ok && response.usd) {

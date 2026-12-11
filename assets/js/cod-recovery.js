@@ -147,6 +147,17 @@
       status.textContent='Sending your COD order request securely…';
       try{
         var c=window.SM_CONFIG||{},endpoint=c.orderEndpoint||'https://formspree.io/f/xwvzzjdl';
+        var api=c.orderApi||c.sheetEndpoint;
+        if(api){
+          if(!/^https:\/\//i.test(api))throw new Error('The order receiver is not configured securely.');
+          var saved=await fetch(api,{method:'POST',headers:{Accept:'application/json'},body:fd,signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(18000):undefined});
+          var savedJson=await saved.json().catch(function(){return null;});
+          if(!saved.ok||!savedJson||!savedJson.ok)throw new Error('The order could not be saved (HTTP '+saved.status+').');
+          try{await fetch(endpoint,{method:'POST',body:fd,headers:{Accept:'application/json'}});}catch(e){}
+          confirmed=true; status.textContent='COD request saved. Reference '+id+'. The team will confirm items, stock and final cost before accepting the order. No payment was collected.';
+          form.hidden=true;clear();rowsEl.textContent='';totals.textContent='You can keep this reference for tracking: '+id;
+          return;
+        }
         if(!/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint))throw new Error('The order receiver is not configured securely.');
         var wp=c.codEndpoint;
         if(wp){
