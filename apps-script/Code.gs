@@ -1,60 +1,59 @@
-/**
- * Sasta Milaga – order recorder (Google Apps Script web app).
- *
- * Setup (once):
- *  1. Create a Google Sheet. Extensions → Apps Script. Paste this file as Code.gs.
- *  2. Project Settings → Script properties → add ORDER_TOKEN = any long random text (same value as
- *     SM_CONFIG.sheetToken in assets/js/config.js). This blocks casual spam; it is not a secret from site visitors.
- *  3. Optional script property NOTIFY_EMAIL = address that gets an email per order.
- *  4. Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone → copy the /exec URL
- *     into SM_CONFIG.sheetEndpoint.
- *
- * The checkout posts FormData (no custom headers, so no CORS preflight). Duplicate order_id values are ignored.
- */
-var ORDER_COLS = ['Received', 'Order ID', 'Status', 'Name', 'Phone', 'Email', 'Address', 'Payment method', 'Payment status',
-  'Subtotal', 'Delivery', 'Total', 'Items', 'Notes', 'Page'];
-
-function doPost(e) {
-  var lock = LockService.getScriptLock();
-  try {
-    lock.waitLock(20000);
-    var p = (e && e.parameter) || {};
-    var props = PropertiesService.getScriptProperties();
-    var token = props.getProperty('ORDER_TOKEN');
-    if (token && p.sheet_token !== token) return out({ ok: false, error: 'Invalid token' });
-    var id = String(p.order_id || '').trim();
-    if (!/^SM-[A-Z0-9]{4,20}$/.test(id)) return out({ ok: false, error: 'Missing or invalid order_id' });
-    if (!p.full_name || !p.phone || !p.address) return out({ ok: false, error: 'Missing name, phone or address' });
-
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var orders = sheet(ss, 'Orders', ORDER_COLS);
-    var ids = orders.getLastRow() > 1 ? orders.getRange(2, 2, orders.getLastRow() - 1, 1).getValues() : [];
-    for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) return out({ ok: true, order_id: id, duplicate: true });
-
-    var clip = function (v, n) { return String(v == null ? '' : v).slice(0, n || 500); };
-    orders.appendRow([new Date(), id, 'New', clip(p.full_name, 120), "'" + clip(p.phone, 40), clip(p.email, 120), clip(p.address, 500),
-      clip(p.payment_method, 60), clip(p.payment_status, 300), clip(p.order_subtotal, 40), clip(p.order_delivery, 40), clip(p.order_total, 40),
-      clip(p.order_items, 5000), clip(p.notes, 1000), clip(p.page, 300)]);
-
-    var items = sheet(ss, 'Order Items', ['Order ID', 'Line']);
-    String(p.order_items || '').split(/\n\s*\n/).forEach(function (line) { if (line.trim()) items.appendRow([id, clip(line.trim(), 1000)]); });
-
-    var to = props.getProperty('NOTIFY_EMAIL');
-    if (to) MailApp.sendEmail(to, 'New Sasta Milaga order ' + id + ' – ' + clip(p.order_total, 40),
-      ['Name: ' + p.full_name, 'Phone: ' + p.phone, 'Address: ' + p.address, 'Payment: ' + p.payment_method + ' ' + (p.payment_status || ''), 'Total: ' + p.order_total, '', p.order_items].join('\n'));
-    return out({ ok: true, order_id: id });
-  } catch (err) {
-    return out({ ok: false, error: String(err).slice(0, 200) });
-  } finally {
-    try { lock.releaseLock(); } catch (x) {}
-  }
+// Version 2 durable intake. Deploy only behind authenticated server-side proxy.
+var V2_HEADERS = ['Received','Order ID','Kind','Payload digest','Payload JSON','Payment status','Admin email','Customer email','Admin attempts','Customer attempts','Admin next','Customer next'];
+function out(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);}
+function props(){return PropertiesService.getScriptProperties();}
+function db(){var id=props().getProperty('SPREADSHEET_ID');if(!id)throw Error('Configuration missing');return SpreadsheetApp.openById(id);}
+function ledger(){var ss=db(),s=ss.getSheetByName('Intake v2');if(!s){s=ss.insertSheet('Intake v2');s.appendRow(V2_HEADERS);s.setFrozenRows(1);}return s;}
+function safe(v){v=String(v==null?'':v);return /^[\s]*[=+@-]/.test(v)?"'"+v:v;}
+function digest(v){return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,v));}
+function equal(a,b){a=String(a);b=String(b);var n=a.length^b.length;for(var i=0;i<Math.max(a.length,b.length);i++)n|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return n===0;}
+function email(v){return /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(v)&&v.length<=254;}
+function validateSubmission(p){
+ var limits={order_id:64,full_name:120,email:254,phone:40,address:500,city:120,country:100,postal_code:30,notes:2000,message:4000,page:500,order_items:16000,order_total:60,order_subtotal:60,order_delivery:60,payment_method:80,currency:8};
+ var q={kind:p.kind==='contact'?'contact':'order'};
+ Object.keys(limits).forEach(function(k){var v=p[k];if(v!=null&&typeof v!=='string'&&typeof v!=='number')throw Error('Invalid field');v=String(v==null?'':v).trim();if(v.length>limits[k])throw Error('Field too long');q[k]=v;});
+ if(!/^SM-(?:REQ-)?[A-Z0-9-]{4,48}$/.test(q.order_id)||!q.full_name||p._gotcha)throw Error('Invalid request');
+ if(q.email&&!email(q.email))throw Error('Invalid email');
+ if(q.kind==='contact'){if(!q.email||!q.message)throw Error('Missing contact fields');}
+ else if(!q.phone||!q.address||!q.order_items)throw Error('Missing order fields');
+ return q;
 }
-
-function doGet() { return out({ ok: true, service: 'sasta-milaga-orders' }); }
-
-function sheet(ss, name, header) {
-  var s = ss.getSheetByName(name);
-  if (!s) { s = ss.insertSheet(name); s.appendRow(header); s.setFrozenRows(1); }
-  return s;
+function doGet(){return out({ok:true,service:'sasta-milaga-orders',version:2});}
+function doPost(e){
+ var lock=LockService.getScriptLock(),held=false;
+ try{
+  if(!e||!e.postData||e.postData.length>40000)return out({ok:false,error:'invalid_request'});
+  var p=/^application\/json/i.test(e.postData.type||'')?JSON.parse(e.postData.contents):e.parameter;
+  var token=props().getProperty('ORDER_TOKEN');
+  if(!token||token.length<32||!equal(token,p.server_token||''))return out({ok:false,error:'unauthorized'});
+  var q;try{q=validateSubmission(p);}catch(x){return out({ok:false,error:'invalid_submission'});}
+  var raw=JSON.stringify(q),hash=digest(raw);
+  lock.waitLock(20000);held=true;
+  var s=ledger(),rows=s.getLastRow(),hit=rows>1?s.getRange(2,2,rows-1,1).createTextFinder(q.order_id).matchEntireCell(true).findNext():null;
+  if(hit){var r=s.getRange(hit.getRow(),1,1,V2_HEADERS.length).getValues()[0];if(r[3]!==hash)return out({ok:false,error:'idempotency_conflict'});return receipt(q,r,true);}
+  var row=[new Date(),q.order_id,q.kind,hash,raw,q.kind==='order'?'unverified':'not_applicable','pending',q.email&&props().getProperty('CUSTOMER_CONFIRMATION_ENABLED')==='true'?'pending':'disabled',0,0,0,0];
+  s.appendRow(row);SpreadsheetApp.flush();return receipt(q,row,false);
+ }catch(x){return out({ok:false,error:'temporarily_unavailable'});}finally{if(held)lock.releaseLock();}
 }
-function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function receipt(q,r,duplicate){return out({ok:true,received:true,version:2,order_id:q.order_id,duplicate:duplicate,order_status:'received',payment_status:r[5],notification_status:r[6],synchronization_status:'not_configured'});}
+function initializeSystem(){ledger();if(!ScriptApp.getProjectTriggers().some(function(t){return t.getHandlerFunction()==='processNotificationQueue';}))ScriptApp.newTrigger('processNotificationQueue').timeBased().everyMinutes(5).create();}
+function processNotificationQueue(){
+ var lock=LockService.getScriptLock();if(!lock.tryLock(1000))return;
+ try{
+ var s=ledger(),n=s.getLastRow();if(n<2)return;
+ var rows=s.getRange(2,1,n-1,V2_HEADERS.length).getValues(),processed=0,now=Date.now();
+ for(var i=0;i<rows.length&&processed<20;i++){var r=rows[i],q=JSON.parse(r[4]);
+ for(var j=0;j<2&&processed<20;j++){var status=6+j,attempt=8+j,next=10+j;if(r[status]!=='pending'||Number(r[next])>now)continue;
+ var to=j?q.email:(props().getProperty('NOTIFY_EMAIL')||'kosama685@gmail.com'),cc=j?'':(props().getProperty('CC_EMAIL')||'kosama685@gmail.com');
+ if(cc.toLowerCase()===to.toLowerCase())cc='';
+ if(!email(to)||(cc&&!email(cc))){s.getRange(i+2,status+1).setValue('review');continue;}
+ if(MailApp.getRemainingDailyQuota()<(cc?2:1))return;
+ var subject=j?'Sasta Milaga — Request received '+q.order_id:'[Sasta Milaga] New request — '+q.order_id;
+ var body=j?'We received your request '+q.order_id+'. This is not payment or order confirmation.':'Request '+q.order_id+'\n'+Object.keys(q).map(function(k){return k+': '+q[k];}).join('\n');
+ var msg={to:to,subject:subject,body:body};if(cc)msg.cc=cc;if(!j&&q.email)msg.replyTo=q.email;
+ s.getRange(i+2,status+1).setValue('sending_review');SpreadsheetApp.flush();
+ try{MailApp.sendEmail(msg);s.getRange(i+2,status+1).setValue('accepted_by_mail_provider');}catch(x){s.getRange(i+2,status+1).setValue('review');}
+ processed++;
+ }}
+ }finally{lock.releaseLock();}
+}
