@@ -90,8 +90,8 @@ form.addEventListener('submit',async function(e){
  if(paying()&&!currentPrice()){status.textContent='Calculate shipping and the current USD total before payment.';paymentUI();return}
  // An acknowledged PayPal invoice can be resumed without submitting a second order.
  if(paying()&&showPending()){status.textContent+=' Use Continue payment above to resume the saved invoice.';return}
- var endpoint=(window.SM_CONFIG||{}).orderEndpoint;
- if(!/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint||'')){status.textContent='Secure order receiver unavailable. No request was sent.';return}
+ var cfg=window.SM_CONFIG||{},endpoint=cfg.orderEndpoint,api=cfg.orderApi||cfg.sheetEndpoint;
+ if(!api&&!/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint||'')){status.textContent='Secure order receiver unavailable. No request was sent.';return}
  var fingerprint=JSON.stringify({rows:cart.get(),customer:Array.from(new FormData(form)).filter(function(x){return !['website','confirm_request'].includes(x[0])}),total:paying()?pricing.totalUSD:null});
  try{if(sessionStorage.getItem(FINGERPRINT_KEY)!==fingerprint){ref=null;sessionStorage.removeItem(REF_KEY);sessionStorage.setItem(FINGERPRINT_KEY,fingerprint)}}catch(e){}
  var submittedCart=JSON.stringify(cart.get());
@@ -126,7 +126,18 @@ form.addEventListener('submit',async function(e){
  values.set('request_type',hasCJ()?'Mixed local/CJ enquiry: verify each shipment before quote or payment':'Pakistan local enquiry: COD only if staff accepts');
  submitting=true;submit.disabled=true;status.textContent='Sending request securely…';
  try{
-  var result=await fetch(endpoint,{method:'POST',body:values,headers:{Accept:'application/json'},signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(18000):undefined});
+  var result=null;
+  if(api){
+   try{
+    var apiResult=await fetch(api,{method:'POST',body:values,headers:{Accept:'application/json'},signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(18000):undefined});
+    var apiJson=await apiResult.json().catch(function(){return null});
+    if(apiResult.ok&&apiJson&&apiJson.ok)result=apiResult;
+   }catch(e){}
+  }
+  if(!result){
+   if(!/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint||''))throw new Error('Secure order receiver unavailable.');
+   result=await fetch(endpoint,{method:'POST',body:values,headers:{Accept:'application/json'},signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(18000):undefined});
+  }
   if(!result.ok)throw new Error(result.status===429?'Request receiver temporarily busy.':'Request receiver declined the message.');
   if(paymentLink){
    // Save before redirect; a cancellation or interrupted navigation retains this invoice and cart.
@@ -146,7 +157,7 @@ form.addEventListener('submit',async function(e){
     localStorage.setItem(RECEIPT_KEY,JSON.stringify(receipts));receiptSaved=true;
   }catch(storageError){}
   if(receiptSaved&&JSON.stringify(cart.get())===submittedCart)cart.clear();
-  render();status.textContent='Formspree acknowledged request '+id+'. NOT paid, accepted or confirmed received by staff. '+(receiptSaved?'A reference was saved on this device.':'Local receipt could not be saved, so your cart was preserved.')+' Contact support with this reference for staff verification.';
+  render();status.textContent='Order request saved '+id+'. NOT paid, accepted or confirmed received by staff. '+(receiptSaved?'A reference was saved on this device.':'Local receipt could not be saved, so your cart was preserved.')+' Contact support with this reference for staff verification.';
   referenceHelp(id);
   if(receiptSaved){try{sessionStorage.removeItem(REF_KEY)}catch(e){}}
  }catch(error){status.textContent='Request NOT confirmed ('+id+'). Do not submit again blindly; contact support with the same reference. Items have been preserved. '+String(error.message||'Network issue');referenceHelp(id)}

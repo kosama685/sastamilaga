@@ -22,7 +22,8 @@ var RECOVERY_HEADERS = ['Recovered At','Source','Source Reference','Order ID','S
 
 var AUDIT_HEADERS = ['Timestamp','Event','Actor','Order ID','Details'];
 
-var ALLOWED_PAYMENT_METHODS = ['Cash on Delivery','Bank Transfer','EasyPaisa','JazzCash','PayPal / Card','Quotation Request'];
+var ALLOWED_PAYMENT_METHODS = ['Cash on Delivery','Cash on Delivery (COD)','Bank Transfer','EasyPaisa','JazzCash','PayPal / Card','Quotation Request','COD'];
+var PAYMENT_ALIASES = {'cod':'Cash on Delivery','cash_on_delivery':'Cash on Delivery','cash on delivery (cod)':'Cash on Delivery','paypallink':'PayPal / Card','paypal':'PayPal / Card','card':'PayPal / Card','bank_transfer':'Bank Transfer','easypaisa':'EasyPaisa','jazzcash':'JazzCash','quote':'Quotation Request','quotation':'Quotation Request','quotation request':'Quotation Request'};
 
 var STORE_NAME = 'Sasta Milaga';
 var STORE_URL = 'https://sastamilaga.com';
@@ -127,6 +128,41 @@ function validateSubmission(p) {
   p = p || {};
   if (p._gotcha) throw new Error('Spam rejected');
 
+  // Map storefront field names (app.js, order-page.js, cod-recovery.js) to canonical names.
+  var aliases = {
+    full_name: p.full_name || p.name || p.customer_name || '',
+    address: p.address || p.delivery_address || '',
+    state: p.state || p.province || '',
+    postal_code: p.postal_code || p.zip || p.postcode || '',
+    landmark: p.landmark || p.near_place || '',
+    total: p.total || p.order_total || p.total_pkr || '',
+    subtotal: p.subtotal || p.order_subtotal || p.subtotal_pkr || '',
+    shipping_cost: p.shipping_cost || p.order_delivery || p.delivery || '',
+    order_items: p.order_items || p.order_items_json || p.items || '',
+    customer_notes: p.customer_notes || p.notes || p.delivery_instructions || p.message || '',
+    source_page: p.source_page || p.page || p.source || '',
+    cj_variant_id: p.cj_variant_id || p.variant_id || p.vid || '',
+    transaction_reference: p.transaction_reference || p.payment_invoice || p.transactionId || ''
+  };
+  Object.keys(aliases).forEach(function (k) { if (!p[k]) p[k] = aliases[k]; });
+  if (p.payment_method) {
+    var pm = String(p.payment_method).toLowerCase();
+    if (PAYMENT_ALIASES[pm]) p.payment_method = PAYMENT_ALIASES[pm];
+  } else if (p.payment_preference) {
+    var pp = String(p.payment_preference).toLowerCase();
+    p.payment_method = PAYMENT_ALIASES[pp] || 'Quotation Request';
+    if (!ALLOWED_PAYMENT_METHODS.indexOf(p.payment_method) && !PAYMENT_ALIASES[p.payment_method.toLowerCase()]) {
+      if (p.payment_preference === 'cod') p.payment_method = 'Cash on Delivery';
+      else if (p.payment_preference === 'paypal' || p.payment_preference === 'card') p.payment_method = 'PayPal / Card';
+      else p.payment_method = 'Quotation Request';
+    }
+  }
+  if (p.payment_method && PAYMENT_ALIASES[String(p.payment_method).toLowerCase()]) {
+    p.payment_method = PAYMENT_ALIASES[String(p.payment_method).toLowerCase()];
+  }
+  if (!p.order_id && p.payment_invoice) p.order_id = p.payment_invoice;
+  if (p.order_id && !/^SM-/i.test(p.order_id)) p.order_id = 'SM-' + p.order_id;
+
   var limits = {
     order_id: 80,
     idempotency_key: 120,
@@ -172,7 +208,7 @@ function validateSubmission(p) {
 
   q.kind = (String(p.kind || 'order').toLowerCase() === 'contact') ? 'contact' : 'order';
   q.order_id = q.order_id || ('SM-' + new Date().getTime().toString(36).toUpperCase());
-  if (!/^SM-[A-Z0-9-]{4,80}$/i.test(q.order_id)) throw new Error('Invalid order ID');
+  if (!/^SM-[A-Z0-9_-]{4,80}$/i.test(q.order_id)) throw new Error('Invalid order ID');
 
   q.idempotency_key = q.idempotency_key || q.order_id;
   if (!q.idempotency_key) throw new Error('Missing idempotency key');
