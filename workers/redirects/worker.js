@@ -12,10 +12,15 @@
  *   a product that no longer exists               -> 410 Gone (was a 302 to a noindex search page = soft 404)
  * The matching data is data/redirects/*.json (built from a read-only export of the WordPress slugs). */
 
+// Defaults keep the Worker working even if a deploy drops the vars.
+const SITE_FALLBACK = 'https://kosama685.github.io/sastamilaga';
+const CANON_FALLBACK = 'https://sastamilaga.com';
+const siteOrigin = (env) => (env && env.SITE_ORIGIN) || SITE_FALLBACK;
+
 const memo = {};
 async function data(name, env) {
   if (memo[name]) return memo[name];
-  const r = await fetch(`${env.SITE_ORIGIN}/data/redirects/${name}.json`, { cf: { cacheTtl: 3600, cacheEverything: true } });
+  const r = await fetch(`${siteOrigin(env)}/data/redirects/${name}.json`, { cf: { cacheTtl: 3600, cacheEverything: true } });
   if (!r.ok) throw new Error('data ' + name);
   return (memo[name] = await r.json());
 }
@@ -40,14 +45,14 @@ const VISA_ALIASES = {
 
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url), base = (env.CANONICAL_BASE || 'https://sastamilaga.com').replace(/\/$/, '');
+    const url = new URL(req.url), base = ((env && env.CANONICAL_BASE) || CANON_FALLBACK).replace(/\/$/, '');
     if (!['GET', 'HEAD'].includes(req.method)) return new Response('Method not allowed', { status: 405 });
     let path = url.pathname.replace(/\/+$/, '') || '/';
     const ur = path === '/ur' || path.startsWith('/ur/'), q = ur ? (path.replace(/^\/ur/, '') || '/') : path;
     const go = (to, status = 301) => new Response(null, { status, headers: { Location: base + to, 'Cache-Control': 'public, max-age=3600, s-maxage=86400' } });
     const gone = () => new Response('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Gone | Sasta Milaga</title><p>This address no longer exists. <a href="/shop/">Browse the shop</a>.</p>', { status: 410, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'public, max-age=3600' } });
     // The index pages /videos/ and /visa/ exist as real pages on the site: this Worker is routed on /videos/* and /visa/*, so it serves them itself (read from the static site).
-    const pass = async () => { const r = await fetch(`${env.SITE_ORIGIN}${q}/`, { cf: { cacheTtl: 300, cacheEverything: true } }); if (!r.ok) return new Response('Not found', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } }); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=120, s-maxage=300', 'X-Redirects-Worker': 'index-passthrough' } }); };
+    const pass = async () => { const r = await fetch(`${siteOrigin(env)}${q}/`, { cf: { cacheTtl: 300, cacheEverything: true } }); if (!r.ok) return new Response('Not found', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } }); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=120, s-maxage=300', 'X-Redirects-Worker': 'index-passthrough' } }); };
     let m0;
     try {
       if (!ur && (q === '/videos' || q === '/visa' || q === '/contact')) return pass();   // the site's own pages, in the site design
@@ -63,7 +68,7 @@ export default {
       if (m0) return go(`/live-tv/?category=${m0[1]}`, 302);
       if (ur && q === '/travel') return go('/travel/');
       m0 = q.match(/^\/blog\/([^/]+)$/);   // old WordPress blog posts (exact routes only: the /blog/* route itself belongs to another Worker)
-      if (m0) { const t = (await data('blog', env))[decodeURIComponent(m0[1]).toLowerCase()]; return go(t ? `/${t}` : '/blog/'); }
+      if (m0) { const t = (await data('blog', env))[decodeURIComponent(m0[1]).toLowerCase()]; return t ? go(`/${t}`) : gone(); }   // unknown post: 410, never a 301 to the /b/ hub
       if (/\/feed$/.test(q) || /^\/(product-tag|store)\//.test(q)) return gone();
       if (ur && q === '/') return go('/');
       if (ur && URDU_PAGES[q]) return go(URDU_PAGES[q]);
@@ -83,11 +88,11 @@ export default {
         return go('/shop/');
       }
       m = q.match(/^\/videos\/([^/]+)(?:\/\d+)?$/);
-      if (m) { const file = (await data('products', env))[decodeURIComponent(m[1]).toLowerCase()]; return go(file ? `/p/${file}.html` : '/videos/'); }
+      if (m) { const file = (await data('products', env))[decodeURIComponent(m[1]).toLowerCase()]; return file ? go(`/p/${file}.html`) : gone(); }   // removed video: 410, never a 301 to the /videos/ hub
       // Visa guides (tools/build-visa-pages.mjs): /visa/<country>/, /visa/guides/ and /visa/guides/<type>/ are real pages on the static site.
       // Serve them when the page exists; only addresses without a page (old WordPress visa URLs, Urdu copies) still go to /visa/.
       if (!ur && /^\/visa\/[a-z0-9-]{2,80}(?:\/[a-z0-9-]{2,80})?$/.test(q)) {
-        const r = await fetch(`${env.SITE_ORIGIN}${q}/`, { cf: { cacheTtl: 300, cacheEverything: true } });
+        const r = await fetch(`${siteOrigin(env)}${q}/`, { cf: { cacheTtl: 300, cacheEverything: true } });
         if (r.ok && (r.headers.get('content-type') || '').includes('text/html')) {
           if (!url.pathname.endsWith('/')) return go(q + '/');   // one address per guide
           return new Response(req.method === 'HEAD' ? null : r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300, s-maxage=600', 'X-Redirects-Worker': 'visa-guide' } });
