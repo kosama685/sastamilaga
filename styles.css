@@ -1033,3 +1033,33 @@ footer.smf .smf-pay svg{color:#fff}
 body[data-view]:not([data-view="app"]) #sm-visa-enquiry { display: none !important; }
 @media (max-width:640px) { .sm-visa-enquiry { margin: 14px auto 42px; padding: 18px 14px; border-radius: 18px; } .sm-visa-enquiry__header { align-items: stretch; gap: 14px; margin-bottom: 20px; } .sm-visa-enquiry__cta { width: 100%; box-sizing: border-box; } .sm-visa-enquiry .sm-pg__bar--visa { padding: 14px; } .sm-visa-enquiry .sm-pg__sel { min-width: 100%; } .sm-visa-enquiry .sm-visa { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion:reduce) { .sm-visa-lead__jump, .sm-visa-enquiry__cta, .sm-visa-enquiry .sm-visa__card { transition: none; transform: none; } }
+/* ---------- Search results: products first, other sections after ---------- */
+.hero.sm-shop-hero--slim{margin:.45rem auto .55rem;padding:.7rem clamp(.9rem,2.2vw,1.2rem);border-radius:14px;background:linear-gradient(120deg,#eaf6ee,#f7fcf8 60%,#fff3e3)}
+.hero.sm-shop-hero--slim::after{display:none}
+.hero.sm-shop-hero--slim .eyebrow{display:block;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:#0b5e2e;font-weight:800}
+.hero.sm-shop-hero--slim h1{font-size:clamp(1.15rem,3.2vw,1.6rem)!important;margin:.1rem 0 .15rem;line-height:1.25;overflow-wrap:break-word}
+.hero.sm-shop-hero--slim p{margin:0;font-size:.82rem;line-height:1.45}
+.empty-state--search p+p{margin-top:.5rem}
+
+/* Global import block sits after the Pakistan results, as its own card. */
+.sm-gext{margin:1.2rem auto 2.4rem;padding:clamp(1rem,2.4vw,1.6rem);border:1px solid rgba(15,122,59,.15);border-radius:20px;background:linear-gradient(180deg,#f7fcf8,#fff)}
+.sm-gext .section-head{align-items:flex-start;margin-bottom:.85rem}
+.sm-gext .section-head h2{font-size:clamp(1.05rem,2.5vw,1.35rem);margin:0;line-height:1.3}
+.sm-gext .section-head p{margin:.25rem 0 0;font-size:.86rem;line-height:1.5}
+.sm-gext .ghost-btn{flex:none;white-space:nowrap}
+.sm-gext .products-row{margin-top:.4rem}
+.sm-gext__fallback{margin:.7rem 0 0;font-size:.86rem;line-height:1.7}
+.sm-gext__fallback a{color:#0b5e2e;font-weight:600}
+
+/* Small screens: results panel comes before the filter panel. */
+@media (max-width:1024px){
+  .listing-shell{display:flex;flex-direction:column;gap:14px}
+  .listing-shell>.content-panel{order:1;min-width:0}
+  .listing-shell>.filter-panel{order:2}
+}
+@media (max-width:640px){
+  main.sm-main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .sm-gext{padding:1rem;border-radius:16px;margin-bottom:calc(1.6rem + env(safe-area-inset-bottom))}
+  .sm-gext .section-head{display:block}
+  .sm-gext .ghost-btn{display:inline-flex;margin-top:.6rem}
+}

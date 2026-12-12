@@ -67,7 +67,7 @@
       'html.smsx-global #resultGrid,html.smsx-global .load-more-wrap,html.smsx-global .filter-panel,html.smsx-global #gext{display:none!important}' +
       'html.smsx-photo #resultGrid,html.smsx-photo .load-more-wrap{display:none!important}' +
       'html.smsx-drag .smsx{outline:2px dashed var(--green,#0f7a3b);outline-offset:3px}' +
-      '@media(max-width:640px){.smsx__dest{margin-left:0;width:100%;justify-content:center}.smsx__scope{width:100%;justify-content:space-between}.smsx__scope button{flex:1;padding:7px 8px}}';
+      '@media(max-width:640px){.smsx{padding:10px 12px;margin:0 0 12px;border-radius:14px}.smsx__row{gap:8px}.smsx__row+.smsx__row{margin-top:8px}.smsx__dest{display:none}.smsx__scope{width:100%;justify-content:space-between}.smsx__scope button{flex:1;padding:6px 4px;font-size:.76rem;white-space:normal;line-height:1.2}.smsx__q{flex:1 1 auto;padding:0 4px 0 12px}.smsx__q input{padding:9px 0;font-size:.88rem}.smsx__btn{padding:7px 11px;font-size:.78rem}.smsx__hint{display:none}.smsx__status{margin-top:8px}}';
     var st = document.createElement('style');
     st.id = 'smsx-css'; st.textContent = css;
     document.head.appendChild(st);

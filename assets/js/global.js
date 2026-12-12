@@ -594,15 +594,16 @@
     const app = document.getElementById('app'); if (!app) return;
     const old = document.getElementById('gext'); if (old) old.remove();
     const sec = document.createElement('section'); sec.id = 'gext'; sec.className = 'section sm-gext';
-    sec.innerHTML = `<div class="section-head"><div><h2>Global shop results for “${esc(q)}”</h2><p id="gext-stat" role="status" aria-live="polite">Searching the global catalogue…</p></div><a class="ghost-btn" href="#/global/search?q=${encodeURIComponent(q)}">See all global results</a></div><div id="gext-grid" class="products-row"></div>`;
+    sec.setAttribute('aria-labelledby', 'gext-title');
+    sec.innerHTML = `<div class="section-head"><div><h2 id="gext-title">Global import results for “${esc(q)}”</h2><p id="gext-stat" role="status" aria-live="polite">Searching the global catalogue…</p></div><a class="ghost-btn" href="#/global/search?q=${encodeURIComponent(q)}">See all global results</a></div><div id="gext-grid" class="products-row"></div>`;
     const shell = app.querySelector('.listing-shell'); if (shell && shell.parentNode) shell.parentNode.insertBefore(sec, shell.nextSibling); else app.appendChild(sec);
     const my = ++extToken, grid = sec.querySelector('#gext-grid'), stat = sec.querySelector('#gext-stat'), words = q.toLowerCase().split(/\s+/).filter(Boolean);
     let tries = 0;
     const go = () => {
       if (!window.SMCJSearch) { if (tries++ < 40) return setTimeout(go, 100); stat.textContent = 'Open the global shop search to see global results.'; return; }
       window.SMCJSearch.products(words, 12, 8, hits => { if (my === extToken && document.body.contains(sec)) grid.innerHTML = hits.map(h => card(h.cat, h.r)).join(''); })
-        .then(hits => { if (my !== extToken || !document.body.contains(sec)) return; grid.innerHTML = hits.map(h => card(h.cat, h.r)).join(''); stat.textContent = hits.length ? `${hits.length} of the best matches from the global catalogue. Prices are estimates in US dollars.` : 'No global products matched all your words. Try fewer or different words.'; })
-        .catch(() => { stat.textContent = 'The global catalogue could not be searched just now.'; });
+        .then(hits => { if (my !== extToken || !document.body.contains(sec)) return; grid.innerHTML = hits.map(h => card(h.cat, h.r)).join(''); stat.textContent = hits.length ? `${hits.length} of the best matches from the global catalogue. Prices are estimates in US dollars.` : 'No global product matched all your words. Try fewer words, or browse a category.'; if (!hits.length) { const more = document.createElement('p'); more.className = 'sm-gext__fallback'; more.innerHTML = 'Browse: <a href="/c/home-and-living.html">Home &amp; Living</a> · <a href="/c/health-and-beauty.html">Health &amp; Beauty</a> · <a href="/c/fashion-and-apparel.html">Fashion &amp; Apparel</a> · <a href="/c/electronics-and-appliances.html">Electronics</a> · <a href="/shop/">All products</a>'; grid.parentNode.insertBefore(more, grid); } })
+        .catch(() => { stat.textContent = 'The global catalogue could not be searched just now. Open the global search to try again.'; });
     };
     go();
   }

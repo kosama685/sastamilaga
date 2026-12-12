@@ -752,7 +752,7 @@ function mountSearchPro(qs) {
   if (searchProLoading) return;
   searchProLoading = true;
   const el = document.createElement('script');
-  el.src = APP_BASE + 'assets/js/search-pro.js?v=searchpro-20261211-search-order';
+  el.src = APP_BASE + 'assets/js/search-pro.js?v=searchpro-20261212-searchfirst3';
   el.async = true;
   el.dataset.smSearchPro = '1';
   el.onload = () => { searchProLoading = false; if (window.SMSearchPro) window.SMSearchPro.mount(qs); };
@@ -1183,18 +1183,34 @@ function renderListing(type, val, qs) {
        </div>`
     : '';
 
+  /* Search keeps a slim one-line header so the products start near the top of the screen.
+     Category, tag, store and shop pages keep the full banner. */
+  const heroBlock = type === 'search'
+    ? [
+        '<section class="hero sm-shop-hero sm-shop-hero--slim">',
+          '<div class="hero-content">',
+            '<span class="eyebrow">Search results</span>',
+            `<h1>${esc(title)}</h1>`,
+            '<p>Pakistan stock first. Global import matches come after the results.</p>',
+          '</div>',
+        '</section>'
+      ].join('')
+    : [
+        '<section class="hero sm-shop-hero">',
+          '<div class="hero-content">',
+            `<span class="eyebrow">${type === 'tag' ? 'Tag page' : type === 'category' ? 'Category page' : 'Results'}</span>`,
+            `<h1>${esc(title)}</h1>`,
+            `<p>${esc(subtitle)}. Filter by price, store, recorded stock and layout.</p>`,
+            type === 'shop' ? catalogueSwitch('local') : '',
+            leafChips,
+          '</div>',
+          `<div class="blast-badge" aria-hidden="true">${base.length.toLocaleString()}<br>Items</div>`,
+          `<div class="hero-float-grid" aria-hidden="true"><span class="float-card" style="right:80px;top:40px"><img src="${esc(heroImg)}" width="120" height="120" onerror="this.src=window.fallbackImg" alt="${esc(title)}"><b>${esc(title)}</b></span></div>`,
+        '</section>'
+      ].join('');
+
   renderApp([
-    '<section class="hero sm-shop-hero">',
-      '<div class="hero-content">',
-        `<span class="eyebrow">${type === 'tag' ? 'Tag page' : type === 'category' ? 'Category page' : 'Results'}</span>`,
-        `<h1>${esc(title)}</h1>`,
-        `<p>${esc(subtitle)}. Filter by price, store, recorded stock and layout.</p>`,
-        type === 'shop' ? catalogueSwitch('local') : '',
-        leafChips,
-      '</div>',
-      `<div class="blast-badge" aria-hidden="true">${base.length.toLocaleString()}<br>Items</div>`,
-      `<div class="hero-float-grid" aria-hidden="true"><span class="float-card" style="right:80px;top:40px"><img src="${esc(heroImg)}" width="120" height="120" onerror="this.src=window.fallbackImg" alt="${esc(title)}"><b>${esc(title)}</b></span></div>`,
-    '</section>',
+    heroBlock,
 
     '<section class="section listing-shell">',
       '<aside class="filter-panel" aria-label="Product filters">',
@@ -1248,7 +1264,7 @@ function renderListing(type, val, qs) {
 
       '<div class="content-panel">',
         '<div class="listing-tools">',
-          `<div><h2 id="resultTitle" style="font-size:1.4rem;margin:0">${esc(title)}</h2><p id="resultCount" style="margin:.3rem 0 0;color:var(--muted2)">Loading…</p></div>`,
+          `<div><h2 id="resultTitle" style="font-size:1.4rem;margin:0">${esc(type === 'search' ? 'Pakistan stock matches' : title)}</h2><p id="resultCount" style="margin:.3rem 0 0;color:var(--muted2)">Loading…</p></div>`,
           '<div class="view-toggle">',
             '<button class="ghost-btn active" data-view="grid" aria-label="Grid view">⊞ Grid</button>',
             '<button class="ghost-btn" data-view="list" aria-label="List view">≡ List</button>',
@@ -1392,7 +1408,7 @@ function drawResults() {
     gridEl.className = state.view === 'list' ? 'product-list' : 'products-row';
     gridEl.innerHTML = shown.length
       ? shown.map(p => productCard(p, state.searchMode)).join('')
-      : (invalid ? '<div class="empty-state"><p>Enter a valid price range.</p></div>' : '<div class="empty-state"><h2>No products found</h2><p>Try fewer words or filters, or browse these categories:</p><p><a href="/c/home-and-living.html">Home &amp; Living</a> · <a href="/c/health-and-beauty.html">Health &amp; Beauty</a> · <a href="/c/fashion-and-apparel.html">Fashion &amp; Apparel</a> · <a href="/c/electronics-and-appliances.html">Electronics &amp; Appliances</a> · <a href="/c/automotive.html">Automotive</a> · <a href="/c/tools-and-diy.html">Tools &amp; DIY</a> · <a href="/c/travel-and-outdoor.html">Travel &amp; Outdoor</a> · <a href="/c/events-and-gifting.html">Events &amp; Gifting</a> · <a href="/shop/">All products</a></p></div>');
+      : (invalid ? '<div class="empty-state"><p>Enter a valid price range.</p></div>' : state.searchMode ? `<div class="empty-state empty-state--search"><h2>No Pakistan stock matched “${esc(state.filters.q || '')}”</h2><p>Global import results for this search are shown on this page, under the results panel. You can also try fewer words, a different spelling, or browse a category:</p><p><a href="/c/home-and-living.html">Home &amp; Living</a> · <a href="/c/health-and-beauty.html">Health &amp; Beauty</a> · <a href="/c/fashion-and-apparel.html">Fashion &amp; Apparel</a> · <a href="/c/electronics-and-appliances.html">Electronics &amp; Appliances</a> · <a href="/c/automotive.html">Automotive</a> · <a href="/c/tools-and-diy.html">Tools &amp; DIY</a> · <a href="/shop/">All products</a></p></div>` : '<div class="empty-state"><h2>No products found</h2><p>Try fewer words or filters, or browse these categories:</p><p><a href="/c/home-and-living.html">Home &amp; Living</a> · <a href="/c/health-and-beauty.html">Health &amp; Beauty</a> · <a href="/c/fashion-and-apparel.html">Fashion &amp; Apparel</a> · <a href="/c/electronics-and-appliances.html">Electronics &amp; Appliances</a> · <a href="/c/automotive.html">Automotive</a> · <a href="/c/tools-and-diy.html">Tools &amp; DIY</a> · <a href="/c/travel-and-outdoor.html">Travel &amp; Outdoor</a> · <a href="/c/events-and-gifting.html">Events &amp; Gifting</a> · <a href="/shop/">All products</a></p></div>');
   }
   if (loadMoreEl) loadMoreEl.style.display = arr.length > state.limit ? 'inline-flex' : 'none';
 }
