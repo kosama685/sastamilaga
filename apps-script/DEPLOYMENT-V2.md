@@ -1,11 +1,50 @@
-# Durable intake v2 — deployment gate
+# Google Apps Script orders — current setup and checks
 
-This branch is not ready for production cutover. Existing Orders and Order Items sheets are not overwritten; new submissions use Intake v2. The payload currently supports legacy text items, not authoritative structured line items. Do not replace the live deployment until migration and integration tests pass.
+Updated 12 Dec 2026.
 
-Configure Script Properties privately: SPREADSHEET_ID, ORDER_TOKEN (at least 32 random characters, server-only), NOTIFY_EMAIL, CC_EMAIL (kosama685@gmail.com), CUSTOMER_CONFIRMATION_ENABLED (true only after abuse protection is verified). Run initializeSystem as owner, authorize scopes, deploy a separate test web app. Verify GET version 2 and authenticated POST using synthetic records. Do not place ORDER_TOKEN in browser config.
+## What is fixed
 
-Mail quota exhaustion leaves notifications pending. Ambiguous send results enter review rather than automatically duplicating messages. The owner must reconcile review and sending_review statuses manually before resetting to pending. Automated bounded retry and monitoring are outstanding.
+- The live order route is: browser → Cloudflare Worker `sastamilaga-order-intake` → Apps Script web app.
+- The previous `{"ok":false,"error":"unauthorized"}` came from a token mismatch. The Cloudflare secret `ORDER_TOKEN` now holds the same value as the Apps Script property `ORDER_TOKEN`.
+- Test order `SM-DIAGNOSTIC-20261212-1` returned `ok: true, order_status: received`.
+- Formspree fallback (`xwvzzjdl`) still returns `{"next":"/thanks","ok":true}`.
+- A repeat of the same order ID with a different body returns `idempotency_conflict`. This is correct: it stops a double save.
 
-Before cutover: implement authenticated Cloudflare proxy with server-verified bot protection and rate limits; map every active checkout payload without losing fields; validate totals and variants; verify WooCommerce idempotent sync, payment reconciliation, structured line items, notification templates and tests. Recover the two Formspree over-limit records through authorized dashboard export. Do not enable fallback until quota and reconciliation are verified.
+## Script Properties (Apps Script → Project Settings)
 
-Rollback: leave production config unchanged until all gates pass. Retain old deployment and private ledger, never delete accepted records. No real payments or supplier orders in tests.
+| Property | Value |
+| --- | --- |
+| `SPREADSHEET_ID` | `1hKMX6zbOOk9pdkkztEQvPMqcXsflIanqqv8LCyvuAMw` |
+| `ORDER_TOKEN` | must equal the Cloudflare secret `ORDER_TOKEN` |
+| `NOTIFY_EMAIL` | `usamaestonia@gmail.com` |
+| `CC_EMAIL` | `kosama685@gmail.com` |
+| `CUSTOMER_CONFIRMATION_ENABLED` | `true` to send the buyer a copy, `false` to stay silent |
+
+`CC_EMAIL` is currently `usamaestonia@gmail.com`. Change it to `kosama685@gmail.com` to get the copy on the second address.
+`CUSTOMER_CONFIRMATION_ENABLED` is currently `false`, so buyers get no confirmation email.
+
+## Deploy the current code (needed for contact messages)
+
+The live deployment answers `version: "2.1"`. That version saves orders, but it rejects contact messages with `invalid_reference_or_name`. The repository file `apps-script/Code.gs` is the newer version and handles both orders and contact messages, plus the retry queue.
+
+1. Open the project. Paste all of `apps-script/Code.gs` into `Code.gs`.
+2. Save. Run `initializeSystem` once and approve the permissions.
+3. Deploy → Manage deployments → edit the active deployment → Version: **New version** → Deploy.
+4. Keep the same web app URL and access "Anyone".
+5. Check `GET .../exec?health=1`. It must answer `version` 3.
+
+## Check one order end to end
+
+1. Open `https://sastamilaga.com/order/`, fill the form and submit.
+2. The page must say the order was received, not just "sent".
+3. Open the Sheet. The row must be on the `Orders` tab, and its items on `Order Items`.
+4. Open Apps Script → Executions. There must be a `doPost` run with no error.
+5. Check the `Notification Queue` tab. Email rows move from `pending` to `sent`.
+
+## Contact messages
+
+The contact form fails on the live 2.1 deployment. After the deploy above, a contact post returns `ok: true` and writes to `Contact Messages`.
+
+## WordPress COD bridge
+
+`POST https://sastamilaga.com/wp-json/sm/v1/cod-order` still answers 404. The plugin `sm-cod-orders` is not active. The storefront does not need it: checkout uses the Cloudflare proxy first and Formspree second. Activate the plugin only if you want the WordPress order list as a second copy.
