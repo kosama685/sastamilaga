@@ -199,16 +199,25 @@ const stats = { scanned: 0, already: 0, updated: 0, skipped: 0, categories: 0, l
 const samples = [];
 /* Styles for the block, kept in the same marked-block pattern the blog builder uses. */
 const CSS = `/*smfaq:start*/
-.sm-faq{max-width:900px;margin:32px auto;padding:0 16px}
-.sm-faq .sm-page-head h2{font-size:clamp(20px,3vw,26px);margin:0 0 16px}
-.sm-faq__item{border:1px solid rgba(11,59,32,.14);border-radius:12px;background:#fff;padding:0 16px;margin:0 0 10px}
-.sm-faq__item summary{cursor:pointer;list-style:none;padding:14px 0;display:flex;gap:10px;align-items:flex-start}
+.sm-faq{max-width:1100px;margin:clamp(24px,4vw,44px) auto;padding:clamp(18px,3vw,34px);border:1px solid rgba(11,59,32,.12);border-radius:22px;background:radial-gradient(700px 240px at 100% 0,rgba(255,138,0,.09),transparent 62%),linear-gradient(145deg,#f7fcf8 0%,#fff 72%);box-shadow:0 14px 36px rgba(11,59,32,.07)}
+.sm-faq .sm-prose{max-width:86ch;margin-inline:auto}
+.sm-faq .sm-prose>h2,.sm-faq .sm-page-head h2{font-size:clamp(21px,2.5vw,29px);line-height:1.25;letter-spacing:-.02em;color:#0b3b20;margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid rgba(11,59,32,.12)}
+.sm-faq .sm-prose>h2::before{content:"";display:block;width:46px;height:4px;margin-bottom:10px;border-radius:99px;background:linear-gradient(90deg,#ff8a00,#0f7a3b)}
+.sm-faq .sm-prose>h3{display:flex;align-items:flex-start;gap:12px;margin:18px 0 0;padding:16px 18px 10px;border:1px solid rgba(11,59,32,.12);border-bottom:0;border-radius:14px 14px 0 0;background:#fff;color:#0b3b20;font-size:clamp(15px,1.5vw,17px);line-height:1.45;font-weight:700}
+.sm-faq .sm-prose>h3::before{content:"?";flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#eaf6ee;color:#0f7a3b;font-size:.9rem;font-weight:800}
+.sm-faq .sm-prose>p{margin:0;padding:0 18px 17px 57px;border:1px solid rgba(11,59,32,.12);border-top:0;border-radius:0 0 14px 14px;background:#fff;color:#46554c;line-height:1.75}
+.sm-faq__item{margin:0 0 12px;padding:0 18px;border:1px solid rgba(11,59,32,.13);border-radius:15px;background:linear-gradient(145deg,#fff,#fbfdfc);box-shadow:0 3px 12px rgba(11,59,32,.045);transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.sm-faq__item:hover,.sm-faq__item[open]{border-color:rgba(15,122,59,.42);box-shadow:0 8px 24px rgba(11,59,32,.09)}
+.sm-faq__item:hover{transform:translateY(-1px)}
+.sm-faq__item summary{cursor:pointer;list-style:none;padding:16px 0;display:flex;gap:12px;align-items:center;line-height:1.5}
+.sm-faq__item summary:focus-visible{outline:3px solid rgba(15,122,59,.25);outline-offset:4px;border-radius:5px}
 .sm-faq__item summary::-webkit-details-marker{display:none}
-.sm-faq__item summary h3{font-size:16px;line-height:1.35;margin:0;font-weight:600;color:#0B3B20}
-.sm-faq__item summary::after{content:"+";margin-left:auto;font-size:20px;line-height:1;color:#0F7A3B}
-.sm-faq__item[open] summary::after{content:"\u2013"}
-.sm-faq__item p{margin:0 0 14px;color:#39433d;line-height:1.6}
-@media(max-width:600px){.sm-faq{padding:0 12px}.sm-faq__item summary h3{font-size:15px}}
+.sm-faq__item summary h3{font-size:16px;line-height:1.4;margin:0;font-weight:700;color:#0b3b20}
+.sm-faq__item summary::after{content:"+";flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;margin-left:auto;border:1px solid rgba(15,122,59,.18);border-radius:50%;background:#eaf6ee;color:#0f7a3b;font-size:20px;line-height:1;transition:transform .2s ease,background .2s ease,color .2s ease}
+.sm-faq__item[open] summary::after{transform:rotate(45deg);background:#0f7a3b;color:#fff}
+.sm-faq__item p{margin:0 0 16px;padding:0 42px;color:#46554c;line-height:1.75}
+@media(max-width:600px){.sm-faq{margin:22px 12px;padding:17px 13px;border-radius:17px}.sm-faq .sm-prose>h2,.sm-faq .sm-page-head h2{margin-bottom:16px}.sm-faq .sm-prose>h3{gap:9px;margin-top:13px;padding:13px 12px 8px;font-size:15px}.sm-faq .sm-prose>h3::before{flex-basis:24px;width:24px;height:24px}.sm-faq .sm-prose>p{padding:0 12px 14px 45px;font-size:.94rem}.sm-faq__item{padding-inline:13px;border-radius:13px}.sm-faq__item summary{gap:9px;padding:14px 0}.sm-faq__item summary h3{font-size:15px}.sm-faq__item summary::after{flex-basis:27px;width:27px;height:27px}.sm-faq__item p{padding:0 36px 0 0;font-size:.94rem}}
+@media(prefers-reduced-motion:reduce){.sm-faq__item,.faq-item{transition:none!important}.sm-faq__item:hover,.faq-item:hover{transform:none}}
 /*smfaq:end*/`;
 
 const bundlePath = path.join(ROOT, 'assets/theme/static-bundle.css');
