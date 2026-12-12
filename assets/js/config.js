@@ -33,7 +33,7 @@ window.SM_CONFIG = {
   sheetEndpoint: 'https://sastamilaga-order-intake.usamaestonia.workers.dev',
   sheetToken: '',
   /* WordPress COD receiver (sm-cod-orders plugin): https://YOUR-WP-DOMAIN/wp-json/sm/v1/cod-order. When set, the order is saved there first; Formspree is a backup copy. */
-  codEndpoint: '',
+  codEndpoint: 'https://sastamilaga.com/wp-json/sm/v1/cod-order',
   orderEndpoint: 'https://formspree.io/f/xwvzzjdl',
   whatsapp: '923343582295',
   deliveryFee: 250,
