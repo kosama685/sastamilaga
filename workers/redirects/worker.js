@@ -16,11 +16,12 @@
 const SITE_FALLBACK = 'https://kosama685.github.io/sastamilaga';
 const CANON_FALLBACK = 'https://sastamilaga.com';
 const siteOrigin = (env) => (env && env.SITE_ORIGIN) || SITE_FALLBACK;
+const canonBase = (env) => ((env && env.CANONICAL_BASE) || CANON_FALLBACK).replace(/\/$/, '');
 
 const memo = {};
 async function data(name, env) {
   if (memo[name]) return memo[name];
-  const r = await fetch(`${siteOrigin(env)}/data/redirects/${name}.json`, { cf: { cacheTtl: 3600, cacheEverything: true } });
+  const r = await fetch(`${canonBase(env)}/data/redirects/${name}.json`, { cf: { cacheTtl: 600, cacheEverything: true } });   // same origin as the site: the Pages host 301s here anyway
   if (!r.ok) throw new Error('data ' + name);
   return (memo[name] = await r.json());
 }
@@ -45,7 +46,7 @@ const VISA_ALIASES = {
 
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url), base = ((env && env.CANONICAL_BASE) || CANON_FALLBACK).replace(/\/$/, '');
+    const url = new URL(req.url), base = canonBase(env);
     if (!['GET', 'HEAD'].includes(req.method)) return new Response('Method not allowed', { status: 405 });
     let path = url.pathname.replace(/\/+$/, '') || '/';
     const ur = path === '/ur' || path.startsWith('/ur/'), q = ur ? (path.replace(/^\/ur/, '') || '/') : path;
