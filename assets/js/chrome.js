@@ -102,7 +102,7 @@
       var box = tab.closest('.sm-tabs'); box.querySelectorAll('[role=tab]').forEach(function (x) { x.setAttribute('aria-selected', x === tab ? 'true' : 'false'); });
       box.querySelectorAll('[role=tabpanel]').forEach(function (x) { x.hidden = x.id !== tab.getAttribute('data-tab'); });
     }, true);
-    if (document.querySelector('main .pdp .buy-actions')) { var pd = document.createElement('script'); pd.src = prefix + 'assets/js/pdp-static.js'; pd.defer = true; document.head.appendChild(pd); }
+    if (document.querySelector('main .pdp .buy-actions')) { var pd = document.createElement('script'); pd.src = prefix + 'assets/js/pdp-static.js?v=product-sales-reviews-20261212'; pd.defer = true; document.head.appendChild(pd); }
     var site = document.createElement('script'); site.src = prefix + 'assets/js/site.min.js'; document.body.appendChild(site);
   }).catch(function () { /* the fallback logo header stays */ });
   /* WhatsApp order button on every product and video card */
