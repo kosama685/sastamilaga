@@ -40,9 +40,6 @@ window.SM_CONFIG = {
   freeDeliveryFrom: 5000,
   /* Product reviews (wordpress/mu-plugins/sm-product-reviews.php): new reviews wait for approval in WP admin. */
   reviewsEndpoint: 'https://sastamilaga.com/wp-json/sm/v1',
-  /* Retail price shown struck through beside the sale price (sale × (1 + %)). It is NOT a checked market price:
-     set to 0 to hide it, or enter a real retail price per product before relying on it. */
-  retailMarkupPercent: 25,
   /* true = Live TV lists channels from data/livetv/channels.js (a full snapshot of the approved sltv list)
      instead of the WordPress API. Turn on only after that file has been built from all pages. */
   liveTvEpgDirectory: 'https://iptv-org.github.io/api/guides.json',
