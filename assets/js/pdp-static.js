@@ -54,6 +54,13 @@
     }
     qtyBox.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button[data-q]'); if (!b) return; e.preventDefault(); document.getElementById('pdpQty').textContent = Math.max(1, qty() + Number(b.getAttribute('data-q'))); paint(); });
     paint();
+    /* sales block: a retail price struck through beside the sale price, and the golden guarantee under the buy buttons */
+    var RM = C.retailMarkupPercent === undefined ? 0 : Number(C.retailMarkupPercent);
+    if (bp && unit && RM > 0) {
+      var retail = Math.round(unit * (1 + RM / 100)), save = retail - unit;
+      bp.insertAdjacentElement('afterend', el('<div class="sm-retail"><span>Retail price <s>' + PKR.format(retail) + '</s></span><span class="sm-save">You save ' + PKR.format(save) + ' (' + Math.round(save / retail * 100) + '% off)</span></div>'));
+    }
+    if (actions) actions.insertAdjacentElement('afterend', el('<section class="sm-golden" aria-label="7-day golden guarantee"><div class="sm-golden__seal" aria-hidden="true"><b>7</b><small>DAYS</small></div><div><h3>7-Day Golden Guarantee</h3><p>Cash back or a free replacement if your item arrives damaged, defective or not as described.</p><small>Send your request on WhatsApp within 7 days. <a href="' + prefix + 'returns/">Returns policy</a></small></div></section>'));
     /* trust icons replace the generated facts list (which still quoted an old delivery charge) */
     var facts = buy.querySelector('.sm-buy-facts');
     var CARD = '<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/>', GLOBE = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>';
@@ -82,7 +89,18 @@
       pdp.parentNode.insertBefore(tabs, pdp.nextSibling);
     }
     if (first) first.remove();
+    if (!document.getElementById('sm-sales-css')) {
+      var sc = document.createElement('style'); sc.id = 'sm-sales-css';
+      sc.textContent = '.sm-retail{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center;margin:.3rem 0 .5rem;font-size:.95rem;color:#374151}' +
+        '.sm-retail s{color:#6b7280}.sm-save{background:#dcfce7;color:#166534;border-radius:999px;padding:.15rem .6rem;font-weight:700;font-size:.85rem}' +
+        '.sm-golden{display:flex;gap:.9rem;align-items:flex-start;margin:.9rem 0;padding:.9rem 1rem;border:2px solid #d4a017;border-radius:12px;background:linear-gradient(135deg,#fffbea,#fff6d1)}' +
+        '.sm-golden h3{margin:0 0 .2rem;font-size:1.05rem;color:#7a5a00}.sm-golden p{margin:0 0 .25rem;font-size:.92rem}.sm-golden small{color:#6b7280;font-size:.8rem}' +
+        '.sm-golden__seal{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe27a,#d4a017);color:#3b2a00;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.18)}' +
+        '.sm-golden__seal b{font-size:1.4rem}.sm-golden__seal small{font-size:.6rem;font-weight:700;color:#3b2a00}';
+      document.head.appendChild(sc);
+    }
     document.dispatchEvent(new CustomEvent('sm:pdp-ready'));
+    var rv = document.createElement('script'); rv.src = (root || prefix) + 'assets/js/pdp-reviews.js'; rv.defer = true; document.head.appendChild(rv);
   }
   if (window.SM_CONFIG) run(); else { var s = document.createElement('script'); s.src = (root || prefix) + 'assets/js/config.js'; s.onload = run; s.onerror = run; document.head.appendChild(s); }
 })();
