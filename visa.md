@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Visa destinations: check requirements with our team
 
-Search more than 240 destinations, choose your visa type and send the request. Free first check of your documents; visa decisions belong to the embassy.
+Search 198 destinations, choose your visa type and send the request. Free first check of your documents; visa decisions belong to the embassy.
 
 ## Visa guides by type
 
