@@ -108,8 +108,8 @@ form.addEventListener('submit',async function(e){
  // Customer-submitted values are evidence for staff review, never authoritative prices or stock.
  values.set('order_items_json',JSON.stringify(cart.get().map(function(r){return {id:r.id,sku:r.sku,name:r.name,type:r.type,variant_id:r.vkey,variant_name:r.vname,attributes:r.attributes,quantity:r.qty,unit_estimate:r.unit,currency:r.currency,price_status:r.priceStatus,url:r.url};})));
  values.set('shipping_quote_status',hasCJ()?'SUPPLIER_QUOTE_REQUIRED':'LOCAL_RATE_INDICATIVE_STAFF_VERIFICATION_REQUIRED');
- var destination=String(form.elements.country.value||'').toUpperCase();
- var incompatibleLocal=cart.get().some(function(r){return r.type==='local'})&&destination!=='PK';
+ var deliveryCountry=String(form.elements.country.value||'').toUpperCase();
+ var incompatibleLocal=cart.get().some(function(r){return r.type==='local'})&&deliveryCountry!=='PK';
  values.set('destination_eligibility',incompatibleLocal?'LOCAL_ITEMS_OUTSIDE_PAKISTAN_REQUIRE_MANUAL_AVAILABILITY_CHECK':'DELIVERY_PENDING_STAFF_CONFIRMATION');
  values.set('customer_requested_payment',String(form.elements.payment_preference&&form.elements.payment_preference.value||'quote'));
  values.set('payment_method_eligibility',incompatibleLocal?'COD_NOT_AVAILABLE_FOR_LOCAL_ITEMS_OUTSIDE_PAKISTAN':'STAFF_TO_CONFIRM');
@@ -126,19 +126,30 @@ form.addEventListener('submit',async function(e){
  values.set('request_type',hasCJ()?'Mixed local/CJ enquiry: verify each shipment before quote or payment':'Pakistan local enquiry: COD only if staff accepts');
  submitting=true;submit.disabled=true;status.textContent='Sending request securely…';
  try{
-  var result=null;
-  if(api){
+  // Independent copies; only explicit JSON acknowledgement counts for Apps Script.
+  async function deliver(url,body,primary){
+   if(!url)return false;
+   var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},18000);
    try{
-    var apiResult=await fetch(api,{method:'POST',body:values,headers:{Accept:'application/json'},signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(18000):undefined});
-    var apiJson=await apiResult.json().catch(function(){return null});
-    if(apiResult.ok&&apiJson&&apiJson.ok)result=apiResult;
-   }catch(e){}
+    var response=await fetch(url,{method:'POST',body:body,headers:{Accept:'application/json'},signal:controller.signal});
+    var json=await response.json().catch(function(){return null});
+    return response.ok&&!!json&&(primary?json.ok===true:json.ok===true||json.next==='/thanks');
+   }catch(error){return false}finally{clearTimeout(timer)}
   }
-  if(!result){
-   if(!/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint||''))throw new Error('Secure order receiver unavailable.');
-   result=await fetch(endpoint,{method:'POST',body:values,headers:{Accept:'application/json'},signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(18000):undefined});
+  var googleValues=new FormData();values.forEach(function(v,k){googleValues.append(k,v)});
+  // Older Apps Script deployments read order_items rather than order_items_json.
+  var structured=JSON.parse(values.get('order_items_json'));
+  googleValues.set('order_items',JSON.stringify(structured.map(function(item){
+   return Object.assign({},item,{product_id:item.id,cj_product_id:item.type==='cj'?item.id:'',cj_variant_id:item.type==='cj'?item.variant_id:'',variation:item.variant_name,unit_price:item.unit_estimate==null?'':String(item.unit_estimate),line_total:item.unit_estimate==null?'':String(Number(item.unit_estimate)*item.quantity)});
+  })));
+  googleValues.set('payment_method',paying()?'PayPal / Card':preference.value==='cod'?'Cash on Delivery':'Quotation Request');
+  if(paying()){googleValues.set('total',pricing.totalUSD.toFixed(2));googleValues.set('currency','USD');}
+  var outcomes=await Promise.all([deliver(api,googleValues,true),deliver(/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint||'')?endpoint:null,values,false)]);
+  if(!outcomes[0]&&!outcomes[1])throw new Error('Neither receiver confirmed the request.');
+  if(!outcomes[0]||!outcomes[1]){
+   status.textContent='Order '+id+' acknowledged by '+(outcomes[0]?'Google':'Formspree')+' only. Contact support with this reference before paying or retrying; your cart is preserved.';
+   referenceHelp(id);confirmed=true;return;
   }
-  if(!result.ok)throw new Error(result.status===429?'Request receiver temporarily busy.':'Request receiver declined the message.');
   if(paymentLink){
    // Save before redirect; a cancellation or interrupted navigation retains this invoice and cart.
    var pending={id:id,url:paymentLink.url,amountUSD:paymentLink.amountUSD,cart:submittedCart,status:'paypal_pending'};
