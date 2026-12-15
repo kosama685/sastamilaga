@@ -73,11 +73,11 @@ export default {
     try {
       data = JSON.parse(text);
     } catch (error) {
-      data = { ok: upstreamResponse.ok, raw: text.slice(0, 500) };
+      data = { ok: false, error: 'invalid_upstream_response' };
     }
 
     return new Response(JSON.stringify(data), {
-      status: upstreamResponse.status,
+      status: data && data.ok === true && upstreamResponse.ok ? 200 : upstreamResponse.ok ? 502 : upstreamResponse.status,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' }
     });
   }
