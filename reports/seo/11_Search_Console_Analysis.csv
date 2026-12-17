@@ -1,0 +1,4 @@
+﻿period,dimension,clicks,impressions,ctr,average_position,source,status
+2026-11-16..2026-12-13,site,7,63,11.1%,24.24,prior connected Search Console report,VERIFIED historical
+2026-10-19..2026-11-15,site,53,1582,3.35%,21.62,prior connected Search Console report,VERIFIED historical
+current requested breakdown,page/query,not available,not available,not available,not available,Search Console connector unavailable in current session,BLOCKED

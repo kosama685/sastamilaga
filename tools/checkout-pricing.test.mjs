@@ -47,6 +47,18 @@ test('unpriced local options and unquoted international local delivery remain qu
 test('stale exchange rates cannot enable payment',async()=>{
  await assert.rejects(client({fx:{result:'success',rates:{USD:0.004},time_last_update_unix:1}}).quote([local],'PK'),/recent PKR/);
 });
+test('transient supplier freight failure is retried without changing totals',async()=>{
+ const window={SM_CONFIG:{cjShippingWorker:'https://supplier.test',deliveryFee:250,freeDeliveryFrom:5000}};
+ let shippingCalls=0;
+ const fetch=async(url)=>{
+  if(url.includes('/product?'))return {ok:true,status:200,json:async()=>({variants:[{vid:'variant-red',sku:'RED',price:10}]})};
+  if(url.includes('/shipping')){shippingCalls++;if(shippingCalls===1)return {ok:false,status:503,json:async()=>({error:'supplier_temporarily_unavailable'})};return {ok:true,status:200,json:async()=>({country:'PK',currency:'USD',methods:[{name:'Standard',price:5}]})};}
+  return {ok:true,status:200,json:async()=>({result:'success',rates:{USD:0.004},time_last_update_unix:Math.floor(Date.now()/1000)})};
+ };
+ vm.runInNewContext(source,{window,fetch,AbortSignal,URL,Date,setTimeout});
+ const q=await window.SMCheckoutPricing.quote([cj],'PK');
+ assert.equal(q.globalShipping,5);assert.equal(shippingCalls,2);
+});
 test('PayPal decimal validation accepts ordinary cents and rejects fractional cents',()=>{
  const window={};vm.runInNewContext(readFileSync(new URL('../assets/js/paypal-payment-link.js',import.meta.url),'utf8'),{window,URL});
  const make=n=>window.SMPayPalLink.create({amountUSD:n,productName:'Order',reference:'SM-REQ-12345',confirmedFinalTotal:true,shippingVerified:true,card:true});

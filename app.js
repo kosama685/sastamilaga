@@ -1965,10 +1965,22 @@ function paymentFingerprint() {
 function shippingFailure(detail) {
   const e = new Error('shipping'); e.detail = detail; return e;
 }
-async function checkoutJSON(url, options) {
-  const r = await fetch(url, {...options, signal: AbortSignal.timeout(20000)});
-  if (!r.ok) throw Error('quote_http_' + r.status);
-  return r.json();
+async function checkoutJSON(url, options, attempts = 3) {
+  let last;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const r = await fetch(url, {...options, signal: AbortSignal.timeout(20000)});
+      if (r.ok) return await r.json();
+      const status = Number(r.status) || 0;
+      last = Error('quote_http_' + status);
+      if (status && status !== 429 && status < 500) throw last;
+    } catch (e) {
+      last = e;
+      if (e.message && e.message.startsWith('quote_http_') && !/^quote_http_(429|5\d\d)$/.test(e.message)) throw e;
+    }
+    if (i < attempts - 1) await new Promise(res => setTimeout(res, 1200 * (i + 1)));
+  }
+  throw last;
 }
 // Resolve a real variant before requesting freight. Never let the freight API fall back to its first variant.
 async function recoverCheckoutFreight(rows, country, postcode='') {

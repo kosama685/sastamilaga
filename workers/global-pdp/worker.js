@@ -116,7 +116,7 @@ export function productFaqs(p) {
   ];
 }
 
-const FALLBACK_TEMPLATE = `<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><!--GPDP:HEAD--><link rel="stylesheet" href="/assets/theme/static-bundle.css"><link rel="stylesheet" href="/assets/css/global-pdp.css?v=20261211-related1"></head><body class="sm-static sm-page-static sm-gpdp-page"><div id="sm-chrome-header" data-prefix="/"></div><main id="main" class="sm-main"><div id="app" class="sm-app"><!--GPDP:MAIN--></div></main><div id="sm-chrome-footer"></div><script src="/assets/js/chrome.js" defer></script><script src="/assets/js/global-pdp.js" defer></script></body></html>`;
+const FALLBACK_TEMPLATE = `<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><!--GPDP:HEAD--><link rel="stylesheet" href="/assets/theme/static-bundle.css"><link rel="stylesheet" href="/assets/css/global-pdp.css?v=20261211-related1"></head><body class="sm-static sm-page-static sm-gpdp-page"><div id="sm-chrome-header" data-prefix="/"></div><main id="main" class="sm-main"><div id="app" class="sm-app"><!--GPDP:MAIN--></div></main><div id="sm-chrome-footer"></div><script src="/assets/js/chrome.js" defer></script><script src="/assets/js/global-pdp.js?v=20261216-checkout-resilience1" defer></script></body></html>`;
 
 export function headHtml(p, canonical, related = [], faqs = []) {
   const title = `${p.name} | Sasta Milaga Global Shop`;

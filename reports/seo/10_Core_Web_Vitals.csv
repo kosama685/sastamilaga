@@ -1,0 +1,3 @@
+﻿url,device,field_metric_LCP_p75,INP_p75,CLS_p75,lighthouse_lab,TTFB,source,date,status
+https://sastamilaga.com/,mobile,not available,not available,not available,not run,not measured,CrUX/Search Console/PageSpeed access unavailable,2026-12-16,BLOCKED
+https://sastamilaga.com/,desktop,not available,not available,not available,not run,not measured,CrUX/Search Console/PageSpeed access unavailable,2026-12-16,BLOCKED

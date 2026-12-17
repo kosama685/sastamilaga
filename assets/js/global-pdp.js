@@ -124,6 +124,27 @@
     });
     wrap.appendChild(label);wrap.appendChild(button);els.status.appendChild(wrap);
   }
+  /* The supplier returned no options for this product (removed or unavailable). Never ask for an option quote or offer a paid path without a real variant. */
+  function unavailableFallback(message) {
+    if (els.status.querySelector('.gpdp-unavailable')) return;
+    say(message, 'warn');
+    var wrap = document.createElement('div');
+    wrap.className = 'gpdp-unavailable';
+    wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px;';
+    var info = document.createElement('span');
+    info.textContent = 'Choose another available product or contact us. No payment has been taken.';
+    wrap.appendChild(info);
+    var browse = document.createElement('a');
+    browse.href = P.categorySlug ? '/c/global/' + encodeURIComponent(P.categorySlug) + '.html' : '/c/global/index.html';
+    browse.textContent = 'Browse available ' + (P.category || 'global') + ' products';
+    wrap.appendChild(browse);
+    els.status.appendChild(wrap);
+    if (els.wa) {
+      els.wa.textContent = 'Ask for an alternative on WhatsApp';
+      var msg = 'Assalam o Alaikum! This item is unavailable: ' + (P.name || '') + '\n' + (P.url || location.href.split('#')[0]) + '\nPlease suggest an available alternative.';
+      els.wa.href = 'https://wa.me/' + String(P.wa || (window.SM_CONFIG || {}).whatsapp || '923343582295').replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
+    }
+  }
   /* ---- destination: the store session follows the destination chosen in the site's country window ---- */
   function context() {
     return api('/wp-json/gdcs/v1/context?light=1').then(function (c) {
@@ -317,7 +338,7 @@
     if(code==='invalid_shipping_request')return 'Check the selected destination, postcode and quantity.';
     if(code==='postcode_required')return 'Enter your delivery postcode and retry.';
     if(code==='no_cj_method')return 'No carrier returned a rate for this exact option and address. Request shipping confirmation.';
-    if(code==='shipping_quote_unavailable')return 'Enter your delivery postcode and retry, or request shipping confirmation.';
+    if(code==='shipping_quote_unavailable'||code==='supplier_temporarily_unavailable')return 'The carrier service did not respond. Retry delivery shortly or request shipping confirmation. No payment is due.';
     return 'No verified carrier quote is available right now. Retry, change the destination or request shipping confirmation. No payment is due.';
   }
   function checkDelivery() {
@@ -336,7 +357,7 @@
     dTimer=setTimeout(function(){
       if(seq!==dSeq)return;
       dAbort=new AbortController();var controller=dAbort;
-      var timeout=setTimeout(function(){controller.abort();},18000);
+      var timeout=setTimeout(function(){controller.abort();},30000);
       workerShip(scope,seq,controller.signal).finally(function(){clearTimeout(timeout);});
     },400);
   }
@@ -349,8 +370,14 @@
       var r=await fetch(u.href,{method:'GET',credentials:'omit',cache:'no-store',signal:signal,headers:{Accept:'application/json'}});
       var d=await r.json().catch(function(){return {};});
       if(seq!==dSeq)return false;
-      if (d.error === 'qps_wait' || r.status === 429) {
-        if (attempt === 0) { await new Promise(function(res){setTimeout(res,1200);}); if (seq !== dSeq) return false; return workerShip(scope,seq,signal,1); }
+      // A short supplier or carrier outage must not block payment. Retry transient errors with bounded backoff.
+      var transient=r.status===429||r.status>=500||d.error==='qps_wait'||d.error==='shipping_quote_unavailable'||d.error==='supplier_temporarily_unavailable';
+      if(transient&&attempt<2){
+        els.delivery.className='gpdp-delivery is-loading';
+        els.delivery.textContent=attempt===0?'Confirming live carrier rates…':'Still checking live carrier rates…';
+        await new Promise(function(res){setTimeout(res,attempt===0?1200:2500);});
+        if(seq!==dSeq)return false;
+        return workerShip(scope,seq,signal,attempt+1);
       }
       if(!r.ok){shippingWarning(quoteError(d.error,r.status));return false;}
       var methods=parseScopedQuote(d,scope,Date.now());
@@ -358,7 +385,17 @@
       state.quoteStatus='quoted';
       renderMethods(methods,scope.country,'Verified supplier rate · checked '+new Date(Number(d.checkedAt)*1000).toLocaleString());
       return true;
-    }catch(e){if(seq===dSeq)shippingWarning('Shipping service did not respond. Retry or request shipping confirmation. No payment is due.');return false;}
+    }catch(e){
+      if(seq===dSeq&&!signal.aborted&&attempt<2){
+        els.delivery.className='gpdp-delivery is-loading';
+        els.delivery.textContent='Still checking live carrier rates…';
+        await new Promise(function(res){setTimeout(res,attempt===0?1200:2500);});
+        if(seq!==dSeq)return false;
+        return workerShip(scope,seq,signal,attempt+1);
+      }
+      if(seq===dSeq)shippingWarning('Shipping service did not respond. Retry or request shipping confirmation. No payment is due.');
+      return false;
+    }
   }
   // A destination-specific request control, separate from the header display currency.
   var destWrap=document.createElement('div');destWrap.style.cssText='display:flex;gap:12px;flex-wrap:wrap;margin:12px 0';
@@ -487,22 +524,41 @@
       seen.add(String(v.vid));return true;
     }).map(function(v){return {vid:String(v.vid),sku:String(v.sku||''),name:String(v.key||v.name||v.sku||'Option'),image:/^https:\/\//i.test(v.image||'')?v.image:'',usd:v.indicativeRetailUsd,estimate:true};});
   }
-  function supplierOptions() {
+  function pause(ms){return new Promise(function(res){setTimeout(res,ms);});}
+  function supplierOptionsOnce() {
     var path='/api/cj/variants?pid='+encodeURIComponent(P.pid);
     var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort();},12000);
     return fetch(path,{signal:ctl.signal,credentials:'omit',cache:'no-store',headers:{Accept:'application/json'}}).then(async function(r){
       var d=await r.json().catch(function(){return {};});
       if(!r.ok){var err=new Error(r.status===429?'rate_limited':r.status===404?'product_not_found':'supplier_unavailable');err.status=r.status;throw err;}
       var list=normalizeSupplierOptions(d,Date.now());
-      if(!list.length)throw Error(d.stale===true?'stale_options':'no_verified_options');
+      if(!list.length){
+        // A fresh empty variant list means the supplier no longer offers this product; it is not a quote request.
+        var freshEmpty=!!d&&String(d.pid||'').toUpperCase()===String(P.pid).toUpperCase()&&d.stale===false&&['cache','cj_api'].includes(d.source)&&Array.isArray(d.variants)&&d.variants.length===0;
+        throw Error(freshEmpty?'product_unavailable':(d&&d.stale===true?'stale_options':'no_verified_options'));
+      }
       return list;
     }).finally(function(){clearTimeout(timer);});
   }
+  function supplierOptions() {
+    return supplierOptionsOnce().catch(function(e){
+      var known=['product_not_found','product_unavailable','stale_options','no_verified_options','rate_limited','supplier_unavailable'].includes(e.message);
+      var transient=e.status===429||(e.status>=500)||(!e.status&&!known);
+      if(!transient)throw e;
+      return pause(1200).then(supplierOptionsOnce);
+    });
+  }
   var supplierPending=null,storePending=null,retryAfter=0;
-  function supplierRetry(reason) {
+  function supplierRetry(reason,kind) {
     if(state.option||state.data)return;
-    setOrderable(false);els.price.textContent='Price pending supplier verification';
-    say(reason,'warn');requestFallback(reason);
+    setOrderable(false);
+    if(kind==='unavailable'){
+      els.price.textContent='Product unavailable';
+      unavailableFallback(reason);
+    }else{
+      els.price.textContent='Price pending supplier verification';
+      say(reason,'warn');requestFallback(reason);
+    }
     if(els.status.querySelector('[data-gpdp-retry]'))return;
     var b=document.createElement('button');b.type='button';b.className='gpdp-retry';b.setAttribute('data-gpdp-retry','');b.textContent='Retry live availability';
     b.addEventListener('click',function(){
@@ -521,16 +577,28 @@
     }).catch(function(e){
       if(state.data||state.option)return;
       retryAfter=Date.now()+(e.status===429?60000:10000);
-      var message=e.message==='product_not_found'?'This product is not in the live supplier index.':e.message==='stale_options'?'Supplier information has expired and needs refreshing.':e.message==='no_verified_options'?'No current priced options were returned.':e.status===429?'Supplier service is busy. Please retry in a minute.':'Live supplier service is temporarily unavailable.';
-      supplierRetry(message);
+      var unavailable=e.message==='product_unavailable'||e.message==='product_not_found';
+      var message=unavailable?'This product is not available from the supplier right now.':e.message==='stale_options'?'Supplier information has expired and needs refreshing.':e.message==='no_verified_options'?'No current priced options were returned.':e.status===429?'Supplier service is busy. Please retry in a minute.':'Live supplier service is temporarily unavailable.';
+      supplierRetry(message,unavailable?'unavailable':'');
     }).finally(function(){supplierPending=null;});
     return supplierPending;
   }
+  function fetchStore(attempt) {
+    var ctl=new AbortController(),timeout=setTimeout(function(){ctl.abort();},15000);
+    return api('/wp-json/sm/v1/gpdp/'+encodeURIComponent(P.pid),{signal:ctl.signal}).then(function(r){
+      clearTimeout(timeout);
+      if(r.status>=500&&(attempt||0)<1)return pause(900).then(function(){return fetchStore(1);});
+      return r;
+    }).catch(function(e){
+      clearTimeout(timeout);
+      if((attempt||0)<1)return pause(900).then(function(){return fetchStore(1);});
+      throw e;
+    });
+  }
   function load() {
     if(storePending)return storePending;
-    var ctl=new AbortController(),timeout=setTimeout(function(){ctl.abort();},15000);
     var slow=setTimeout(function(){useSupplier();},6000);
-    storePending=api('/wp-json/sm/v1/gpdp/'+encodeURIComponent(P.pid),{signal:ctl.signal}).then(function(r){
+    storePending=fetchStore(0).then(function(r){
       clearTimeout(slow);
       if(!r.ok){if(!state.option)renderDescription('');return useSupplier();}
       var d=r.j||{},priced=Array.isArray(d.options)?d.options.filter(function(o){return o&&o.vid&&Number.isFinite(Number(o.usd))&&Number(o.usd)>0;}):[];
@@ -541,7 +609,7 @@
       say('','info');renderOptions(priced);els.qtyWrap.hidden=false;
       var keep=state.option&&priced.find(function(o){return o.vid===state.option.vid;});choose(keep||priced[0]);
       if(!d.ordering_enabled){setOrderable(false);say('Supplier order verification is paused. Add your exact option to the combined cart as an unpaid request.','warn');}
-    }).catch(function(){clearTimeout(slow);return useSupplier();}).finally(function(){clearTimeout(slow);clearTimeout(timeout);storePending=null;});
+    }).catch(function(){clearTimeout(slow);return useSupplier();}).finally(function(){clearTimeout(slow);storePending=null;});
     return storePending;
   }
   /* Options do not depend on the visitor context, so load them at once (they used to wait for the context call: two slow WordPress calls

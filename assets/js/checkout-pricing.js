@@ -4,10 +4,28 @@
 (function(g){
 'use strict';
 const cents=n=>Math.round((n+Number.EPSILON)*100)/100;
-async function json(url,options={}){
- const r=await fetch(url,{...options,signal:AbortSignal.timeout(18000)});
- if(!r.ok)throw Error('Pricing service unavailable. Request a quotation or try again.');
- return r.json();
+async function json(url,options={},attempts=3){
+ let last;
+ for(let i=0;i<attempts;i++){
+  try{
+   const r=await fetch(url,{...options,signal:AbortSignal.timeout(18000)});
+   if(!r.ok){
+    const status=Number(r.status)||0;
+    last=Error('Pricing service unavailable. Request a quotation or try again.');
+    if(status&&status!==429&&status<500)throw Object.assign(last,{fatal:true});
+   }else{
+    const data=await r.json();
+    const transient=['supplier_temporarily_unavailable','shipping_quote_unavailable','qps_wait','rate_limited'].includes(data&&data.error);
+    if(!transient)return data;
+    last=Error(data.message||data.error);
+   }
+  }catch(e){
+   if(e&&e.fatal)throw e;
+   last=e;
+  }
+  if(i<attempts-1)await new Promise(res=>setTimeout(res,1200*(i+1)));
+ }
+ throw last||Error('Pricing service unavailable. Request a quotation or try again.');
 }
 async function quote(rows,country,postalCode=''){
  country=String(country||'').toUpperCase();

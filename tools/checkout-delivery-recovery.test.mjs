@@ -19,6 +19,7 @@ function fixture({rows=[row],country='GB',methods=[{name:'Economy',price:5},{nam
  return {api:context.api,calls,setRows:v=>currentRows=v,setCountry:v=>currentCountry=v};
 }
 test('full checkout script compiles',()=>assert.doesNotThrow(()=>new Script(app)));
+test('checkout quote requests retry transient 429 and 5xx failures with bounded attempts',()=>{assert.match(app,/async function checkoutJSON\(url, options, attempts = 3\)/);assert.match(app,/status !== 429 && status < 500/);assert.match(app,/1200 \* \(i \+ 1\)/);});
 test('old cart with no shipping recovers exact SKU and full total',async()=>{const f=fixture();const a=await f.api.payAmount();assert.equal(a.amount,'29.00');assert.equal(a.globalRows[0].shipAmt,5);const q=new URL(f.calls[1].url).searchParams;assert.equal(q.get('vid'),'variant-red');assert.equal(q.get('quantity'),'2');assert.equal(q.get('country'),'GB');assert.equal(f.calls[1].body,undefined);});
 test('retains selected carrier when still offered',async()=>{const f=fixture({rows:[{...row,vkey:'variant-red',ship:'Express · USD 9.00'}]});const a=await f.api.payAmount();assert.equal(a.amount,'33.00');assert.equal(a.globalRows[0].shipSelection,'retained');});
 test('no carrier rates leaves payment blocked',async()=>{const f=fixture({methods:[]});await assert.rejects(f.api.payAmount(),/shipping/);});

@@ -1,0 +1,4 @@
+﻿page_type,issue_or_opportunity,evidence,content_action,claims_to_verify,status
+product,Car-cover compatibility,Mehran listing says fit Suzuki Mehran; Corolla listing says 2006–2023,improve model/year/material table only from catalog or supplier evidence,year/material/fit details must match item spec,PENDING verification
+product,Shipping details,20,158 Product schema rate mismatches visible FAQ,replace repeated copy and schema with one verified source after checkout rule confirmation,fee threshold inclusivity eligible products/destinations/exceptions,BLOCKED
+category,Automotive discovery,automotive category links to sampled products,consider dedicated crawlable car-cover collection only if supported by live catalog/category taxonomy,category assignments and current internal traffic,PENDING

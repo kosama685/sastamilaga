@@ -1,0 +1,4 @@
+﻿sitemap_file,urls,unique_urls,duplicate_urls,invalid_xml,http,notes,status
+sitemap_index.xml (branch snapshot),212 child references,22071,0,0,not refreshed from live in this turn,previous connected live reconciliation also reported 22071 unique URLs; GSC report 18577 submitted on 15 Dec creates delta 3494,VERIFIED snapshot; current GSC BLOCKED
+static generated shards,20162 URLs,20162,0,0,not refreshed from live in this turn,100 URLs per shard hardcoded; /p files=20165,VERIFIED
+sitemap-static-00195.xml,100 max,100 local entries,0,0,live child availability not freshly retested,contains Mehran SKU hhc-3757391 and the product URL,VERIFIED local/source

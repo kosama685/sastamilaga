@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-17T00:19:19.040Z",
+  "policy": {
+    "deliveryFeePKR": 250,
+    "freeAbovePKR": 5000
+  },
+  "scope": "Static local /p/*.html shipping schema and buy-panel delivery fact compared with published checkout policy",
+  "counts": {
+    "files": 20165,
+    "withShippingSchema": 20159,
+    "withVisiblePolicyRate": 20157,
+    "conflicts": 0,
+    "factConflicts": 0,
+    "unparseable": 0,
+    "unknown": 6,
+    "freeAboveThreshold": 561
+  },
+  "conflictGroups": {},
+  "samples": [],
+  "safe": true
+}

@@ -1,0 +1,4 @@
+﻿source_url,target_url,anchor_type,observed,depth,action,status
+https://sastamilaga.com/c/automotive.html,Mehran product,product-card anchor,yes,not measured,keep; category provides crawlable link,VERIFIED
+https://sastamilaga.com/p/suzuki-mehran-full-car-top-cover-dustproof-durable-protective-car-body-cover-hhc-3757391.html,Corolla cover product,related-product anchor,yes,not measured,keep if useful to customers,VERIFIED
+https://sastamilaga.com/c/automotive.html,Car covers collection,product category content,automotive lists 120 entries and sampled 240 product hrefs including pagination/list sections; focused car-cover hub currently unclear,unknown,review a dedicated crawlable car-cover hub linked from Automotive if one exists, PENDING
