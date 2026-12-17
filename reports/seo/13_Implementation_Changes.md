@@ -1,9 +1,26 @@
 # Implementation Changes
 
 Audit branch/worktree: `seo-audit-20261216`  
-Production remote `origin/main` now points to `ef957e42e02c185d92bd54cdabf22c8561445829`.
+Production remote `origin/main` now points to `e811a84d8181b965080bfb8dd9cf240a95fc8ef7` (deployed 17 December 2026).
 
 ## Production changes deployed on 17 December 2026
+
+### Commit `e811a84d8` — Apply static product-page SEO hygiene fixes across p/*.html (NEW)
+
+Files changed:
+
+- `tools/fix-pdp-seo-hygiene.mjs` (new, idempotent, supports `--check`)
+- `p/*.html` — all 20,165 local product pages:
+  - Added `<meta property="og:locale" content="en_PK">` (was missing on all 20,165 pages).
+  - Collapsed duplicate CSS query string `static-bundle.css?v=4f3bd2a49?v=4f3bd2a49` to `static-bundle.css?v=4f3bd2a49`.
+  - Replaced GitHub Pages mirror host `kosama685.github.io/sastamilaga` with `sastamilaga.com` inside WhatsApp share links (including the percent-encoded form).
+- `reports/seo/` — deliverables 01–16 and `Sasta-Milaga-Audit-Evidence.md`.
+
+Verification:
+
+- Full `--check` run: 0 remaining defects across all 20,165 pages.
+- Live sample page verified: `og:locale` present, single CSS `?v=4f3bd2a49`, WhatsApp URL uses `https://sastamilaga.com/...`.
+- HTTP 200 and self-canonical confirmed on live sample.
 
 ### Commit `0069839d2` — Fix checkout shipping retries and unavailable-variant handling
 
@@ -42,6 +59,7 @@ Payment gateways, order receivers, cart keys, product prices, stock quantities, 
 
 ## Live verification after deployment
 
+- Static product pages: live sample shows `og:locale=en_PK`, single CSS `?v=4f3bd2a49`, WhatsApp URL uses `https://sastamilaga.com/...`, HTTP 200, self-canonical.
 - Global product and unavailable-product pages serve `global-pdp.js?v=20261216-checkout-resilience1`.
 - `/assets/templates/global-pdp.html` and live `/global-shop/p/1830116277370114048/x/` serve the new script version after cache refresh.
 - Live `/assets/js/global-pdp.js` and `/assets/js/checkout-pricing.js` contain the new retry/unavailable handling.
@@ -62,3 +80,6 @@ Payment gateways, order receivers, cart keys, product prices, stock quantities, 
 - A real browser checkout and payment were not completed.
 - 6 static product pages with unknown/unparseable price were left unchanged.
 - Pre-existing failing tests in unrelated files (`commerce-resilience.test.mjs`, `unified-order-request.test.mjs`, `static-request-commerce.test.mjs`) were not caused by these edits and were not fixed.
+- 2,108 product descriptions over 160 characters and 278 noindex product pages were left unchanged pending editorial/catalog review.
+- Cloudflare integration token returns 403; firewall/WAF/rulesets not inspected.
+- Full DB/WooCommerce catalogue and Search Console data unavailable for deeper audit.
