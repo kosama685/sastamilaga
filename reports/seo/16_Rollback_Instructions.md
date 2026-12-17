@@ -1,23 +1,54 @@
 # Rollback Instructions
 
-No production code or configuration has been changed by this audit; no production rollback is needed.
+Production changes were deployed on 17 December 2026 to `origin/main`.
 
-Audit-only rollback:
-1. Preserve existing unrelated worktrees and dirty state.
-2. To discard only this audit work, remove worktree `D:\sastamilaga\sastamilaga\seo-audit-20261216` after confirming no desired report files are needed, then remove branch `seo-audit-20261216`. Do not remove or reset `live-site` or WordPress checkout.
-3. Reports include the read-only shipping audit output at `reports/seo/local-shipping-parity.json`.
+## Current deploy state
 
-Future production change requirements:
-- Create a separate branch/PR from the confirmed active deployment source.
-- Save current sitemap/feed/schema artifacts before generation.
-- Publish new sitemap shards/index atomically and retain last known-good index.
-- Preserve existing product URL, canonical, payment, checkout, order receiver, authentication and inventory flows.
-- Roll back by restoring the prior source release and sitemap/feed artifact set; verify a representative product page and checkout totals before/after rollback.
-- Do not apply schema/feed shipping changes until real checkout tariff, threshold inclusivity, destination and exceptions are signed off/verified.
+- `ef957e42e` — Align local product shipping rate and buy-panel fact with Rs 250 / free above Rs 5,000 policy.
+- `0069839d2` — Fix checkout shipping retries and unavailable-variant handling.
+- Parent before both commits: `803c523969a46d9ecf3cd852aadd4b6f7bc1f731`.
 
+## Rollback method
 
-## 2026-12-16 Checkout fix rollback
+Use a revert commit on a new branch and open a reviewed pull request. Do not force-push or reset `main`.
 
-If the checkout-resilience deployment causes a regression, revert the single fix commit on the clean branch/worktree (or redeploy the previous main commit). Files changed in that commit: `assets/js/global-pdp.js`, `assets/js/checkout-pricing.js`, `app.js`, `assets/templates/global-pdp.html`, `workers/global-pdp/worker.js`, relevant `tools/*.test.mjs`, `tools/audit-local-shipping-parity.mjs`, new `tools/fix-local-shipping-parity.mjs`, and static `p/*.html` shipping schema/fact updates.
+1. Confirm the active production commit and keep a copy of the current commit SHA.
+2. Create a rollback branch and revert the static shipping-page commit first, then the checkout resilience commit:
 
-Because the static product page change touches 20,157 files, rollback by restoring the previous commit for `p/` is atomic (`git checkout <previous-main-sha> -- p/`). The product prices, product URLs, cart keys, payment and order logic were not changed.
+```bash
+git checkout -b rollback/seo-checkout-20261217 origin/main
+git revert --no-edit ef957e42e
+git revert --no-edit 0069839d2
+```
+
+3. Push the rollback branch, open a pull request for review, and merge only after approval.
+4. Wait for the GitHub Pages “Deploy static content to Pages” workflow to finish successfully.
+5. Verify:
+   - `assets/templates/global-pdp.html` script version;
+   - live `/assets/js/global-pdp.js` and `/assets/js/checkout-pricing.js`;
+   - live Suzuki Mehran product page shipping text and schema;
+   - a representative free-delivery product above Rs 5,000;
+   - basic product page HTTP 200 and self-canonical;
+   - checkout page loads and cart totals still calculate.
+
+## Alternative rollback by file
+
+- Restore the previous product pages only: `git checkout 803c52396 -- p/`
+- Restore the code files from commit `803c52396`: `assets/js/global-pdp.js`, `assets/js/checkout-pricing.js`, `app.js`, `assets/templates/global-pdp.html`, `workers/global-pdp/worker.js`, and related test/tool files.
+
+No product prices, product URLs, cart keys, payment gateways, order logic, customer accounts, authentication, inventory, or admin data were changed by these commits.
+
+## Cache and timing notes
+
+- Global PDP template cache: 300 seconds.
+- Rendered global pages: `Cache-Control: public, max-age=120, s-maxage=600`.
+- GitHub Pages deployment can take several minutes.
+- Verify with a cache-busting query string after deployment or rollback.
+
+## Audit worktree rollback
+
+The audit worktree `D:\sastamilaga\sastamilaga\seo-audit-20261216` contains the reports. Do not delete it until the reports are copied or accepted. Do not reset or remove the dirty `live-site` or WordPress worktrees.
+
+## Unchanged external issues
+
+A rollback of these commits does not change the historical 9 November SEO collapse, the `robots.txt` incident already restored on 11 November, the Googlebot 403 crawl blocks, Search Console sitemap count lag, Merchant Center status, or Core Web Vitals. Those require separate approval and changes.

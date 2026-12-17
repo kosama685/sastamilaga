@@ -1,4 +1,9 @@
 ﻿source_url,target_url,anchor_type,observed,depth,action,status
-https://sastamilaga.com/c/automotive.html,Mehran product,product-card anchor,yes,not measured,keep; category provides crawlable link,VERIFIED
-https://sastamilaga.com/p/suzuki-mehran-full-car-top-cover-dustproof-durable-protective-car-body-cover-hhc-3757391.html,Corolla cover product,related-product anchor,yes,not measured,keep if useful to customers,VERIFIED
-https://sastamilaga.com/c/automotive.html,Car covers collection,product category content,automotive lists 120 entries and sampled 240 product hrefs including pagination/list sections; focused car-cover hub currently unclear,unknown,review a dedicated crawlable car-cover hub linked from Automotive if one exists, PENDING
+https://sastamilaga.com/,https://sastamilaga.com/shop/,homepage navigation link,yes,1 (from homepage),keep,VERIFIED prior live check
+https://sastamilaga.com/travel/,"flight, visa and Umrah pages",direct HTML links,yes,1 from /travel/,keep; travel remains reachable without JS,VERIFIED prior live check
+https://sastamilaga.com/c/islamic-essentials.html,38 product anchors,product card anchors,yes; 38 direct product anchors,2 (homepage -> category -> product),keep; sampled linked product returned 200,VERIFIED prior live check
+https://sastamilaga.com/c/automotive.html,https://sastamilaga.com/p/suzuki-mehran-full-car-top-cover-dustproof-durable-protective-car-body-cover-hhc-3757391.html,product card anchor,yes,2 if homepage -> category -> product,keep; crawlable HTML link exists,VERIFIED live
+https://sastamilaga.com/c/automotive.html,https://sastamilaga.com/p/toyota-corolla-2006-2023-silver-parachute-car-top-cover-waterproof-dustproof-hea-hhc-3757674.html,product card anchor,yes,2 if homepage -> category -> product,keep; crawlable HTML link exists,VERIFIED live
+Mehran product page,automotive category; Car Accessories; related Corolla cover product,breadcrumb/category and related-product anchors,yes,not measured,keep if useful to customers; audit anchor relevance,VERIFIED sample
+https://sastamilaga.com/c/automotive.html,Car covers collection / focused hub,focused collection hub,no verified dedicated car-cover hub; automotive lists 120 entries and sampled 240 hrefs,unknown,Review a dedicated crawlable car-cover hub only if supported by live taxonomy,PENDING
+sitewide,orphan pages and full crawl depth map,full internal link graph,NOT MEASURED,NOT MEASURED,Needs full crawl or database/link export; current deliverable covers only sampled links,BLOCKED

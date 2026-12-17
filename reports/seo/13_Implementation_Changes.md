@@ -1,22 +1,64 @@
 # Implementation Changes
 
-Audit branch `seo-audit-20261216`, based on `803c523969a46d9ecf3cd852aadd4b6f7bc1f731`.
+Audit branch/worktree: `seo-audit-20261216`  
+Production remote `origin/main` now points to `ef957e42e02c185d92bd54cdabf22c8561445829`.
 
-- No production source code or data changed.
-- Added evidence-based audit deliverables only.
-- Executed existing read-only `node tools/audit-local-shipping-parity.mjs`.
-- No checkout, order, account, payment, inventory, database, feed, Cloudflare, Search Console, or production deployment operations were performed.
-- Candidate safe fix after checkout is confirmed: regenerate Product shipping schema/feed from one canonical shipping configuration; test local/global product scopes and threshold edge cases before production rollout.
-- Candidate safe sitemap improvement: configurable chunk target around 10,000 URLs with count/byte splitting and non-destructive publication. Current script uses 100 URLs; do not alter schedule/pipeline until generation duration, Pages size budget, and rollback are measured.
-- Candidate narrow metadata fix: remove duplicated `?v` query separator in the affected page generator, then regenerate only after confirming generator ownership and comparing the current dirty product rewrite.
+## Production changes deployed on 17 December 2026
 
+### Commit `0069839d2` — Fix checkout shipping retries and unavailable-variant handling
 
-## 2026-12-16 Customer payment path fix (local implementation, production deploy pending)
+Files changed:
 
-Status: **FIXED in source and locally tested; production deploy/verification PENDING.**
+- `assets/js/global-pdp.js`
+  - Added `unavailableFallback()` for products with no priced variants.
+  - Treats a fresh empty supplier variant list as `product_unavailable`.
+  - Shows an unavailable message, category browse link and alternate WhatsApp order CTA; hides the quote form and blocks payment actions.
+  - Retries transient supplier 429/5xx/network errors once.
+  - Retries WordPress 5xx/network errors once.
+  - Retries transient shipping worker errors (`429`, 5xx, `qps_wait`, `shipping_quote_unavailable`, `supplier_temporarily_unavailable`) up to 2 times with 1.2 s and 2.5 s backoff.
+  - Extended shipping quote timeout from 18 seconds to 30 seconds.
+  - Corrected the 503 quote error message.
+- `app.js`
+  - `checkoutJSON(url, options, attempts = 3)` retries network, 429 and 5xx responses with 1.2 s / 2.4 s backoff.
+- `assets/js/checkout-pricing.js`
+  - `json(url, options, attempts = 3)` retries network, 429 and 5xx responses and transient body errors (`supplier_temporarily_unavailable`, `shipping_quote_unavailable`, `qps_wait`, `rate_limited`).
+- `assets/templates/global-pdp.html` and `workers/global-pdp/worker.js`
+  - Bumped global PDP script to `global-pdp.js?v=20261216-checkout-resilience1`.
+- Tests and report files updated: `tools/global-supplier-recovery.test.mjs`, `tools/checkout-pricing.test.mjs`, `tools/scoped-shipping-recovery.test.mjs`, `tools/checkout-delivery-recovery.test.mjs`, `tools/cj-shipping-product-ux.test.mjs`, `tools/audit-local-shipping-parity.mjs`, `tools/fix-local-shipping-parity.mjs`, and reports under `reports/seo/`.
 
-- **Variation failure — VERIFIED live, FIXED in source.** Global products `2111860054303887361` and `2098351610785923073` return HTTP 200 from `/api/cj/variants?pid=...` with `variantCount: 0`, `variants: []`, `stale: false`, `source: cj_api`; WordPress `/wp-json/sm/v1/gpdp/<pid>` returns HTTP 404 `smgp_unavailable`. The old page treated this as "No current priced options were returned" and showed a quote form with disabled payment buttons (`assets/js/global-pdp.js`). Fix: detect a fresh empty supplier variant list as `product_unavailable`, show an unavailable message with category browse link and alternate WhatsApp text, never offer an option-quote form for a product with no options, retry transient supplier 429/5xx/network errors once, and retry WordPress 5xx/network errors once.
-- **Shipping quote transient failure — VERIFIED live, FIXED in source.** On 2026-12-16, `/api/cj/shipping?pid=1830116277370114048&vid=1830116277420445696` returned HTTP 503 `shipping_quote_unavailable` for US, AE and DE on first attempts; spaced retries returned HTTP 200 with carrier rates. The old page retried only 429/`qps_wait` once. Fix: retry 429 and 5xx (`shipping_quote_unavailable`, `supplier_temporarily_unavailable`) up to two times with bounded backoff (1.2 s, 2.5 s), extend the quote timeout from 18 s to 30 s, and correct the misleading `shipping_quote_unavailable` message. Also added bounded retries (3 attempts) to checkout JSON requests in `app.js` and `assets/js/checkout-pricing.js` (used by `/order/`, the live `/checkout/` target).
-- **Local product shipping display/schema conflict — VERIFIED live, FIXED in source.** Live `/p/suzuki-mehran-...-hhc-3757391.html` showed "Delivery charge Rs 220" and schema `shippingRate` 220, while live `/shipping/` and `assets/js/config.js` state Rs 250 with free delivery above Rs 5,000, and checkout code uses `deliveryFee: 250` / `freeDeliveryFrom: 5000`. Fix: `tools/fix-local-shipping-parity.mjs` updated 20,157 of 20,165 static product pages: Rs 250 shipping rate for products up to Rs 5,000, free delivery (`0`) for 561 products priced above Rs 5,000 (matching Merchant feed rule), and matching visible buy-panel delivery facts. `tools/audit-local-shipping-parity.mjs --enforce` now reports 0 schema conflicts and 0 visible-fact conflicts.
-- **Cache busting:** global product template and Worker fallback template now load `global-pdp.js?v=20261216-checkout-resilience1`.
-- **Not changed:** payment gateways, order receivers, cart keys, prices of products, stock, Google/Merchant feeds, WordPress database. No live deployment occurred in this step.
+### Commit `ef957e42e` — Align local product shipping rate and buy-panel fact
+
+- Added `tools/fix-local-shipping-parity.mjs`.
+- Updated 20,157 static `/p/*.html` pages:
+  - Products up to Rs 5,000: shipping schema `shippingRate.value` = `250`; visible fact = “Delivery charge Rs 250, free on orders above Rs 5,000”.
+  - Products above Rs 5,000: shipping schema value = `0` (561 pages).
+- 6 pages without a parseable price/offer were not changed.
+- Updated `tools/audit-local-shipping-parity.mjs` to validate both schema and visible fact; `--enforce` now reports 0 schema conflicts and 0 fact conflicts.
+- Regenerated `reports/seo/local-shipping-parity.json`.
+
+### Files intentionally not changed
+
+Payment gateways, order receivers, cart keys, product prices, stock quantities, customer accounts, authentication, inventory synchronization, admin logic, WordPress database, Merchant feed, and Google feed settings were not changed.
+
+## Live verification after deployment
+
+- Global product and unavailable-product pages serve `global-pdp.js?v=20261216-checkout-resilience1`.
+- `/assets/templates/global-pdp.html` and live `/global-shop/p/1830116277370114048/x/` serve the new script version after cache refresh.
+- Live `/assets/js/global-pdp.js` and `/assets/js/checkout-pricing.js` contain the new retry/unavailable handling.
+- Live Suzuki Mehran page displays “Delivery charge Rs 250, free on orders above Rs 5,000” and schema `shippingRate` value `250`.
+- Live free-delivery product page (MN R Style Heavy Bridal Gharara, price above Rs 5,000) has schema `shippingRate` value `0`.
+- Worktree `seo-audit-20261216` is clean and matches `origin/main`.
+
+## Audit-only and historical deployment findings
+
+- The 9 November 2026 Search Console collapse was traced to the site rebuild and deployment period. No SEO recovery change was made for that collapse in this audit.
+- The temporary `robots.txt` sitemap regression (GitHub Pages URL instead of `https://sastamilaga.com/sitemap.xml`) occurred on 9 November and was already restored by historical commit `e7bc99f88` on 11 November 2026. It was not changed by this audit.
+- Googlebot 403 responses recorded in URL Inspection on sampled product, video and blog URLs remain an open external issue. No Cloudflare or server change was made in this audit.
+
+## Remaining implementation risks
+
+- `/api/cj/variants` and `/api/cj/shipping` Worker source is not in this repository. Server-side caching and retry changes could not be made.
+- The global PDP template and rendered pages use caches (`getText` 300 s and page `s-maxage=600`), so changes can take several minutes to appear on all edges.
+- A real browser checkout and payment were not completed.
+- 6 static product pages with unknown/unparseable price were left unchanged.
+- Pre-existing failing tests in unrelated files (`commerce-resilience.test.mjs`, `unified-order-request.test.mjs`, `static-request-commerce.test.mjs`) were not caused by these edits and were not fixed.

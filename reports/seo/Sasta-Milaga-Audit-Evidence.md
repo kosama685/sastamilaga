@@ -1,68 +1,75 @@
-﻿# Sasta Milaga Technical SEO Audit Evidence
+# Sasta Milaga Technical SEO Audit Evidence
 
-Audit date: 2026-12-16 (workspace date)
-Repository snapshot: `seo-audit-20261216` at `803c523969a46d9ecf3cd852aadd4b6f7bc1f731`.
+Audit date: 17 December 2026.  
+Repository worktree: `D:\sastamilaga\sastamilaga\seo-audit-20261216`.  
+Current production remote: `origin/main` at `ef957e42e02c185d92bd54cdabf22c8561445829`.
 
-## Source and deployment
+This companion file records the evidence basis for deliverables `01`–`16`.
 
-- `README.md` identifies the checked project as a pre-generated static HTML storefront hosted on GitHub Pages at `https://sastamilaga.com/`, with a hash-routed SPA plus crawlable `/p/`, `/c/`, and `/b/` files.
-- Product/order API configuration in `assets/js/config.js` points to WordPress REST (`/wp-json/gdcs/v1`, `/wp-json/sm/v1/cod-order`) and Cloudflare Workers (order intake, CJ shipping). This is code evidence only; current production deployment ownership/bindings and database access were not verified in this audit.
-- The local WP checkout and static `live-site` checkout were not edited. Work is isolated to the new audit branch. No production deployment, database writes, order, email or Search Console submission occurred.
-- Current audit branch base is remote `main` SHA `803c523969a46d9ecf3cd852aadd4b6f7bc1f731`; rollback is to discard this isolated branch/worktree only. No existing user changes were moved or overwritten.
+## Search Console
 
-## Sitemap reconciliation
+Property: `https://sastamilaga.com/` (connected account, read-only).
 
-- Snapshot `sitemap_index.xml`: 212 child sitemap references.
-- Child XML files present in this repository parse as valid local files and contain 22,070 URLs in total; 20,162 are from generated static shards. There are 20,165 `p/*.html` files in the snapshot.
-- In prior connected Search Console data (reported earlier in this thread, 2026-12-15), `sitemap_index.xml` showed 18,577 submitted URLs, 0 errors/warnings, while the previous live sitemap parse showed 22,071 unique URLs. Difference 3,494; likely timing/snapshot variance remains unverified. Do not treat deprecated indexed count as actual indexing total.
-- Product files are read by the sitemap generator and included only when not `noindex` and self-canonical. The generator hardcodes 100 URLs per static shard. It enforces the 50,000 URL/50 MB per-file ceilings, but does not implement the requested ~10,000 target, gzip, background generation, lock/retry, atomic replacement, or daily reconciliation in this script. Increasing chunk size is a design option, not implemented.
-- Sample Mehran product is present in `sitemaps/sitemap-static-00195.xml`; `c/automotive.html` links to it in crawlable HTML.
+- 26 Oct–8 Nov 2026: 35 clicks, 946 impressions, CTR 3.70%, average position 23.80.
+- 9–22 Nov 2026: 3 clicks, 49 impressions, CTR 6.12%, average position 13.49.
+- Daily impressions: 7 Nov 71; 8 Nov 27; 9 Nov 5; 10 Nov 6; 11 Nov 3.
+- Page rows with impressions: 8 Nov 25 URLs; 9 Nov 4 URLs; 10 Nov 2 URLs.
+- Page-row impressions by section (26 Oct–8 Nov → 9–22 Nov): `/product/` 242→5; `/product-category/` 151→7; `/videos/` 258→44; `/visa/` 182→13; `/blog/` 106→5.
+- Country: Pakistan 589→29 impressions; India 97→4.
+- Device: mobile 491→14; desktop 450→34.
+- GSC sitemap listing: `sitemap_index.xml` 18,577 submitted, 0 errors, 0 warnings; last submitted 30 Nov 2026; last downloaded 15 Dec 2026. Deprecated indexed count 0 is not an actual indexed total.
+- URL Inspection: three sampled URLs blocked by 403 access forbidden on last crawl (product 25 Nov, video 28 Nov, blog 19 Nov); homepage submitted and indexed, successful crawl 14 Dec.
 
-## Representative live product checks
+## Deployment history
 
-| URL | HTTP | Robots | Canonical | Sitemap/internal links | Notes |
-|---|---:|---|---|---|---|
-| `/p/suzuki-mehran-full-car-top-cover-dustproof-durable-protective-car-body-cover-hhc-3757391.html` | 200, 15,855 chars | `index, follow, max-image-preview:large` | self | `sitemap-static-00195.xml`; automotive category and related-product anchors | Visible title/H1 and Product schema exist. Product copy says compatible with Suzuki Mehran; exact year range and material composition are not verified. Shipping mismatch: buy panel/schema say Rs 220 while FAQ says Rs 250/free above Rs 5,000. Stylesheet URL has duplicate query separator: `...?v=4f3bd2a49?v=4f3bd2a49`. |
-| `/p/toyota-corolla-2006-2023-silver-parachute-car-top-cover-waterproof-dustproof-hea-hhc-3757674.html` | 200, 16,463 chars | `index, follow, max-image-preview:large` | self | static sitemap shard and product cross-link from Mehran page | Title/H1 and Product schema exist. Listing claims Toyota Corolla 2006–2023 fit and parachute fabric in visible text. Catalog/checkout confirmation not available. |
+GitHub Actions API for 5–13 Nov 2026:
 
-The local page files and live responses matched for the representative product checks above. No live Google-selected canonical was available.
+- No runs on 7–8 Nov in the checked range.
+- 9 Nov: 52 runs; 22 successful “Deploy static content to Pages”; 4 failed Pages runs.
+- 10 Nov: 36 runs; 11 successful Pages runs; 11 failed Pages runs.
+- 11 Nov: 77 runs; 20 successful Pages runs.
+- 12 Nov: 53 runs up to 05:29 UTC; many cancelled.
 
-## Shipping schema parity
+First deployment: 9 Nov 04:24 UTC (8 Nov 20:24 Pacific Time), renaming `index.html` to `old-index.html`.
 
-Read-only command: `node tools/audit-local-shipping-parity.mjs`.
+Key commits/deploys:
 
-- 20,165 local `/p/*.html` files.
-- 20,159 pages have Offer shipping schema and visible FAQ rate text.
-- 20,158 of those differ between schema `shippingRate.value` and visible FAQ rate; 6 pages have unknown/unparseable rate comparison.
-- Common conflicts include schema Rs 120 or Rs 150 vs visible Rs 250; Mehran sample has schema/buy panel Rs 220 vs FAQ Rs 250.
-- `assets/js/config.js` currently sets `deliveryFee: 250` and `freeDeliveryFrom: 5000`; this does not prove the actual live checkout tariff or threshold inclusivity/exemptions. Do not change feed or schema claims until checkout facts and eligibility are confirmed.
+- `be5b81b6a` — merge catalog CSV products with SEO metadata (20,063 products).
+- `f748d2d8e` — rebuild static site on live theme; `robots.txt` sitemap changed to `https://kosama685.github.io/sastamilaga/sitemap.xml`.
+- `380851e45` — add global shop with 451,812 CJ products; GitHub reported 300 changed files and 19,242 changed lines.
+- `81809e496` — clean URLs without hash; clean canonicals and sitemap.
+- `78b05033f` — global product paths on `/global/p/<category>/<id>`.
+- `e7bc99f88` (11 Nov 03:17 UTC) — restore canonical domain `https://sastamilaga.com`; `robots.txt` sitemap restored to `https://sastamilaga.com/sitemap.xml`.
+- `b35cd7aa9` — later commit message describes 410 for retired `/product/` slugs.
 
-## Crawl policy, metadata and structured data
+## Sitemaps and robots
 
-- Local `robots.txt` allows general crawling and disallows private cart/checkout/account/admin paths. `Google-Extended` is disallowed; that is distinct from Google Search crawling. A direct read-only request confirmed `/robots.txt` returns HTTP 200 `text/plain; charset=utf-8`.
-- Representative live product pages return 200 with self-canonical and index/follow. Their raw HTML contains Product + Offer and BreadcrumbList JSON-LD; visible FAQ JSON-LD is also present.
-- `tools/seo-audit.mjs` is a read-only sitemap sample auditor. Historical 120 URL sample recorded 115 missing `og:locale`, 3 long descriptions and 4 missing Twitter images; rerun against current production recommended before treating as current.
-- HTML source has mojibake in PowerShell console display for some UTF-8 punctuation; actual live body decode showed correct punctuation. Verify charset handling in any future parser.
+- Earlier live sitemap parse: 212 child files, all HTTP 200, 22,071 unique URLs, 19,887 `/p/` URLs, no duplicate `<loc>`.
+- Local snapshot: 212 references, 22,070 URLs, 20,162 static-shard URLs; 20,165 local `/p/` files.
+- Generator uses 100 URLs per static shard; no gzip, locks, retries, atomic publication, or daily reconciliation was found in the generator review.
+- Historical `robots.txt` at `f748d2d8e` (9 Nov 05:55 UTC) and later commits through 10 Nov pointed to the GitHub Pages sitemap; restored at `e7bc99f88` (11 Nov 03:17 UTC).
 
-## Access and blocked validation
+## Customer payment fixes and live verification
 
-- Search Console connected app/tool is not callable in this session. Historic thread evidence is retained above but not refreshed.
-- Merchant Center Diagnostics export/account is unavailable; no product issue list can be asserted.
-- No production DB credentials/query surface, PHP origin logs, or read-only catalog API auth was available. Thus full DB counts, parent/variation taxonomy, live inventory, active shipping methods, and order/checkout regression results are blocked.
-- Cloudflare account integration requires reauthentication. Existing redirect Worker route is not confirmed live; legacy `/product/*` redirect delivery remains unresolved according to earlier probe results.
-- Current repository `.github/workflows/` has `merchant-photo-candidate.yml` and `static-assets-preview.yml`; no blog-schedule workflow in this snapshot. The README describes a blog schedule workflow, so live scheduler configuration is unresolved.
-- Live Core Web Vitals field data, PageSpeed measurements, GA4 ecommerce event data, Merchant listing diagnostics, and schema validator results were unavailable. Do not claim these were tested.
+- Live global product IDs `2111860054303887361` and `2098351610785923073`: WP gpdp 404 `smgp_unavailable`; `/api/cj/variants` 200 with 0 variants, stale false, source `cj_api`.
+- Live shipping quote for product `1830116277370114048`, variation `1830116277420445696`: transient 503 `shipping_quote_unavailable` for US/AE/DE; spaced retries returned 200 rates.
+- Deployed commits: `0069839d2` (variation fallback and retries) and `ef957e42e` (static product shipping fact/schema alignment).
+- 20,157 static product pages updated; 561 free above Rs 5,000; 6 unknown-price pages untouched; audit `--enforce` passed with 0 schema and 0 fact conflicts.
+- Live post-deploy checks: global templates/pages serve `global-pdp.js?v=20261216-checkout-resilience1`; Mehran page shows “Delivery charge Rs 250, free on orders above Rs 5,000” and schema `shippingRate` `250`; bridal Gharara page schema `shippingRate` `0`.
 
-## Priorities / status
+## Representative product and catalogue evidence
 
-1. **P1 — Shipping truth and schema/feed parity — VERIFIED mismatch, BLOCKED on checkout confirmation.** Reconcile actual checkout rate, free threshold inclusivity, destinations/products/exceptions; then regenerate all affected Product schema/feed outputs and verify representative values.
-2. **P1 — Sitemap/Search Console count and discovery — VERIFIED delta, BLOCKED on current Search Console access.** Compare exact current sitemap snapshot to current submitted/downloaded counts; inspect sample URLs marked unknown/discovered and ensure discovery paths.
-3. **P1 — Restore and verify legacy product redirects — SUSPECTED/unresolved.** Reauthenticate Cloudflare, inspect route precedence and Worker binding, test mapped old URLs and rollback.
-4. **P2 — Sitemap shard efficiency — VERIFIED hardcoded 100 URLs/file.** Plan configurable ~10k chunks with stable ID ranges, streaming, size ceilings and atomic publication before changing production pipeline.
-5. **P2 — Metadata/template quality — SUSPECTED from stale sample.** Refresh a representative page crawl; fix only reproducible current issues.
-6. **P2 — Product variant decisions — PENDING catalog/database data.** Build parent/child clusters from actual live IDs, variation attributes, prices and stock before choosing ProductGroup/canonical/redirect/keep.
-7. **P2 — Merchant and conversion — BLOCKED.** Obtain Diagnostics export and read-only GA4/feed/current-checkout evidence before edits.
-8. **P3 — Scheduled blog publishing — BLOCKED/unverified.** Identify GitHub or external scheduler; use a review gate before enabling automated publication.
-9. **P3 — Core Web Vitals — BLOCKED.** Obtain field (CrUX/Search Console) and laboratory (PageSpeed) data separately.
+- Available storefront API is `https://sastamilaga.com/wp-json/wc/store/v1/products`; it returns 14 products and `X-Robots-Tag: noindex`. Authenticated `wc/v3` products/variations returned 401.
+- Visible variable products in public API: Portable Bladeless Fan (65438), Pet Supplies (65384), Mommy Bed Backpack (65373); Mild Formula Care Gel (70894) has zero variations and zero price.
+- Live Suzuki Mehran and Toyota Corolla cover pages return 200 with self-canonical and index/follow; in `sitemap-static-00195.xml` and `sitemap-static-00200.xml`; both linked from `/c/automotive.html`.
+- No Suzuki Alto cover was found in the 205 checked static sitemap shards or public API search.
 
-No production changes were made. Statuses are evidence-bound and do not imply full audit completion.
+## Blocked / not available
+
+- Cloudflare integration and historical firewall logs.
+- Search Console manual actions, crawl statistics, indexing-reason history.
+- Production WordPress database and complete catalogue/variation export.
+- Merchant Center diagnostics and active feed; GA4 ecommerce events.
+- CrUX/Core Web Vitals and PageSpeed lab data.
+- Real customer checkout/payment and live email delivery testing.
+- Rich Results Test and Schema.org Validator.
