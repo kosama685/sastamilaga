@@ -237,7 +237,7 @@
     var name = cname(country), local = country === 'PK';
     return {
       local: local,
-      title: 'Online shopping for ' + name + ': explore products.',
+      title: local ? 'Online shopping in Pakistan: local and global products.' : 'Online shopping for ' + name + ': explore products.',
       trust: 'Shopping for ' + name + ' · ' + (currency === 'PKR' ? 'prices' : 'estimated prices') + ' in ' + currency,
       lead: local ? 'Explore local and global products. Cash on delivery is available for eligible local items. Review delivery charges and payment options before you order.' : 'Explore global fashion, beauty, electronics and home essentials with estimated prices in ' + currency + '. Shipping availability and charges are confirmed for your address before you order.',
       returns: 'Check eligibility and time limits in our returns policy.',
