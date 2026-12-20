@@ -87,6 +87,8 @@
   /* The header main bar and navigation bar are sibling stacking contexts.
      Raise only the search bar while its suggestions are visible. */
   var CSS = '.smh-main.smss-open{z-index:5}.smh-main.smss-open .smh-search{position:relative;z-index:1}'
+    // Keep voice/image feedback above the following navigation stacking context.
+    + '.smh-main:has(.smh-vis:not([hidden])){z-index:5}'
     + '.smss{position:absolute;z-index:99990;inset-inline-start:0;width:max(100%,min(560px,94vw));top:calc(100% + 6px);max-height:min(78vh,640px);overflow:auto;border-radius:16px;background:#fff;color:#1c2b22;border:1px solid rgba(15,122,59,.18);box-shadow:0 26px 50px -22px rgba(11,59,32,.55),0 4px 12px rgba(11,59,32,.12);padding:6px;text-align:start;font:400 14px/1.45 system-ui,sans-serif}'
     + '.smss[hidden]{display:none}.smss h3{margin:10px 10px 4px;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5a6f61}'
     + '.smss ul{list-style:none;margin:0;padding:0}.smss a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:inherit;text-decoration:none}'
