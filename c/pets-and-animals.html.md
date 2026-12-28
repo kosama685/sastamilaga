@@ -3,13 +3,13 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Pets & Animals
 
-> Shop 97 Pets & Animals products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan.
+> Shop 97 Pets & Animals products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
 
 97 products. Filter by price, store and stock.
 
 Pets & Animals at Sasta Milaga: 97 products with prices from Rs 157 to Rs 3,920, including toy, toys, dancing, box, board.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html) · [Pet Toys & Beds](https://sastamilaga.com/c/pet-toys-and-beds.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Dolls & Action Figures](https://sastamilaga.com/c/dolls-and-action-figures.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html)
 
@@ -219,8 +219,8 @@ Sasta Milaga lists 97 Pets & Animals products in this category, priced in PKR.
 
 ### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.

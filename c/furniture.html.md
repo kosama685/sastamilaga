@@ -3,13 +3,13 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Furniture
 
-> Shop 8 Furniture products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan.
+> Shop 8 Furniture products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
 
 8 products. Filter by price, store and stock.
 
 Furniture at Sasta Milaga: 36 products with prices from Rs 183 to Rs 9,185, including table, furniture, multifunctional, stool, clothes.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Kids & Baby Wear](https://sastamilaga.com/c/kids-and-baby-wear.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Bedding & Linen](https://sastamilaga.com/c/bedding-and-linen.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html)
 
@@ -41,8 +41,8 @@ Sasta Milaga lists 8 Furniture products in this category, priced in PKR.
 
 ### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.

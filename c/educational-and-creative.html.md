@@ -3,13 +3,13 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Educational & Creative
 
-> Shop 1 Educational & Creative products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan.
+> Shop 1 Educational & Creative products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
 
 1 products. Filter by price, store and stock.
 
 Educational & Creative at Sasta Milaga: 28 products with prices from Rs 59 to Rs 6,236, including learning, school, cartoon, book, creative.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html)
 
@@ -27,8 +27,8 @@ Sasta Milaga lists 1 Educational & Creative products in this category, priced in
 
 ### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.

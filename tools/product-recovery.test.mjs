@@ -1,20 +1,86 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {recover} from '../workers/product-recovery/worker.mjs';
 import {bucketOf} from '../workers/global-pdp/worker.js';
+import redirects from '../workers/redirects/worker.js';
 const id='2111897917664645122';
 const fetcher=async url=>String(url).includes('/lookup/')?Response.json({snapshot:'2026-11-05',items:{[id]:['CJ123','Smart Watch','Smart Watches','smart-watches','https://cf.cjdropshipping.com/watch.jpg']}}):new Response('',{status:404});
 test('supplier outage renders exact catalog product without inventing a payable price',async()=>{
- const r=await recover(new Request('https://sastamilaga.com/product/'+id+'/smart-watch/'),{PRIMARY:{fetch:async()=>new Response('down',{status:503})}},fetcher);
+ const r=await recover(new Request('https://sastamilaga.com/product/'+id+'/smart-watch/'),{LEGACY:{fetch:async()=>{throw Error('Supplier route reached legacy worker');}},PRIMARY:{fetch:async()=>new Response('down',{status:503})}},fetcher);
  assert.equal(r.status,200);assert.equal(r.headers.get('X-Sasta-Recovery'),'verified-catalog-snapshot');
  const html=await r.text();assert.ok(html.includes('Smart Watch'));assert.ok(html.includes('https://sastamilaga.com/global-shop/p/'+id+'/smart-watch/'));assert.ok(!html.includes('"@type":"Offer"'));
 });
-test('healthy, missing, legacy and transactional responses remain owned by primary',async()=>{
- for(const [path,status,method] of [['/product/'+id+'/watch/',200,'GET'],['/product/old-wordpress-slug/',301,'GET'],['/product/'+id+'/watch/',503,'POST']]){
+test('healthy supplier and transactional responses remain owned by primary',async()=>{
+ for(const [path,status,method] of [['/product/'+id+'/watch/',200,'GET'],['/product/'+id+'/watch/',503,'POST']]){
   const original=new Response('original',{status});
   const r=await recover(new Request('https://sastamilaga.com'+path,{method}),{PRIMARY:{fetch:async()=>original}},()=>{throw Error('Unexpected snapshot call');});
   assert.equal(r,original);
  }
+});
+test('single-slug legacy products use the redirect worker without touching supplier routes',async()=>{
+ for(const method of ['GET','HEAD']){
+  const request=new Request('https://sastamilaga.com/product/old-wordpress-slug/?ref=old',{method});
+  const expected=new Response(null,{status:301,headers:{Location:'https://sastamilaga.com/p/current.html'}});
+  const response=await recover(request,{LEGACY:{fetch:async forwarded=>{assert.equal(forwarded,request);return expected;}},PRIMARY:{fetch:async()=>new Response('missing',{status:404})}});
+  assert.equal(response,expected);
+ }
+});
+test('a single-slug page the primary route serves is never redirected by the legacy map',async()=>{
+ for(const status of [200,500]){
+  let legacyCalls=0;const original=new Response('primary',{status});
+  const response=await recover(new Request('https://sastamilaga.com/product/live-slug/'),{LEGACY:{fetch:async()=>{legacyCalls++;return new Response(null,{status:301,headers:{Location:'https://sastamilaga.com/p/x.html'}});}},PRIMARY:{fetch:async()=>original}});
+  assert.equal(response,original);assert.equal(legacyCalls,0,'status '+status);
+ }
+});
+test('unmapped legacy products keep the primary 404 instead of becoming 410',async()=>{
+ const request=new Request('https://sastamilaga.com/product/unknown-old-item/');
+ const response=await recover(request,{LEGACY:{fetch:async()=>new Response('gone',{status:410})},PRIMARY:{fetch:async()=>new Response('not found',{status:404})}});
+ assert.equal(response.status,404);
+});
+test('missing legacy service binding leaves the primary response unchanged',async()=>{
+ const original=new Response('not found',{status:404});
+ const response=await recover(new Request('https://sastamilaga.com/product/old-wordpress-slug/'),{PRIMARY:{fetch:async()=>original}});
+ assert.equal(response,original);
+});
+test('legacy errors and unsafe responses leave the primary response unchanged',async()=>{
+ for(const fetchLegacy of [async()=>{throw Error('unavailable')},async()=>new Response('error',{status:503}),async()=>new Response('missing',{status:404}),async()=>new Response(null,{status:301,headers:{Location:'https://other.example/p/item.html'}}),async()=>new Response(null,{status:301,headers:{Location:'https://sastamilaga.com/'}}),async()=>new Response(null,{status:301}),async()=>{const r=new Response('locked');r.body.getReader();return r;}]){
+  const original=new Response('primary',{status:404});
+  const response=await recover(new Request('https://sastamilaga.com/product/old-wordpress-slug/'),{LEGACY:{fetch:fetchLegacy},PRIMARY:{fetch:async()=>original}});
+  assert.equal(response,original);
+ }
+});
+test('verified legacy map redirects, unknown slugs remain 404, and supplier URLs stay primary-owned',async()=>{
+ const additions=JSON.parse(await readFile(new URL('./fixtures/verified-product-additions.json',import.meta.url),'utf8'));
+ assert.equal(Object.keys(additions).length,57);
+ const products=JSON.parse(await readFile(new URL('../data/redirects/products.json',import.meta.url),'utf8'));
+ const originalFetch=globalThis.fetch;
+ let primaryCalls=0,legacyCalls=0;
+ globalThis.fetch=async url=>{
+  assert.equal(String(url),'https://sastamilaga.com/data/redirects/products.json');
+  return Response.json(products);
+ };
+ const env={LEGACY:{fetch:request=>{legacyCalls++;return redirects.fetch(request,{})}},PRIMARY:{fetch:async()=>{primaryCalls++;return new Response('primary',{status:404});}}};
+ try{
+  for(const [slug,target] of Object.entries(additions)){
+   assert.equal(products[slug],target);
+   const response=await recover(new Request('https://sastamilaga.com/product/'+encodeURIComponent(slug)+'/'),env);
+   assert.equal(response.status,301,slug);
+   assert.equal(response.headers.get('Location'),'https://sastamilaga.com/p/'+target+'.html',slug);
+  }
+  const [oldSlug,oldTarget]=Object.entries(products).find(([slug])=>!(slug in additions));
+  const oldMapped=await recover(new Request('https://sastamilaga.com/product/'+encodeURIComponent(oldSlug)+'/'),env);
+  assert.equal(oldMapped.status,301);
+  assert.equal(oldMapped.headers.get('Location'),'https://sastamilaga.com/p/'+oldTarget+'.html');
+  const unknown=await recover(new Request('https://sastamilaga.com/product/unmapped-legacy-product/'),env);
+  assert.equal(unknown.status,404);
+  assert.equal(primaryCalls,Object.keys(additions).length+2);
+  const supplier=await recover(new Request('https://sastamilaga.com/product/'+id+'/smart-watch/'),{...env,PRIMARY:{fetch:async()=>new Response('supplier',{status:200})}});
+  assert.equal(supplier.status,200);
+  assert.equal(await supplier.text(),'supplier');
+  assert.equal(primaryCalls,Object.keys(additions).length+2);
+  assert.equal(legacyCalls,Object.keys(additions).length+2);
+ }finally{globalThis.fetch=originalFetch;}
 });
 test('a partial live catalog 404 recovers the exact product from the complete snapshot',async()=>{
  const r=await recover(new Request('https://sastamilaga.com/product/'+id+'/smart-watch/'),{PRIMARY:{fetch:async()=>new Response('missing',{status:404})}},fetcher);

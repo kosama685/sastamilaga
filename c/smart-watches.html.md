@@ -62,8 +62,8 @@ Sasta Milaga lists 15 Smart Watches products in this category, priced in PKR.
 
 ### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.

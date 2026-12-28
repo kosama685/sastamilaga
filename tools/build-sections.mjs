@@ -215,12 +215,19 @@ for (const k of ['shipping', 'returns']) if (WP[k]) fs.writeFileSync(path.join(R
   let h = index.replace(baseOld, baseNew).replace(/<html\b/, '<html data-nf')
     .replace(/<title>[^<]*<\/title>/, '<title>Page not found | Sasta Milaga</title>')
     .replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">')
-    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Page not found. Use Sasta Milaga search, shop, global catalogue or customer care to continue.">')
+    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="This page does not exist. Try the shop, the global shop or search.">')
+    .replace(/<link rel="canonical"[^>]*>|<link rel="alternate" hreflang="[^"]+"[^>]*>/g, '')
+    .replace(/<meta property="og:title"[^>]*>/, '<meta property="og:title" content="Page not found | Sasta Milaga">')
+    .replace(/<meta property="og:description"[^>]*>/, '<meta property="og:description" content="This page does not exist. Try the shop, the global shop or search.">')
+    .replace(/<meta property="og:url"[^>]*>/, '')
+    .replace(/<meta name="twitter:title"[^>]*>/, '<meta name="twitter:title" content="Page not found | Sasta Milaga">')
+    .replace(/<meta name="twitter:description"[^>]*>/, '<meta name="twitter:description" content="This page does not exist. Try the shop, the global shop or search.">')
     .replace('<div id="home-view">', '<div id="home-view" hidden>')
     .replace('<div id="app" class="sm-app" hidden></div>', rescueApp)
     .replace('</head>', rescueStyle + '\n</head>')
     .replace('</body>', rescueRuntime + '\n</body>');
-  if (!h.includes('id="sm-recovery"') || !h.includes('content="noindex, follow"')) throw new Error('Generated 404 lost recovery or noindex');
+  const head = h.split('</head>', 1)[0];
+  if (!h.includes('id="sm-recovery"') || !head.includes('content="noindex, follow"') || /<link rel="canonical"|<link rel="alternate" hreflang=|<meta property="og:url"/.test(head)) throw new Error('Generated 404 has incorrect indexing metadata');
   fs.writeFileSync(path.join(ROOT, '404.html'), emptyDiv(emptyDiv(h, /<div id="home-view"[^>]*>/), /<div id="view-livetv"[^>]*>/));
 }
 // Global aliases and the separately published travel sitemap stay outside sitemap-pages.xml.

@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Online shopping: discover local and global products.
 
-> Shop local and global products at Sasta Milaga. Explore online shopping in Pakistan, delivery and payment options, travel guides and Live TV.
+> Browse local products in Pakistan and global supplier listings. Cash on delivery may be available for eligible local orders. Check payment and delivery terms.
 
 Explore fashion, beauty, electronics and home essentials at Sasta Milaga. Select your destination and check product availability, delivery charges and payment options before ordering.
 
