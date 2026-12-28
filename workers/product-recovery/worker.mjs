@@ -20,6 +20,15 @@ export async function recover(request,env,fetcher=fetch){
  if(u.pathname.startsWith('/global-shop/p/'))return handle(request,fetcher);
  let response;
  try {response=await env.PRIMARY.fetch(request);}catch{response=new Response('Supplier unavailable',{status:503});}
+ if(response.status===404&&env.LEGACY?.fetch&&/^\/product\/[^/]+\/?$/.test(u.pathname)&&['GET','HEAD'].includes(request.method)){
+  let legacy;
+  try{legacy=await env.LEGACY.fetch(request);}catch{}
+  if(legacy?.status===301){
+   const location=legacy.headers.get('Location');
+   if(location){try{const target=new URL(location,u);if(target.origin===u.origin&&/^\/p\/[a-z0-9-]+\.html$/i.test(target.pathname)){try{await response.body?.cancel();}catch{}return legacy;}}catch{}}
+  }
+  try{await legacy?.body?.cancel();}catch{}
+ }
  const m=/^\/product\/([0-9]{19}|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})\/([^/]+)\/?$/i.exec(u.pathname);
  if(!['GET','HEAD'].includes(request.method)||!m||!(response.status===404||response.status===429||response.status>=500))return response;
  const fallbackUrl=new URL('/global-shop/p/'+m[1]+'/'+m[2]+'/',u.origin);
