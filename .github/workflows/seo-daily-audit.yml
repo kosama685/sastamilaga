@@ -1,0 +1,38 @@
+name: SEO daily audit (sampled)
+on:
+  schedule:
+    - cron: '0 22 * * *'   # UTC; Riyadh = UTC+3
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seo-daily-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      AUDIT_DIR: seo-audit-out
+      SAMPLE_EVERY: '10'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Crawl in resumable chunks
+        run: node tools/seo-audit-chunked.mjs
+      - name: Summarize and enforce P0 thresholds
+        if: always()
+        run: |
+          node tools/seo-audit-summary.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-daily-audit
+          path: seo-audit-out
+          retention-days: 30
