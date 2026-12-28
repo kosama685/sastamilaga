@@ -1008,8 +1008,8 @@ function renderHome() {
   if (!($('#home-view') || {}).firstElementChild) { location.assign(APP_BASE); return; }   // section pages do not carry the home markup
   showView('home');
   setSEO({
-    title: '',
-    description: 'Explore global and local products, from fashion and beauty to electronics and home essentials. Check destination availability, delivery and payment options. Discover travel services and Live TV.',
+    title: 'Online Shopping in Pakistan',
+    description: 'Browse local products in Pakistan and global supplier listings. Cash on delivery may be available for eligible local orders; confirm payment and delivery terms before ordering.',
     url: `${SITE_URL}/`,
     ldJson: {
       '@context': 'https://schema.org',
