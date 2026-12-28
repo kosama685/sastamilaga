@@ -128,7 +128,7 @@ ${latest.length ? `<section class="smpost-card" aria-label="Latest guides"><h2 c
 <a class="smpost-promo" href="../travel/"><span class="smpost-promo__k">Travel</span><b>Plan your next trip</b><small>Flights · Hotels · Umrah packages</small><span class="smpost-promo__btn">Start planning ${ARR}</span></a>
 </div></div>
 ${related.length ? `<section class="smpost-related"><h2>Related articles</h2><div class="smpost-related__grid">${related.map(x => `<article>${x.image ? `<a class="smpost-related__m" href="${x.slug}.html" tabindex="-1" aria-hidden="true">${thumb(x, 'smpost-related__img')}</a>` : ''}<h3><a href="${x.slug}.html">${e(x.title)}</a></h3><p>${CAL}<time datetime="${x.publish}">${fmt(x.publish)}</time></p></article>`).join('')}</div></section>` : ''}
-<div class="smpost-band"><div><b>Shop and travel with Sasta Milaga</b><small>Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support</small></div><a class="smpost-btn" href="../shop/">Start shopping ${ARR}</a></div>
+<div class="smpost-band"><div><b>Shop and travel with Sasta Milaga</b><small>Cash on delivery if eligible · Global items ship to eligible destinations · WhatsApp support</small></div><a class="smpost-btn" href="../shop/">Start shopping ${ARR}</a></div>
 </div>`;
   fs.writeFileSync(path.join(dir, `${p.slug}.html`), page({ title: p.metaTitle || p.title, desc: p.description, url, image: img(p), schema, body }));
 }

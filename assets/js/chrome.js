@@ -55,7 +55,7 @@
   }
 
   function readChrome(path) {
-    return fetch(prefix + path, { credentials: 'omit', cache: 'force-cache' }).then(function (r) {
+    return fetch(prefix + path + '?v=20261228', { credentials: 'omit', cache: 'force-cache' }).then(function (r) {
       if (!r.ok) throw new Error('Chrome file unavailable: ' + r.status);
       return r.json();
     }).then(function (j) {

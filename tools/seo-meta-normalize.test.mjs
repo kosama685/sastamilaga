@@ -31,9 +31,9 @@ test('titles: dropBrand gives colliding titles more of the name', () => {
 });
 
 test('descriptions: product pattern is trimmed or lifted into range with the same facts', () => {
-  const tail = '. Rs 539. Cash on delivery across Pakistan, 7-day returns.';
+  const tail = '. Rs 539. Eligible cash on delivery, 7-day return requests.';
   const long = fitDescription('A'.repeat(0) + 'Premium silicone spa gel socks for dry feet and cracked heel treatment with moisturising jojoba oils and vitamin E for overnight foot care at home' + tail);
-  assert.ok(inRange(long) && long.endsWith('7-day returns.') && long.includes('Rs 539'), long);
+  assert.ok(inRange(long) && long.endsWith('7-day return requests.') && long.includes('Rs 539'), long);
   const short = fitDescription('1 Pair Silicone Socks' + tail);
   assert.ok(inRange(short) && short.includes('Rs 539'), short);
 });
@@ -55,7 +55,7 @@ test('descriptions: short text is lifted only with the page\'s own sentences or 
 test('processPage rewrites only <head>: body, header and footer are byte-identical, and a second pass changes nothing', () => {
   const body = '<body><header class="smh">HEADER</header><main><h1>Name</h1></main><footer class="smf">FOOTER</footer></body>';
   const long = 'Max Charge TRIPS 3-in-1 USB Type-C Braided Multi-Charger Cable for Phones and Tablets';
-  const html = `<!doctype html><html><head><title>${long} | Sasta Milaga</title><meta name="description" content="${long}. Rs 609. Cash on delivery across Pakistan, 7-day returns.">` +
+  const html = `<!doctype html><html><head><title>${long} | Sasta Milaga</title><meta name="description" content="${long}. Rs 609. Eligible cash on delivery, 7-day return requests.">` +
     `<meta property="og:title" content="${long} | Sasta Milaga"><meta name="twitter:title" content="${long} | Sasta Milaga"><link rel="canonical" href="https://sastamilaga.com/p/x.html"></head>${body}</html>`;
   const r = processPage('p/x.html', html);
   assert.ok(r && r.html !== html);
