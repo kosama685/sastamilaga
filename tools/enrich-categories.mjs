@@ -38,7 +38,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'c'))) {
   if (list && !/-\d+$/.test(k) && !/\(page \d+\)/.test(o.match(/<title>([^<]*)/)?.[1] || '')) {
     const name = (h.match(/<h1>(.*?)<\/h1>/) || [])[1] || k; const prices = list.map(p => p.sp ?? p.bp).filter(x => x > 0), lo = Math.min(...prices), hi = Math.max(...prices), kw = topWords(list.map(p => p.n));
     const rel = localSlugs.filter(x => x !== k).sort((a, b) => bySlug[b].length - bySlug[a].length).slice(0, 5).map(x => ({ href: `${x}.html`, name: bySlug[x][0].m === bySlug[x][0].leaf || slug(bySlug[x][0].m) === x ? bySlug[x][0].m : bySlug[x][0].leaf }));
-    const paras = [`${name} at Sasta Milaga: ${fmt(list.length)} products with prices from Rs ${fmt(Math.round(lo))} to Rs ${fmt(Math.round(hi))}${kw.length ? `, including ${kw.slice(0, 5).join(', ')}` : ''}.`, 'Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.'];
+    const paras = [`${name} at Sasta Milaga: ${fmt(list.length)} products with prices from Rs ${fmt(Math.round(lo))} to Rs ${fmt(Math.round(hi))}${kw.length ? `, including ${kw.slice(0, 5).join(', ')}` : ''}.`, 'Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.'];
     const r = insert(h, intro(name, paras, rel)); if (r) { h = r; nLocal++; } else skipped++;
   }
   if (h !== o) { fs.writeFileSync(file, h); if (retitle(o) !== o) nTitle++; }

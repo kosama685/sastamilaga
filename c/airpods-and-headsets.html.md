@@ -3,13 +3,13 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Airpods & Headsets
 
-> Shop 22 Airpods & Headsets products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan.
+> Shop 22 Airpods & Headsets products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
 
 22 products. Filter by price, store and stock.
 
 Airpods & Headsets at Sasta Milaga: 22 products with prices from Rs 304 to Rs 4,050, including wireless, bluetooth, headphones, bass, noise.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Audio & Entertainment](https://sastamilaga.com/c/audio-and-entertainment.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Video](https://sastamilaga.com/c/video.html) · [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html)
 
@@ -69,8 +69,8 @@ Sasta Milaga lists 22 Airpods & Headsets products in this category, priced in PK
 
 ### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
