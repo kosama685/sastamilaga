@@ -80,14 +80,14 @@ export function fitTitle(title, { dropBrand = false } = {}) {
   return trimmed.length >= 12 ? done(trimmed) : trimWords(t, TITLE_MAX);
 }
 
-const PRODUCT = /^(.*)\. (Rs [\d,]+)\. Cash on delivery across Pakistan, 7-day returns\.$/;
+const PRODUCT = /^(.*)\. (Rs [\d,]+)\. (?:Cash on delivery across Pakistan, 7-day returns|Eligible cash on delivery, 7-day return requests)\.$/;
 /* Short true statements the site itself makes on these page types, used only to lift a short description into range. */
 export const FACTS = {
-  product: ['Prices in PKR.', 'Order on WhatsApp.', 'Order online or on WhatsApp.', 'Shop online at Sasta Milaga.', 'Cash on delivery across Pakistan.', '7-day returns.'],
-  category: ['Products can be returned within 7 days.', 'Returns accepted within 7 days.', '7-day returns.', 'Cash on delivery across Pakistan.'],
+  product: ['Prices in PKR.', 'Order on WhatsApp.', 'Order online or on WhatsApp.', 'Shop online at Sasta Milaga.', 'Cash on delivery if eligible.', '7-day return requests.'],
+  category: ['Products can be returned within 7 days.', 'Returns accepted within 7 days.', '7-day return requests.', 'Cash on delivery if eligible.'],
   global: ['Confirm stock and shipping before you pay.', 'Final price confirmed before payment.', 'Confirm stock before you pay.', 'Prices are estimates.'],
   blog: ['A Sasta Milaga guide.', 'Sasta Milaga guide.', 'Read more on Sasta Milaga.'],
-  blogPk: ['Prices in PKR.', 'Cash on delivery across Pakistan.'],
+  blogPk: ['Prices in PKR.', 'Cash on delivery if eligible.'],
   livetv: ['Open the streaming player.', 'Watch live TV.'],
 };
 const VISA_TAILS = ['Step-by-step visit, work, study, family and investment routes, documents checklist and FAQ.', 'Step-by-step visit, work, study and investment routes, documents checklist and FAQ.',
@@ -120,7 +120,7 @@ export function fitDescription(desc, ctx = {}) {
   if (d.length >= DESC_MIN && d.length <= DESC_MAX) return d;
   const pm = d.match(PRODUCT);
   if (pm) {
-    const tail = `. ${pm[2]}. Cash on delivery across Pakistan, 7-day returns.`;
+    const tail = `. ${pm[2]}. Eligible cash on delivery, 7-day return requests.`;
     if (d.length > DESC_MAX) d = trimWords(pm[1], DESC_MAX - tail.length) + tail;
     return fill(d, [...FACTS.product]);
   }

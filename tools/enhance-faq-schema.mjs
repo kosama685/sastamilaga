@@ -125,7 +125,7 @@ function productFacts(html) {
   const h1 = text((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1]);
   const price = (html.match(/Rs\.?\s?([\d,]{2,})/) || [, ''])[1];
   const stock = /\bOut of stock\b/i.test(html) ? 'Out of stock' : /\bIn stock\b/i.test(html) ? 'In stock' : '';
-  const cod = /cash on delivery across pakistan/i.test(html);
+  const cod = /cash on delivery (?:across pakistan|if eligible)/i.test(html);
   const list = (html.match(/<ul class="sm-buy-facts"[^>]*>([\s\S]*?)<\/ul>/i) || [, ''])[1];
   const bullets = [...list.matchAll(/<li>([\s\S]*?)<\/li>/gi)].map((m) => text(m[1])).filter(Boolean);
   return { h1, price, stock, cod, bullets };
@@ -154,12 +154,12 @@ function productFaq(p) {
   if (p.cod) {
     qa.push([
       `Can I pay cash on delivery for ${p.h1}?`,
-      'Yes. This is a Sasta Milaga Local product with cash on delivery across Pakistan, so you pay when the parcel arrives.'
+      'This is a Sasta Milaga Local product, so cash on delivery may be available in Pakistan if your address is eligible. The payment methods you can use are confirmed at checkout.'
     ]);
   }
   qa.push([
     `Can I return ${p.h1}?`,
-    'Yes. Local products have 7-day returns in Pakistan; keep the order number and send photos for a damaged, defective or wrong item. Mailed returns carry a Rs 250 return delivery fee.'
+    'You can request a return within 7 days of receiving a Sasta Milaga Local product. Keep the order number and send photos for a damaged, defective or wrong item. Eligibility is confirmed by support, and mailed returns carry a Rs 250 return delivery fee.'
   ]);
   for (const b of p.bullets.slice(0, 2)) {
     if (/^delivery charge/i.test(b)) continue;
