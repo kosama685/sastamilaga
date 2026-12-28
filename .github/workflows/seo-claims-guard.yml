@@ -1,0 +1,32 @@
+name: SEO claims guard
+on:
+  pull_request:
+    paths: ['partials/**', 'tools/**', 'assets/js/**', '.github/workflows/seo-claims-guard.yml']
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seo-claims-guard-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            partials
+            tools
+            assets/js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Source guard (fails the PR)
+        run: node tools/check-claims.mjs
+      - name: Live sample (scheduled runs only)
+        if: github.event_name != 'pull_request'
+        run: node tools/check-claims.mjs --live=80
