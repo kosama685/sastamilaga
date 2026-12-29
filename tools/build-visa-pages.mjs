@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {fitTitle, fitDescription} from './seo-meta-normalize.mjs';
 import {SCHENGEN, GCC, REGION, REGIONS, NAME_OVERRIDES, PORTALS, SCHENGEN_INFO, PK_BEOE, NUSUK, INVESTMENT, TYPES, GUIDES} from './visa-content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,7 +27,8 @@ const regionNames = new Intl.DisplayNames(['en'], {type: 'region'});
 export const nameOf = code => NAME_OVERRIDES[code] || regionNames.of(code) || code;
 const MONTH = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC'});
 const DATA_MONTH = MONTH(DATA.dataDate);
-const TODAY = new Date().toISOString().slice(0, 10);
+// Date a person last reviewed this guidance. Change it only after a real review; a rebuild must not claim one.
+const REVIEWED = '2026-11-21', REVIEWED_KE = '2026-11-25';
 /* Country-code badge instead of flag emoji: Windows does not draw flag emoji and showed bare letters. */
 const flag = code => `<span class="sv-cc" aria-hidden="true">${code}</span>`;
 const jsonSafe = o => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -61,7 +63,8 @@ const ICON = {
 const ic = (k, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ''}</svg>`;
 const waLink = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 
-function shell({rel, title, desc, robots = 'index, follow, max-image-preview:large', body, graph}) {
+function shell({rel, title: longTitle, desc: longDesc, robots = 'index, follow, max-image-preview:large', body, graph}) {
+  const title = fitTitle(longTitle), desc = fitDescription(longDesc);
   const url = `${SITE}/${rel}`;
   return `<!doctype html>
 <html lang="en" dir="ltr">
@@ -72,8 +75,8 @@ function shell({rel, title, desc, robots = 'index, follow, max-image-preview:lar
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="${robots}">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Sasta Milaga"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Sasta Milaga"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="https://sastamilaga.com/assets/brand/og-default-1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sastamilaga.com/assets/brand/og-default-1200x630.jpg">
 <meta name="theme-color" content="#0F7A3B">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -204,11 +207,11 @@ function countryPage(c, all) {
 <section class="sv-card"><h2>${ic('home')} Family, business and transit visas for ${esc(n)}</h2><ul class="sv-links"><li><a href="/visa/guides/family-visa/">Joining family in ${esc(n)}: family visa guide</a></li><li><a href="/visa/guides/business-visa/">Meetings and conferences: business visa guide</a></li><li><a href="/visa/guides/transit-visa/">Changing flights: transit visa guide</a></li><li><a href="/visa/guides/permanent-residence/">Settling long term: permanent residence guide</a></li></ul></section>
 ${faqHtml(faq)}
 ${neighbours.length ? `<section class="sv-card"><h2>${ic('globe')} More ${esc(c.region)} visa guides</h2><ul class="sv-chips">${neighbours.map(x => `<li><a href="/visa/${x.slug}/">${flag(x.code)} ${esc(x.name)}</a></li>`).join('')}</ul></section>` : ''}
-<section class="sv-source" id="source"><h2>Sources and how to use this page</h2><p>Entry status for Pakistani passports comes from the public <a href="${esc(DATA.sourceUrl)}" target="_blank" rel="noopener">passport-index dataset</a> (MIT licence), last updated ${esc(DATA_MONTH)}. Visa rules change without notice, so treat it as a starting point and confirm with ${portal ? `the <a href="${esc(portal)}" target="_blank" rel="noopener">official portal</a> or ` : ''}the embassy of ${esc(n)} before booking. ${ke ? 'Short-visit eTA, employment permit and student-pass guidance checked against the linked official sources on 25 November 2026. The historical dataset is not the authority for current eligibility. Other visa categories still require individual confirmation.' : `Guidance on this page was reviewed ${esc(MONTH(TODAY))}.`} Sasta Milaga is not a government agency and cannot guarantee any visa.</p></section>
+<section class="sv-source" id="source"><h2>Sources and how to use this page</h2><p>Entry status for Pakistani passports comes from the public <a href="${esc(DATA.sourceUrl)}" target="_blank" rel="noopener">passport-index dataset</a> (MIT licence), last updated ${esc(DATA_MONTH)}. Visa rules change without notice, so treat it as a starting point and confirm with ${portal ? `the <a href="${esc(portal)}" target="_blank" rel="noopener">official portal</a> or ` : ''}the embassy of ${esc(n)} before booking. ${ke ? 'Short-visit eTA, employment permit and student-pass guidance checked against the linked official sources on 25 November 2026. The historical dataset is not the authority for current eligibility. Other visa categories still require individual confirmation.' : `Guidance on this page was reviewed ${esc(MONTH(REVIEWED))}.`} Sasta Milaga is not a government agency and cannot guarantee any visa.</p></section>
 ${ctaBand(`Assalam o Alaikum! Please check visa requirements for me.\nDestination: ${n}\nPassport: Pakistan\n${SITE}/${rel}`)}`;
   const title = `${n} Visa for Pakistanis: Visit, Work, Study & Investment Guide | Sasta Milaga`;
   const desc = ke ? 'Kenya visa guide for Pakistani passport holders: check eTA eligibility, the official application checklist, work permits and student passes before travel.' : `${n} visa for Pakistani passport holders: ${st.label.toLowerCase()} (last published ${DATA_MONTH}). Step-by-step visit, work, study, family and investment routes, documents checklist and FAQ.`;
-  const graph = [{'@type': 'WebPage', '@id': `${SITE}/${rel}#webpage`, url: `${SITE}/${rel}`, name: title, description: desc, inLanguage: 'en', dateModified: TODAY, about: {'@type': 'Country', name: n}}, crumbLd([['Home', '/'], ['Visa', '/visa/'], [`${n} visa`, '/' + rel]]), faqLd(faq)];
+  const graph = [{'@type': 'WebPage', '@id': `${SITE}/${rel}#webpage`, url: `${SITE}/${rel}`, name: title, description: desc, inLanguage: 'en', dateModified: ke ? REVIEWED_KE : REVIEWED, about: {'@type': 'Country', name: n}}, crumbLd([['Home', '/'], ['Visa', '/visa/'], [`${n} visa`, '/' + rel]]), faqLd(faq)];
   return {rel, html: shell({rel, title, desc, body, graph})};
 }
 
@@ -226,13 +229,13 @@ function guidePage(t) {
   const body = `${crumbs([['Home', '/'], ['Visa', '/visa/'], ['Guides', '/visa/guides/'], [t.short, '/' + rel]])}
 <header class="sv-hero sv-hero--guide"><div class="sv-hero__main"><span class="sv-eyebrow">Visa guide</span><h1>${esc(g.h1)}</h1><p class="sv-lead">${esc(g.intro)}</p><div class="sv-actions"><a class="sv-btn sv-btn--wa" href="${esc(waLink(`Assalam o Alaikum! I need help with a ${t.short.toLowerCase()}.\n${SITE}/${rel}`))}" target="_blank" rel="noopener">${ic('wa', 20)} Ask our team</a><a class="sv-btn sv-btn--ghost" href="/visa/">${ic('globe', 20)} Choose a country</a></div></div><div class="sv-hero__icon" aria-hidden="true">${ic(t.icon, 96)}</div></header>
 <section class="sv-card"><h2>${ic('doc')} Step by step</h2>${steps(g.steps)}</section>
-<section class="sv-grid2"><div class="sv-card"><h2>${ic('check')} Documents you will usually need</h2>${checklist(g.docs)}</div><div class="sv-card sv-tips"><h2>${ic('warn')} Tips and warnings</h2>${checklist(g.tips)}</div></section>
+<section class="sv-grid2"><div class="sv-card"><h2>${ic('check')} Documents you will usually need</h2>${checklist(g.docs)}</div><div class="sv-card sv-tips"><h2>${ic('warn')} Tips and warnings</h2>${checklist(g.tips)}${(g.notes || []).map(x => `<p>${esc(x)}</p>`).join('')}</div></section>
 ${extra}
 ${faqHtml(g.faq)}
 <section class="sv-card"><h2>${ic('doc')} Other visa guides</h2><div class="sv-types">${TYPES.filter(x => x.slug !== t.slug).map(x => `<a class="sv-type" href="/visa/guides/${x.slug}/">${ic(x.icon)}<b>${esc(x.short)}</b><small>${esc(x.blurb)}</small></a>`).join('')}</div></section>
 ${ctaBand(`Assalam o Alaikum! I need help with a ${t.short.toLowerCase()}.\n${SITE}/${rel}`, 'Ask our team on WhatsApp')}`;
   const title = `${g.title} | Sasta Milaga`, desc = g.intro.slice(0, 155).replace(/\s+\S*$/, '') + '…';
-  const graph = [{'@type': 'WebPage', '@id': `${SITE}/${rel}#webpage`, url: `${SITE}/${rel}`, name: title, description: desc, inLanguage: 'en', dateModified: TODAY}, crumbLd([['Home', '/'], ['Visa', '/visa/'], ['Guides', '/visa/guides/'], [t.short, '/' + rel]]), faqLd(g.faq)];
+  const graph = [{'@type': 'WebPage', '@id': `${SITE}/${rel}#webpage`, url: `${SITE}/${rel}`, name: title, description: desc, inLanguage: 'en', dateModified: REVIEWED}, crumbLd([['Home', '/'], ['Visa', '/visa/'], ['Guides', '/visa/guides/'], [t.short, '/' + rel]]), faqLd(g.faq)];
   return {rel, html: shell({rel, title, desc, body, graph})};
 }
 function guidesIndex() {
@@ -260,7 +263,7 @@ ${groups.map(([r, list]) => `<div class="sv-region" data-sv-region><h3>${esc(r)}
 }
 
 function sitemap(rels) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rels.map(r => `<url><loc>${SITE}/${r}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rels.map(r => `<url><loc>${SITE}/${r}</loc><lastmod>${REVIEWED}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 }
 
 export function buildAll() {

@@ -28,6 +28,7 @@ jobs:
         run: node tools/seo-audit-chunked.mjs
       - name: Summarize and enforce P0 thresholds
         if: always()
+        shell: bash   # turns on pipefail, so tee cannot hide a failed threshold
         run: |
           node tools/seo-audit-summary.mjs | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4

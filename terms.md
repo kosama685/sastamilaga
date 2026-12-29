@@ -17,7 +17,7 @@ An order is confirmed when we contact you or dispatch it. We may cancel an order
 
 ## Payment and delivery
 
-Sasta Milaga Local local products are available in Pakistan with cash on delivery only. Sasta Milaga Global products require prepaid payment to Sasta Milaga through an available checkout method, including deliveries to Pakistan. These collections use separate compatible payment flows. A catalog listing or country suggestion does not guarantee shipping availability, and payment confirmation is not a dispatch confirmation. Delivery charges and times are explained on [Shipping & delivery](https://sastamilaga.com/shipping/).
+Sasta Milaga Local local products are available in Pakistan. Cash on delivery is offered only for eligible Pakistan deliveries; PayPal or a debit/credit card (entered on PayPal, charged in USD) can also be chosen at checkout, and payment is confirmed before dispatch. Sasta Milaga Global products require prepaid payment to Sasta Milaga through an available checkout method, including deliveries to Pakistan. These collections use separate compatible payment flows. A catalog listing or country suggestion does not guarantee shipping availability, and payment confirmation is not a dispatch confirmation. Delivery charges and times are explained on [Shipping & delivery](https://sastamilaga.com/shipping/).
 
 ## Returns
 
