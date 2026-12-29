@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Shipping and delivery by country
 
-Delivery in Pakistan is Rs 250, free above Rs 5,000. Global items require a destination-specific check for shipping methods, charges and estimated transit times.
+Delivery in Pakistan is Rs 250, free above Rs 5,000. Global items ship for a flat US$10 per product; estimated transit times depend on the destination.
 
 Sasta Milaga offers local delivery in Pakistan and international shipping for eligible global products. How an order ships depends on the collection the item belongs to: our **Pakistan collection** (eligible local items with cash on delivery) or our **global collection** (supplier products with destination-specific delivery checks). Each product page shows which collection it belongs to, and checkout confirms the delivery options and charges for your address before you pay.
 
@@ -32,10 +32,10 @@ Browse the [global supplier categories](https://sastamilaga.com/c/global/index.h
 ## Global collection: worldwide delivery
 
 - Global items are prepaid, including deliveries to Pakistan. Cash on delivery is not available for them.
-- At checkout you choose an available shipping service. Each option shows its charge and an estimated delivery window for your full address; the product price does not include shipping.
+- Shipping is a flat US$10 per product, for any quantity of that product, added to your total at checkout; the product price does not include shipping. Delivery to your address is confirmed before dispatch.
 - Orders are processed after payment is confirmed. Delivery estimates are not guaranteed dispatch or arrival dates.
 - Express services (such as DHL) and standard tracked services are offered where available. Some remote destinations are served only by postal services, which may show limited or no tracking.
-- Remote-area surcharges, where they apply, are included in the quote shown at checkout.
+- There is no extra remote-area surcharge on top of the flat rate.
 - Items from different warehouses can arrive in separate parcels.
 
 ## Customs, import duties and taxes
