@@ -1,7 +1,7 @@
 name: SEO claims guard
 on:
   pull_request:
-    paths: ['partials/**', 'tools/**', 'assets/js/**', '.github/workflows/seo-claims-guard.yml']
+    paths: ['partials/**', 'tools/**', 'assets/js/**', 'app.js', '404.html', '.github/workflows/seo-claims-guard.yml']
   schedule:
     - cron: '0 3 * * 1'
   workflow_dispatch:
