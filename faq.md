@@ -17,7 +17,7 @@ Open a product, select its option and quantity, then use Add to cart or Buy Now.
 
 **Is cash on delivery available?**
 
-Cash on delivery is available for Sasta Milaga Local local products in Pakistan only. Sasta Milaga Global products require prepaid payment to Sasta Milaga through a method offered at checkout, including when the delivery address is in Pakistan.
+Cash on delivery is available only for eligible Sasta Milaga Local products delivered in Pakistan. PayPal and debit/credit card (entered on PayPal) can also be chosen at checkout; PayPal and card payments stay pending until receipt is verified. Sasta Milaga Global products require prepaid payment to Sasta Milaga through a method offered at checkout, including when the delivery address is in Pakistan.
 
 **Can I mix Sasta Milaga Local and Sasta Milaga Global products?**
 
