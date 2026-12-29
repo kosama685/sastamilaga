@@ -260,7 +260,7 @@
         <a class="pdp-promo" href="${A.APP_BASE}travel/"><b>Book your next adventure</b><small>Flights · Hotels · Umrah packages</small><span>Book now ›</span></a></div></section>
       <section class="sm-tabs" aria-label="Product information"><div role="tablist" aria-label="Product information tabs"><button type="button" role="tab" aria-selected="true" data-tab="gtab-d">Details</button><button type="button" role="tab" aria-selected="false" data-tab="gtab-s">Delivery &amp; payment</button></div>
         <div role="tabpanel" id="gtab-d"><dl class="sm-gdl"><div><dt>Product</dt><dd>${esc(r[2])}</dd></div><div><dt>Reference</dt><dd>${esc(maskSku(r[1]))}</dd></div><div><dt>Category</dt><dd>${esc(c.n)}${g ? ` · ${esc(g.n)}` : ''}</dd></div><div><dt>Estimated price</dt><dd>${est(r)} per item (US dollars; final price confirmed before payment)</dd></div><div><dt>Product video</dt><dd>${r[6] ? 'Available on this page' : 'Not available for this item'}</dd></div><div><dt>Options</dt><dd>${(window.SM_CONFIG || {}).cjShippingWorker || (window.SM_CONFIG || {}).wpApi ? 'Choose from the options above (live supplier options)' : 'Colour, size and other options are confirmed with you before you pay. Add them in the notes field.'}</dd></div></dl></div>
-        <div role="tabpanel" id="gtab-s" hidden><p style="margin:0">International shipping is offered only where the selected supplier and product support the destination. The carrier prices shown are for your country and added to your total. Stock, options and the final total are confirmed with you before you pay by card or PayPal link. Delivery time depends on the carrier and your country; customs duties may apply.</p></div></section>
+        <div role="tabpanel" id="gtab-s" hidden><p style="margin:0">International shipping is offered only where the selected supplier and product support the destination. ${flatUsd() ? 'Shipping is a flat ' + USD.format(flatUsd()) + ' per product, added to your total.' : 'The carrier prices shown are for your country and added to your total.'} Stock, options and the final total are confirmed with you before you pay by card or PayPal link. Delivery time depends on the carrier and your country; customs duties may apply.</p></div></section>
       <section class="section"><div class="section-head"><div><h2>More in ${esc(c.n)}</h2></div><a class="ghost-btn" href="#/global/c/${cs}">View all</a></div><div class="products-row">${related.map(x => card(cs, x)).join('')}</div></section>`);
     const chosen = { v: null };
     const gTotal = () => {
@@ -310,10 +310,18 @@
   /* Live shipping quotes from the WordPress store (global-dropshipping-commerce): real carrier rates for the visitor's country,
      already converted to the visitor's currency. Only on the store's own domain, where the session cookies are first-party. */
   const supplierWorker = () => { const C = window.SM_CONFIG || {}; return String(C.cjShippingWorker || C.cjImageWorker || '').replace(/\/$/, ''); };
+  /* Flat shipping per global product line (SM_CONFIG.globalFlatShippingUSD; 0 = live supplier quotes). */
+  const flatUsd = () => { const n = Number((window.SM_CONFIG || {}).globalFlatShippingUSD); return Number.isFinite(n) && n > 0 ? n : 0; };
+  function flatShipOut(out) {
+    const f = flatUsd(); if (!f) return false;
+    out.innerHTML = `<label class="sm-ship__opt"><input type="radio" name="ship" value="${esc(`Flat rate: ${USD.format(f)} per product`)}" data-amt="${esc(String(f))}" data-cur="USD" checked> <span>Flat-rate shipping</span> <b>${USD.format(f)}</b> <small>per product, any quantity</small></label><p class="sm-ship__note">Flat rate in US$ for this product, before any customs duties. Delivery to your address is confirmed before dispatch.</p>`;
+    return true;
+  }
   const wpShip = () => { const C = window.SM_CONFIG || {}; return !supplierWorker() && C.wpApi && window.SMWoo && window.SMWoo.active && !/\.github\.io$/i.test(location.hostname); };
   /* Fallback quote: workers/cj-shipping (supplier carrier prices in US$) for the visitor's detected country. Returns true when quotes were shown. */
   let qSeq = 0;   /* only the newest quote request may write to the page (options can be clicked quickly) */
   async function workerQuote(r, chosen, qty, out, stale) {
+    if (flatUsd()) { if (!(stale && stale())) flatShipOut(out); return true; }
     const C = window.SM_CONFIG || {}, W = (C.cjShippingWorker || C.cjImageWorker || '').replace(/\/$/, ''); if (!W) return false;
     let cc = 'PK'; try { cc = (window.SMMarket && window.SMMarket.state().country) || 'PK'; } catch (e) { }
     const ck = `smq:${cc}:${(chosen && chosen.v && chosen.v.vid) || r[0]}:${qty}`; let d = null;
@@ -471,6 +479,7 @@
     const out = document.getElementById('gship-out'), W = supplierWorker();
     go.addEventListener('click', async () => {
       const cc = document.getElementById('gship-cc').value, qty = Number(document.querySelector('#greq [name="qty"]').value) || 1;
+      if (flatShipOut(out)) return;
       go.disabled = true; out.textContent = 'Getting shipping options from the supplier…';
       try {
         const res = await fetch(W + '/api/cj/shipping', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ country: cc, items: [{ pid: r[0], sku: r[1], qty, ...(chosen && chosen.v ? { vid: chosen.v.vid } : {}) }] }) });

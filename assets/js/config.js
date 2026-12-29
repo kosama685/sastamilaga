@@ -20,6 +20,9 @@ window.SM_CONFIG = {
   walletEnvironment: 'sandbox',
   /* URL of the deployed CJ shipping Worker (workers/cj-shipping), e.g. 'https://sastamilaga-cj-shipping.<account>.workers.dev'.
      When set, global product pages show live supplier shipping prices. The CJ key stays in Cloudflare. */
+  /* Flat shipping for global (CJ) items: USD per global product line, any destination and quantity. Live supplier quotes were unreliable.
+     Set to 0 to go back to live supplier quotes everywhere. Pricing of the item itself is unchanged. */
+  globalFlatShippingUSD: 10,
   cjShippingWorker: 'https://sastamilaga-cj-shipping.usamaestonia.workers.dev',
   /* WordPress store REST API (global-dropshipping-commerce plugin). Public, read-only: live CJ options (variations) with the store's own prices. The CJ key stays on the WordPress server. */
   wpApi: 'https://sastamilaga.com/wp-json/gdcs/v1',

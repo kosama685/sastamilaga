@@ -286,7 +286,7 @@
       var content = document.createElement('span'); content.className = 'gpdp-ship-method__content';
       var carrier = document.createElement('strong'); carrier.textContent = method.name; content.appendChild(carrier);
       var info = document.createElement('small');
-      info.textContent = (method.days ? method.days + ' days estimated' : 'Delivery time at checkout') +
+      info.textContent = method.flat ? 'Same price for any quantity of this product' : (method.days ? method.days + ' days estimated' : 'Delivery time at checkout') +
         (index === 0 ? ' · Lowest quoted price' : '');
       content.appendChild(info);
       var price = document.createElement('b'); price.className = 'gpdp-ship-method__price'; price.textContent = amount(method.cost, method.currency);
@@ -352,6 +352,13 @@
     if(!cc){shippingWarning('Choose your delivery country to check carrier rates.');return;}
     if(!/^[A-Za-z0-9 -]{0,12}$/.test(zip)){shippingWarning('Enter a valid delivery postcode (up to 12 letters, digits or spaces).');return;}
     var scope=quoteScope(state.option,cc,qty(),zip);
+    // Flat USD rate per global product line (SM_CONFIG.globalFlatShippingUSD; 0 = live supplier quotes). No supplier freight lookup.
+    var flat=Number((window.SM_CONFIG||{}).globalFlatShippingUSD);
+    if(Number.isFinite(flat)&&flat>0){
+      state.quoteStatus='quoted';
+      renderMethods([{key:'flat:0',name:'Flat-rate shipping',cost:flat,days:'',currency:'USD',flat:true,scope:scope,expiresAt:Date.now()+7200000}],cc,'Flat rate per product');
+      return;
+    }
     els.delivery.hidden=false;els.delivery.className='gpdp-delivery is-loading';
     els.delivery.textContent='Checking live shipping for your selected option, quantity and destination…';
     dTimer=setTimeout(function(){
