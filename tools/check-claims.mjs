@@ -1,16 +1,18 @@
 // Guard: fails if unqualified delivery/payment/returns claims return to shared sources or sampled live pages.
 // Usage: node tools/check-claims.mjs [--live[=N]]   (default: sources only)
 import fs from 'node:fs';
-export const BANNED = [
+export const BANNED = [   // matched case-insensitively
   'Worldwide delivery on global items',
   'Step by step, pay on delivery',
   'Hassle-free 7-day returns',
   'cash on delivery across Pakistan',
-  'Cash on delivery across Pakistan',
+  'Cash on delivery is available across Pakistan',
+  'bank transfer and wallets also work',
+  'PayPal, bank transfer, COD',
 ];
 export const SOURCES = ['partials/chrome.json', 'partials/chrome-runtime.json', 'tools/enhance-faq-schema.mjs',
-  'tools/enrich-categories.mjs', 'tools/build-blog.mjs', 'assets/js/pdp-static.js'];
-export const scan = (name, text) => BANNED.filter(b => text.includes(b)).map(b => `${name}: "${b}"`);
+  'tools/enrich-categories.mjs', 'tools/build-blog.mjs', 'assets/js/pdp-static.js', 'app.js', '404.html'];
+export const scan = (name, text) => BANNED.filter(b => text.toLowerCase().includes(b.toLowerCase())).map(b => `${name}: "${b}"`);
 async function main() {
   const bad = [];
   for (const f of SOURCES) if (fs.existsSync(f)) bad.push(...scan(f, fs.readFileSync(f, 'utf8')));

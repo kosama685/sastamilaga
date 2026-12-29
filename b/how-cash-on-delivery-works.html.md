@@ -39,7 +39,7 @@ Yes. Send a photo on WhatsApp within 7 days if an item is damaged or wrong.
 
 ## Ready when you are
 
-Order now, pay when the parcel reaches you. A step-by-step guide to cash on delivery across Pakistan, including delivery charges and returns.
+Order now, pay when the parcel reaches you. A step-by-step guide to cash on delivery if eligible, including delivery charges and returns.
 
 Start shopping How to order Returns & refunds
 

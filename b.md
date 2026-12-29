@@ -443,7 +443,7 @@ Shopping guides
 
 ### [How cash on delivery works at Sasta Milaga](https://sastamilaga.com/b/how-cash-on-delivery-works.html)
 
-Order now, pay when the parcel reaches you. A step-by-step guide to cash on delivery across Pakistan, including delivery charges and returns.
+Order now, pay when the parcel reaches you. A step-by-step guide to cash on delivery if eligible, including delivery charges and returns.
 
 By Sasta Milaga1 min read
 
