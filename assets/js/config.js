@@ -23,6 +23,10 @@ window.SM_CONFIG = {
   /* Flat shipping for global (CJ) items: USD per global product line, any destination and quantity. Live supplier quotes were unreliable.
      Set to 0 to go back to live supplier quotes everywhere. Pricing of the item itself is unchanged. */
   globalFlatShippingUSD: 10,
+  /* Server-side currency and totals (wordpress/mu-plugins/sm-currency.php). Empty until that file is installed on the WordPress host; then set
+     currencyApi: '/wp-json/sm/v1/currency' and orderTotalApi: '/wp-json/sm/v1/order-total'. */
+  currencyApi: '',
+  orderTotalApi: '',
   cjShippingWorker: 'https://sastamilaga-cj-shipping.usamaestonia.workers.dev',
   /* WordPress store REST API (global-dropshipping-commerce plugin). Public, read-only: live CJ options (variations) with the store's own prices. The CJ key stays on the WordPress server. */
   wpApi: 'https://sastamilaga.com/wp-json/gdcs/v1',
