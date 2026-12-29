@@ -38,7 +38,8 @@ if(checkTotal)checkTotal.addEventListener('click',async function(){
   if(JSON.stringify(cart.get())!==result.cart||destination()!==cc||postcode()!==zip)throw Error('Your cart or destination changed. Calculate again.');
   pricing=result;
   paymentTotal.textContent='Total to pay: USD '+result.totalUSD.toFixed(2)+'. Local products PKR '+result.localSubtotal.toFixed(2)+' + delivery PKR '+result.localShipping.toFixed(2)+
-   (result.rate?' (1 PKR = '+result.rate+' USD). ':'. ')+'Global products USD '+result.globalSubtotal.toFixed(2)+' + shipping USD '+result.globalShipping.toFixed(2)+(result.service?' via '+result.service:'')+'. Customs duties, if charged, are paid separately. Stock is confirmed before dispatch.';
+   (result.rate?' (1 PKR = '+result.rate+' USD). ':'. ')+'Global products USD '+result.globalSubtotal.toFixed(2)+' + shipping USD '+result.globalShipping.toFixed(2)+(result.service?' via '+result.service:'')+'. Customs duties, if charged, are paid separately. Stock is confirmed before dispatch.'+
+   (result.estimate?' Estimated '+money(result.estimate.amount,result.estimate.currency)+' in your currency.':'')+' Prices in local currency are estimates only. The final charge is in USD.';
  }catch(error){paymentTotal.textContent=String(error.message||error)+' You can select a quotation to submit your items without payment.'}
  finally{pricingBusy=false;paymentUI()}
 });

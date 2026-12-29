@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   if (window.SMMarket) return;
-  var KEY = 'sm_market', RATE_KEY = 'sm_fx_pkr_v2', RATE_TTL = 12 * 3600e3;
+  var KEY = 'sm_market', RATE_KEY = 'sm_fx_pkr_v2', RATE_TTL = 3600e3;
   var CUR = {AD:'EUR',AE:'AED',AF:'AFN',AG:'XCD',AI:'XCD',AL:'ALL',AM:'AMD',AO:'AOA',AR:'ARS',AS:'USD',AT:'EUR',AU:'AUD',AW:'AWG',AX:'EUR',AZ:'AZN',BA:'BAM',BB:'BBD',BD:'BDT',BE:'EUR',BF:'XOF',BG:'EUR',BH:'BHD',BI:'BIF',BJ:'XOF',BL:'EUR',BM:'BMD',BN:'BND',BO:'BOB',BQ:'USD',BR:'BRL',BS:'BSD',BT:'BTN',BW:'BWP',BY:'BYN',BZ:'BZD',CA:'CAD',CC:'AUD',CD:'CDF',CF:'XAF',CG:'XAF',CH:'CHF',CI:'XOF',CK:'NZD',CL:'CLP',CM:'XAF',CN:'CNY',CO:'COP',CR:'CRC',CU:'CUP',CV:'CVE',CW:'XCG',CX:'AUD',CY:'EUR',CZ:'CZK',DE:'EUR',DJ:'DJF',DK:'DKK',DM:'XCD',DO:'DOP',DZ:'DZD',EC:'USD',EE:'EUR',EG:'EGP',EH:'MAD',ER:'ERN',ES:'EUR',ET:'ETB',FI:'EUR',FJ:'FJD',FK:'FKP',FM:'USD',FO:'DKK',FR:'EUR',GA:'XAF',GB:'GBP',GD:'XCD',GE:'GEL',GF:'EUR',GG:'GBP',GH:'GHS',GI:'GIP',GL:'DKK',GM:'GMD',GN:'GNF',GP:'EUR',GQ:'XAF',GR:'EUR',GT:'GTQ',GU:'USD',GW:'XOF',GY:'GYD',HK:'HKD',HN:'HNL',HR:'EUR',HT:'HTG',HU:'HUF',ID:'IDR',IE:'EUR',IL:'ILS',IM:'GBP',IN:'INR',IO:'USD',IQ:'IQD',IR:'IRR',IS:'ISK',IT:'EUR',JE:'GBP',JM:'JMD',JO:'JOD',JP:'JPY',KE:'KES',KG:'KGS',KH:'KHR',KI:'AUD',KM:'KMF',KN:'XCD',KP:'KPW',KR:'KRW',KW:'KWD',KY:'KYD',KZ:'KZT',LA:'LAK',LB:'LBP',LC:'XCD',LI:'CHF',LK:'LKR',LR:'LRD',LS:'LSL',LT:'EUR',LU:'EUR',LV:'EUR',LY:'LYD',MA:'MAD',MC:'EUR',MD:'MDL',ME:'EUR',MF:'EUR',MG:'MGA',MH:'USD',MK:'MKD',ML:'XOF',MM:'MMK',MN:'MNT',MO:'MOP',MP:'USD',MQ:'EUR',MR:'MRU',MS:'XCD',MT:'EUR',MU:'MUR',MV:'MVR',MW:'MWK',MX:'MXN',MY:'MYR',MZ:'MZN',NA:'NAD',NC:'XPF',NE:'XOF',NF:'AUD',NG:'NGN',NI:'NIO',NL:'EUR',NO:'NOK',NP:'NPR',NR:'AUD',NU:'NZD',NZ:'NZD',OM:'OMR',PA:'PAB',PE:'PEN',PF:'XPF',PG:'PGK',PH:'PHP',PK:'PKR',PL:'PLN',PM:'EUR',PN:'NZD',PR:'USD',PS:'ILS',PT:'EUR',PW:'USD',PY:'PYG',QA:'QAR',RE:'EUR',RO:'RON',RS:'RSD',RU:'RUB',RW:'RWF',SA:'SAR',SB:'SBD',SC:'SCR',SD:'SDG',SE:'SEK',SG:'SGD',SH:'SHP',SI:'EUR',SJ:'NOK',SK:'EUR',SL:'SLE',SM:'EUR',SN:'XOF',SO:'SOS',SR:'SRD',SS:'SSP',ST:'STN',SV:'USD',SX:'XCG',SY:'SYP',SZ:'SZL',TC:'USD',TD:'XAF',TF:'EUR',TG:'XOF',TH:'THB',TJ:'TJS',TK:'NZD',TL:'USD',TM:'TMT',TN:'TND',TO:'TOP',TR:'TRY',TT:'TTD',TV:'AUD',TW:'TWD',TZ:'TZS',UA:'UAH',UG:'UGX',UM:'USD',US:'USD',UY:'UYU',UZ:'UZS',VA:'EUR',VC:'XCD',VE:'VES',VG:'USD',VI:'USD',VN:'VND',VU:'VUV',WF:'XPF',WS:'WST',XK:'EUR',YE:'YER',YT:'EUR',ZA:'ZAR',ZM:'ZMW',ZW:'ZWG',AQ:'USD',BV:'USD',GS:'GBP',HM:'USD'};
   // AQ, BV and HM have no regular local shopping currency; USD is a display default, not an official local currency or shipping promise.
   var LANGS = 'en ur ar af az bg bn ca cs da de el es et fa fi fr ga gu he hi hr hu id is it ja kn ko lt lv ml mr ms nb nl pl ps pt ro ru sd sk sl sq sr sv sw ta th tr uk vi zh ak am as ast av ay ba be bo bs bua ce ceb ch ckb cy dv dz ee eu ff fil fy gd gl ht hy ilo ka kg kha kk kl km kok kv ky lb ln lo lua mai mg mh mi mk mn mt my ne no nr nso ny oc or os pa pag pap si sn so sr-cyrl ss st tn uz war wo xh yo zh-hans zu'.split(' ');
@@ -29,19 +29,20 @@
   var IS_BOT = /bot|crawl|spider|slurp|mediapartners|lighthouse|pagespeed|facebookexternalhit/i.test(navigator.userAgent || '');
 
   /* ---- automatic country, language and currency (no API keys) ----
-     Country: free keyless IP lookups, tried in order (GeoJS, ipwho.is, country.is); fallback = region of the browser language.
+     Country: Cloudflare's own country for this request (/cdn-cgi/trace), then keyless IP lookups (GeoJS, ipwho.is, country.is); fallback = region of the browser language.
      Language: the browser's own preference list (navigator.languages). Currency: from the country.
      Only the country code is kept (in this browser). Search-engine crawlers are skipped so they always see the default page. */
   var GEO_URLS = [
-    ['https://get.geojs.io/v1/ip/country.json', function (j) { return j.country; }],
-    ['https://ipwho.is/?fields=success,country_code', function (j) { return j.success === false ? '' : j.country_code; }],
-    ['https://api.country.is/', function (j) { return j.country; }]
+    ['/cdn-cgi/trace', function (t) { return (t.match(/^loc=([A-Z]{2})$/m) || [])[1]; }],
+    ['https://get.geojs.io/v1/ip/country.json', function (t) { return JSON.parse(t).country; }],
+    ['https://ipwho.is/?fields=success,country_code', function (t) { return JSON.parse(t).country_code; }],
+    ['https://api.country.is/', function (t) { return JSON.parse(t).country; }]
   ];
   function timedFetch(url, ms) { var c = new AbortController(), t = setTimeout(function () { c.abort(); }, ms); return fetch(url, { signal: c.signal, credentials: 'omit' }).finally(function () { clearTimeout(t); }); }
   function geoCountry(i) {
     i = i || 0; if (i >= GEO_URLS.length) return Promise.reject(new Error('geo'));
-    return timedFetch(GEO_URLS[i][0], 3500).then(function (r) { return r.json(); }).then(function (j) {
-      var cc = String(GEO_URLS[i][1](j) || '').toUpperCase(); if (!CUR[cc]) throw new Error('bad country'); return cc;
+    return timedFetch(GEO_URLS[i][0], 3500).then(function (r) { return r.text(); }).then(function (t) {
+      var cc = String(GEO_URLS[i][1](t) || '').toUpperCase(); if (!CUR[cc]) throw new Error('bad country'); return cc;
     }).catch(function () { return geoCountry(i + 1); });
   }
   function browserCountry() { var l = (navigator.languages && navigator.languages[0]) || navigator.language || ''; try { var r = new Intl.Locale(l).region; if (r && CUR[r]) return r; } catch (e) {} return ''; }
@@ -68,7 +69,7 @@
       save(state); paintHeader(); clearFx(); localiseText(document.body); destinationHome();
       window.dispatchEvent(new CustomEvent('sm:market', { detail: state }));
       if (applyAutoLang(lang)) return;
-      getRates().then(function () { convertIn(document); convertTagged(document); }).catch(function () { });
+      getRates().then(function () { convertIn(document); convertTagged(document); fxNote(); }).catch(function () { });
       note();
     });
   }
@@ -90,7 +91,7 @@
   /* One PKR-base FX table for all mapped currencies, with a USD-base
      provider fallback. Never invent fixed exchange rates. Preserve the
      signed-off PKR or USD amount used for checkout and structured data. */
-  var rateRequest = null, rateTimestamp = 0, staleRates = false;
+  var rateRequest = null, rateTimestamp = 0, staleRates = false, fxFailed = false;
   function validRates(input) {
     if (!input || typeof input !== 'object') return null;
     var result = {};
@@ -114,6 +115,16 @@
     result.PKR = 1;
     return result;
   }
+  /* Server-cached rates (wordpress/mu-plugins/sm-currency.php) when SM_CONFIG.currencyApi is set, else Frankfurter directly. Both are USD-base. */
+  function usdRates() {
+    var api = (window.SM_CONFIG || {}).currencyApi;
+    return jsonFX(api || 'https://api.frankfurter.dev/v2/rates?base=USD').then(function (j) {
+      if (api) return usdToPkrBase(j.rates);
+      var table = { USD: 1 };
+      j.forEach(function (x) { if (x.base === 'USD') table[x.quote] = x.rate; });
+      return usdToPkrBase(table);
+    });
+  }
   function getRates(force) {
     if (rates && !force && Date.now() - rateTimestamp < RATE_TTL) return Promise.resolve(rates);
     if (rateRequest) return rateRequest;
@@ -126,13 +137,15 @@
       rates = validRates(cached.r); rateTimestamp = cached.at; staleRates = false;
       return Promise.resolve(rates);
     }
-    rateRequest = jsonFX('https://open.er-api.com/v6/latest/PKR')
-      .then(function (j) {
-        if (j.result !== 'success') throw new Error('PKR exchange response invalid');
-        var checked = validRates(j.rates);
-        if (!checked) throw new Error('PKR rate table incomplete');
-        checked.PKR = 1;
-        return checked;
+    rateRequest = usdRates()
+      .catch(function () {
+        return jsonFX('https://open.er-api.com/v6/latest/PKR').then(function (j) {
+          if (j.result !== 'success') throw new Error('PKR exchange response invalid');
+          var checked = validRates(j.rates);
+          if (!checked) throw new Error('PKR rate table incomplete');
+          checked.PKR = 1;
+          return checked;
+        });
       })
       .catch(function () {
         return jsonFX('https://open.er-api.com/v6/latest/USD').then(function (j) {
@@ -150,7 +163,7 @@
           });
       })
       .then(function (next) {
-        rates = next; rateTimestamp = Date.now(); staleRates = false;
+        rates = next; rateTimestamp = Date.now(); staleRates = fxFailed = false;
         try { localStorage.setItem(RATE_KEY, JSON.stringify({ at: rateTimestamp, r: rates })); } catch (e) {}
         window.dispatchEvent(new CustomEvent('sm:fx-rates', { detail: { at: rateTimestamp, stale: false } }));
         return rates;
@@ -162,15 +175,17 @@
           return rates;
         }
         console.warn('[SMMarket] Exchange rates unavailable; leaving base prices unchanged.', e);
-        rates = null;
+        rates = null; fxFailed = true; fxNote();
         throw e;
       })
       .finally(function () { rateRequest = null; });
     return rateRequest;
   }
   function fmt(v, cur) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, numberingSystem: 'latn', currencyDisplay: 'symbol' }).format(v); } catch (e) { return cur + ' ' + v.toFixed(2); } }
-  /* Shows prices in the visitor's currency only: "Rs 1,234" / "$1.23 – $4.56" are replaced by "SAR 16.70".
-     The original markup (with its PKR/USD schema.org microdata) stays in the DOM, hidden, and comes back on PKR. */
+  /* Estimates of 100 or more drop the decimals: "PKR 13,482", not "PKR 13,482.27". */
+  function estimate(v, cur) { return v < 100 ? fmt(v, cur) : new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, numberingSystem: 'latn', maximumFractionDigits: 0 }).format(v); }
+  /* Shows both amounts: "≈ SAR 184" and the real price, "USD $49.00" or "Rs 1,234".
+     The original markup (with its PKR/USD schema.org microdata) stays in the DOM, hidden, and comes back when the currencies match. */
   var PRICE_SEL = '.cx-price, .ny-price, .seasonal-archive-price, .old-price, .sm-total__sum, #smvm-price, .sm-card__price, .big-price, .smhv-price, .smh-cart__total, .smtp-price, .cart-line .price, .summary-row b, .sm-cat__price, .sm-stack__price, .sm-total dd, .sm-related-price, .sm-static-links > li > span';
   function convertIn(root) {
     if (!rates || !rates[state.currency]) return;
@@ -182,12 +197,12 @@
       if (el.closest('[data-no-fx], [contenteditable], .sm-fx-orig, input, textarea, select')) return;
       var rs = t.match(/(?:Rs\.?|PKR)\s*([\d,]+(?:\.\d+)?)/gi), us = t.match(/(?:US\$|USD|\$)\s*([\d,]+(?:\.\d+)?)/gi);
       if (rs && state.currency === 'PKR') return;
-      if (rs) rs.forEach(function (x) { out.push(fmt(parseFloat(x.replace(/[^\d.]/g, '')) * to, state.currency)); });
-      else if (us && usd) { if (state.currency === 'USD') return; us.forEach(function (x) { out.push(fmt(parseFloat(x.replace(/[^\d.]/g, '')) / usd * to, state.currency)); }); }
+      if (rs) rs.forEach(function (x) { out.push(estimate(parseFloat(x.replace(/[^\d.]/g, '')) * to, state.currency)); });
+      else if (us && usd) { if (state.currency === 'USD') return; us.forEach(function (x) { out.push(estimate(parseFloat(x.replace(/[^\d.]/g, '')) / usd * to, state.currency)); }); }
       if (!out.length) return;
       out[0] = '≈ ' + out[0];   /* converted amounts are estimates: say so */
-      var pkrNote = (rs && el.matches('.big-price')) ? ' <small class="sm-pkr">' + esc(rs[0].replace(/\s+/g, ' ') + ' · you pay in PKR') + '</small>' : '';   /* product page: the real PKR price stays visible next to the estimate */
-      var extra = (/est\./.test(t) ? ' <small class="sm-est">est.</small>' : '') + pkrNote;
+      var real = rs ? rs.map(function (x) { return x.replace(/\s+/g, ' '); }) : us.map(function (x) { return 'USD $' + x.replace(/[^\d.,]/g, ''); });
+      var extra = ' <small class="sm-fx-real" style="display:block;font-size:.72em;font-weight:600;opacity:.85">' + esc(real.join(' – ')) + '</small>';
       el.dataset.fx = state.currency;
       el.innerHTML = '<span class="sm-fx-orig" hidden>' + src + '</span><span class="sm-fx" title="Estimated FX conversion from ' + (rs ? 'PKR' : 'USD') + '">' + esc(out.join(' – ')) + '</span>' + extra;
     });
@@ -388,9 +403,26 @@
       var u = new URL(location.href); if (lang === 'en') u.searchParams.delete('gdcs_lang'); else u.searchParams.set('gdcs_lang', lang);
       document.cookie = 'sm_lang=' + lang + ';path=/;max-age=31536000'; location.href = u.toString(); return;
     }
-    getRates().then(function () { convertIn(document); convertTagged(document); }).catch(function () {});
+    getRates().then(function () { convertIn(document); convertTagged(document); fxNote(); }).catch(function () {});
   }
 
+  /* One visible line above the page content whenever estimates are shown, or when rates failed and prices stay as listed. */
+  function fxNote() {
+    var usdItems = false, pkrItems = false;
+    document.querySelectorAll('.sm-fx-real').forEach(function (e) { if (e.textContent.indexOf('USD') >= 0) usdItems = true; else pkrItems = true; });
+    var msg = usdItems || pkrItems
+      ? 'Prices in local currency are estimates only. ' + (usdItems ? 'The final charge is in USD.' : 'Pakistan products are priced in PKR.') + (usdItems && pkrItems ? ' Pakistan products are priced in PKR.' : '')
+      : fxFailed && document.querySelector(PRICE_SEL) ? 'Local currency rates are unavailable right now, so prices are shown in their original currency.' : '';
+    var el = document.getElementById('sm-fx-note');
+    if (!msg) { if (el) el.remove(); return; }
+    if (!el) {
+      var main = document.querySelector('main'); if (!main) return;
+      el = document.createElement('p'); el.id = 'sm-fx-note'; el.setAttribute('role', 'note');
+      el.style.cssText = 'margin:0;padding:8px 16px;background:#f1f8f3;color:#14532d;font-size:14px;line-height:1.4;text-align:center';
+      main.parentNode.insertBefore(el, main);
+    }
+    if (el.textContent !== msg) el.textContent = msg;
+  }
   function seasonalFxNote() {
     var root = document.querySelector('.smxmas,.smny'); if (!root) return;
     var el = root.querySelector('[data-seasonal-fx-note]');
@@ -402,7 +434,7 @@
     paintHeader(); seasonalFxNote();
     document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-gdcs-market], [data-gdl-header-language], [data-gdl-header-currency]'); if (t) { e.preventDefault(); e.stopPropagation(); open(); } }, true);
     // Shared display-only FX: use one rate table, including USD items shown in PKR.
-    var queued = false, again = function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; paintHeader(); convertIn(document); convertTagged(document); seasonalFxNote(); localiseText(document.body); destinationHome(); }); };
+    var queued = false, again = function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; paintHeader(); convertIn(document); convertTagged(document); fxNote(); seasonalFxNote(); localiseText(document.body); destinationHome(); }); };
     localiseText(document.body); destinationHome();
 
     var mutationTimer = 0, nextFxRetry = 0;

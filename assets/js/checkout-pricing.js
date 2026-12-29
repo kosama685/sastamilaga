@@ -30,7 +30,16 @@ async function json(url,options={},attempts=3){
 async function quote(rows,country,postalCode=''){
  country=String(country||'').toUpperCase();
  if(!/^[A-Z]{2}$/.test(country)||!rows.length)throw Error('Choose a destination and add products.');
- const cfg=g.SM_CONFIG||{},local=rows.filter(r=>r.type==='local'),cj=rows.filter(r=>r.type==='cj');
+ const cfg=g.SM_CONFIG||{};
+ if(cfg.orderTotalApi){
+  // The server prices every line itself; the browser only displays the result.
+  const r=await fetch(cfg.orderTotalApi,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(60000),
+   body:JSON.stringify({country,postalCode,items:rows.map(({type,id,vkey,qty,url})=>({type,id,vkey,qty,url}))})});
+  const total=await r.json();
+  if(!r.ok||!(total.totalUSD>0))throw Error(total.message||'The order total is unavailable. Request a quotation or try again.');
+  return {...total,checkedAt:Date.now(),cart:JSON.stringify(rows)};
+ }
+ const local=rows.filter(r=>r.type==='local'),cj=rows.filter(r=>r.type==='cj');
  if(local.length&&country!=='PK')throw Error('Delivery for local items outside Pakistan needs a quotation. You can still submit the combined cart.');
  if(local.some(r=>!Number.isFinite(r.unit)||r.unit<=0))throw Error('A selected local option needs a price quotation.');
  const localSubtotal=cents(local.reduce((sum,r)=>sum+r.unit*r.qty,0));
