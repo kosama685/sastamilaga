@@ -7,9 +7,12 @@ export const BANNED = [
   'Hassle-free 7-day returns',
   'cash on delivery across Pakistan',
   'Cash on delivery across Pakistan',
+  'Cash on delivery is available across Pakistan',
+  'bank transfer and wallets also work',
+  'PayPal, bank transfer, COD',
 ];
 export const SOURCES = ['partials/chrome.json', 'partials/chrome-runtime.json', 'tools/enhance-faq-schema.mjs',
-  'tools/enrich-categories.mjs', 'tools/build-blog.mjs', 'assets/js/pdp-static.js'];
+  'tools/enrich-categories.mjs', 'tools/build-blog.mjs', 'assets/js/pdp-static.js', 'app.js', '404.html'];
 export const scan = (name, text) => BANNED.filter(b => text.includes(b)).map(b => `${name}: "${b}"`);
 async function main() {
   const bad = [];

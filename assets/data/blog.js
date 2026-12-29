@@ -8,7 +8,7 @@ window.SM_BLOG = [
   {
     slug: 'how-cash-on-delivery-works',
     title: 'How cash on delivery works at Sasta Milaga',
-    description: 'Order now, pay when the parcel reaches you. A step-by-step guide to cash on delivery across Pakistan, including delivery charges and returns.',
+    description: 'Order now, pay when the parcel reaches you. A step-by-step guide to cash on delivery if eligible, including delivery charges and returns.',
     publish: '2026-11-09', updated: '2026-11-09', author: 'Sasta Milaga team', category: 'Shopping guides',
     tags: ['cash on delivery', 'COD Pakistan', 'how to order'],
     image: 'assets/brand/og-default-1200x630.jpg',

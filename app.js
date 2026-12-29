@@ -466,7 +466,7 @@ function renderHowToOrder() {
   renderApp(`<section class="sm-page">${pageHead('How to order', 'Three steps from cart to your door.')}
     <ol class="sm-steps-list">
       <li><h2>Pick your products</h2><p>Browse categories or search, then choose <b>Add to cart</b>. Your cart stays on this device.</p></li>
-      <li><h2>Place the order</h2><p>At checkout, enter your name, phone and full delivery address. Cash on delivery is available across Pakistan; bank transfer and wallets also work.</p></li>
+      <li><h2>Place the order</h2><p>At checkout, enter your name, phone and full delivery address. Cash on delivery is available for eligible orders in Pakistan; PayPal and card payments are also offered at checkout.</p></li>
       <li><h2>Confirm payment and delivery</h2><p>Our team calls or messages you on WhatsApp to confirm the order, delivery charge and timing before dispatch.</p></li>
     </ol>
     <p class="sm-page-actions"><a class="sm-btn" href="#/shop">Start shopping</a> <a class="sm-btn sm-btn--ghost" href="${waLink('Assalam o Alaikum! I want to order from Sasta Milaga.')}" target="_blank" rel="noopener">Order on WhatsApp</a></p></section>`);
@@ -1155,7 +1155,7 @@ function renderListing(type, val, qs) {
     subtitle = type === 'videos' ? `${base.length.toLocaleString()} products with a video: see the size, colour and how it works` : `${base.length.toLocaleString()} products across ${categories.length} categories`;
     setSEO({
       title      : type === 'videos' ? 'Product videos – watch before you buy' : 'Shop all products',
-      description: type === 'videos' ? `Watch videos of ${base.length.toLocaleString()} products before you buy at Sasta Milaga. Prices in PKR, cash on delivery in Pakistan.` : `Shop ${base.length.toLocaleString()} products in PKR at Sasta Milaga with cash on delivery across Pakistan.`,
+      description: type === 'videos' ? `Watch videos of ${base.length.toLocaleString()} products before you buy at Sasta Milaga. Prices in PKR, cash on delivery in Pakistan.` : `Shop ${base.length.toLocaleString()} products in PKR at Sasta Milaga with cash on delivery if eligible in Pakistan.`,
       url        : `${SITE_URL}/#/${type}`
     });
   } else {
@@ -1494,7 +1494,7 @@ function renderPDP(handle) {
       '<div class="pdp-side">',
         `<section class="sm-del" aria-labelledby="del-h"><h2 id="del-h">${ic(TRUCK, 22)} Delivery information</h2>`,
           `<div class="sm-del__row">${ic(TRUCK, 24)}<b>Standard delivery</b><small>Across Pakistan. Free on orders over ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. Delivery time is confirmed on WhatsApp.</small></div>`,
-          `<div class="sm-del__row">${ic('<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/>', 24)}<b>Pay on delivery</b><small>Cash on delivery across Pakistan, or bank transfer and PayPal at checkout.</small></div>`,
+          `<div class="sm-del__row">${ic('<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/>', 24)}<b>Pay on delivery</b><small>Cash on delivery if eligible, or PayPal and card at checkout.</small></div>`,
           `<div class="sm-del__row">${ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', 24)}<b>Outside Pakistan?</b><small>Browse the <a href="#/global">Global shop</a> for worldwide delivery with the carrier price for your country.</small></div>`,
         '</section>',
         `<section class="pdp-share"><h2>Share this product</h2>${buildShareBar(p)}</section>`,
@@ -1506,7 +1506,7 @@ function renderPDP(handle) {
       '<div role="tablist" aria-label="Product information tabs"><button type="button" role="tab" aria-selected="true" data-tab="tab-d">Description</button><button type="button" role="tab" aria-selected="false" data-tab="tab-s">Details</button><button type="button" role="tab" aria-selected="false" data-tab="tab-r">Delivery &amp; returns</button></div>',
       `<div role="tabpanel" id="tab-d"><p style="margin:0">${esc(p.d || p.sd || p.seoD || 'Full product details at Sasta Milaga.')}</p></div>`,
       `<div role="tabpanel" id="tab-s" hidden><p style="margin:0 0 .6rem">${p.sku ? `SKU: <code>${esc(p.sku)}</code> &nbsp;|&nbsp; ` : ''}ID: <code>${esc(p.id)}</code></p>${(p.tags || []).length ? `<div class="tags-wrap">${(p.tags || []).map(tagLink).join('')}</div>` : ''}</div>`,
-      `<div role="tabpanel" id="tab-r" hidden><p style="margin:0">Cash on delivery across Pakistan. Delivery is free on orders over ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. If an item arrives damaged or wrong, send us a return request within 7 days on WhatsApp.</p></div>`,
+      `<div role="tabpanel" id="tab-r" hidden><p style="margin:0">Cash on delivery if eligible in Pakistan. Delivery is free on orders over ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. If an item arrives damaged or wrong, send us a return request within 7 days on WhatsApp.</p></div>`,
     '</section>',
 
     '<section class="section">',
@@ -1829,7 +1829,7 @@ function renderCheckout() {
   const HERO = '<svg class="sm-co-hero__art" viewBox="0 0 560 190" fill="none" aria-hidden="true"><path d="M0 150c120-30 260-40 560-6V190H0z" fill="#0F7A3B" opacity=".92"/><path d="M0 162c160-34 330-30 560-4" stroke="#FF8A00" stroke-width="6" stroke-linecap="round"/><g fill="#0B3B20" opacity=".78"><rect x="300" y="64" width="14" height="86"/><path d="M307 30l7 34h-14z"/><rect x="332" y="92" width="38" height="58"/><path d="M332 92q19-34 38 0z"/><rect x="392" y="78" width="10" height="72"/><path d="M397 40l5 38h-10z"/><rect x="420" y="104" width="30" height="46"/><rect x="462" y="86" width="22" height="64"/><path d="M473 52l11 34h-22z"/><rect x="500" y="110" width="40" height="40"/></g><g transform="translate(120 22) rotate(-9)"><path d="M0 40 118 26l44-30c6-4 14-3 14 3 0 3-3 7-8 10l-30 22 26 46-12 4-42-34-52 8-16 14-10-2 6-20-18-6z" fill="#fff" stroke="#0F7A3B" stroke-width="3" stroke-linejoin="round"/></g></svg>';
   renderApp(`<div class="sm-co">
     <header class="sm-co-hero"><div class="sm-co-hero__txt"><p class="sm-co-hero__k">Secure checkout</p><h1>Complete your order</h1><p class="sm-co-hero__sub">Fast · Secure · Hassle-free</p>
-      <ul class="sm-co-badges" role="list"><li>${ico('<path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>')}<span><b>Secure payment options</b>PayPal, bank transfer, COD</span></li><li>${ico('<path d="M5 12.5 10 17.5 19 7"/>')}<span><b>Order saved first</b>Nothing is lost</span></li><li>${ico('<path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/>')}<span><b>WhatsApp support</b>Regional teams</span></li></ul></div>${HERO}</header>
+      <ul class="sm-co-badges" role="list"><li>${ico('<path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>')}<span><b>Secure payment options</b>PayPal, card, COD if eligible</span></li><li>${ico('<path d="M5 12.5 10 17.5 19 7"/>')}<span><b>Order saved first</b>Nothing is lost</span></li><li>${ico('<path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.6Z"/>')}<span><b>WhatsApp support</b>Regional teams</span></li></ul></div>${HERO}</header>
     <div class="checkout-layout sm-co-layout">
       <form id="checkoutForm" class="sm-co-form" onsubmit="placeOrder(event)">
         <input type="hidden" name="subject" value="New Order from Sasta Milaga">
