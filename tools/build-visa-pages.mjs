@@ -72,8 +72,8 @@ function shell({rel, title, desc, robots = 'index, follow, max-image-preview:lar
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="${robots}">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Sasta Milaga"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Sasta Milaga"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="https://sastamilaga.com/assets/brand/og-default-1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sastamilaga.com/assets/brand/og-default-1200x630.jpg">
 <meta name="theme-color" content="#0F7A3B">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
