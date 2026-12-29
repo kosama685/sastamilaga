@@ -9,6 +9,7 @@ function wp_upload_dir() { return array( 'basedir' => $GLOBALS['dir'] ); } funct
 function get_transient( $k ) { return $GLOBALS['tr'][ $k ] ?? false; } function set_transient( $k, $v ) { $GLOBALS['tr'][ $k ] = $v; }
 function wp_json_encode( $x ) { return json_encode( $x ); } function sanitize_text_field( $x ) { return trim( strip_tags( $x ) ); }
 function wp_remote_get( $url ) { ++$GLOBALS['calls']; return ( $GLOBALS['http'] )( $url ); }
+function wp_remote_post( $url, $args ) { return ( $GLOBALS['post'] )( $url, json_decode( $args['body'], true ) ); }
 function wp_remote_retrieve_response_code( $r ) { return is_wp_error( $r ) ? '' : $r[0]; } function wp_remote_retrieve_body( $r ) { return is_wp_error( $r ) ? '' : $r[1]; }
 require __DIR__ . '/../wordpress/mu-plugins/sm-currency.php';
 function ok( $cond, $name ) { echo ( $cond ? 'ok   ' : 'FAIL ' ) . $name . "\n"; if ( ! $cond ) { $GLOBALS['failed'] = true; } }
@@ -16,10 +17,11 @@ $rates = array( array( 'base' => 'USD', 'quote' => 'PKR', 'rate' => 275.0 ), arr
 $page  = '<script type="application/ld+json">{"@type":"Product","offers":{"priceCurrency":"PKR","price":"1000","availability":"https://schema.org/InStock"}}</script>';
 $up    = function ( $url ) use ( $rates, $page ) {
 	if ( strpos( $url, 'frankfurter' ) ) { return array( 200, json_encode( $rates ) ); }
-	if ( strpos( $url, '/api/cj/product' ) ) { return array( 200, '{"variants":[{"vid":"V1","price":5},{"vid":"V2","price":7.5}]}' ); }
+	if ( strpos( $url, '/api/cj/product' ) ) { return array( 200, '{"variants":[{"vid":"V1","price":5,"weight":50},{"vid":"V2","price":7.5,"weight":490}]}' ); }
 	return array( 200, $page );
 };
 $GLOBALS['http'] = $up;
+$GLOBALS['post'] = function ( $url, $b ) { $GLOBALS['quoted'] = $b['items']; return array( 200, json_encode( array( 'currency' => 'USD', 'country' => $b['country'], 'methods' => array( array( 'name' => 'Fast', 'price' => 90 ), array( 'name' => 'Packet', 'price' => 80.1 ) ) ) ) ); };
 
 ok( count( smcur_map() ) >= 249, 'every ISO country is mapped (' . count( smcur_map() ) . ')' );
 $_SERVER = array( 'HTTP_CF_IPCOUNTRY' => 'SA', 'GEOIP_COUNTRY_CODE' => 'DE' );
@@ -32,12 +34,15 @@ $n = $GLOBALS['calls']; smcur_view( 'PK' ); ok( $n === $GLOBALS['calls'], 'secon
 
 $cart = array( array( 'type' => 'cj', 'id' => 'P1', 'vkey' => 'V1', 'qty' => 3, 'unit' => 0.01 ), array( 'type' => 'cj', 'id' => 'P1', 'vkey' => 'V2', 'qty' => 1 ) );
 $t    = smcur_order_total( $cart, 'SA', '12345' );
-ok( 47.0 === $t['totalUSD'] && 20.0 === $t['globalShipping'], 'global total: 3x6 + 9 + 2x10 flat; browser price ignored' );
-ok( 'SAR' === $t['estimate']['currency'] && 176.25 === $t['estimate']['amount'], 'estimate accompanies the USD total' );
+ok( 117.1 === $t['totalUSD'] && 90.1 === $t['globalShipping'], 'global total: 3x6 + 9 + 10 flat (150 g) + 80.10 live (490 g); browser price ignored' );
+ok( array( array( 'pid' => 'P1', 'vid' => 'V2', 'qty' => 1 ) ) === $GLOBALS['quoted'], 'only the heavy line is quoted' );
+ok( 'SAR' === $t['estimate']['currency'] && 439.13 === $t['estimate']['amount'], 'estimate accompanies the USD total' );
 $local = array( array( 'type' => 'local', 'id' => 'hhc-1', 'vkey' => '', 'qty' => 2, 'url' => 'https://sastamilaga.com/p/x-1.html' ) );
 $t     = smcur_order_total( $local, 'PK', '' ); ok( 8.18 === $t['totalUSD'] && 250 === $t['localShipping'], 'local: (2000 + 250) PKR in USD' );
 ok( is_wp_error( smcur_order_total( $local, 'SA', '' ) ), 'local items are not sold abroad' );
 $local[0]['url'] = 'https://evil.example/p/x.html'; ok( is_wp_error( smcur_order_total( $local, 'PK', '' ) ), 'foreign price URL refused' );
+$post = $GLOBALS['post']; $GLOBALS['post'] = function () { return array( 200, '{"currency":"USD","country":"SA","methods":[]}' ); };
+ok( is_wp_error( smcur_order_total( $cart, 'SA', '' ) ), 'no carrier rate for a heavy line: quotation, never the flat rate' ); $GLOBALS['post'] = $post;
 $cart[0]['qty'] = 0; ok( is_wp_error( smcur_order_total( $cart, 'SA', '' ) ), 'bad quantity refused' );
 $cart[0]['qty'] = 1; $cart[0]['vkey'] = 'NOPE'; ok( is_wp_error( smcur_order_total( $cart, 'SA', '' ) ), 'unknown option refused, never substituted' );
 
