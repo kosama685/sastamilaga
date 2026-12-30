@@ -50,7 +50,7 @@ test('the selected CJ carrier is preserved in the real cart and payment calculat
 
 test('product page includes cache-busted shipping widget assets', () => {
   assert.match(template, /global-pdp\.css\?v=20261211-related1/);
-  assert.match(template, /global-pdp\.js\?v=limit-20261230/);
+  assert.match(template, /global-pdp\.js\?v=limit-20261230b/);
 });
 
 test('CJ real example: one US$3.30 item plus 3 quoted carriers', () => {

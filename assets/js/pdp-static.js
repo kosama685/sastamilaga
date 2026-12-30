@@ -105,5 +105,5 @@
     document.dispatchEvent(new CustomEvent('sm:pdp-ready'));
     var rv = document.createElement('script'); rv.src = (root || prefix) + 'assets/js/pdp-reviews.js'; rv.defer = true; document.head.appendChild(rv);
   }
-  if (window.SM_CONFIG) run(); else { var s = document.createElement('script'); s.src = (root || prefix) + 'assets/js/config.js?v=product-sales-reviews-20261212'; s.onload = run; s.onerror = run; document.head.appendChild(s); }
+  if (window.SM_CONFIG) run(); else { var s = document.createElement('script'); s.src = (root || prefix) + 'assets/js/config.js?v=limit-20261230b'; s.onload = run; s.onerror = run; document.head.appendChild(s); }
 })();

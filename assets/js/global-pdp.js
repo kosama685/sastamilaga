@@ -630,7 +630,7 @@
   // Nothing else on this page is sure to load the shop settings, and the flat rate needs them. Without them the delivery check asks for a live quote.
   if (window.SM_CONFIG) load();
   else {
-    var cfgScript = document.createElement('script'); cfgScript.src = '/assets/js/config.js?v=limit-20261229';
+    var cfgScript = document.createElement('script'); cfgScript.src = '/assets/js/config.js?v=limit-20261230b';
     cfgScript.onload = cfgScript.onerror = function () { load(); };
     document.head.appendChild(cfgScript);
   }

@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
 
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 function load(shippingBehaviour, cfg = {}) {
@@ -58,7 +59,7 @@ test('no live rate for a heavy line: no total, never the flat rate', async () =>
 });
 
 test('rate 0 sends every line to the live quote', async () => {
-  const { quote } = load(undefined, { globalFlatShippingUSD: 0 });
+  const { quote } = load(undefined, { globalFlatRateUSD: 0 });
   assert.equal((await quote([row('PID-A', 'V1', 1)], 'DE', '')).globalShipping, 80.1);
 });
 
@@ -75,4 +76,16 @@ test('checkout ignores a saved delivery price that expired or was for another qu
   assert.equal(current({...line, qty: 2}), false);
   assert.equal(current({...line, shipExpiresAt: Date.now() - 1}), false);
   assert.equal(current({...line, ship: ''}), false);
+});
+
+test('scripts cached from before the weight limit find no flat rate in the new settings', () => {
+  assert.doesNotMatch(read('assets/js/config.js'), /^\s*globalFlatShippingUSD\s*:/m);
+});
+
+test('every loader of the shipping scripts uses the same version tag', () => {
+  // Bump the tag everywhere when one of these files changes. Without a tag, /app.js and /assets/js/config.js come from the live TV Worker's frozen copy.
+  const out = execFileSync('git', ['grep', '-hoE', "(/|\")(app|assets/js/(config|global|global-pdp|market|checkout-pricing))\\.js(\\?v=[A-Za-z0-9._-]+)?[\"']",
+    '--', '*.html', 'assets/js/*.js', 'workers/global-pdp/worker.js', ':!backup', ':!docs', ':!reports'], { encoding: 'utf8', cwd: new URL('..', import.meta.url), maxBuffer: 1e8 });
+  const tags = new Set(out.trim().split('\n').filter(l => !/app\.js'$/.test(l)).map(l => (/\?v=([^"']+)/.exec(l) || [, 'none: ' + l])[1]));
+  assert.equal(tags.size, 1, [...tags].join(', '));
 });
