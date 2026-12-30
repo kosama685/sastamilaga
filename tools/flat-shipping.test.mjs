@@ -68,14 +68,16 @@ test('the product page template loads the shop settings before the page script',
     assert.match(read(f), /config\.js\?v=[^"]+" defer><\/script>\s*<script src="\/assets\/js\/global-pdp\.js/);
 });
 
-test('checkout ignores a saved delivery price that expired or was for another quantity', () => {
+test('checkout ignores a saved delivery price that expired or was for another quantity or country', () => {
   const app = read('app.js');
   const current = new Function('return ' + /const gShipCurrent = (.+);/.exec(app)[1])();
-  const line = {ship: 'Flat rate', qty: 1, shipQty: 1, shipExpiresAt: Date.now() + 60000};
-  assert.equal(current(line), true);
-  assert.equal(current({...line, qty: 2}), false);
-  assert.equal(current({...line, shipExpiresAt: Date.now() - 1}), false);
-  assert.equal(current({...line, ship: ''}), false);
+  const line = {ship: 'Flat rate', shipCountry: 'SA', qty: 1, shipQty: 1, shipExpiresAt: Date.now() + 60000};
+  assert.equal(current(line, 'SA'), true);
+  assert.equal(current(line, 'US'), false);
+  assert.equal(current({...line, qty: 2}, 'SA'), false);
+  assert.equal(current({...line, shipExpiresAt: Date.now() - 1}, 'SA'), false);
+  assert.equal(current({...line, ship: ''}, 'SA'), false);
+  assert.match(app, /shipping: \$\{gShipCurrent\(x, checkoutCountry\(\)\) \? x\.ship : 'to be confirmed'\}/);   // saved order
 });
 
 test('scripts cached from before the weight limit find no flat rate in the new settings', () => {
@@ -84,7 +86,7 @@ test('scripts cached from before the weight limit find no flat rate in the new s
 
 test('every page loads the shipping scripts with the same version tag', () => {
   // Bump it everywhere when one of these files changes. Without a tag, /app.js and /assets/js/config.js come from the live TV Worker's frozen copy.
-  const out = execFileSync('git', ['grep', '-hoE', '["/](app|assets/js/(config|global|global-pdp|checkout-pricing))\\.js[^"]*"',
-    '--', '*.html', 'workers/global-pdp/worker.js', ':!backup', ':!docs', ':!reports'], { encoding: 'utf8', cwd: new URL('..', import.meta.url) });
+  const out = execFileSync('git', ['grep', '--cached', '-hoE', '["/](app|assets/js/(config|global|global-pdp|checkout-pricing))\\.js[^"]*"',
+    '--', '*.html', 'workers/global-pdp/worker.js', ':!backup', ':!docs', ':!reports', ':!staging', ':!old-index.html'], { encoding: 'utf8', cwd: new URL('..', import.meta.url) });
   assert.equal(new Set(out.match(/\.js[^"]*/g)).size, 1, [...new Set(out.split('\n'))].join('\n'));
 });

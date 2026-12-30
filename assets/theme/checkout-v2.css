@@ -24,6 +24,7 @@
 .sm-co .sm-gco{margin-top:1rem}
 .sm-co-ship{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border-radius:16px;background:var(--mint);border:2px solid var(--g)}
 .sm-co-ship svg{color:var(--g);flex:none}.sm-co-ship b{display:block;color:var(--deep)}.sm-co-ship small{color:#4f6657}.sm-co-ship div{flex:1}.sm-co-ship .sm-co-ship__p{flex:none;font-size:1.05rem;color:var(--g)}
+@media(max-width:600px){.sm-gco .cart-line>div:last-child{grid-column:auto;display:block}.sm-co-ship{flex-wrap:wrap}.sm-co-ship .sm-co-ship__p{flex-basis:100%}}
 .sm-co-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem}
 .sm-co .sm-co-tile{display:grid;justify-items:center;align-content:center;gap:.5rem;min-height:92px;padding:.8rem .6rem;border-radius:16px;border:2px solid rgba(15,122,59,.16);background:#fff;color:var(--deep);font:700 .92rem/1.25 inherit;text-align:center;cursor:pointer;transition:transform .25s var(--ease),border-color .2s,background-color .2s,box-shadow .25s}
 .sm-co .sm-co-tile svg{color:var(--g)}
