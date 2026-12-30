@@ -101,3 +101,10 @@ test('homepage shopping topic, metadata, canonical and internal navigation agree
  assert.ok(d.querySelector('a[href="c/global/index.html"]'));assert.ok(d.querySelector('a[href="shop/"]'));
  assert.doesNotMatch(d.body.textContent,/Worldwide on global items/);
 });
+
+test('the app keeps the homepage title and description from index.html', () => {
+  const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const text = s => s.replace(/&amp;/g, '&');
+  assert.ok(app.includes(`title: '${text(/<title>([^<]*) \| Sasta Milaga/.exec(html)[1])}'`));
+  assert.ok(app.includes(`description: '${text(/<meta name="description" content="([^"]*)"/.exec(html)[1])}'`));
+});
