@@ -1756,9 +1756,11 @@ window.removeCart = removeCart;
 const gLines = () => (window.SMGCart ? window.SMGCart.get() : []);
 const gFmt = n => (window.SMGCart ? window.SMGCart.fmt(n) : '$' + Number(n).toFixed(2));
 const gSub = () => gLines().reduce((s, x) => s + x.unit * x.qty, 0);
+// A saved delivery price holds for the quoted quantity until it expires. An older cart can still carry a flat rate the item no longer qualifies for.
+const gShipCurrent = x => Boolean(x.ship) && (!Number(x.shipQty) || Number(x.shipQty) === Number(x.qty)) && (!Number(x.shipExpiresAt) || Number(x.shipExpiresAt) > Date.now());
 function globalBlock(G) {
   if (!G.length) return '';
-  return `<section class="sm-gco" style="grid-column:1/-1" aria-label="Global items"><h3 style="margin:0 0 4px">Global items (prepaid)</h3><p class="product-meta" style="margin:0 0 10px">Shipped from our supplier. Light items ship at a flat rate; heavier or bulk lines use the current carrier rate for your destination, shown before online payment.</p><label style="display:block;margin-bottom:10px"><span>Delivery country (two-letter code, e.g. PK, SA, GB, US)</span><input name="delivery_country" aria-label="Delivery country code" autocomplete="country" maxlength="2" pattern="[A-Za-z]{2}" required value="${esc(checkoutInitialCountry(G))}"></label><label style="display:block;margin-bottom:10px"><span>Delivery postcode (if applicable)</span><input name="delivery_postcode" aria-label="Delivery postcode" autocomplete="postal-code" maxlength="12" value="${esc(checkoutInitialPostcode(G))}"></label>${G.map(x => `<div class="cart-line"><img src="${esc(x.img)}" alt="${esc(x.name)}" width="64" height="64" onerror="this.src=window.fallbackImg"><div><b>${esc(x.name)}</b><p style="color:var(--muted);margin:4px 0">${x.vname ? esc(x.vname) + ' · ' : ''}Qty ${x.qty} · ${gFmt(x.unit * x.qty)}${x.ship ? '<br>Shipping: ' + esc(x.ship) : '<br>Shipping: confirmed on WhatsApp'}</p></div></div>`).join('')}</section>`;
+  return `<section class="sm-gco" style="grid-column:1/-1" aria-label="Global items"><h3 style="margin:0 0 4px">Global items (prepaid)</h3><p class="product-meta" style="margin:0 0 10px">Shipped from our supplier. Light items ship at a flat rate; heavier or bulk lines use the current carrier rate for your destination, shown before online payment.</p><label style="display:block;margin-bottom:10px"><span>Delivery country (two-letter code, e.g. PK, SA, GB, US)</span><input name="delivery_country" aria-label="Delivery country code" autocomplete="country" maxlength="2" pattern="[A-Za-z]{2}" required value="${esc(checkoutInitialCountry(G))}"></label><label style="display:block;margin-bottom:10px"><span>Delivery postcode (if applicable)</span><input name="delivery_postcode" aria-label="Delivery postcode" autocomplete="postal-code" maxlength="12" value="${esc(checkoutInitialPostcode(G))}"></label>${G.map(x => `<div class="cart-line"><img src="${esc(x.img)}" alt="${esc(x.name)}" width="64" height="64" onerror="this.src=window.fallbackImg"><div><b>${esc(x.name)}</b><p style="color:var(--muted);margin:4px 0">${x.vname ? esc(x.vname) + ' · ' : ''}Qty ${x.qty} · ${gFmt(x.unit * x.qty)}${gShipCurrent(x) ? '<br>Shipping: ' + esc(x.ship) : '<br>Shipping: confirmed on WhatsApp'}</p></div></div>`).join('')}</section>`;
 }
 function summaryBox(sub, onCheckout, G = []) {
   if (G.length) {
@@ -1766,8 +1768,7 @@ function summaryBox(sub, onCheckout, G = []) {
     // Convert supplier carrier quotes only when a live, verified FX rate is already available.
     const fx = window.SMMarket && window.SMMarket.fx;
     const rates = G.map(x => {
-      if (Number(x.shipQty) && Number(x.shipQty) !== Number(x.qty)) return null;   // the quote was for another quantity
-      if (!x.ship || !Number.isFinite(Number(x.shipAmt)) || Number(x.shipAmt) < 0) return null;
+      if (!gShipCurrent(x) || !Number.isFinite(Number(x.shipAmt)) || Number(x.shipAmt) < 0) return null;
       const currency = String(x.shipCur || 'USD').toUpperCase();
       if (currency === 'USD') return Number(x.shipAmt);
       const converted = fx && typeof fx.convert === 'function' ? fx.convert(Number(x.shipAmt), currency, 'USD') : null;

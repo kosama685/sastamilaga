@@ -627,6 +627,12 @@
   /* Options do not depend on the visitor context, so load them at once (they used to wait for the context call: two slow WordPress calls
      in a row, 15 s and more before Add to cart enabled). The delivery check re-runs when the context (country) has been settled. */
   var ctxReady = context();
-  load();
+  // Nothing else on this page is sure to load the shop settings, and the flat rate needs them. Without them the delivery check asks for a live quote.
+  if (window.SM_CONFIG) load();
+  else {
+    var cfgScript = document.createElement('script'); cfgScript.src = '/assets/js/config.js?v=limit-20261229';
+    cfgScript.onload = cfgScript.onerror = function () { load(); };
+    document.head.appendChild(cfgScript);
+  }
   ctxReady.then(function () { if(typeof state.deliveryCountry!=='string')countrySelect.value=destination(); if (state.option) checkDelivery(); }, function () {});
 })();

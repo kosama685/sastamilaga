@@ -61,3 +61,18 @@ test('rate 0 sends every line to the live quote', async () => {
   const { quote } = load(undefined, { globalFlatShippingUSD: 0 });
   assert.equal((await quote([row('PID-A', 'V1', 1)], 'DE', '')).globalShipping, 80.1);
 });
+
+test('a product page loads the shop settings before its first delivery check', () => {
+  const pdp = read('assets/js/global-pdp.js');
+  assert.match(pdp, /if \(window\.SM_CONFIG\) load\(\);\s+else \{[^}]*\/assets\/js\/config\.js[^}]*load\(\); \};\s+document\.head\.appendChild\(cfgScript\)/);
+});
+
+test('checkout ignores a saved delivery price that expired or was for another quantity', () => {
+  const app = read('app.js');
+  const current = new Function('return ' + /const gShipCurrent = (.+);/.exec(app)[1])();
+  const line = {ship: 'Flat rate', qty: 1, shipQty: 1, shipExpiresAt: Date.now() + 60000};
+  assert.equal(current(line), true);
+  assert.equal(current({...line, qty: 2}), false);
+  assert.equal(current({...line, shipExpiresAt: Date.now() - 1}), false);
+  assert.equal(current({...line, ship: ''}), false);
+});
