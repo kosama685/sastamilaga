@@ -41,7 +41,9 @@ $local = array( array( 'type' => 'local', 'id' => 'hhc-1', 'vkey' => '', 'qty' =
 $t     = smcur_order_total( $local, 'PK', '' ); ok( 8.18 === $t['totalUSD'] && 250 === $t['localShipping'], 'local: (2000 + 250) PKR in USD' );
 ok( is_wp_error( smcur_order_total( $local, 'SA', '' ) ), 'local items are not sold abroad' );
 $local[0]['url'] = 'https://evil.example/p/x.html'; ok( is_wp_error( smcur_order_total( $local, 'PK', '' ) ), 'foreign price URL refused' );
-$post = $GLOBALS['post']; $GLOBALS['post'] = function () { return array( 200, '{"currency":"USD","country":"SA","methods":[]}' ); };
+$post = $GLOBALS['post']; $GLOBALS['post'] = function () { return array( 200, '{"currency":"USD","country":"SA","methods":[{"name":"Packet","price":5}],"unavailable":["P1"]}' ); };
+ok( is_wp_error( smcur_order_total( $cart, 'SA', '' ) ), 'a rate that leaves out an item is refused' );
+$GLOBALS['post'] = function () { return array( 200, '{"currency":"USD","country":"SA","methods":[]}' ); };
 ok( is_wp_error( smcur_order_total( $cart, 'SA', '' ) ), 'no carrier rate for a heavy line: quotation, never the flat rate' ); $GLOBALS['post'] = $post;
 $cart[0]['qty'] = 0; ok( is_wp_error( smcur_order_total( $cart, 'SA', '' ) ), 'bad quantity refused' );
 $cart[0]['qty'] = 1; $cart[0]['vkey'] = 'NOPE'; ok( is_wp_error( smcur_order_total( $cart, 'SA', '' ) ), 'unknown option refused, never substituted' );

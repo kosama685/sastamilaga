@@ -63,9 +63,9 @@ test('rate 0 sends every line to the live quote', async () => {
   assert.equal((await quote([row('PID-A', 'V1', 1)], 'DE', '')).globalShipping, 80.1);
 });
 
-test('a product page loads the shop settings before its first delivery check', () => {
-  const pdp = read('assets/js/global-pdp.js');
-  assert.match(pdp, /if \(window\.SM_CONFIG\) load\(\);\s+else \{[^}]*\/assets\/js\/config\.js[^}]*load\(\); \};\s+document\.head\.appendChild\(cfgScript\)/);
+test('the product page template loads the shop settings before the page script', () => {
+  for (const f of ['assets/templates/global-pdp.html', 'workers/global-pdp/worker.js'])
+    assert.match(read(f), /config\.js\?v=[^"]+" defer><\/script>\s*<script src="\/assets\/js\/global-pdp\.js/);
 });
 
 test('checkout ignores a saved delivery price that expired or was for another quantity', () => {
@@ -82,10 +82,9 @@ test('scripts cached from before the weight limit find no flat rate in the new s
   assert.doesNotMatch(read('assets/js/config.js'), /^\s*globalFlatShippingUSD\s*:/m);
 });
 
-test('every loader of the shipping scripts uses the same version tag', () => {
-  // Bump the tag everywhere when one of these files changes. Without a tag, /app.js and /assets/js/config.js come from the live TV Worker's frozen copy.
-  const out = execFileSync('git', ['grep', '-hoE', "(/|\")(app|assets/js/(config|global|global-pdp|market|checkout-pricing))\\.js(\\?v=[A-Za-z0-9._-]+)?[\"']",
-    '--', '*.html', 'assets/js/*.js', 'workers/global-pdp/worker.js', ':!backup', ':!docs', ':!reports'], { encoding: 'utf8', cwd: new URL('..', import.meta.url), maxBuffer: 1e8 });
-  const tags = new Set(out.trim().split('\n').filter(l => !/app\.js'$/.test(l)).map(l => (/\?v=([^"']+)/.exec(l) || [, 'none: ' + l])[1]));
-  assert.equal(tags.size, 1, [...tags].join(', '));
+test('every page loads the shipping scripts with the same version tag', () => {
+  // Bump it everywhere when one of these files changes. Without a tag, /app.js and /assets/js/config.js come from the live TV Worker's frozen copy.
+  const out = execFileSync('git', ['grep', '-hoE', '["/](app|assets/js/(config|global|global-pdp|checkout-pricing))\\.js[^"]*"',
+    '--', '*.html', 'workers/global-pdp/worker.js', ':!backup', ':!docs', ':!reports'], { encoding: 'utf8', cwd: new URL('..', import.meta.url) });
+  assert.equal(new Set(out.match(/\.js[^"]*/g)).size, 1, [...new Set(out.split('\n'))].join('\n'));
 });

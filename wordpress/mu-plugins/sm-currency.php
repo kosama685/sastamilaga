@@ -151,7 +151,7 @@ function smcur_freight( $lines, $country, $postal ) {
 		return $quote;
 	}
 	$prices = array_filter( array_column( (array) ( $quote['methods'] ?? array() ), 'price' ), 'is_numeric' );
-	if ( ! $prices || 'USD' !== ( $quote['currency'] ?? '' ) || ( $quote['country'] ?? '' ) !== $country ) {
+	if ( ! $prices || ! empty( $quote['unavailable'] ) || 'USD' !== ( $quote['currency'] ?? '' ) || ( $quote['country'] ?? '' ) !== $country ) {
 		return new WP_Error( 'smcur_freight', 'No carrier rate is available for this destination. Request a quotation; no payment is due.', array( 'status' => 409 ) );
 	}
 	return (float) min( $prices );
@@ -208,7 +208,7 @@ function smcur_order_total( $items, $country, $postal ) {
 			$grams    = $unit['grams'] * $qty;
 			$usd     += $unit['usd'] * $qty;
 			$priced[] = array( 'pid' => $id, 'vid' => $vkey, 'qty' => $qty, 'unitUSD' => $unit['usd'] );
-			if ( $grams > 0 && $grams <= SMCUR_FLAT_GRAMS ) {
+			if ( SMCUR_FLAT_USD && $grams > 0 && $grams <= SMCUR_FLAT_GRAMS ) {
 				$shipping += SMCUR_FLAT_USD;
 			} else {
 				$heavy[] = array( 'pid' => $id, 'vid' => $vkey, 'qty' => $qty );

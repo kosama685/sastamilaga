@@ -353,7 +353,7 @@
     if(!/^[A-Za-z0-9 -]{0,12}$/.test(zip)){shippingWarning('Enter a valid delivery postcode (up to 12 letters, digits or spaces).');return;}
     var scope=quoteScope(state.option,cc,qty(),zip);
     // Light lines ship at the flat rate (SM_CONFIG.flatShipping); heavier ones get a live carrier quote below.
-    var cfg=window.SM_CONFIG||{},flat=cfg.flatShipping?cfg.flatShipping((state.option.weightG||0)*qty()):0;
+    var flat=window.SM_CONFIG?.flatShipping?.(state.option.weightG*qty());
     if(flat){
       state.quoteStatus='quoted';
       renderMethods([{key:'flat:0',name:'Flat-rate shipping',cost:flat,days:'',currency:'USD',flat:true,scope:scope,expiresAt:Date.now()+7200000}],cc,'Flat rate');
@@ -627,12 +627,6 @@
   /* Options do not depend on the visitor context, so load them at once (they used to wait for the context call: two slow WordPress calls
      in a row, 15 s and more before Add to cart enabled). The delivery check re-runs when the context (country) has been settled. */
   var ctxReady = context();
-  // Nothing else on this page is sure to load the shop settings, and the flat rate needs them. Without them the delivery check asks for a live quote.
-  if (window.SM_CONFIG) load();
-  else {
-    var cfgScript = document.createElement('script'); cfgScript.src = '/assets/js/config.js?v=limit-20261230b';
-    cfgScript.onload = cfgScript.onerror = function () { load(); };
-    document.head.appendChild(cfgScript);
-  }
+  load();
   ctxReady.then(function () { if(typeof state.deliveryCountry!=='string')countrySelect.value=destination(); if (state.option) checkDelivery(); }, function () {});
 })();

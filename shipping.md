@@ -32,7 +32,7 @@ Browse the [global supplier categories](https://sastamilaga.com/c/global/index.h
 ## Global collection: worldwide delivery
 
 - Global items are prepaid, including deliveries to Pakistan. Cash on delivery is not available for them.
-- Shipping is a flat US$10 per product when the total weight of that product in your order (item weight × quantity) is 250 g or less. Heavier or bulk quantities are charged at the current carrier rate for your country, shown before you pay. If no carrier rate is available, we send you a quotation first and no payment is due. The product price does not include shipping, and delivery to your address is confirmed before dispatch.
+- Shipping is a flat US$10 per product option when the total weight of that option in your order (item weight × quantity) is 250 g or less. Heavier or bulk quantities are charged at the current carrier rate for your country, shown before you pay. If no carrier rate is available, we send you a quotation first and no payment is due. The product price does not include shipping, and delivery to your address is confirmed before dispatch.
 - Orders are processed after payment is confirmed. Delivery estimates are not guaranteed dispatch or arrival dates.
 - Express services (such as DHL) and standard tracked services are offered where available. Some remote destinations are served only by postal services, which may show limited or no tracking.
 - There is no extra remote-area surcharge on top of the flat rate or carrier rate.

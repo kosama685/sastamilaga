@@ -312,7 +312,7 @@
   const supplierWorker = () => { const C = window.SM_CONFIG || {}; return String(C.cjShippingWorker || C.cjImageWorker || '').replace(/\/$/, ''); };
   /* Shows the flat rate when this option and quantity qualify (SM_CONFIG.flatShipping); false = ask for a live quote. */
   function flatShipOut(out, chosen, qty) {
-    const f = window.SM_CONFIG?.flatShipping?.((chosen?.v?.weight || 0) * qty); if (!f) return false;
+    const f = window.SM_CONFIG?.flatShipping?.(chosen?.v?.weight * qty); if (!f) return false;
     out.innerHTML = `<label class="sm-ship__opt"><input type="radio" name="ship" value="${esc(`Flat rate: ${USD.format(f)} per product`)}" data-amt="${esc(String(f))}" data-cur="USD" checked> <span>Flat-rate shipping</span> <b>${USD.format(f)}</b> <small>for this quantity</small></label><p class="sm-ship__note">Flat rate in US$ for this product, before any customs duties. Delivery to your address is confirmed before dispatch.</p>`;
     return true;
   }

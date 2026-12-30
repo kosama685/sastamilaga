@@ -411,7 +411,7 @@
     var usdItems = false, pkrItems = false;
     document.querySelectorAll('.sm-fx-real').forEach(function (e) { if (e.textContent.indexOf('USD') >= 0) usdItems = true; else pkrItems = true; });
     var msg = usdItems || pkrItems
-      ? 'Prices in local currency are estimates only. ' + [usdItems && 'The final charge is in USD.', pkrItems && 'Pakistan products are priced in PKR.'].filter(Boolean).join(' ')
+      ? 'Prices in local currency are estimates only. ' + (usdItems ? 'The final charge is in USD.' : 'Pakistan products are priced in PKR.') + (usdItems && pkrItems ? ' Pakistan products are priced in PKR.' : '')
       : fxFailed && document.querySelector(PRICE_SEL) ? 'Local currency rates are unavailable right now, so prices are shown in their original currency.' : '';
     var el = document.getElementById('sm-fx-note');
     if (!msg) { if (el) el.remove(); return; }

@@ -1757,7 +1757,7 @@ const gLines = () => (window.SMGCart ? window.SMGCart.get() : []);
 const gFmt = n => (window.SMGCart ? window.SMGCart.fmt(n) : '$' + Number(n).toFixed(2));
 const gSub = () => gLines().reduce((s, x) => s + x.unit * x.qty, 0);
 // A saved delivery price holds for the quoted quantity until it expires. An older cart can still carry a flat rate the item no longer qualifies for.
-const gShipCurrent = x => Boolean(x.ship) && (!Number(x.shipQty) || Number(x.shipQty) === Number(x.qty)) && (!Number(x.shipExpiresAt) || Number(x.shipExpiresAt) > Date.now());
+const gShipCurrent = x => Boolean(x.ship) && (x.shipQty || x.qty) === x.qty && (x.shipExpiresAt || Infinity) > Date.now();
 function globalBlock(G) {
   if (!G.length) return '';
   return `<section class="sm-gco" style="grid-column:1/-1" aria-label="Global items"><h3 style="margin:0 0 4px">Global items (prepaid)</h3><p class="product-meta" style="margin:0 0 10px">Shipped from our supplier. Light items ship at a flat rate; heavier or bulk lines use the current carrier rate for your destination, shown before online payment.</p><label style="display:block;margin-bottom:10px"><span>Delivery country (two-letter code, e.g. PK, SA, GB, US)</span><input name="delivery_country" aria-label="Delivery country code" autocomplete="country" maxlength="2" pattern="[A-Za-z]{2}" required value="${esc(checkoutInitialCountry(G))}"></label><label style="display:block;margin-bottom:10px"><span>Delivery postcode (if applicable)</span><input name="delivery_postcode" aria-label="Delivery postcode" autocomplete="postal-code" maxlength="12" value="${esc(checkoutInitialPostcode(G))}"></label>${G.map(x => `<div class="cart-line"><img src="${esc(x.img)}" alt="${esc(x.name)}" width="64" height="64" onerror="this.src=window.fallbackImg"><div><b>${esc(x.name)}</b><p style="color:var(--muted);margin:4px 0">${x.vname ? esc(x.vname) + ' · ' : ''}Qty ${x.qty} · ${gFmt(x.unit * x.qty)}${gShipCurrent(x) ? '<br>Shipping: ' + esc(x.ship) : '<br>Shipping: confirmed on WhatsApp'}</p></div></div>`).join('')}</section>`;
@@ -2007,11 +2007,9 @@ async function recoverCheckoutFreight(rows, country, postcode='') {
       const matches = exact.length ? exact : variants.filter(v => String(v.sku || '') === selected);
       if (matches.length !== 1 || !/^[A-Za-z0-9-]{8,64}$/.test(String(matches[0].vid || ''))) throw shippingFailure('The saved variation for ' + String(row.name || 'this item') + ' is no longer recognized. Select its exact option again.');
       const variant = matches[0];
-      const flat = window.SM_CONFIG?.flatShipping?.(Number(variant.weightG) * quantity);   // light lines only; heavier ones get a live quote
-      if (flat) {
-        result.push({...row, vkey:String(variant.vid), sku:String(variant.sku || row.sku || ''), qty:quantity, ship:'Flat rate · USD ' + flat.toFixed(2), shipAmt:flat, shipCur:'USD', shipCountry:country, shipZip:postcode, shipQty:quantity, shipExpiresAt:Date.now()+7200000, shipCarrier:'Flat rate', shipSelection:'flat_rate'});
-        continue;
-      }
+      const add = (carrier, amount, expires, selection) => result.push({...row, vkey:String(variant.vid), sku:String(variant.sku || row.sku || ''), qty:quantity, ship:carrier + ' · USD ' + amount.toFixed(2), shipAmt:amount, shipCur:'USD', shipCountry:country, shipZip:postcode, shipQty:quantity, shipExpiresAt:expires, shipCarrier:carrier, shipSelection:selection});
+      const flat = window.SM_CONFIG?.flatShipping?.(variant.weightG * quantity);   // light lines only; heavier ones get a live quote
+      if (flat) { add('Flat rate', flat, Date.now()+7200000, 'flat_rate'); continue; }
       const qs=new URLSearchParams({pid:id,vid:String(variant.vid),country,quantity:String(quantity),zip:postcode});
       const quote=await checkoutJSON(worker+'/api/cj/shipping?'+qs.toString(),{method:'GET',cache:'no-store',credentials:'omit'});
       const checked=typeof quote.checkedAt==='number'?quote.checkedAt*1000:NaN;
@@ -2021,8 +2019,7 @@ async function recoverCheckoutFreight(rows, country, postcode='') {
       const old = String(row.ship || '');
       const preferred = methods.find(m => old === m.name || old.startsWith(m.name + ' · ') || old.startsWith(m.name + ' — '));
       const choice = preferred || methods[0];
-      const shipAmt = Math.round(choice.price * 100) / 100;
-      result.push({...row, vkey:String(variant.vid), sku:String(variant.sku || row.sku || ''), qty:quantity, ship:choice.name + ' · USD ' + shipAmt.toFixed(2), shipAmt, shipCur:'USD', shipCountry:country, shipZip:postcode, shipQty:quantity, shipExpiresAt:checked+7200000, shipCarrier:choice.name, shipSelection:preferred?'retained':'lowest_available'});
+      add(choice.name, Math.round(choice.price * 100) / 100, checked+7200000, preferred ? 'retained' : 'lowest_available');
     } catch (e) {
       if (e.message === 'shipping') throw e;
       throw shippingFailure('No delivery quote could be verified for ' + String(row.name || 'this item') + ' to ' + country + '. Check the destination or request a quotation.');
