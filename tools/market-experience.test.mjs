@@ -58,7 +58,7 @@ test('same page can return from Saudi Arabia to Pakistan without stale copy or l
  Object.assign(w.SMMarket.state(),{country:'PK',currency:'PKR'});
  d.dispatchEvent(new w.Event('sasta:rendered'));
  callbacks.splice(0).forEach(f=>f());
- assert.match(d.querySelector('[data-market-copy="title"]').textContent,/Online shopping for Pakistan/);
+ assert.match(d.querySelector('[data-market-copy="title"]').textContent,/Online shopping in Pakistan/);
  assert.match(d.querySelector('[data-market-copy="payment"]').textContent,/Cash on delivery/);
  assert.equal(d.querySelector('[data-fill="stack"] a').getAttribute('href'),'p/local.html');
  assert.equal(d.querySelector('[data-fill="cats"]').hidden,false);
