@@ -88,5 +88,7 @@ test('every page loads the shipping scripts with the same version tag', () => {
   // Bump it everywhere when one of these files changes. Without a tag, /app.js and /assets/js/config.js come from the live TV Worker's frozen copy.
   const out = execFileSync('git', ['grep', '--cached', '-hoE', '["/](app|assets/js/(config|global|global-pdp|checkout-pricing))\\.js[^"]*"',
     '--', '*.html', 'workers/global-pdp/worker.js', ':!backup', ':!docs', ':!reports', ':!staging', ':!old-index.html'], { encoding: 'utf8', cwd: new URL('..', import.meta.url) });
-  assert.equal(new Set(out.match(/\.js[^"]*/g)).size, 1, [...new Set(out.split('\n'))].join('\n'));
+  const versions = new Set(out.match(/\.js[^"]*/g));
+  assert.equal(versions.size, 1, [...versions].join(', '));
+  assert.match([...versions][0], /^\.js\?v=[\w.-]+$/);
 });

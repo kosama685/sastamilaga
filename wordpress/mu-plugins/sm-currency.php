@@ -21,7 +21,9 @@ const SMCUR_NOTE         = 'Prices in local currency are estimates only. The fin
 const SMCUR_SITE         = 'https://sastamilaga.com';
 const SMCUR_SUPPLIER     = 'https://sastamilaga-cj-shipping.usamaestonia.workers.dev';
 const SMCUR_MARGIN       = 1.2;  // Same margin as assets/js/checkout-pricing.js.
-const SMCUR_FLAT_USD     = 10;   // SM_CONFIG.globalFlatRateUSD.
+if ( ! defined( 'SMCUR_FLAT_USD' ) ) {
+	define( 'SMCUR_FLAT_USD', 10 ); // SM_CONFIG.globalFlatRateUSD. Zero uses live quotes.
+}
 const SMCUR_FLAT_GRAMS   = 250;  // SM_CONFIG.globalFlatMaxGrams; heavier lines get a live supplier quote.
 const SMCUR_LOCAL_FEE    = 250;  // SM_CONFIG.deliveryFee, PKR.
 const SMCUR_LOCAL_FREE   = 5000; // SM_CONFIG.freeDeliveryFrom, PKR.
