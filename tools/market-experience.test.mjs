@@ -32,8 +32,8 @@ function boot(country,currency,manifest=true) {
 for(const [country,currency,name] of [['SA','SAR','Saudi Arabia'],['AE','AED','United Arab Emirates'],['US','USD','United States'],['PK','SAR','Pakistan']]) {
  test(`${country}/${currency}: destination copy and eligible catalog`,()=>{
   const {document:d,window:w}=boot(country,currency);
-  assert.match(d.querySelector('[data-market-copy="title"]').textContent,new RegExp(name));
-  assert.match(d.querySelector('[data-market-copy="title"]').textContent,/Online shopping/i);
+  assert.equal(d.querySelector('#home-view h1').textContent,'Online Shopping in Pakistan');
+  assert.match(d.querySelector('.smh-top__trust').textContent,new RegExp(name));
   assert.doesNotMatch(d.querySelector('.smh-top__trust').textContent,/Pakistan store/);
   const local=country==='PK';
   assert.equal(d.querySelector('.smh-search__cat').hidden,!local);
@@ -58,7 +58,7 @@ test('same page can return from Saudi Arabia to Pakistan without stale copy or l
  Object.assign(w.SMMarket.state(),{country:'PK',currency:'PKR'});
  d.dispatchEvent(new w.Event('sasta:rendered'));
  callbacks.splice(0).forEach(f=>f());
- assert.match(d.querySelector('[data-market-copy="title"]').textContent,/Online shopping in Pakistan/);
+ assert.equal(d.querySelector('#home-view h1').textContent,'Online Shopping in Pakistan');
  assert.match(d.querySelector('[data-market-copy="payment"]').textContent,/Cash on delivery/);
  assert.equal(d.querySelector('[data-fill="stack"] a').getAttribute('href'),'p/local.html');
  assert.equal(d.querySelector('[data-fill="cats"]').hidden,false);
@@ -68,7 +68,10 @@ test('same page can return from Saudi Arabia to Pakistan without stale copy or l
 });
 test('homepage has raw canonical, factual schema and crawlable help links',()=>{
  const {document:d}=parseHTML(html);
- for(const script of d.querySelectorAll('script[type="application/ld+json"]'))if(script.textContent.trim())JSON.parse(script.textContent);
+ const schema=[...d.querySelectorAll('script[type="application/ld+json"]')]
+  .filter(script=>script.textContent.trim())
+  .flatMap(script=>{const data=JSON.parse(script.textContent);return data['@graph'] || [data]});
+ assert.deepEqual(schema.filter(node=>node['@type']==='WebSite').map(node=>node['@id']),['https://sastamilaga.com/#website']);
  for(const href of ['shipping/','returns/','how-to-order/'])assert.ok(d.querySelector(`a[href="${href}"]`));
  assert.equal(d.querySelectorAll('link[rel="canonical"]').length,1);
  assert.doesNotMatch(source,/Shop our Pakistan store from/);
@@ -85,14 +88,18 @@ test('every supported international destination avoids Pakistan-store and COD pr
  const {window:w}=boot('SA','SAR');
  for(const [country,currency] of Object.entries(w.SMMarket.currencies)){
   const view=w.SMMarket.experience(country,currency);
-  if(country!=='PK')for(const key of ['title','trust','lead','order','payment','cta'])assert.doesNotMatch(view[key],/Pakistan|cash on delivery/i,country+': '+key);
+  if(country!=='PK')for(const key of ['trust','lead','order','payment','cta'])assert.doesNotMatch(view[key],/Pakistan|cash on delivery/i,country+': '+key);
  }
 });
 
 test('homepage shopping topic, metadata, canonical and internal navigation agree',()=>{
  const {document:d}=parseHTML(html);
  const title=d.querySelector('title').textContent,desc=d.querySelector('meta[name="description"]').getAttribute('content');
- assert.match(title,/Online Shopping/i);assert.match(desc,/Online shopping/i);
+ assert.equal(title,'Online Shopping in Pakistan | Sasta Milaga');
+ assert.match(desc,/local products in Pakistan/i);
+ const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
+ const home=app.slice(app.indexOf('function renderHome()'),app.indexOf('const GLOBAL_TOTAL'));
+ assert.equal(home.match(/description: '([^']+)'/)[1],desc);
  assert.equal(d.querySelectorAll('h1').length,1);assert.match(d.querySelector('h1').textContent,/Online shopping/i);
  assert.ok([...d.querySelectorAll('h2')].some(x=>/online shopping/i.test(x.textContent)));
  for(const property of ['og:title','twitter:title']){const x=d.querySelector('meta[property="'+property+'"],meta[name="'+property+'"]');assert.equal(x.getAttribute('content'),title)}

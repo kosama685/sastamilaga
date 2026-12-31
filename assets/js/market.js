@@ -252,7 +252,6 @@
     var name = cname(country), local = country === 'PK';
     return {
       local: local,
-      title: local ? 'Online shopping in Pakistan: local finds and global products' : 'Online shopping for ' + name + ': explore products.',
       trust: 'Shopping for ' + name + ' · ' + (currency === 'PKR' ? 'prices' : 'estimated prices') + ' in ' + currency,
       lead: local ? 'Fashion, beauty, gadgets and kitchen basics in one shop. You can pay cash at the door for eligible local items. Delivery on local orders is Rs 250, and it\'s free once they pass Rs 5,000.' : 'Explore global fashion, beauty, electronics and home essentials with estimated prices in ' + currency + '. Shipping availability and charges are confirmed for your address before you order.',
       returns: local ? 'Local item damaged or wrong? Tell us within 7 days. The returns policy covers the rest.' : 'Check eligibility and time limits in our returns policy.',
