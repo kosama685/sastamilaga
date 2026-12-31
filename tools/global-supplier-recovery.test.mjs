@@ -35,7 +35,7 @@ const cases = [
   ['zero-price option rejected', {ok: false, status: 404}, {...fresh, variants: [{vid: 'v', indicativeRetailUsd: 0}]}, 200, 0, 1],
   ['429 retried once then rejected', {ok: false, status: 404}, {}, 429, 0, 2],
   ['503 retried once then rejected', {ok: false, status: 404}, {}, 503, 0, 2],
-  ['WordPress priced options win without supplier call', {ok: true, j: {options: [{vid: 'store', usd: 15}], ordering_enabled: true}}, fresh, 200, 1, 0],
+  ['WordPress priced options win and read weights from the supplier list', {ok: true, j: {options: [{vid: 'store', usd: 15}], ordering_enabled: true}}, fresh,  200, 1, 1],
   ['duplicate supplier option removed', {ok: false, status: 404}, {...fresh, variants: [fresh.variants[0], fresh.variants[0]]}, 200, 1, 1],
   ['fresh empty supplier variant list is unavailable, not a quote request', {ok: false, status: 404}, {...fresh, variants: []}, 200, 0, 1],
 ];

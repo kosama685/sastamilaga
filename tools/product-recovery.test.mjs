@@ -68,18 +68,22 @@ test('verified legacy map redirects, unknown slugs remain 404, and supplier URLs
    assert.equal(response.status,301,slug);
    assert.equal(response.headers.get('Location'),'https://sastamilaga.com/p/'+target+'.html',slug);
   }
-  const [oldSlug,oldTarget]=Object.entries(products).find(([slug])=>!(slug in additions));
-  const oldMapped=await recover(new Request('https://sastamilaga.com/product/'+encodeURIComponent(oldSlug)+'/'),env);
-  assert.equal(oldMapped.status,301);
-  assert.equal(oldMapped.headers.get('Location'),'https://sastamilaga.com/p/'+oldTarget+'.html');
+  const powerlink='powerlink-beamer-4-in-1-led-rechargeable-flashlight-portable-lighting-tool-random-color';
+  const replacement='https://sastamilaga.com/p/powerlink-beamer-4-in-1-led-rechargeable-flashlight-portable-lighting-tool-rando-hhc-3767438.html';
+  for(const method of ['GET','HEAD']){
+   const response=await recover(new Request('https://sastamilaga.com/product/'+powerlink+'/',{method}),env);
+   assert.equal(response.status,301);
+   assert.equal(response.headers.get('Location'),replacement);
+  }
   const unknown=await recover(new Request('https://sastamilaga.com/product/unmapped-legacy-product/'),env);
   assert.equal(unknown.status,404);
-  assert.equal(primaryCalls,Object.keys(additions).length+2);
+  assert.equal(unknown.headers.get('Location'),null);
+  assert.equal(primaryCalls,Object.keys(additions).length+3);
   const supplier=await recover(new Request('https://sastamilaga.com/product/'+id+'/smart-watch/'),{...env,PRIMARY:{fetch:async()=>new Response('supplier',{status:200})}});
   assert.equal(supplier.status,200);
   assert.equal(await supplier.text(),'supplier');
-  assert.equal(primaryCalls,Object.keys(additions).length+2);
-  assert.equal(legacyCalls,Object.keys(additions).length+2);
+  assert.equal(primaryCalls,Object.keys(additions).length+3);
+  assert.equal(legacyCalls,Object.keys(additions).length+3);
  }finally{globalThis.fetch=originalFetch;}
 });
 test('a partial live catalog 404 recovers the exact product from the complete snapshot',async()=>{

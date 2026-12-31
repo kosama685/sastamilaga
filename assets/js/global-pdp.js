@@ -286,7 +286,7 @@
       var content = document.createElement('span'); content.className = 'gpdp-ship-method__content';
       var carrier = document.createElement('strong'); carrier.textContent = method.name; content.appendChild(carrier);
       var info = document.createElement('small');
-      info.textContent = method.flat ? 'Same price for any quantity of this product' : (method.days ? method.days + ' days estimated' : 'Delivery time at checkout') +
+      info.textContent = method.flat ? 'Flat rate for this option and quantity' : (method.days ? method.days + ' days estimated' : 'Delivery time at checkout') +
         (index === 0 ? ' · Lowest quoted price' : '');
       content.appendChild(info);
       var price = document.createElement('b'); price.className = 'gpdp-ship-method__price'; price.textContent = amount(method.cost, method.currency);
@@ -352,11 +352,11 @@
     if(!cc){shippingWarning('Choose your delivery country to check carrier rates.');return;}
     if(!/^[A-Za-z0-9 -]{0,12}$/.test(zip)){shippingWarning('Enter a valid delivery postcode (up to 12 letters, digits or spaces).');return;}
     var scope=quoteScope(state.option,cc,qty(),zip);
-    // Flat USD rate per global product line (SM_CONFIG.globalFlatShippingUSD; 0 = live supplier quotes). No supplier freight lookup.
-    var flat=Number((window.SM_CONFIG||{}).globalFlatShippingUSD);
-    if(Number.isFinite(flat)&&flat>0){
+    // Light lines ship at the flat rate (SM_CONFIG.flatShipping); heavier ones get a live carrier quote below.
+    var flat=window.SM_CONFIG?.flatShipping?.(state.option.weightG*qty());
+    if(flat){
       state.quoteStatus='quoted';
-      renderMethods([{key:'flat:0',name:'Flat-rate shipping',cost:flat,days:'',currency:'USD',flat:true,scope:scope,expiresAt:Date.now()+7200000}],cc,'Flat rate per product');
+      renderMethods([{key:'flat:0',name:'Flat-rate shipping',cost:flat,days:'',currency:'USD',flat:true,scope:scope,expiresAt:Date.now()+7200000}],cc,'Flat rate');
       return;
     }
     els.delivery.hidden=false;els.delivery.className='gpdp-delivery is-loading';
@@ -529,7 +529,7 @@
     return d.variants.filter(function(v){
       if(!v||!v.vid||seen.has(String(v.vid))||typeof v.indicativeRetailUsd!=='number'||!Number.isFinite(v.indicativeRetailUsd)||v.indicativeRetailUsd<=0)return false;
       seen.add(String(v.vid));return true;
-    }).map(function(v){return {vid:String(v.vid),sku:String(v.sku||''),name:String(v.key||v.name||v.sku||'Option'),image:/^https:\/\//i.test(v.image||'')?v.image:'',usd:v.indicativeRetailUsd,estimate:true};});
+    }).map(function(v){return {vid:String(v.vid),sku:String(v.sku||''),name:String(v.key||v.name||v.sku||'Option'),image:/^https:\/\//i.test(v.image||'')?v.image:'',usd:v.indicativeRetailUsd,weightG:Number(v.weightG)||0,estimate:true};});
   }
   function pause(ms){return new Promise(function(res){setTimeout(res,ms);});}
   function supplierOptionsOnce() {
@@ -615,6 +615,11 @@
       els.dest.textContent='Global supplier item · quote before payment'+(state.country?' · delivering to '+countryName(state.country):'');
       say('','info');renderOptions(priced);els.qtyWrap.hidden=false;
       var keep=state.option&&priced.find(function(o){return o.vid===state.option.vid;});choose(keep||priced[0]);
+      // Store options carry no weight. Take it from the supplier list so light items get the same flat rate here as at checkout.
+      supplierOptions().then(function(list){
+        list.forEach(function(s){var o=priced.find(function(p){return p.vid===s.vid;});if(o)o.weightG=s.weightG;});
+        if(state.option.weightG)checkDelivery();
+      }).catch(function(){});
       if(!d.ordering_enabled){setOrderable(false);say('Supplier order verification is paused. Add your exact option to the combined cart as an unpaid request.','warn');}
     }).catch(function(){clearTimeout(slow);return useSupplier();}).finally(function(){clearTimeout(slow);storePending=null;});
     return storePending;

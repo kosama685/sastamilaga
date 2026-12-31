@@ -73,6 +73,7 @@ ${hreflang}
 <link rel="stylesheet" href="${pre}assets/css/country-showcase.css">
 <link rel="stylesheet" href="${pre}assets/css/campaigns.css">
 <script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@graph': graph}).replace(/</g, '\\u003c')}</script>
+<meta name="twitter:image" content="${ORIGIN}/assets/brand/og-default-1200x630.jpg">
 </head>
 <body class="sm-static sm-page-static">
 <div id="sm-chrome-header" data-prefix="${pre}"><header class="sm-fallback-head"><a href="${pre}"><img src="${pre}assets/brand/logo-46.png" width="171" height="46" alt="Sasta Milaga"></a></header></div>

@@ -252,14 +252,13 @@
     var name = cname(country), local = country === 'PK';
     return {
       local: local,
-      title: 'Online shopping for ' + name + ': explore products.',
       trust: 'Shopping for ' + name + ' · ' + (currency === 'PKR' ? 'prices' : 'estimated prices') + ' in ' + currency,
-      lead: local ? 'Explore local and global products. Cash on delivery is available for eligible local items. Review delivery charges and payment options before you order.' : 'Explore global fashion, beauty, electronics and home essentials with estimated prices in ' + currency + '. Shipping availability and charges are confirmed for your address before you order.',
-      returns: 'Check eligibility and time limits in our returns policy.',
-      order: local ? 'Local orders use cash on delivery where available. Global orders use an available prepaid method.' : 'Enter your delivery address and review available shipping and prepaid payment options before placing your order.',
-      delivery: 'Delivery charges depend on your products and address. Check shipping availability and the final total before ordering.',
-      payment: local ? 'Cash on delivery is available for eligible local products. Global products require prepaid payment.' : 'Global products require prepaid payment. Checkout confirms the available payment methods and payment currency.',
-      cta: 'Explore products for your destination. Review availability, payment and delivery details before ordering.'
+      lead: local ? 'Fashion, beauty, gadgets and kitchen basics in one shop. You can pay cash at the door for eligible local items. Delivery on local orders is Rs 250, and it\'s free once they pass Rs 5,000.' : 'Explore global fashion, beauty, electronics and home essentials with estimated prices in ' + currency + '. Shipping availability and charges are confirmed for your address before you order.',
+      returns: local ? 'Local item damaged or wrong? Tell us within 7 days. The returns policy covers the rest.' : 'Check eligibility and time limits in our returns policy.',
+      order: local ? 'Pay cash on delivery for eligible local items. Global items are paid for in advance.' : 'Enter your delivery address and review available shipping and prepaid payment options before placing your order.',
+      delivery: local ? 'Local orders cost Rs 250 to deliver in Pakistan, or nothing once they pass Rs 5,000. Shipping on global items is separate, and you see it before you pay.' : 'Delivery charges depend on your products and address. Check shipping availability and the final total before ordering.',
+      payment: local ? 'Yes. Cash on delivery is available for eligible local items in Pakistan. Global items have to be paid for in advance, because an overseas supplier ships them.' : 'Global products require prepaid payment. Checkout confirms the available payment methods and payment currency.',
+      cta: local ? 'Pick something you\'ll actually use, check the delivery cost for your address, and order when you\'re happy with the total.' : 'Explore products for your destination. Review availability, payment and delivery details before ordering.'
     };
   }
   var originalLinks = new WeakMap(), originalRoutes = new WeakMap(), originalStacks = new WeakMap();

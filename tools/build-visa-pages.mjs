@@ -84,6 +84,8 @@ function shell({rel, title: longTitle, desc: longDesc, robots = 'index, follow, 
 <link rel="stylesheet" href="/assets/theme/static-bundle.css">
 <link rel="stylesheet" href="/assets/css/visa.css?v=20261121">
 <script type="application/ld+json">${jsonSafe({'@context': 'https://schema.org', '@graph': graph})}</script>
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
 </head>
 <body class="sm-static sm-page-static sv-page">
 <div id="sm-chrome-header" data-prefix="/"><header class="sm-fallback-head"><a href="/"><img src="/assets/brand/logo-46.png" width="171" height="46" alt="Sasta Milaga"></a></header></div>

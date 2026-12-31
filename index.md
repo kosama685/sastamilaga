@@ -1,11 +1,11 @@
 Source: https://sastamilaga.com/
 Format: markdown copy of the page content; navigation, scripts and forms removed.
 
-# Online shopping: discover local and global products.
+# Online Shopping in Pakistan
 
-> Browse local products in Pakistan and global supplier listings. Cash on delivery may be available for eligible local orders. Check payment and delivery terms.
+> Online shopping in Pakistan with cash on delivery on eligible local items. Rs 250 delivery, free above Rs 5,000. Browse fashion, beauty, gadgets and home.
 
-Explore fashion, beauty, electronics and home essentials at Sasta Milaga. Select your destination and check product availability, delivery charges and payment options before ordering.
+Fashion, beauty, gadgets and kitchen basics in one shop. You can pay cash at the door for eligible local items. Delivery on local orders is Rs 250, and it's free once they pass Rs 5,000.
 
 Shop now →
 
@@ -15,7 +15,7 @@ Browse categories
 
 - **Your shopping destination** Pakistan
 - **Check delivery availability** Depends on product and destination
-- **Returns & refunds** Check eligibility and time limits in our returns policy.
+- **Returns & refunds** Local item damaged or wrong? Tell us within 7 days. The returns policy covers the rest.
 - **WhatsApp support** Regional team response times vary
 
 Travel with Sasta Milaga
@@ -32,19 +32,19 @@ Search, and your trip details go straight to the Sasta Milaga travel team on Wha
 
 ## Watch before you buy
 
-Real product videos: see the size, colour and how it works
+See the real size, the real colour and how it works before you spend a rupee.
 
 [All videos →](https://sastamilaga.com/videos/)
 
-## Browse online shopping categories
+## Shop by category
 
-Find what you need, all in one place.
+Know what you're after? Jump straight to it.
 
 View all →
 
 ## Fresh arrivals
 
-The newest products in the store.
+Just added. Worth a look before everyone else finds them.
 
 View all
 
@@ -52,7 +52,7 @@ Trending now
 
 ## Smart living made easy
 
-Gadgets, mobile accessories and home appliances at everyday prices.
+Phone accessories, small appliances and handy tech for daily use.
 
 [Explore tech](https://sastamilaga.com/c/electronics-and-appliances.html)
 
@@ -60,23 +60,23 @@ Self-care essentials
 
 ## Look good, feel great
 
-Skincare, makeup and personal care from the brands you already use.
+Restock the basics or try something new for your routine.
 
 [Shop beauty](https://sastamilaga.com/c/health-and-beauty.html)
 
 ## For your home
 
-Kitchen, décor, cleaning and organisation.
+Kitchen tools, décor and storage that make the house easier to run.
 
 [View all](https://sastamilaga.com/c/home-and-living.html)
 
-## Explore global products by category
+## Global products by category
 
 Loading the catalogue…
 
-### Supplier product videos — watch before you buy
+### Watch global products in action
 
-Real supplier video previews. Playback, stock, price and delivery depend on current supplier availability.
+These clips come from the suppliers. Stock, price and delivery can change, so check the product page before you order.
 
 [View all videos](https://sastamilaga.com/global/videos/)
 
@@ -86,38 +86,38 @@ Loading supplier video previews…
 
 ### Pick your products
 
-Shop Sasta Milaga Local and Sasta Milaga Global products in separate baskets. Checkout shows your payment currency and order total.
+Local and global items go in separate baskets. Checkout shows the total and the currency you'll pay in.
 
 ### Place the order
 
-Enter your delivery address and review the available shipping and payment options.
+Pay cash on delivery for eligible local items. Global items are paid for in advance.
 
 ### Confirm payment and delivery
 
-Delivery options and estimated times depend on your supplier and address. Review them at checkout before placing your order.
+Delivery time depends on the supplier and your address. You see the options before you commit.
 
-## How does online shopping at Sasta Milaga work?
+## How does online shopping in Pakistan work with Sasta Milaga?
 
-Start by choosing where you want your order delivered. For eligible local products in Pakistan, cash on delivery may be available. If you are comparing products from international suppliers, browse our [global supplier catalogue](https://sastamilaga.com/c/global/index.html) and check the selected variant and delivery address. For example, a product shown in your preferred display currency may still have a different final payment currency and shipping charge. Check the total before paying. Our [shopping and delivery FAQs](https://sastamilaga.com/faq/) explain the next steps.
+First, choose where the order is going. Local products ship within Pakistan, and eligible ones can be paid for in cash on delivery. Want something from further away? Browse our [global supplier catalogue](https://sastamilaga.com/c/global/index.html), pick your exact option and enter your address. Prices shown in your own currency are estimates, so go by the final total at checkout. Our [shopping and delivery FAQs](https://sastamilaga.com/faq/) explain the next steps.
 
-Our supplier discovery snapshot of 5 November 2026 contains 451,812 records across 572 categories and 16 category groups. These figures describe the historical catalogue, not live stock or products guaranteed to ship. Source: [supplier lookup manifest](https://sastamilaga.com/data/cj/lookup/manifest.json) and [category manifest](https://sastamilaga.com/data/cj/manifest.js).
+How big is the global catalogue? On 5 November 2026 it listed 451,812 supplier records across 572 categories and 16 category groups. That is a dated snapshot, not live stock or a promise that an item can ship today. Source: [supplier lookup manifest](https://sastamilaga.com/data/cj/lookup/manifest.json) and [category manifest](https://sastamilaga.com/data/cj/manifest.js).
 
 [Shipping & delivery](https://sastamilaga.com/shipping/) · [Returns & refunds](https://sastamilaga.com/returns/) · [How to order](https://sastamilaga.com/how-to-order/)
 
 **How much is delivery?**
 
-Delivery charges depend on your products and address. Check shipping availability and the final total before ordering.
+Local orders cost Rs 250 to deliver in Pakistan, or nothing once they pass Rs 5,000. Shipping on global items is separate, and you see it before you pay.
 
 **Can I pay cash on delivery?**
 
-Cash on delivery is available for eligible local products. Global products require prepaid payment.
+Yes. Cash on delivery is available for eligible local items in Pakistan. Global items have to be paid for in advance, because an overseas supplier ships them.
 
 **What if an item arrives damaged or wrong?**
 
-Return eligibility, time limits and fees depend on the supplier and destination. Check our returns and refunds policy, and contact support if an item arrives damaged or incorrect.
+Message support as soon as you spot it, with a photo if you can. Returns on Sasta Milaga Local are free for damaged or wrong items within 7 days. For global items, limits and fees depend on the supplier and your country.
 
 ## More choices. *More smiles.*
 
-Choose products for your destination and compare availability, payment and delivery details before completing your order.
+Pick something you'll actually use, check the delivery cost for your address, and order when you're happy with the total.
 
 Start shopping →

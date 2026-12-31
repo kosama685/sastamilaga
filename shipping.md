@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Shipping and delivery by country
 
-Delivery in Pakistan is Rs 250, free above Rs 5,000. Global items ship for a flat US$10 per product; estimated transit times depend on the destination.
+Delivery in Pakistan is Rs 250, free above Rs 5,000. Global items ship for US$10 up to 250 g, at carrier rates above; estimated transit times depend on the destination.
 
 Sasta Milaga offers local delivery in Pakistan and international shipping for eligible global products. How an order ships depends on the collection the item belongs to: our **Pakistan collection** (eligible local items with cash on delivery) or our **global collection** (supplier products with destination-specific delivery checks). Each product page shows which collection it belongs to, and checkout confirms the delivery options and charges for your address before you pay.
 
@@ -32,10 +32,10 @@ Browse the [global supplier categories](https://sastamilaga.com/c/global/index.h
 ## Global collection: worldwide delivery
 
 - Global items are prepaid, including deliveries to Pakistan. Cash on delivery is not available for them.
-- Shipping is a flat US$10 per product, for any quantity of that product, added to your total at checkout; the product price does not include shipping. Delivery to your address is confirmed before dispatch.
+- Shipping is a flat US$10 per product option when the total weight of that option in your order (item weight × quantity) is 250 g or less. Heavier or bulk quantities are charged at the current carrier rate for your country, shown before you pay. If no carrier rate is available, we send you a quotation first and no payment is due. The product price does not include shipping, and delivery to your address is confirmed before dispatch.
 - Orders are processed after payment is confirmed. Delivery estimates are not guaranteed dispatch or arrival dates.
 - Express services (such as DHL) and standard tracked services are offered where available. Some remote destinations are served only by postal services, which may show limited or no tracking.
-- There is no extra remote-area surcharge on top of the flat rate.
+- There is no extra remote-area surcharge on top of the flat rate or carrier rate.
 - Items from different warehouses can arrive in separate parcels.
 
 ## Customs, import duties and taxes

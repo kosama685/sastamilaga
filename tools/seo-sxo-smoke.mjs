@@ -17,7 +17,7 @@ assert.equal(supplier.unique_ids,451812);
 assert.ok(market.includes('if (state.country === \'PK\' && state.currency === \'PKR\') return;'), 'PKR observer must skip irrelevant reflows');
 assert.equal(home.split('<h1').length-1,1,'Homepage must have one semantic H1');
 assert.ok(home.includes('id="sm-shopping-answer"'),'Missing answer-first shopping content');
-assert.ok(home.includes('How does online shopping at Sasta Milaga work?'),'Missing answer heading');
+assert.ok(home.includes('How does online shopping in Pakistan work with Sasta Milaga?'),'Missing answer heading');
 assert.ok(market.includes('mutationTimer = setTimeout'),'Background mutation throttle missing');
 assert.ok(text('assets/theme/live-tv-hub.css').includes('.sltv-hero :is(h1,h2)'),'Live TV heading style lost');
 assert.ok(market.includes("countryInput.addEventListener('focus', fillCountryOptions"),'Country options must hydrate only upon form use');

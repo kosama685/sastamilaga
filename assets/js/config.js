@@ -20,9 +20,13 @@ window.SM_CONFIG = {
   walletEnvironment: 'sandbox',
   /* URL of the deployed CJ shipping Worker (workers/cj-shipping), e.g. 'https://sastamilaga-cj-shipping.<account>.workers.dev'.
      When set, global product pages show live supplier shipping prices. The CJ key stays in Cloudflare. */
-  /* Flat shipping for global (CJ) items: USD per global product line, any destination and quantity. Live supplier quotes were unreliable.
-     Set to 0 to go back to live supplier quotes everywhere. Pricing of the item itself is unchanged. */
-  globalFlatShippingUSD: 10,
+  /* Flat shipping for global (CJ) items: USD per cart line, any destination, while item weight x quantity is within globalFlatMaxGrams.
+     Heavier lines, and options without a known weight, use the live supplier quote or a quotation. 250 g is about where sampled supplier
+     freight reaches US$10 (2026-12-29). Set the rate to 0 for live quotes everywhere. sm-currency.php holds the same two numbers.
+     Do not rename the rate back to globalFlatShippingUSD: older cached scripts read that name and charge it for any weight. */
+  globalFlatRateUSD: 10,
+  globalFlatMaxGrams: 250,
+  flatShipping(grams) { return grams > 0 && grams <= this.globalFlatMaxGrams ? this.globalFlatRateUSD : 0; },
   /* Server-side currency and totals (wordpress/mu-plugins/sm-currency.php). Empty until that file is installed on the WordPress host; then set
      currencyApi: '/wp-json/sm/v1/currency' and orderTotalApi: '/wp-json/sm/v1/order-total'. */
   currencyApi: '',

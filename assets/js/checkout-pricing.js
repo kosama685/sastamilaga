@@ -50,7 +50,7 @@ async function quote(rows,country,postalCode=''){
  if(cj.length){
   if(cj.length>20)throw Error('Please request a combined shipping quotation for more than 20 global options.');
   const worker=String(cfg.cjShippingWorker||'').replace(/\/$/,'');
-  const flat=Number(cfg.globalFlatShippingUSD),useFlat=Number.isFinite(flat)&&flat>0;
+  const heavy=[],services=[];
   if(!/^https:\/\//.test(worker))throw Error('Supplier shipping is unavailable. Request a quotation.');
   // Sequential lookups respect the supplier rate limit. Never substitute the first option.
   for(const row of cj){
@@ -61,20 +61,21 @@ async function quote(rows,country,postalCode=''){
     throw Error('The selected supplier option has no current price. Request a quotation.');
    const unit=cents(Number(variant.price)*1.2);
    globalSubtotal=cents(globalSubtotal+unit*row.qty);
-   items.push({pid:row.id,vid:row.vkey,sku:variant.sku,qty:row.qty,unitUSD:unit});
+   const item={pid:row.id,vid:row.vkey,sku:variant.sku,qty:row.qty,unitUSD:unit},flat=cfg.flatShipping?.(Number(variant.weight)*row.qty);
+   items.push(item);
+   if(flat)globalShipping=cents(globalShipping+flat);else heavy.push(item);
   }
-  if(useFlat){
-   // Fixed rate per global product line; no supplier freight lookup.
-   globalShipping=cents(flat*items.length);service='flat rate, USD '+cents(flat).toFixed(2)+' per global product';
-  }else{
-  const freight=await json(worker+'/api/cj/shipping',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({country,zip:postalCode,items:items.map(({pid,vid,sku,qty})=>({pid,vid,sku,qty}))})});
-  if(freight.currency!=='USD'||freight.country!==country||freight.unavailable?.length)
-   throw Error('Supplier shipping did not cover this destination and every item. Request a quotation.');
-  const methods=(freight.methods||[]).filter(m=>m.name&&typeof m.price==='number'&&Number.isFinite(m.price)&&m.price>=0).sort((a,b)=>a.price-b.price);
-  if(!methods.length)throw Error('Rate unavailable for this destination. Request a quotation; no payment total was created.');
-  globalShipping=cents(methods[0].price);service=String(methods[0].name);
+  if(globalShipping)services.push('flat rate');
+  if(heavy.length){
+   const freight=await json(worker+'/api/cj/shipping',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({country,zip:postalCode,items:heavy.map(({pid,vid,sku,qty})=>({pid,vid,sku,qty}))})});
+   if(freight.currency!=='USD'||freight.country!==country||freight.unavailable?.length)
+    throw Error('Supplier shipping did not cover this destination and every item. Request a quotation.');
+   const methods=(freight.methods||[]).filter(m=>m.name&&typeof m.price==='number'&&Number.isFinite(m.price)&&m.price>=0).sort((a,b)=>a.price-b.price);
+   if(!methods.length)throw Error('Rate unavailable for this destination. Request a quotation; no payment total was created.');
+   globalShipping=cents(globalShipping+methods[0].price);services.push(String(methods[0].name));
   }
+  service=services.join(' + ');
  }
  let rate=null,rateAt=null,localUSD=0;
  if(local.length){

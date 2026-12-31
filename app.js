@@ -1008,8 +1008,8 @@ function renderHome() {
   if (!($('#home-view') || {}).firstElementChild) { location.assign(APP_BASE); return; }   // section pages do not carry the home markup
   showView('home');
   setSEO({
-    title: 'Online Shopping in Pakistan',
-    description: 'Browse local products in Pakistan and global supplier listings. Cash on delivery may be available for eligible local orders; confirm payment and delivery terms before ordering.',
+    title: 'Online Shopping in Pakistan',   // same title and description as <head> in index.html
+    description: 'Online shopping in Pakistan with cash on delivery on eligible local items. Rs 250 delivery, free above Rs 5,000. Browse fashion, beauty, gadgets and home.',
     url: `${SITE_URL}/`,
     ldJson: {
       '@context': 'https://schema.org',
@@ -1756,17 +1756,21 @@ window.removeCart = removeCart;
 const gLines = () => (window.SMGCart ? window.SMGCart.get() : []);
 const gFmt = n => (window.SMGCart ? window.SMGCart.fmt(n) : '$' + Number(n).toFixed(2));
 const gSub = () => gLines().reduce((s, x) => s + x.unit * x.qty, 0);
+// A saved delivery price holds for the quoted quantity and country until it expires. An older cart can still carry a flat rate the item no longer qualifies for.
+const gShipCurrent = (x, country) => Boolean(x.ship) && (x.shipCountry || country) === country && (x.shipQty || x.qty) === x.qty && (x.shipExpiresAt || Infinity) > Date.now();
+const gShipText = (x, country) => 'Shipping: ' + (gShipCurrent(x, country) ? x.ship : 'confirmed on WhatsApp');
 function globalBlock(G) {
   if (!G.length) return '';
-  return `<section class="sm-gco" style="grid-column:1/-1" aria-label="Global items"><h3 style="margin:0 0 4px">Global items (prepaid)</h3><p class="product-meta" style="margin:0 0 10px">${Number((window.SM_CONFIG||{}).globalFlatShippingUSD) > 0 ? 'Shipped from our supplier. Shipping is a flat USD ' + Number((window.SM_CONFIG||{}).globalFlatShippingUSD).toFixed(2) + ' per global item line; delivery to your address is confirmed before dispatch.' : 'Shipped from our supplier. Checkout refreshes available carrier quotes for the selected destination before online payment.'}</p><label style="display:block;margin-bottom:10px"><span>Delivery country (two-letter code, e.g. PK, SA, GB, US)</span><input name="delivery_country" aria-label="Delivery country code" autocomplete="country" maxlength="2" pattern="[A-Za-z]{2}" required value="${esc(checkoutInitialCountry(G))}"></label><label style="display:block;margin-bottom:10px"><span>Delivery postcode (if applicable)</span><input name="delivery_postcode" aria-label="Delivery postcode" autocomplete="postal-code" maxlength="12" value="${esc(checkoutInitialPostcode(G))}"></label>${G.map(x => `<div class="cart-line"><img src="${esc(x.img)}" alt="${esc(x.name)}" width="64" height="64" onerror="this.src=window.fallbackImg"><div><b>${esc(x.name)}</b><p style="color:var(--muted);margin:4px 0">${x.vname ? esc(x.vname) + ' · ' : ''}Qty ${x.qty} · ${gFmt(x.unit * x.qty)}${x.ship ? '<br>Shipping: ' + esc(x.ship) : '<br>Shipping: confirmed on WhatsApp'}</p></div></div>`).join('')}</section>`;
+  const country = checkoutInitialCountry(G);
+  return `<section class="sm-gco" style="grid-column:1/-1" aria-label="Global items"><h3 style="margin:0 0 4px">Global items (prepaid)</h3><p class="product-meta" style="margin:0 0 10px">Shipped from our supplier. Light items ship at a flat rate; heavier or bulk lines use the current carrier rate for your destination, shown before online payment.</p><label style="display:block;margin-bottom:10px"><span>Delivery country (two-letter code, e.g. PK, SA, GB, US)</span><input name="delivery_country" aria-label="Delivery country code" autocomplete="country" maxlength="2" pattern="[A-Za-z]{2}" required value="${esc(country)}"></label><label style="display:block;margin-bottom:10px"><span>Delivery postcode (if applicable)</span><input name="delivery_postcode" aria-label="Delivery postcode" autocomplete="postal-code" maxlength="12" value="${esc(checkoutInitialPostcode(G))}"></label>${G.map(x => `<div class="cart-line"><img src="${esc(x.img)}" alt="${esc(x.name)}" width="64" height="64" onerror="this.src=window.fallbackImg"><div><b>${esc(x.name)}</b><p style="color:var(--muted);margin:4px 0">${x.vname ? esc(x.vname) + ' · ' : ''}Qty ${x.qty} · ${gFmt(x.unit * x.qty)}<br><span data-gship>${esc(gShipText(x, country))}</span></p></div></div>`).join('')}</section>`;
 }
-function summaryBox(sub, onCheckout, G = []) {
+function summaryBox(sub, onCheckout, G = [], country = checkoutInitialCountry(G)) {
   if (G.length) {
     const C = window.SM_CONFIG || {}, hasLocal = sub > 0, delivery = !hasLocal ? 0 : (sub > (C.freeDeliveryFrom || 5000) ? 0 : (C.deliveryFee || 250));
     // Convert supplier carrier quotes only when a live, verified FX rate is already available.
     const fx = window.SMMarket && window.SMMarket.fx;
     const rates = G.map(x => {
-      if (!x.ship || !Number.isFinite(Number(x.shipAmt)) || Number(x.shipAmt) < 0) return null;
+      if (!gShipCurrent(x, country) || !Number.isFinite(Number(x.shipAmt)) || Number(x.shipAmt) < 0) return null;
       const currency = String(x.shipCur || 'USD').toUpperCase();
       if (currency === 'USD') return Number(x.shipAmt);
       const converted = fx && typeof fx.convert === 'function' ? fx.convert(Number(x.shipAmt), currency, 'USD') : null;
@@ -1850,7 +1854,7 @@ function renderCheckout() {
           ${globalBlock(G)}
         </section>
         <section class="sm-co-step" aria-labelledby="co-s2"><header><span class="sm-co-n">2</span><div><h2 id="co-s2">Delivery</h2><p>How your order reaches you</p></div></header>
-          <div class="sm-co-ship">${ico('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>')}<div><b>${G.length && !rows.length ? 'Global items ship from our supplier' : 'Standard delivery in Pakistan'}</b><small>${G.length && !rows.length ? 'Your current carrier and full payable amount are shown in the payment panel. Delivery time is an estimate.' : `Free over ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. Delivery time is confirmed on WhatsApp.`}</small></div><b class="sm-co-ship__p">${G.length && !rows.length ? 'Carrier price' : (sub > freeFrom ? 'Free' : PKR.format(fee))}</b></div>
+          <div class="sm-co-ship">${ico('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>')}<div><b>${G.length && !rows.length ? 'Global items ship from our supplier' : 'Standard delivery in Pakistan'}</b><small>${G.length && !rows.length ? 'Your shipping price and full payable amount are shown in the payment panel. Delivery time is an estimate.' : `Free over ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. Delivery time is confirmed on WhatsApp.`}</small></div><b class="sm-co-ship__p">${G.length && !rows.length ? 'Shown below' : (sub > freeFrom ? 'Free' : PKR.format(fee))}</b></div>
         </section>
         <section class="sm-co-step" aria-labelledby="co-s3"><header><span class="sm-co-n">3</span><div><h2 id="co-s3">Payment method</h2><p>Select a payment method</p></div></header>
           <div class="sm-co-tiles" role="radiogroup" aria-label="Payment method">${tiles.map((x, i) => `<button type="button" class="sm-co-tile" role="radio" aria-checked="${i ? 'false' : 'true'}" data-pm="${esc(x.v)}">${x.i}<span>${esc(x.t)}</span></button>`).join('')}</div>
@@ -1875,7 +1879,7 @@ function renderCheckout() {
             </ul>
           </section>
           <button type="submit" id="smPlaceOrder" class="sm-co-place">${ico('<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>').replace('26', '20').replace('26', '20')}<span>Place order now</span></button>
-          <p class="sm-co-safe">Your order details are sent securely and saved before any payment step.</p>
+          <p class="sm-co-safe">Your order details are sent securely and saved before any payment step. The amount and payment currency are confirmed before you pay.</p>
         </section>
       </form>
       <div class="sm-co-side">
@@ -1987,26 +1991,13 @@ async function recoverCheckoutFreight(rows, country, postcode='') {
   if (!rows.length) return [];
   if (!/^[A-Z]{2}$/.test(country)||!/^[A-Za-z0-9 -]{0,12}$/.test(postcode)) throw shippingFailure('Check delivery country and postcode first.');
   if (rows.length > 20) throw shippingFailure('For more than 20 global item lines, please request a combined delivery quotation.');
-  const exactRow = row => {
-    const id = String(row.id || ''), selected = String(row.vkey || '').trim(), quantity = Number(row.qty);
-    if (!/^[A-Za-z0-9-]{8,64}$/.test(id) || !selected || !Number.isInteger(quantity) || quantity < 1 || quantity > 20 || !Number.isFinite(Number(row.unit)) || Number(row.unit) <= 0)
-      throw shippingFailure('Select the exact available variation and quantity for ' + String(row.name || 'this item') + ' on its product page, then update the cart.');
-    return {id, selected, quantity};
-  };
-  // Flat USD rate per global product line (SM_CONFIG.globalFlatShippingUSD; 0 restores live supplier quotes). No supplier freight lookup.
-  const flatUsd = Number((window.SM_CONFIG||{}).globalFlatShippingUSD);
-  if (Number.isFinite(flatUsd) && flatUsd > 0) {
-    const amt = Math.round(flatUsd * 100) / 100;
-    return rows.map(row => {
-      const {quantity} = exactRow(row);
-      return {...row, qty:quantity, ship:'Flat rate · USD ' + amt.toFixed(2), shipAmt:amt, shipCur:'USD', shipCountry:country, shipZip:postcode, shipQty:quantity, shipExpiresAt:Date.now()+7200000, shipCarrier:'Flat rate', shipSelection:'flat_rate'};
-    });
-  }
   const worker = 'https://sastamilaga.com';
   const result = [];
   const variantsByProduct = new Map();
   for (const row of rows) {
-    const {id, selected, quantity} = exactRow(row);
+    const id = String(row.id || ''), selected = String(row.vkey || '').trim(), quantity = Number(row.qty);
+    if (!/^[A-Za-z0-9-]{8,64}$/.test(id) || !selected || !Number.isInteger(quantity) || quantity < 1 || quantity > 20 || !Number.isFinite(Number(row.unit)) || Number(row.unit) <= 0)
+      throw shippingFailure('Select the exact available variation and quantity for ' + String(row.name || 'this item') + ' on its product page, then update the cart.');
     try {
       if (!variantsByProduct.has(id)) {
         const product = await checkoutJSON(worker + '/api/cj/variants?pid=' + encodeURIComponent(id));
@@ -2018,6 +2009,9 @@ async function recoverCheckoutFreight(rows, country, postcode='') {
       const matches = exact.length ? exact : variants.filter(v => String(v.sku || '') === selected);
       if (matches.length !== 1 || !/^[A-Za-z0-9-]{8,64}$/.test(String(matches[0].vid || ''))) throw shippingFailure('The saved variation for ' + String(row.name || 'this item') + ' is no longer recognized. Select its exact option again.');
       const variant = matches[0];
+      const add = (carrier, amount, expires, selection) => result.push({...row, vkey:String(variant.vid), sku:String(variant.sku || row.sku || ''), qty:quantity, ship:carrier + ' · USD ' + amount.toFixed(2), shipAmt:amount, shipCur:'USD', shipCountry:country, shipZip:postcode, shipQty:quantity, shipExpiresAt:expires, shipCarrier:carrier, shipSelection:selection});
+      const flat = window.SM_CONFIG?.flatShipping?.(variant.weightG * quantity);   // light lines only; heavier ones get a live quote
+      if (flat) { add('Flat rate', flat, Date.now()+7200000, 'flat_rate'); continue; }
       const qs=new URLSearchParams({pid:id,vid:String(variant.vid),country,quantity:String(quantity),zip:postcode});
       const quote=await checkoutJSON(worker+'/api/cj/shipping?'+qs.toString(),{method:'GET',cache:'no-store',credentials:'omit'});
       const checked=typeof quote.checkedAt==='number'?quote.checkedAt*1000:NaN;
@@ -2027,8 +2021,7 @@ async function recoverCheckoutFreight(rows, country, postcode='') {
       const old = String(row.ship || '');
       const preferred = methods.find(m => old === m.name || old.startsWith(m.name + ' · ') || old.startsWith(m.name + ' — '));
       const choice = preferred || methods[0];
-      const shipAmt = Math.round(choice.price * 100) / 100;
-      result.push({...row, vkey:String(variant.vid), sku:String(variant.sku || row.sku || ''), qty:quantity, ship:choice.name + ' · USD ' + shipAmt.toFixed(2), shipAmt, shipCur:'USD', shipCountry:country, shipZip:postcode, shipQty:quantity, shipExpiresAt:checked+7200000, shipCarrier:choice.name, shipSelection:preferred?'retained':'lowest_available'});
+      add(choice.name, Math.round(choice.price * 100) / 100, checked+7200000, preferred ? 'retained' : 'lowest_available');
     } catch (e) {
       if (e.message === 'shipping') throw e;
       throw shippingFailure('No delivery quote could be verified for ' + String(row.name || 'this item') + ' to ' + country + '. Check the destination or request a quotation.');
@@ -2114,6 +2107,13 @@ async function mountDigitalWallets(form,review,my){
     });
   }catch{/* Optional integration must never disable the existing hosted PayPal path. */}
 }
+// Keep the order summary and item lines on the same delivery prices as the payment panel.
+function showShipping(form, G) {
+  if (!G.length) return;
+  const country = checkoutCountry(), box = document.querySelector('.sm-co .summary-box');
+  if (box) box.outerHTML = summaryBox(checkoutTotals().sub, true, G, country);
+  form.querySelectorAll('[data-gship]').forEach((el, i) => { if (G[i]) el.textContent = gShipText(G[i], country); });
+}
 let _payReq = 0;
 function syncPay() {
   const form = document.getElementById('checkoutForm'); if (!form || orderSubmitting || form.dataset.walletCompleted) return;
@@ -2126,6 +2126,7 @@ function syncPay() {
   if (on || form.elements.payment_method.value !== 'PayPal') place.hidden = on;
   const my = ++_payReq;
   preparedPayment = null;
+  showShipping(form, gLines());
   if (!on || orderSubmitting) return;
   if (!checkoutTotals().count) { amt.textContent = 'Your cart is empty. Add products before paying.'; panel.querySelectorAll('[data-pay]').forEach(b => { b.disabled = true; }); return; }
   panel.querySelectorAll('[data-pay]').forEach(b => { b.disabled = true; });
@@ -2133,11 +2134,12 @@ function syncPay() {
   payAmount().then(a => {
     if (my !== _payReq || document.getElementById('checkoutForm') !== form) return;
     preparedPayment = a;
+    showShipping(form, a.globalRows);
     amt.replaceChildren();
     const total = document.createElement('strong'); total.textContent = 'You pay ' + a.cur + ' ' + a.amount; amt.appendChild(total);
     if (a.globalRows.length) {
       const detail = document.createElement('span'); detail.style.display = 'block'; detail.textContent = 'Delivery to ' + a.country + ' · product and shipping included'; amt.appendChild(detail);
-      a.globalRows.forEach(x => { const line = document.createElement('small'); line.style.display = 'block'; line.textContent = x.name + ' × ' + x.qty + ': ' + x.ship + (x.shipSelection === 'lowest_available' ? ' (lowest available carrier)' : ' (selected carrier)'); amt.appendChild(line); });
+      a.globalRows.forEach(x => { const line = document.createElement('small'); line.style.display = 'block'; line.textContent = x.name + ' × ' + x.qty + ': ' + x.ship + ({ lowest_available: ' (lowest available carrier)', retained: ' (selected carrier)' }[x.shipSelection] || ''); amt.appendChild(line); });
       const review = document.createElement('small'); review.style.display='block'; review.textContent='Review the destination, carrier and amount before continuing. Taxes or import duties may apply.'; amt.appendChild(review);
     }
     panel.querySelectorAll('[data-pay]').forEach(b => { b.disabled = false; });
@@ -2207,7 +2209,7 @@ window.placeOrder = function (e, landing, trigger) {
   const totalPkr = sub + delivery, GL = payment ? payment.globalRows : gLines();
   data.set('order_id', orderId);
   data.set('order_items', lines.map(x => `${x.qty} x ${x.p.n} (SKU ${x.p.sku || x.p.id}) @ ${PKR.format(price(x.p))} = ${PKR.format(price(x.p) * x.qty)}\n${pageUrl(x.p)}`).join('\n\n'));
-  if (GL.length) { data.set('global_items', GL.map(x => `${x.qty} x ${x.name}${x.vname ? ' [' + x.vname + ']' : ''} (SKU ${x.sku}) est. USD ${(x.unit * x.qty).toFixed(2)}; shipping: ${x.ship || 'to be confirmed'}\n${x.url || ''}`).join('\n\n')); data.set('global_estimate_usd', gSub().toFixed(2)); }
+  if (GL.length) { data.set('global_items', GL.map(x => `${x.qty} x ${x.name}${x.vname ? ' [' + x.vname + ']' : ''} (SKU ${x.sku}) est. USD ${(x.unit * x.qty).toFixed(2)}; shipping: ${gShipCurrent(x, checkoutCountry()) ? x.ship : 'to be confirmed'}\n${x.url || ''}`).join('\n\n')); data.set('global_estimate_usd', gSub().toFixed(2)); }
   data.set('order_subtotal', PKR.format(sub));
   data.set('order_delivery', delivery ? PKR.format(delivery) : 'Free');
   data.set('order_total', PKR.format(totalPkr));
@@ -2300,6 +2302,7 @@ window.placeOrder = function (e, landing, trigger) {
 const PAYPAL_CURRENCIES = ['AUD', 'BRL', 'CAD', 'CNY', 'CZK', 'DKK', 'EUR', 'HKD', 'HUF', 'ILS', 'JPY', 'MYR', 'MXN', 'TWD', 'NZD', 'NOK', 'PHP', 'PLN', 'GBP', 'SGD', 'SEK', 'CHF', 'THB', 'USD'];
 const PAYPAL_NO_DECIMALS = ['HUF', 'JPY', 'TWD'];
 function paypalCurrency() {
+  if (gLines().length) return 'USD';
   let c = 'USD'; try { c = (JSON.parse(localStorage.getItem('sm_market') || '{}').currency || 'USD').toUpperCase(); } catch (e) { }
   return PAYPAL_CURRENCIES.includes(c) ? c : 'USD';
 }

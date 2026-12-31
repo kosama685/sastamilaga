@@ -26,7 +26,8 @@ function paymentUI(){
  submit.textContent=paying()?(preference.value==='card'?'Save order and pay by card':'Save order and pay with PayPal'):'Send order request';
 }
 form.addEventListener('input',function(){saveDraft();paymentUI()});
-form.addEventListener('change',function(){saveDraft();if(paymentTotal&&paying()&&!currentPrice())paymentTotal.textContent='Calculate your current shipping and USD total before payment.';paymentUI()});
+function clearOldTotal(){if(paymentTotal&&paying()&&!currentPrice())paymentTotal.textContent='Calculate your current shipping and USD total before payment.';}
+form.addEventListener('change',function(){saveDraft();clearOldTotal();paymentUI()});
 if(checkTotal)checkTotal.addEventListener('click',async function(){
  if(pricingBusy||submitting)return;
  if(!validCountry()){paymentTotal.textContent='Enter your two-letter destination country.';return}
@@ -78,7 +79,7 @@ function render(){
  form.hidden=rows.length===0||confirmed;
  if(!rows.length&&!confirmed)status.textContent='Your cart is empty.';
  else if(!confirmed&&!submitting)status.textContent='Review your items and delivery details, then choose your payment method.';
- paymentUI();
+ clearOldTotal();paymentUI();
 }
 function hasCJ(){return cart.get().some(function(r){return r.type==='cj'})}
 function validCountry(){return /^[A-Z]{2}$/.test(String(form.elements.country.value||'').toUpperCase())}
