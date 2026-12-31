@@ -1875,7 +1875,7 @@ function renderCheckout() {
             </ul>
           </section>
           <button type="submit" id="smPlaceOrder" class="sm-co-place">${ico('<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>').replace('26', '20').replace('26', '20')}<span>Place order now</span></button>
-          <p class="sm-co-safe">Your order details are sent securely and saved before any payment step.</p>
+          <p class="sm-co-safe">Your order details are sent securely and saved before any payment step. The amount and payment currency are confirmed before you pay.</p>
         </section>
       </form>
       <div class="sm-co-side">
@@ -2300,6 +2300,7 @@ window.placeOrder = function (e, landing, trigger) {
 const PAYPAL_CURRENCIES = ['AUD', 'BRL', 'CAD', 'CNY', 'CZK', 'DKK', 'EUR', 'HKD', 'HUF', 'ILS', 'JPY', 'MYR', 'MXN', 'TWD', 'NZD', 'NOK', 'PHP', 'PLN', 'GBP', 'SGD', 'SEK', 'CHF', 'THB', 'USD'];
 const PAYPAL_NO_DECIMALS = ['HUF', 'JPY', 'TWD'];
 function paypalCurrency() {
+  if (gLines().length) return 'USD';
   let c = 'USD'; try { c = (JSON.parse(localStorage.getItem('sm_market') || '{}').currency || 'USD').toUpperCase(); } catch (e) { }
   return PAYPAL_CURRENCIES.includes(c) ? c : 'USD';
 }

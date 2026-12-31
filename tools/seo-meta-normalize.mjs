@@ -8,6 +8,7 @@
  *   node tools/seo-meta-normalize.mjs --check --budget 100   tolerate up to 100 pages that need hand-written copy
  *   node tools/seo-meta-normalize.mjs b p             limit to some directories
  *   node tools/seo-meta-normalize.mjs --report f.csv  log every change: file, field, before, after, reason
+ *   node tools/seo-meta-normalize.mjs --source-only  use only existing page copy, with no stock phrases
  *
  * Rules: nothing is invented. A shortened title keeps the page's own words, drops only the tail, and never
  * ends on a dangling word. A short description is extended only with sentences that already appear in the
@@ -118,18 +119,24 @@ function fill(d, pool) {                                                  // the
 export function fitDescription(desc, ctx = {}) {
   let d = desc.replace(/\s+/g, ' ').trim();
   if (d.length >= DESC_MIN && d.length <= DESC_MAX) return d;
+  if (ctx.sourceOnly && d.length < DESC_MIN) {
+    if (!d) return d;
+    const completed = /[.!?…]$/.test(d) ? d : d + '.';
+    const candidate = fill(completed, [...(ctx.sentences || [])]);
+    return candidate.length >= DESC_MIN ? candidate : d;
+  }
   const pm = d.match(PRODUCT);
   if (pm) {
     const tail = `. ${pm[2]}. Eligible cash on delivery, 7-day return requests.`;
     if (d.length > DESC_MAX) d = trimWords(pm[1], DESC_MAX - tail.length) + tail;
-    return fill(d, [...FACTS.product]);
+    return ctx.sourceOnly ? d : fill(d, [...FACTS.product]);
   }
   if (ctx.kind === 'livetv') {
     d = d.replace(/(\w) (Compare available sources)/, '$1. $2');   // generator drops the full stop
     if (d.length > DESC_MAX) d = d.replace('Compare available sources and find supplied programme listings.', 'Compare sources and find programme listings.');
   }
   const visa = d.match(/^(.+?\)\.) Step-by-step .*(?:documents checklist and FAQ\.|…)$/);
-  if (visa) for (const tail of VISA_TAILS) { const v = `${visa[1]} ${tail}`; if (v.length >= DESC_MIN && v.length <= DESC_MAX) return v; }
+  if (visa && !ctx.sourceOnly) for (const tail of VISA_TAILS) { const v = `${visa[1]} ${tail}`; if (v.length >= DESC_MIN && v.length <= DESC_MAX) return v; }
   if (d.length > DESC_MAX) {
     const cut = d.slice(0, DESC_MAX);
     const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '), /[.!?]$/.test(cut) ? cut.length - 1 : -1);
@@ -193,7 +200,7 @@ export function assertOnlyMetaChanged(rel, before, after) {
   if (b < 0 || a < 0 || before.slice(b) !== after.slice(a) || maskMeta(before.slice(0, b)) !== maskMeta(after.slice(0, a))) throw new Error(`${rel}: refusing to write, something other than title/description meta would change`);
 }
 
-export function processPage(rel, html, { dropBrand = false } = {}) {
+export function processPage(rel, html, { dropBrand = false, sourceOnly = false } = {}) {
   const info = inspect(html);
   if (!info || (info.canonical && info.canonical.replace(/\/$/, '') !== urlOf(rel).replace(/\/$/, ''))) return null;
   const main = mainOf(html);
@@ -205,7 +212,7 @@ export function processPage(rel, html, { dropBrand = false } = {}) {
     if (h1.startsWith(stem)) rawTitle = h1 + decode(cutEntity[2]);
   }
   const title = own(fitTitle(rawTitle, { dropBrand }));
-  const desc = own(fitDescription(info.desc, { kind: kindOf(rel), sentences: info.desc.length < DESC_MIN ? pageSentences(main) : [] }));
+  const desc = own(fitDescription(info.desc, { kind: kindOf(rel), sourceOnly, sentences: info.desc.length < DESC_MIN ? pageSentences(main) : [] }));
   let head = info.head;
   const changes = [];
   const apply = (pats, oldV, newV, field, reason) => {
@@ -245,7 +252,7 @@ function main() {
   const dropBrand = new Set([...proposed.values()].filter((g) => g.length > 1).flat().filter((rel) => fitTitle(orig.get(rel)) !== orig.get(rel)));
   for (const rel of files) {
     const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-    const r = processPage(rel, html, { dropBrand: dropBrand.has(rel) });
+    const r = processPage(rel, html, { dropBrand: dropBrand.has(rel), sourceOnly: args.includes('--source-only') });
     if (!r) continue;
     count(before, r.before.title, r.before.desc); count(after, r.after.title, r.after.desc);
     titleSeen.set(r.after.title, (titleSeen.get(r.after.title) || 0) + 1);

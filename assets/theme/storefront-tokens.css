@@ -1,0 +1,156 @@
+:root {
+  --green: #0F7A3B;
+  --green-deep: #0B5E2E;
+  --teal: #0B3B20;
+  --gold: #FF8A00;
+  --gold-soft: #FFF0DC;
+  --mint: #EAF6EE;
+  --mint-soft: #F4FBF6;
+  --blush: #FBE9E1;
+  --charcoal: #1E1E1E;
+  --ink-soft: #55605B;
+  --line: #E2E8E4;
+  --gray: #F4F6F8;
+  --white: #FFFFFF;
+  --sale: #C2412D;
+  --font-display: "Host Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-urdu-display: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  --font-urdu-body: "Noto Naskh Arabic", "Noto Nastaliq Urdu", serif;
+  --size-xs: .75rem;
+  --size-s: .875rem;
+  --size-m: 1rem;
+  --size-l: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);
+  --size-xl: clamp(1.375rem, 1.15rem + .9vw, 1.75rem);
+  --size-2xl: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem);
+  --size-display: clamp(2.5rem, 1.45rem + 4.2vw, 4.25rem);
+  --layout-content: 760px;
+  --layout-wide: 1280px;
+  --header-height: 76px;
+  --block-gap: 1.25rem;
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(15, 61, 62, .06), 0 6px 18px -8px rgba(15, 61, 62, .14);
+  --shadow-lift: 0 2px 4px rgba(15, 61, 62, .06), 0 18px 40px -16px rgba(15, 61, 62, .28);
+}
+
+@font-face {
+  font-family: "Host Grotesk";
+  src: url("../fonts/host-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("../fonts/nastaliq-arabic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("../fonts/naskh-arabic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+body {
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  color: var(--teal);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+}
+
+html[lang|="ur"] body {
+  font-family: var(--font-urdu-body);
+}
+
+html[lang|="ur"] :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-urdu-display);
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+:where(main a) {
+  color: var(--green);
+  text-decoration: none;
+}
+
+:where(main a):hover {
+  color: var(--green-deep);
+  text-decoration: underline;
+}
+
+:is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+:is(.sm-btn, .primary-btn, .ghost-btn, .wp-element-button) {
+  border-radius: var(--radius-pill);
+  padding: .8rem 1.5rem;
+  font: 700 .9375rem/1.15 var(--font-display);
+}
+
+:is(.ghost-btn, .sm-btn--ghost) {
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--teal);
+}
+
+@media (min-width: 981px) {
+  .smh-main__in {
+    min-height: var(--header-height);
+  }
+}
+
+.smf-storefront-index {
+  padding-block: var(--block-gap);
+  border-block-start: 1px solid var(--line);
+}
+
+.smf-storefront-index h2 {
+  font-size: var(--size-l);
+}
+
+.smf-storefront-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .625rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.smf-category-count {
+  color: var(--ink-soft);
+  font-size: var(--size-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.smf-storefront-planner {
+  margin-block-start: var(--block-gap);
+}
+
+.smf-storefront-planner ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+  padding-inline-start: 1.25rem;
+}

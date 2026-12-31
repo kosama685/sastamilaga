@@ -30,6 +30,14 @@
 
 /* Footer service links: keeps the account, referral and partner routes in the
    Company column of every page's footer without editing 26k static files. */
+(function () {
+  const source = document.currentScript?.src;
+  if (!source) return;
+  const script = document.createElement('script');
+  script.src = new URL('storefront-footer.js', source);
+  document.head.appendChild(script);
+})();
+
 (function(){
   var items = [['/portal/','Customer portal'],['/login/','Sign in'],['/register/','Create account'],['/refer/','Refer & earn'],['/partner/','Partner programme'],['/resale/','Resale'],['/dropshipping/','Dropshipping'],['/track-order/','Track your order']];
   function add(){
