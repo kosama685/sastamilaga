@@ -21,7 +21,10 @@ const SMCUR_NOTE         = 'Prices in local currency are estimates only. The fin
 const SMCUR_SITE         = 'https://sastamilaga.com';
 const SMCUR_SUPPLIER     = 'https://sastamilaga-cj-shipping.usamaestonia.workers.dev';
 const SMCUR_MARGIN       = 1.2;  // Same margin as assets/js/checkout-pricing.js.
-const SMCUR_FLAT_USD     = 10.0; // SM_CONFIG.globalFlatShippingUSD.
+if ( ! defined( 'SMCUR_FLAT_USD' ) ) {
+	define( 'SMCUR_FLAT_USD', 10 ); // SM_CONFIG.globalFlatRateUSD. Zero uses live quotes.
+}
+const SMCUR_FLAT_GRAMS   = 250;  // SM_CONFIG.globalFlatMaxGrams; heavier lines get a live supplier quote.
 const SMCUR_LOCAL_FEE    = 250;  // SM_CONFIG.deliveryFee, PKR.
 const SMCUR_LOCAL_FREE   = 5000; // SM_CONFIG.freeDeliveryFrom, PKR.
 
@@ -120,25 +123,40 @@ function smcur_view( $country ) {
 	);
 }
 
-/** JSON from one of our own services, or WP_Error. */
-function smcur_json( $url ) {
-	$response = wp_remote_get( $url, array( 'timeout' => 12 ) );
+/** JSON from one of our own services, or WP_Error. Sends a POST when $body is given. */
+function smcur_json( $url, $body = null ) {
+	$response = $body
+		? wp_remote_post( $url, array( 'timeout' => 20, 'headers' => array( 'Content-Type' => 'application/json' ), 'body' => wp_json_encode( $body ) ) )
+		: wp_remote_get( $url, array( 'timeout' => 12 ) );
 	$data     = is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ? null : json_decode( wp_remote_retrieve_body( $response ), true );
 	return is_array( $data ) ? $data : new WP_Error( 'smcur_supplier', 'Supplier prices are unavailable. Request a quotation or try again.', array( 'status' => 503 ) );
 }
 
-/** USD unit price of the exact supplier variant. */
-function smcur_global_unit( $id, $variant_id ) {
+/** USD unit price and weight of the exact supplier variant. */
+function smcur_global_variant( $id, $variant_id ) {
 	$product = smcur_json( SMCUR_SUPPLIER . '/api/cj/product?pid=' . rawurlencode( $id ) );
 	if ( is_wp_error( $product ) ) {
 		return $product;
 	}
 	foreach ( (array) ( $product['variants'] ?? array() ) as $variant ) {
 		if ( (string) ( $variant['vid'] ?? '' ) === $variant_id && (float) ( $variant['price'] ?? 0 ) > 0 ) {
-			return round( (float) $variant['price'] * SMCUR_MARGIN, 2 );
+			return array( 'usd' => round( (float) $variant['price'] * SMCUR_MARGIN, 2 ), 'grams' => (float) ( $variant['weight'] ?? 0 ) );
 		}
 	}
 	return new WP_Error( 'smcur_variant', 'A selected global option is no longer available. Choose it again on its product page.', array( 'status' => 409 ) );
+}
+
+/** Cheapest live supplier rate in USD for the lines above the flat-rate weight. */
+function smcur_freight( $lines, $country, $postal ) {
+	$quote = smcur_json( SMCUR_SUPPLIER . '/api/cj/shipping', array( 'country' => $country, 'zip' => $postal, 'items' => $lines ) );
+	if ( is_wp_error( $quote ) ) {
+		return $quote;
+	}
+	$prices = array_filter( array_column( (array) ( $quote['methods'] ?? array() ), 'price' ), 'is_numeric' );
+	if ( ! $prices || ! empty( $quote['unavailable'] ) || 'USD' !== ( $quote['currency'] ?? '' ) || ( $quote['country'] ?? '' ) !== $country ) {
+		return new WP_Error( 'smcur_freight', 'No carrier rate is available for this destination. Request a quotation; no payment is due.', array( 'status' => 409 ) );
+	}
+	return (float) min( $prices );
 }
 
 /** PKR unit price published on the product page. An option can cost more than the page price, so options need a quotation. */
@@ -169,8 +187,9 @@ function smcur_order_total( $items, $country, $postal ) {
 	}
 	$local = 0.0;
 	$usd   = 0.0;
-	$lines = 0;
-	$priced = array();
+	$shipping = 0.0;
+	$heavy    = array();
+	$priced   = array();
 	foreach ( $items as $item ) {
 		$item = (array) $item;
 		$id   = (string) ( $item['id'] ?? '' );
@@ -183,17 +202,32 @@ function smcur_order_total( $items, $country, $postal ) {
 		if ( ! $is_global && 'PK' !== $country ) {
 			return new WP_Error( 'smcur_local', 'Delivery for local items outside Pakistan needs a quotation.', array( 'status' => 409 ) );
 		}
-		$unit = $is_global ? smcur_global_unit( $id, $vkey ) : smcur_local_unit( (string) ( $item['url'] ?? '' ), $vkey );
+		$unit = $is_global ? smcur_global_variant( $id, $vkey ) : smcur_local_unit( (string) ( $item['url'] ?? '' ), $vkey );
 		if ( is_wp_error( $unit ) ) {
 			return $unit;
 		}
 		if ( $is_global ) {
-			$usd += $unit * $qty;
-			++$lines;
-			$priced[] = array( 'pid' => $id, 'vid' => $vkey, 'qty' => $qty, 'unitUSD' => $unit );
+			$grams    = $unit['grams'] * $qty;
+			$usd     += $unit['usd'] * $qty;
+			$priced[] = array( 'pid' => $id, 'vid' => $vkey, 'qty' => $qty, 'unitUSD' => $unit['usd'] );
+			if ( SMCUR_FLAT_USD && $grams > 0 && $grams <= SMCUR_FLAT_GRAMS ) {
+				$shipping += SMCUR_FLAT_USD;
+			} else {
+				$heavy[] = array( 'pid' => $id, 'vid' => $vkey, 'qty' => $qty );
+			}
 		} else {
 			$local += $unit * $qty;
 		}
+	}
+	$postal  = substr( sanitize_text_field( $postal ), 0, 12 );
+	$service = $shipping ? array( 'flat rate' ) : array();
+	if ( $heavy ) {
+		$freight = smcur_freight( $heavy, $country, $postal );
+		if ( is_wp_error( $freight ) ) {
+			return $freight;
+		}
+		$shipping += $freight;
+		$service[] = 'current carrier rate';
 	}
 	$saved = smcur_rates();
 	if ( $local > 0 && ! isset( $saved['rates']['PKR'] ) ) {
@@ -202,7 +236,7 @@ function smcur_order_total( $items, $country, $postal ) {
 	$delivery  = $local > 0 && $local < SMCUR_LOCAL_FREE ? SMCUR_LOCAL_FEE : 0;
 	$rate      = $local > 0 ? 1 / $saved['rates']['PKR'] : null;
 	$local_usd = $local > 0 ? round( ( $local + $delivery ) * $rate, 2 ) : 0;
-	$shipping  = round( $lines * SMCUR_FLAT_USD, 2 );
+	$shipping  = round( $shipping, 2 );
 	$total     = round( $local_usd + $usd + $shipping, 2 );
 	$view      = smcur_view( $country );
 	return array(
@@ -214,10 +248,10 @@ function smcur_order_total( $items, $country, $postal ) {
 		'rateAt'         => $local > 0 ? $saved['at'] * 1000 : null,
 		'globalSubtotal' => round( $usd, 2 ),
 		'globalShipping' => $shipping,
-		'service'        => $lines ? 'flat rate, USD ' . number_format( SMCUR_FLAT_USD, 2 ) . ' per global product' : '',
+		'service'        => implode( ' + ', $service ),
 		'items'          => $priced,
 		'country'        => $country,
-		'postalCode'     => substr( sanitize_text_field( $postal ), 0, 12 ),
+		'postalCode'     => $postal,
 		'estimate'       => 'USD' === $view['currency'] ? null : array( 'currency' => $view['currency'], 'amount' => round( $total * $view['rate'], 2 ) ),
 		'note'           => $view['notice'] ? $view['notice'] : SMCUR_NOTE,
 	);

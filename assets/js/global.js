@@ -280,7 +280,7 @@
     gTotal();     /* the variant the customer picked (real CJ variants, when the CJ Worker is configured) */
     bindVariants(r, chosen);
     (wpShip() ? bindShipWp : bindShip)(r, chosen);
-    const rowFrom = f => { const v = chosen.v; return { id: r[0], cs, sku: r[1], name: r[2], img: (v && v.image) || r[5], unit: (v ? v.price : (r[3] || 0)) * MARGIN, qty: Math.max(1, Math.min(99, parseInt(f.qty.value, 10) || 1)), opt: (f.opt.value || '').trim(), ship: ((document.querySelector('.sm-ship-card [name=ship]:checked') || {}).value || ''), shipAmt: parseFloat(((document.querySelector('.sm-ship-card [name=ship]:checked') || {}).dataset || {}).amt) || 0, shipCur: ((document.querySelector('.sm-ship-card [name=ship]:checked') || {}).dataset || {}).cur || 'USD', vkey: v ? (v.sku || v.key || '') : '', vname: v ? (v.key || v.name || '') : '', url: ownUrl(cs, r) }; };
+    const rowFrom = f => { const v = chosen.v, row = { id: r[0], cs, sku: r[1], name: r[2], img: (v && v.image) || r[5], unit: (v ? v.price : (r[3] || 0)) * MARGIN, qty: Math.max(1, Math.min(99, parseInt(f.qty.value, 10) || 1)), opt: (f.opt.value || '').trim(), ship: ((document.querySelector('.sm-ship-card [name=ship]:checked') || {}).value || ''), shipAmt: parseFloat(((document.querySelector('.sm-ship-card [name=ship]:checked') || {}).dataset || {}).amt) || 0, shipCur: ((document.querySelector('.sm-ship-card [name=ship]:checked') || {}).dataset || {}).cur || 'USD', vkey: v ? (v.sku || v.key || '') : '', vname: v ? (v.key || v.name || '') : '', url: ownUrl(cs, r) }; return { ...row, shipQty: row.qty }; };
     /* Add to cart / Buy now (restored 2026-11-22, owner request; same as 20 November): the chosen supplier option, quantity and
        shipping go into the site's global cart (sm_gcart) and the shared checkout (cash on delivery in Pakistan, PayPal or card through
        a PayPal payment link; every order is recorded in Formspree first). */
@@ -310,18 +310,17 @@
   /* Live shipping quotes from the WordPress store (global-dropshipping-commerce): real carrier rates for the visitor's country,
      already converted to the visitor's currency. Only on the store's own domain, where the session cookies are first-party. */
   const supplierWorker = () => { const C = window.SM_CONFIG || {}; return String(C.cjShippingWorker || C.cjImageWorker || '').replace(/\/$/, ''); };
-  /* Flat shipping per global product line (SM_CONFIG.globalFlatShippingUSD; 0 = live supplier quotes). */
-  const flatUsd = () => { const n = Number((window.SM_CONFIG || {}).globalFlatShippingUSD); return Number.isFinite(n) && n > 0 ? n : 0; };
-  function flatShipOut(out) {
-    const f = flatUsd(); if (!f) return false;
-    out.innerHTML = `<label class="sm-ship__opt"><input type="radio" name="ship" value="${esc(`Flat rate: ${USD.format(f)} per product`)}" data-amt="${esc(String(f))}" data-cur="USD" checked> <span>Flat-rate shipping</span> <b>${USD.format(f)}</b> <small>per product, any quantity</small></label><p class="sm-ship__note">Flat rate in US$ for this product, before any customs duties. Delivery to your address is confirmed before dispatch.</p>`;
+  /* Shows the flat rate when this option and quantity qualify (SM_CONFIG.flatShipping); false = ask for a live quote. */
+  function flatShipOut(out, chosen, qty) {
+    const f = window.SM_CONFIG?.flatShipping?.(chosen?.v?.weight * qty); if (!f) return false;
+    out.innerHTML = `<label class="sm-ship__opt"><input type="radio" name="ship" value="${esc(`Flat rate: ${USD.format(f)} per product`)}" data-amt="${esc(String(f))}" data-cur="USD" checked> <span>Flat-rate shipping</span> <b>${USD.format(f)}</b> <small>for this quantity</small></label><p class="sm-ship__note">Flat rate in US$ for this product, before any customs duties. Delivery to your address is confirmed before dispatch.</p>`;
     return true;
   }
   const wpShip = () => { const C = window.SM_CONFIG || {}; return !supplierWorker() && C.wpApi && window.SMWoo && window.SMWoo.active && !/\.github\.io$/i.test(location.hostname); };
   /* Fallback quote: workers/cj-shipping (supplier carrier prices in US$) for the visitor's detected country. Returns true when quotes were shown. */
   let qSeq = 0;   /* only the newest quote request may write to the page (options can be clicked quickly) */
   async function workerQuote(r, chosen, qty, out, stale) {
-    if (flatUsd()) { if (!(stale && stale())) flatShipOut(out); return true; }
+    if ((stale && stale()) || flatShipOut(out, chosen, qty)) return true;
     const C = window.SM_CONFIG || {}, W = (C.cjShippingWorker || C.cjImageWorker || '').replace(/\/$/, ''); if (!W) return false;
     let cc = 'PK'; try { cc = (window.SMMarket && window.SMMarket.state().country) || 'PK'; } catch (e) { }
     const ck = `smq:${cc}:${(chosen && chosen.v && chosen.v.vid) || r[0]}:${qty}`; let d = null;
@@ -479,7 +478,7 @@
     const out = document.getElementById('gship-out'), W = supplierWorker();
     go.addEventListener('click', async () => {
       const cc = document.getElementById('gship-cc').value, qty = Number(document.querySelector('#greq [name="qty"]').value) || 1;
-      if (flatShipOut(out)) return;
+      if (flatShipOut(out, chosen, qty)) return;
       go.disabled = true; out.textContent = 'Getting shipping options from the supplier…';
       try {
         const res = await fetch(W + '/api/cj/shipping', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ country: cc, items: [{ pid: r[0], sku: r[1], qty, ...(chosen && chosen.v ? { vid: chosen.v.vid } : {}) }] }) });

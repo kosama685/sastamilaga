@@ -1,0 +1,21 @@
+name: Shipping version guard
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  version-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check shipping script version tags
+        run: node --test --test-name-pattern="every page loads the shipping scripts" tools/flat-shipping.test.mjs
+      - name: Check PHP checkout pricing
+        run: |
+          php tools/sm-currency.test.php
+          php tools/sm-currency.test.php --zero-flat
