@@ -96,7 +96,7 @@ test('homepage shopping topic, metadata, canonical and internal navigation agree
  const {document:d}=parseHTML(html);
  const title=d.querySelector('title').textContent,desc=d.querySelector('meta[name="description"]').getAttribute('content');
  assert.equal(title,'Online Shopping in Pakistan | Sasta Milaga');
- assert.match(desc,/local products in Pakistan/i);
+ assert.match(desc,/online shopping in Pakistan/i);
  const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
  const home=app.slice(app.indexOf('function renderHome()'),app.indexOf('const GLOBAL_TOTAL'));
  assert.equal(home.match(/description: '([^']+)'/)[1],desc);

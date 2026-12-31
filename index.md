@@ -1,7 +1,7 @@
 Source: https://sastamilaga.com/
 Format: markdown copy of the page content; navigation, scripts and forms removed.
 
-# Online shopping in Pakistan: local finds and global products
+# Online Shopping in Pakistan
 
 > Online shopping in Pakistan with cash on delivery on eligible local items. Rs 250 delivery, free above Rs 5,000. Browse fashion, beauty, gadgets and home.
 
@@ -100,7 +100,7 @@ Delivery time depends on the supplier and your address. You see the options befo
 
 First, choose where the order is going. Local products ship within Pakistan, and eligible ones can be paid for in cash on delivery. Want something from further away? Browse our [global supplier catalogue](https://sastamilaga.com/c/global/index.html), pick your exact option and enter your address. Prices shown in your own currency are estimates, so go by the final total at checkout. Our [shopping and delivery FAQs](https://sastamilaga.com/faq/) explain the next steps.
 
-How big is the global catalogue? On 5 November 2026 it listed 451,812 supplier records in 572 categories. That's a snapshot, not a count of what's in stock or able to ship today. Source: [supplier lookup manifest](https://sastamilaga.com/data/cj/lookup/manifest.json) and [category manifest](https://sastamilaga.com/data/cj/manifest.js).
+How big is the global catalogue? On 5 November 2026 it listed 451,812 supplier records across 572 categories and 16 category groups. That is a dated snapshot, not live stock or a promise that an item can ship today. Source: [supplier lookup manifest](https://sastamilaga.com/data/cj/lookup/manifest.json) and [category manifest](https://sastamilaga.com/data/cj/manifest.js).
 
 [Shipping & delivery](https://sastamilaga.com/shipping/) · [Returns & refunds](https://sastamilaga.com/returns/) · [How to order](https://sastamilaga.com/how-to-order/)
 
