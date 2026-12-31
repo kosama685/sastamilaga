@@ -1009,7 +1009,7 @@ function renderHome() {
   showView('home');
   setSEO({
     title: 'Online Shopping in Pakistan',
-    description: 'Browse local products in Pakistan and global supplier listings. Cash on delivery may be available for eligible local orders; confirm payment and delivery terms before ordering.',
+    description: 'Browse local products in Pakistan and global supplier listings. Cash on delivery may be available for eligible local orders. Check payment and delivery terms.',
     url: `${SITE_URL}/`,
     ldJson: {
       '@context': 'https://schema.org',
