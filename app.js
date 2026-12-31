@@ -1008,8 +1008,8 @@ function renderHome() {
   if (!($('#home-view') || {}).firstElementChild) { location.assign(APP_BASE); return; }   // section pages do not carry the home markup
   showView('home');
   setSEO({
-    title: 'Online Shopping in Pakistan',
-    description: 'Browse local products in Pakistan and global supplier listings. Cash on delivery may be available for eligible local orders; confirm payment and delivery terms before ordering.',
+    title: 'Online Shopping in Pakistan: Fashion & Home',   // same title and description as <head> in index.html
+    description: 'Online shopping in Pakistan with cash on delivery on eligible local items. Rs 250 delivery, free above Rs 5,000. Browse fashion, beauty, gadgets and home.',
     url: `${SITE_URL}/`,
     ldJson: {
       '@context': 'https://schema.org',

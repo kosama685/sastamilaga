@@ -58,7 +58,7 @@ test('same page can return from Saudi Arabia to Pakistan without stale copy or l
  Object.assign(w.SMMarket.state(),{country:'PK',currency:'PKR'});
  d.dispatchEvent(new w.Event('sasta:rendered'));
  callbacks.splice(0).forEach(f=>f());
- assert.match(d.querySelector('[data-market-copy="title"]').textContent,/Online shopping for Pakistan/);
+ assert.match(d.querySelector('[data-market-copy="title"]').textContent,/Online shopping in Pakistan/);
  assert.match(d.querySelector('[data-market-copy="payment"]').textContent,/Cash on delivery/);
  assert.equal(d.querySelector('[data-fill="stack"] a').getAttribute('href'),'p/local.html');
  assert.equal(d.querySelector('[data-fill="cats"]').hidden,false);
@@ -100,4 +100,11 @@ test('homepage shopping topic, metadata, canonical and internal navigation agree
  assert.equal(d.querySelector('link[rel="canonical"]').getAttribute('href'),'https://sastamilaga.com/');
  assert.ok(d.querySelector('a[href="c/global/index.html"]'));assert.ok(d.querySelector('a[href="shop/"]'));
  assert.doesNotMatch(d.body.textContent,/Worldwide on global items/);
+});
+
+test('the app keeps the homepage title and description from index.html', () => {
+  const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const text = s => s.replace(/&amp;/g, '&');
+  assert.ok(app.includes(`title: '${text(/<title>([^<]*) \| Sasta Milaga/.exec(html)[1])}'`));
+  assert.ok(app.includes(`description: '${text(/<meta name="description" content="([^"]*)"/.exec(html)[1])}'`));
 });
