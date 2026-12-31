@@ -19,21 +19,37 @@ async function main() {
   const live = process.argv.find(a => a.startsWith('--live'));
   if (live) {
     const n = +(live.split('=')[1] || 60), UA = { 'User-Agent': 'sm-claims-guard' };
-    const idx = await (await fetch('https://sastamilaga.com/sitemap_index.xml', { headers: UA })).text();
+    const loadFailures = [];
+    async function load(url) {
+      try {
+        const response = await fetch(url, { headers: UA, signal: AbortSignal.timeout(10000) });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return await response.text();
+      } catch (error) {
+        loadFailures.push(`${url}: ${error.message}`);
+        return '';
+      }
+    }
+    const idx = await load('https://sastamilaga.com/sitemap_index.xml');
     const maps = [...idx.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     const urls = [];
     for (const m of maps) {
-      const x = await (await fetch(m, { headers: UA })).text();
+      const x = await load(m);
       const all = [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map(r => r[1]);
       for (let i = 0; i < all.length; i += Math.max(1, Math.floor(all.length / 8))) urls.push(all[i]);
     }
-    for (const u of urls.slice(0, n)) {
-      const r = await fetch(u, { headers: UA });
-      if (r.ok) bad.push(...scan(u, await r.text()));
+    const required = 'https://sastamilaga.com/live-tv/';
+    const sample = [required, ...new Set(urls.filter(url => url !== required))].slice(0, Math.max(1, n || 1));
+    for (const url of sample) {
+      bad.push(...scan(url, await load(url)));
     }
-    console.log(`live pages sampled: ${Math.min(n, urls.length)}`);
+    console.log(`live pages attempted: ${sample.length}`);
+    if (loadFailures.length) {
+      console.error('Live URLs that failed to load:\n' + loadFailures.join('\n'));
+      process.exitCode = 1;
+    }
   }
   if (bad.length) { console.error('Unqualified claims found:\n' + bad.join('\n')); process.exit(1); }
-  console.log('claims guard OK');
+  if (!process.exitCode) console.log('claims guard OK');
 }
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop())) main();
