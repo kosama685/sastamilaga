@@ -22,5 +22,6 @@ It serves this repository the way GitHub Pages and the product Worker do. Suppli
 | Visa | `tools/build-visa-pages.mjs` |
 | Blog | `tools/build-blog.mjs` |
 | Policies and section pages | `data/wp/pages.json`, `tools/build-sections.mjs`. The published pages contain later edits, so compare before rebuilding. |
+| `/sitemap/` page list | `tools/build-site-map.mjs`. Run it after adding or renaming pages. |
 | Titles and descriptions | `tools/seo-meta-normalize.mjs` |
 | Markdown copies and `llms.txt` | `tools/build-llms.mjs` |

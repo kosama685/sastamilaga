@@ -4,7 +4,7 @@
 
 Sasta Milaga runs a Pakistan local catalogue (prices in PKR, cash on delivery) and a separate global supplier catalogue for product discovery and enquiry. It does not make the products it lists. Delivery, stock and final price are confirmed per item and destination.
 
-Every page linked below also has a clean markdown copy: add .md to an .html address, use /about.md for the /about/ page, and /index.md for the home page. Product detail pages do not have markdown copies.
+Every page linked below also has a clean markdown copy: add .md to an .html address, use /about.md for the /about/ page, and /index.md for the home page. Visa, travel, country and policy pages have copies too; Live TV and product detail pages do not.
 
 ## Products
 - [Homepage](https://sastamilaga.com/): overview of shopping, travel and media services.

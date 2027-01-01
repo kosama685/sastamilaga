@@ -204,6 +204,15 @@ export function collectPages() {
   for (const f of cats('c').sort()) add(`c/${f}`, 'category');
   add('c/global/index.html', 'key');
   for (const f of cats('c/global').sort()) add(`c/global/${f}`, 'globalcat');
+  // Every other indexable page in the section sitemaps gets a copy too. Live TV pages come from a separate Worker.
+  const seen = new Set(pages.map((p) => p.rel));
+  for (const map of ['sitemap-pages.xml', 'sitemap-landing.xml', 'sitemap-campaigns.xml', 'sitemap-visa.xml', 'sitemap-blog.xml', 'travel/sitemap.xml']) {
+    if (!exists(map)) continue;
+    for (const [, p] of read(map).matchAll(/<loc>\s*https:\/\/sastamilaga\.com\/([^<\s]*)/g)) {
+      const rel = p === '' || p.endsWith('/') ? `${p}index.html` : p;
+      if (!seen.has(rel) && !/^(p|live-tv)\//.test(rel)) { seen.add(rel); add(rel, 'copy'); }
+    }
+  }
   return pages;
 }
 
@@ -268,7 +277,7 @@ export function buildLlms(pages) {
   const txt = [
     '# Sasta Milaga', '', `> ${identity}`, '',
     'Sasta Milaga runs a Pakistan local catalogue (prices in PKR, cash on delivery) and a separate global supplier catalogue for product discovery and enquiry. It does not make the products it lists. Delivery, stock and final price are confirmed per item and destination.', '',
-    'Every page linked below also has a clean markdown copy: add .md to an .html address, use /about.md for the /about/ page, and /index.md for the home page. Product detail pages do not have markdown copies.', '',
+    'Every page linked below also has a clean markdown copy: add .md to an .html address, use /about.md for the /about/ page, and /index.md for the home page. Visa, travel, country and policy pages have copies too; Live TV and product detail pages do not.', '',
     sec('Products', rows.products), sec('Categories', rows.categories), sec('Guides and FAQs', rows.guides), sec('Deals', rows.deals), sec('About, policies and contact', rows.about), sec('Travel, visa and media', rows.media),
     '## Discovery and attribution',
     `- [Extended reference](${SITE}/llms-full.txt): readable text of the main pages, source limitations and citation guidance.`,

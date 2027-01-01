@@ -31,10 +31,12 @@ const groups=new Map();
 for(const c of categories)groups.set(c.g,(groups.get(c.g)||0)+c.c);
 if((catalogue.groups||[]).some(g=>groups.get(g.n)!==g.c)||
   groups.size!==catalogue.groups.length)throw Error('CJ department counts mismatch');
+// Date the category pages last changed. Change it only when they do.
+const UPDATED='2027-01-01';
 const lines=[
  '<?xml version="1.0" encoding="UTF-8"?>',
  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
- ...[...slugs].sort().map(s=>'<url><loc>https://sastamilaga.com/c/global/'+s+'.html</loc></url>'),
+ ...[...slugs].sort().map(s=>'<url><loc>https://sastamilaga.com/c/global/'+s+'.html</loc><lastmod>'+UPDATED+'</lastmod></url>'),
  '</urlset>',
  ''
 ];
