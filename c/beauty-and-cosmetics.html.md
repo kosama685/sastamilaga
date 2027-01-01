@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Beauty & Cosmetics
 
-> Shop 45 Beauty & Cosmetics products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 45 Beauty & Cosmetics products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 45 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Beauty & Cosmetics at Sasta Milaga: 752 products with prices from Rs 151 to Rs 4
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Skincare](https://sastamilaga.com/c/skincare.html) · [Perfume & Fragrances](https://sastamilaga.com/c/perfume-and-fragrances.html) · [Health & Wellness](https://sastamilaga.com/c/health-and-wellness.html) · [Chemicals & Raw Materials](https://sastamilaga.com/c/chemicals-and-raw-materials.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Groceries](https://sastamilaga.com/c/groceries.html)
+
+## Products in Beauty & Cosmetics
 
 ### [Big Brush Lip Oil – Hydrating Liquid Lip Gloss With Smooth Finish, Nourishing Formula In Beautiful Shades Of Pink For Soft And Glossy Lips](https://sastamilaga.com/p/big-brush-lip-oil-hydrating-liquid-lip-gloss-with-smooth-finish-nourishing-formu-hhc-3753077.html)
 

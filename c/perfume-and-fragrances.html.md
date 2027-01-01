@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Perfume & Fragrances
 
-> Shop 12 Perfume & Fragrances products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 12 Perfume & Fragrances products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 12 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Perfume & Fragrances at Sasta Milaga: 12 products with prices from Rs 203 to Rs 
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Islamic Essentials](https://sastamilaga.com/c/islamic-essentials.html) · [Cameras & Photography](https://sastamilaga.com/c/cameras-and-photography.html)
+
+## Products in Perfume & Fragrances
 
 ### [Portable Refillable Mini Perfume Atomizer | Travel-Size Spray Bottle | 5ml | Random Colors](https://sastamilaga.com/p/portable-refillable-mini-perfume-atomizer-travel-size-spray-bottle-5ml-random-co-pe-19-00-00-197.html)
 

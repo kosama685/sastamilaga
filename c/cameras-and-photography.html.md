@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Cameras & Photography
 
-> Shop 17 Cameras & Photography products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 17 Cameras & Photography products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 17 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Cameras & Photography at Sasta Milaga: 121 products with prices from Rs 157 to R
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Video](https://sastamilaga.com/c/video.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Paint & Renovation](https://sastamilaga.com/c/paint-and-renovation.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html)
+
+## Products in Cameras & Photography
 
 ### [Hurry Bolt Work Light – Portable Rechargeable LED Work Lamp With Super Bright Illumination For Garage, Outdoor, Emergency, And Job Site Use](https://sastamilaga.com/p/hurry-bolt-work-light-portable-rechargeable-led-work-lamp-with-super-bright-illu-hhc-3752476.html)
 

@@ -3,15 +3,21 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Automotive
 
-> Shop 938 Automotive products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop car and bike accessories in Pakistan. Cash on delivery is available for local orders; check delivery details at checkout.
 
 938 products · page 1 of 8. Filter by price, store and stock.
 
 Automotive at Sasta Milaga: 938 products with prices from Rs 114 to Rs 10,167, including car, light, led, universal, motorcycle.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+This Automotive collection includes car accessories, lights and motorcycle-related products. Choose accessories according to the vehicle and the intended use. Read the listed dimensions, connector type, mounting details and compatibility information where supplied. A product described as universal still needs to be checked against your vehicle. If the listing does not establish fit, ask for clarification before ordering rather than assuming it will work.
 
-**Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+This local collection is intended for delivery within Pakistan. Open an item to review its listed options, choose the quantity and use Add to cart or Buy Now. Confirm the product details and final delivery charge for your address before placing the order. Eligible local items use cash on delivery with checkout in PKR. Review the applicable returns terms rather than assuming every purchase is automatically returnable.
+
+If you also browse global supplier items, check which collection each product belongs to; local and global products use separate compatible checkouts.
+
+**Related categories:** [electronics and charging accessories](https://sastamilaga.com/c/electronics-and-appliances.html) · [smart gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [everyday household products](https://sastamilaga.com/c/home-and-living.html)
+
+## Products in Automotive
 
 ### [Sabawoon 18W Fast Charging Car Adapter – Dual USB Portable Car Charger](https://sastamilaga.com/p/sabawoon-18w-fast-charging-car-adapter-dual-usb-portable-car-charger-hhc-3759843.html)
 
@@ -251,28 +257,6 @@ Cash on delivery may be available for eligible local orders. Delivery is Rs 250,
 
 ### [THREE GUYS Dashboard, Leather & Tyre Wax (450ml) | Ocean Vibes Fragrance | German Formula with UV & Dust Protection - Lemon Lime](https://sastamilaga.com/p/three-guys-dashboard-leather-tyre-wax-450ml-ocean-vibes-fragrance-german-formula-hhc-3756915-3755870.html)
 
-### [THREE GUYS Wash & Wax Shampoo | German-Engineered 2-in-1 Car Wash | Carnauba Wax Beads & High Foam Formula](https://sastamilaga.com/p/three-guys-wash-wax-shampoo-german-engineered-2-in-1-car-wash-carnauba-wax-beads-hhc-3756912.html)
-
-## Questions about Automotive
-
-### How many Automotive products does Sasta Milaga list?
-
-Sasta Milaga lists 938 Automotive products in this category, priced in PKR.
-
-### How much is delivery in Pakistan?
-
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
-
-### Can I pay cash on delivery?
-
-Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
-
-### Can I return a product?
-
-You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
-
-## Questions about Automotive
-
-### How many Automotive products…
+### [THREE GUYS Wash & Wax Shampoo | German-Engineered 2-in-1 Car Wash | Carnauba Wax Beads & High Foam…
 
 [Truncated. Read the full page at https://sastamilaga.com/c/automotive.html]

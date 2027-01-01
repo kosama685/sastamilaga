@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Baking and Cooking
 
-> Shop 1 Baking and Cooking products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop Baking and Cooking products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 1 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Baking and Cooking at Sasta Milaga: 14 products with prices from Rs 339 to Rs 4,
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+## Products in Baking and Cooking
 
 ### [Inspire Desi – Pure & Natural Traditional Cow Ghee for Cooking, Baking & Daily Use (1 KG)](https://sastamilaga.com/p/inspire-desi-pure-natural-traditional-cow-ghee-for-cooking-baking-daily-use-1-kg-hhc-3764135.html)
 

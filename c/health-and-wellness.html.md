@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Health & Wellness
 
-> Shop 22 Health & Wellness products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 22 Health & Wellness products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 22 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Health & Wellness at Sasta Milaga: 265 products with prices from Rs 126 to Rs 8,
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Skincare](https://sastamilaga.com/c/skincare.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html)
+
+## Products in Health & Wellness
 
 ### [Tummy Trimmer Double Spring High Quality Resistance Trainer for Home Gym](https://sastamilaga.com/p/tummy-trimmer-double-spring-high-quality-resistance-trainer-for-home-gym-hhc-3757075.html)
 

@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Gadgets
 
-> Shop 26 Gadgets products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 26 Gadgets products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 26 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Gadgets at Sasta Milaga: 326 products with prices from Rs 100 to Rs 8,483, inclu
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Airpods & Headsets](https://sastamilaga.com/c/airpods-and-headsets.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html)
+
+## Products in Gadgets
 
 ### [Full BLACK AURA Quartz Watch – Lightweight Design,, Premium Quality & Finish - Best Quality Analog Watch For Boys - Watch For Men | Full Black Color Watch - (Without Box)](https://sastamilaga.com/p/full-black-aura-quartz-watch-lightweight-design-premium-quality-amp-finish-best-hhc-3753048.html)
 

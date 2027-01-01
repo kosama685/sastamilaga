@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # How to order
 
-> Choose your destination and product options, check shipping and pay securely. HHC Pakistan orders use COD; CJ orders use prepaid checkout in USD.
+> Choose your destination and product options, check shipping and pay securely. Pakistan store items offer COD; global orders use prepaid checkout in USD.
 
 Choose products for your destination, review their options and confirm the final delivery and payment details before placing an order.
 
@@ -17,7 +17,7 @@ Search by product name or SKU, or browse a category. Select the available option
 
 ## 3. Add to cart or Buy Now
 
-Use Add to cart to keep shopping, or Buy Now to continue to checkout. Sasta Milaga Local local products and Sasta Milaga Global prepaid products use separate compatible payment flows. Review quantities and remove anything you do not want before continuing.
+Use Add to cart to keep shopping, or Buy Now to continue to checkout. Sasta Milaga Local products and Sasta Milaga Global prepaid products use separate compatible payment flows. Review quantities and remove anything you do not want before continuing.
 
 ## 4. Confirm shipping and the final price
 

@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Kids & Gaming
 
-> Shop 24 Kids & Gaming products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 24 Kids & Gaming products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 24 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Kids & Gaming at Sasta Milaga: 24 products with prices from Rs 149 to Rs 3,983, 
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html)
+
+## Products in Kids & Gaming
 
 ### [8.5-Inch Multi-Color LCD Writing Tablet | Reusable Drawing & Note-Taking Tool for Kids | Random Colors](https://sastamilaga.com/p/8-5-inch-multi-color-lcd-writing-tablet-reusable-drawing-note-taking-tool-for-ki-ki-39-00-8-39.html)
 

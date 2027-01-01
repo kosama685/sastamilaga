@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Kids & Baby Wear
 
-> Shop 6 Kids & Baby Wear products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 6 Kids & Baby Wear products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 6 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Kids & Baby Wear at Sasta Milaga: 576 products with prices from Rs 87 to Rs 11,2
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html) · [Furniture](https://sastamilaga.com/c/furniture.html) · [Apparel & Clothing](https://sastamilaga.com/c/apparel-and-clothing.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html)
+
+## Products in Kids & Baby Wear
 
 ### [Imported China Unisex Gym Suit - Black 3XL](https://sastamilaga.com/p/imported-china-unisex-gym-suit-black-3xl-hhc-3770756.html)
 

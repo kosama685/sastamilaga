@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Packaging Material
 
-> Shop 1 Packaging Material products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop Packaging Material products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 1 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Packaging Material at Sasta Milaga: 1 products with prices from Rs 1,421 to Rs 1
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Plumbing Fixtures](https://sastamilaga.com/c/plumbing-fixtures.html) · [Travel Accessories](https://sastamilaga.com/c/travel-accessories.html)
+
+## Products in Packaging Material
 
 ### [White Kraft Paper Stand-Up Zip Lock pouches with Transparent Window for Food & Cosmetic Storage. (1 packet contains 50 standup pouches) || size (w 10cm× L15cm)](https://sastamilaga.com/p/white-kraft-paper-stand-up-zip-lock-pouches-with-transparent-window-for-food-cos-hhc-3765512.html)
 

@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Pets & Animals
 
-> Shop 97 Pets & Animals products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 97 Pets & Animals products at Sasta Milaga with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 97 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Pets & Animals at Sasta Milaga: 97 products with prices from Rs 157 to Rs 3,920,
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html) · [Pet Toys & Beds](https://sastamilaga.com/c/pet-toys-and-beds.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Dolls & Action Figures](https://sastamilaga.com/c/dolls-and-action-figures.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html)
+
+## Products in Pets & Animals
 
 ### [Daling Rechargeable Professional Pet Clipper Electric Grooming Trimmer for Dogs & Cats](https://sastamilaga.com/p/daling-rechargeable-professional-pet-clipper-electric-grooming-trimmer-for-dogs-hhc-3757482.html)
 

@@ -25,8 +25,8 @@ const SECTIONS = {
   global: ['Global supplier catalogue', `Browse ${fmt(M.total)} global supplier listings in ${M.cats.length} categories. Verify destination shipping per item. Prices are US$ estimates confirmed on WhatsApp before you pay.`],
   'global/all': [`All ${fmt(M.total)} global products`, `Browse every global product, page by page: ${fmt(M.total)} supplier listings in ${M.cats.length} categories. Verify destination shipping per item.`],
   'global/videos': ['Global product videos', `Explore ${fmt(M.videos)} supplier products with video references; playback and licensing depend on source availability.`],
-  deals: ['Deals and discounts', 'Today\'s best prices at Sasta Milaga: discounted products in PKR with cash on delivery across Pakistan.'],
-  videos: ['Product videos – watch before you buy', 'Watch product videos before you buy at Sasta Milaga. Prices in PKR, cash on delivery in Pakistan.'],
+  deals: ['Deals and discounts', "Today's discounted products at Sasta Milaga with prices in PKR. Cash on delivery if eligible, Rs 250 delivery and free delivery from Rs 5,000."],
+  videos: ['Product videos – watch before you buy', "Watch product videos before you buy at Sasta Milaga. See items in use, check prices in PKR and order with cash on delivery in Pakistan if eligible."],
   travel: ['Flights, hotels, Umrah and visas', 'Search flights and hotels, and request Umrah, tours and visa services from Pakistan with Sasta Milaga.'],
   visa: ['Visa destinations: check requirements with our team', 'Search more than 240 destinations, choose your visa type and send the request. Free first check of your documents; visa decisions belong to the embassy.'],
   rewards: ['Rewards and lowest prices', 'The lowest-priced products at Sasta Milaga, cheapest first, with price bands from Rs 300. Prices in PKR, cash on delivery in Pakistan.'],
@@ -37,18 +37,18 @@ const SECTIONS = {
   'how-to-order': ['How to order', 'How to order at Sasta Milaga: add to cart, choose cash on delivery, bank transfer, EasyPaisa/JazzCash or PayPal, or order on WhatsApp.'],
   shipping: ['Shipping and delivery by country', 'Delivery in Pakistan is Rs 250, free above Rs 5,000. Global delivery depends on product and destination; verify freight and transit times before payment.'],
   returns: ['Returns and refunds by country', '7-day returns for Sasta Milaga Local products in Pakistan; return terms for global products depend on the supplier and your country.'],
-  'return-policy': ['Return and refund policy', 'Sasta Milaga return policy: 7-day returns, free for damaged or wrong items.'],
+  'return-policy': ['Return and refund policy', "Sasta Milaga return policy: report damaged, defective or wrong items within 7 days of delivery. Returns are free when the mistake is ours."],
   privacy: ['Privacy policy', 'How Sasta Milaga collects and uses your information.'],
   terms: ['Terms and conditions', 'Terms and conditions for shopping and travel services at Sasta Milaga.'],
-  cookies: ['Cookie policy', 'How Sasta Milaga uses cookies.'],
+  cookies: ['Cookie policy', "How Sasta Milaga uses cookies and browser storage for your cart, language, shopping destination and site analytics, and where to read our privacy policy."],
   track: ['Track your order', 'Track a Sasta Milaga order with your order number and phone.'],
   'earn-points': ['Earn reward points', 'Earn 1 point for every Rs 100 on completed orders.'],
   'daily-spin': ['Daily spin', 'Spin once a day for points or wallet money.'],
   'seller-rules': ['Seller rules and policies', 'Rules for selling on Sasta Milaga.'],
-  seller: ['Sell on Sasta Milaga', 'Sell your products on Sasta Milaga to customers across Pakistan.'],
-  careers: ['Careers', 'Work with Sasta Milaga.'],
-  press: ['Press', 'Sasta Milaga news and press information.'],
-  sitemap: ['Site map', 'All sections, categories and pages of Sasta Milaga.'],
+  seller: ['Sell on Sasta Milaga', "Sell your products on Sasta Milaga to customers across Pakistan. Contact our team on WhatsApp to ask about listing products and how orders are handled."],
+  careers: ['Careers', "Careers at Sasta Milaga, the Karachi-based online store for local and global products, travel services and live TV. Contact us to ask about open roles."],
+  press: ['Press', "Press information for Sasta Milaga, the Karachi-based online store for local and global products, travel services and live TV. Contact us for enquiries."],
+  sitemap: ['Site map', "Site map of Sasta Milaga: all shopping categories, global products, travel services, visa guides, Live TV, blog articles and customer support pages."],
   'safe-shopping': ['Safe shopping', 'A few habits keep online shopping safe, on this site and everywhere else.'],
   tours: ['Tour packages and guided trips', 'Find a trip that fits your dates and budget: dated tour packages, guided activities and pilgrimage trips.'],
   // Private pages: real URLs (no #) but noindex, not in the sitemap.
@@ -151,6 +151,10 @@ function shell({ key, keepTv = false, lang = 'en', dir = 'ltr', base, title, des
   /* `after` sits outside #app, so it stays visible when the app renders into #app (used for the visa guides directory). */
   h = h.replace('<div id="app" class="sm-app" hidden></div>', () => `<div id="app" class="sm-app"${isStatic ? ' data-static="1"' : ''}>${body}</div>${after}`);
   /* BreadcrumbList for every indexable page (Home > [Global shop >] page), so search results can show the path */
+  /* FAQPage only for questions and answers the visitor can read on the page */
+  const text = x => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+  const faq = [...body.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(([, q, a]) => ({ '@type': 'Question', name: text(q), acceptedAnswer: { '@type': 'Answer', text: text(a) } }));
+  if (faq.length) h = h.replace('</head>', () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq }).replace(/</g, '\\u003c')}</script>\n</head>`);
   if (!/noindex/.test(robots || '') && key !== 'global' && key !== 'global-shop') {
     const nm = s => String(s).replace(/ (\||–|-) (Sasta Milaga|global shop)$/i, '').replace(/ \| Sasta Milaga$/, '');
     const trail = [[lang === 'ur' ? 'ہوم' : 'Home', `${SITE}/`], ...(/^global\/g\//.test(key) ? [['Global shop', `${SITE}/c/global/index.html`]] : []), [nm(title), url]];

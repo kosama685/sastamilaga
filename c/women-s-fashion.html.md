@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Women's Fashion
 
-> Shop 73 Women's Fashion products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 73 Women's Fashion products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 73 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Women's Fashion at Sasta Milaga: 1,470 products with prices from Rs 143 to Rs 11
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html) · [Apparel & Clothing](https://sastamilaga.com/c/apparel-and-clothing.html) · [Bags & Handbags](https://sastamilaga.com/c/bags-and-handbags.html)
+
+## Products in Women's Fashion
 
 ### [Trendy All-Over Digital Chunri Print Embroidered Lawn Dress – Unstitched 3PC Summer Collection](https://sastamilaga.com/p/trendy-all-over-digital-chunri-print-embroidered-lawn-dress-unstitched-3pc-summe-hhc-3759943.html)
 

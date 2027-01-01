@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Men's Fashion
 
-> Shop 29 Men's Fashion products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 29 Men's Fashion products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 29 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Men's Fashion at Sasta Milaga: 680 products with prices from Rs 112 to Rs 9,185,
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Perfume & Fragrances](https://sastamilaga.com/c/perfume-and-fragrances.html) · [Apparel & Clothing](https://sastamilaga.com/c/apparel-and-clothing.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html)
+
+## Products in Men's Fashion
 
 ### [Naughty Mist Perfume – Long Lasting Unisex Fragrance Spray | Fresh Floral & Fruity Luxury Scent (100ml)](https://sastamilaga.com/p/naughty-mist-perfume-long-lasting-unisex-fragrance-spray-fresh-floral-fruity-lux-hhc-3756885.html)
 

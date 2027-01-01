@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Educational & Creative
 
-> Shop 1 Educational & Creative products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 1 Educational & Creative products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 1 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Educational & Creative at Sasta Milaga: 28 products with prices from Rs 59 to Rs
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html)
+
+## Products in Educational & Creative
 
 ### [DIY Small Plaster Painting Kit for Kids – Fun & Creative Arts and Crafts Set](https://sastamilaga.com/p/diy-small-plaster-painting-kit-for-kids-fun-creative-arts-and-crafts-set-hhc-3764708.html)
 

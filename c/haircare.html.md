@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Haircare
 
-> Shop 1 Haircare products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 1 Haircare products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 1 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Haircare at Sasta Milaga: 54 products with prices from Rs 199 to Rs 3,901, inclu
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home Appliances](https://sastamilaga.com/c/home-appliances.html) · [Backpacks & Duffel Bags](https://sastamilaga.com/c/backpacks-and-duffel-bags.html)
+
+## Products in Haircare
 
 ### [Nova Ceramic Coated Hair Straightener - Fast Heating](https://sastamilaga.com/p/nova-ceramic-coated-hair-straightener-fast-heating-hhc-3769701.html)
 

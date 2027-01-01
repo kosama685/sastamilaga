@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Backpacks & Duffel Bags
 
-> Shop 2 Backpacks & Duffel Bags products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 2 Backpacks & Duffel Bags products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 2 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Backpacks & Duffel Bags at Sasta Milaga: 80 products with prices from Rs 143 to 
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Haircare](https://sastamilaga.com/c/haircare.html) · [Bags & Handbags](https://sastamilaga.com/c/bags-and-handbags.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html)
+
+## Products in Backpacks & Duffel Bags
 
 ### [12-inch Foam Coated Kids Character Backpack - Double Compartment](https://sastamilaga.com/p/12-inch-foam-coated-kids-character-backpack-double-compartment-hhc-3768959.html)
 

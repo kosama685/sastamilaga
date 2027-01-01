@@ -3,13 +3,13 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Frequently asked questions
 
-> Answers about HHC Pakistan cash on delivery, CJ prepaid orders, destination shipping, checkout currencies, tracking and returns at Sasta Milaga.
+> Answers about cash on delivery in Pakistan, prepaid global orders, shipping by destination, checkout currencies, tracking and returns at Sasta Milaga.
 
 ## Ordering, destinations and payment
 
 **Which products can I buy in my country?**
 
-Choose your shopping destination in the site header. Sasta Milaga Local local products are available in Pakistan only. Sasta Milaga Global products require a supported shipping service and prepaid checkout for the selected option and delivery address. A catalog listing does not guarantee delivery to every country.
+Choose your shopping destination in the site header. Sasta Milaga Local products are available in Pakistan only. Sasta Milaga Global products require a supported shipping service and prepaid checkout for the selected option and delivery address. A catalog listing does not guarantee delivery to every country.
 
 **How do I place an order?**
 
@@ -25,7 +25,7 @@ These collections use different payment and fulfillment arrangements. Complete t
 
 **Are displayed currencies the final payment currency?**
 
-A converted catalog price is an estimate. Sasta Milaga Local local checkout uses PKR; Sasta Milaga Global checkout uses USD. The payment currency and final charge are shown in the WooCommerce order review. Your payment provider may apply its own conversion charges.
+A converted catalog price is an estimate. Sasta Milaga Local checkout uses PKR; Sasta Milaga Global checkout uses USD. The payment currency and final charge are shown in the WooCommerce order review. Your payment provider may apply its own conversion charges.
 
 **Do I need an account?**
 
@@ -35,7 +35,7 @@ Guest checkout may be available. Sign in to use member rewards and wallet benefi
 
 **How much is delivery?**
 
-For the Sasta Milaga Local local Pakistan collection, delivery is Rs 250 and is free above Rs 5,000 under the current local shipping arrangement. Sasta Milaga Global shipping is quoted separately using the option, quantity, warehouse and delivery address. [Read shipping and delivery details](https://sastamilaga.com/shipping/).
+For the Sasta Milaga Local Pakistan collection, delivery is Rs 250 and is free above Rs 5,000 under the current local shipping arrangement. Sasta Milaga Global shipping is quoted separately using the option, quantity, warehouse and delivery address. [Read shipping and delivery details](https://sastamilaga.com/shipping/).
 
 **How long does delivery take?**
 

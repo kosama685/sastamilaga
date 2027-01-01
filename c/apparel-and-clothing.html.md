@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Apparel & Clothing
 
-> Shop 29 Apparel & Clothing products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 29 Apparel & Clothing products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 29 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Apparel & Clothing at Sasta Milaga: 29 products with prices from Rs 378 to Rs 1,
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Kids & Baby Wear](https://sastamilaga.com/c/kids-and-baby-wear.html) · [Islamic Essentials](https://sastamilaga.com/c/islamic-essentials.html) · [Bedding & Linen](https://sastamilaga.com/c/bedding-and-linen.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html)
+
+## Products in Apparel & Clothing
 
 ### [KING Printed White Tracksuit Sweatshirt & Trouser | Warm & Comfortable Winter Wear | Medium](https://sastamilaga.com/p/king-printed-white-tracksuit-sweatshirt-trouser-warm-comfortable-winter-wear-med-ap-57-00-00-574.html)
 

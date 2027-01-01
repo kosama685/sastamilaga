@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Kids Accessories
 
-> Shop 80 Kids Accessories products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 80 Kids Accessories products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 80 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Kids Accessories at Sasta Milaga: 80 products with prices from Rs 199 to Rs 5,25
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html) · [Pet Toys & Beds](https://sastamilaga.com/c/pet-toys-and-beds.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html)
+
+## Products in Kids Accessories
 
 ### [Premium Refrigerator Children's Lock – Self-Adhesive Baby Safety Freezer Door Lock with One-Hand Operation](https://sastamilaga.com/p/premium-refrigerator-childrens-lock-self-adhesive-baby-safety-freezer-door-lock-hhc-3758716.html)
 

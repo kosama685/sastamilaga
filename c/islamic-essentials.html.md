@@ -1,17 +1,28 @@
 Source: https://sastamilaga.com/c/islamic-essentials.html
 Format: markdown copy of the page content; navigation, scripts and forms removed.
 
-# Islamic Essentials
+# Islamic Essentials in Pakistan
 
-> Shop 19 Islamic Essentials products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 19 Islamic Essentials products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 19 products. Filter by price, store and stock.
 
-Islamic Essentials at Sasta Milaga: 29 products with prices from Rs 199 to Rs 4,200, including abaya, printed, front, wooden, elegant.
+Islamic Essentials at Sasta Milaga: 19 products with prices from Rs 199 to Rs 4,200, including abaya, printed, front, wooden, elegant.
 
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Perfume & Fragrances](https://sastamilaga.com/c/perfume-and-fragrances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Apparel & Clothing](https://sastamilaga.com/c/apparel-and-clothing.html)
+
+## How to choose an abaya
+
+The abayas in this category differ in cut, print and fabric. Product titles name front-open styles, printed designs, styles with a zip or side pocket and an adjustable belt, and fabrics such as chiffon, georgette and Ajrak print.
+
+- **Cut:** check whether the style is front-open or closed before you order.
+- **Fabric:** the fabric is named in the product title. Compare the description on each product page.
+- **Size:** check the size options shown on the product page before ordering.
+- **Damaged or wrong items:** report them within 7 days with photos and a video. Read the [returns policy](https://sastamilaga.com/returns/) before you order.
+
+New to abayas and hijabs? Read the [size and fit checklist](https://sastamilaga.com/b/abayas-hijabs-in-pakistan-size-fit-and-compatibility-checklist.html) or the [practical shopping guide](https://sastamilaga.com/b/best-abayas-hijabs-to-buy-in-pakistan-practical-shopping-guide.html).
 
 ### [Seris Splendor Perfume For Men 100 ML Eau de Perfume Birthday Wedding Party Gift](https://sastamilaga.com/p/seris-splendor-perfume-for-men-100-ml-eau-de-perfume-birthday-wedding-party-gift-hhc-3600644.html)
 

@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Pet Toys & Beds
 
-> Shop 19 Pet Toys & Beds products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 19 Pet Toys & Beds products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 19 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Pet Toys & Beds at Sasta Milaga: 88 products with prices from Rs 157 to Rs 3,849
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Video](https://sastamilaga.com/c/video.html)
+
+## Products in Pet Toys & Beds
 
 ### [3D Transforming Spinner Fidget Ball Toy – Push & Spin Stress Relief Sensory Toy for Kids, Fun Interactive Focus & Relaxation Gadget](https://sastamilaga.com/p/3d-transforming-spinner-fidget-ball-toy-push-spin-stress-relief-sensory-toy-for-hhc-3770931.html)
 

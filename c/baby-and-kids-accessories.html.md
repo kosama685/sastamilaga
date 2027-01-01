@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Baby & Kids Accessories
 
-> Shop 43 Baby & Kids Accessories products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 43 Baby & Kids Accessories products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 43 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Baby & Kids Accessories at Sasta Milaga: 43 products with prices from Rs 150 to 
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html)
+
+## Products in Baby & Kids Accessories
 
 ### [Silicone Baby Spoon Squeezing Feeding Bottle Feeder – Soft, Safe & Easy Baby Food Dispenser (Random color)](https://sastamilaga.com/p/silicone-baby-spoon-squeezing-feeding-bottle-feeder-soft-safe-easy-baby-food-dis-hhc-3747918.html)
 

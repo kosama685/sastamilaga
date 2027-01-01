@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Personalized Gifts
 
-> Shop 3 Personalized Gifts products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 3 Personalized Gifts products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 3 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Personalized Gifts at Sasta Milaga: 181 products with prices from Rs 59 to Rs 6,
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home Decor](https://sastamilaga.com/c/home-decor.html) · [Paint & Renovation](https://sastamilaga.com/c/paint-and-renovation.html) · [Cameras & Photography](https://sastamilaga.com/c/cameras-and-photography.html) · [Dolls & Action Figures](https://sastamilaga.com/c/dolls-and-action-figures.html)
+
+## Products in Personalized Gifts
 
 ### [Set of 3 Wall Art Wooden Phototile Frames for Wall Decor](https://sastamilaga.com/p/set-of-3-wall-art-wooden-phototile-frames-for-wall-decor-3370266-hhc-3379661.html)
 

@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Safe shopping
 
-> Check order details, protect payment security codes and use official Sasta Milaga support. HHC Pakistan orders use COD; CJ purchases are prepaid.
+> Check order details, protect payment security codes and use official Sasta Milaga support. Pakistan store items offer COD; global items are prepaid.
 
 A few habits keep online shopping safe, on this site and everywhere else.
 
@@ -17,7 +17,7 @@ A few habits keep online shopping safe, on this site and everywhere else.
 
 - We never ask for an OTP, PIN or card password. Do not share them with anyone who calls about an order.
 - Our WhatsApp number is [+92 334 358 2295](https://wa.me/923343582295), and it is also shown on every page of this site. Be careful with messages from other numbers claiming to be us.
-- Cash on delivery applies only to Sasta Milaga Local local products in Pakistan. Pay the courier the confirmed amount when the order is delivered. Sasta Milaga Global products require prepaid checkout; do not send payment-card details or security codes through chat.
+- Cash on delivery applies only to Sasta Milaga Local products in Pakistan. Pay the courier the confirmed amount when the order is delivered. Sasta Milaga Global products require prepaid checkout; do not send payment-card details or security codes through chat.
 
 ## Something looks wrong?
 

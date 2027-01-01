@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Chemicals & Raw Materials
 
-> Shop 6 Chemicals & Raw Materials products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 6 Chemicals & Raw Materials products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 6 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Chemicals & Raw Materials at Sasta Milaga: 6 products with prices from Rs 195 to
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Skincare](https://sastamilaga.com/c/skincare.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html)
+
+## Products in Chemicals & Raw Materials
 
 ### [Tokyo Super Cool Series Nicotine Salt E-Liquid – 50mg High-Menthol Vape Juice - 30ml](https://sastamilaga.com/p/tokyo-super-cool-series-nicotine-salt-e-liquid-50mg-high-menthol-vape-juice-30ml-hhc-3768187.html)
 

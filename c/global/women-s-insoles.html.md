@@ -129,4 +129,4 @@ Supplier catalogue prices are estimates, not an all-inclusive checkout quote. Ve
 
 Confirm the real item images, dimensions, materials where supplied, variant selection, current stock, destination shipping and the returns policy. Contact the store if important product details are missing.
 
-Worldwide shopping guidance · [Shipping by destination](https://sastamilaga.com/shipping/) · [Returns and refunds](https://sastamilaga.com/returns/) · [All global categories](https://sastamilaga.com/c/global/index.html)
+[Worldwide shopping guidance](https://sastamilaga.com/shipping-to/) · [Shipping by destination](https://sastamilaga.com/shipping/) · [Returns and refunds](https://sastamilaga.com/returns/) · [All global categories](https://sastamilaga.com/c/global/index.html)

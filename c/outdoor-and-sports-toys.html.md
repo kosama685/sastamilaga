@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Outdoor & Sports Toys
 
-> Shop 1 Outdoor & Sports Toys products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 1 Outdoor & Sports Toys products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 1 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Outdoor & Sports Toys at Sasta Milaga: 10 products with prices from Rs 268 to Rs
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Travel Accessories](https://sastamilaga.com/c/travel-accessories.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html)
+
+## Products in Outdoor & Sports Toys
 
 ### [Mouse Face Heavy Duty Reusable Plastic Mouse Trap, Durable Mouse Catcher for Home & Kitchen, Easy-to-Use Rodent Control Trap, Effective Rat & Mouse Catching Solution for Indoor Pest Control](https://sastamilaga.com/p/mouse-face-heavy-duty-reusable-plastic-mouse-trap-durable-mouse-catcher-for-home-hhc-3770684.html)
 

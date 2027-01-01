@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Privacy policy
 
-> How Sasta Milaga collects, uses and protects your data: orders, worldwide fulfilment partners and carriers, payments, cookies, analytics and your privacy rights.
+> How Sasta Milaga collects, uses and protects your data: orders, fulfilment partners and carriers, payments, cookies, analytics and your privacy rights.
 
 This policy explains what information we collect on this website and how we use it.
 

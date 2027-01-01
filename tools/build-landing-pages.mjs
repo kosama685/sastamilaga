@@ -304,10 +304,10 @@ function renderPKur() {
     ['آرڈر کیسے کروں؟', 'شاپ سے پروڈکٹ چنیں اور چیک آؤٹ کریں، یا نیچے دیا گیا فارم بھر کر واٹس ایپ پر آرڈر کی تفصیل بھیجیں۔'],
     ['واپسی یا رقم کی واپسی کیسے ہوگی؟', 'پہلے واپسی اور رقم کی واپسی کا صفحہ پڑھیں۔ شرائط پروڈکٹ اور وجہ پر منحصر ہیں۔']
   ];
-  const graph = [pageSchema(title, desc, url, 'ur'), crumbSchema([['ہوم', ORIGIN + '/ur/'], ['پاکستان', url]]), faqSchema(faq)];
+  const graph = [pageSchema(title, desc, url, 'ur'), crumbSchema([['ہوم', ORIGIN + '/'], ['پاکستان', url]]), faqSchema(faq)];
   const links = [[pre + 'shop/', 'شاپ'], [pre + 'ur/shipping/', 'شپنگ اور ڈیلیوری'], [pre + 'ur/returns/', 'واپسی اور رقم کی واپسی'], [pre + 'ur/how-to-order/', 'آرڈر کیسے کریں'], [pre + 'ur/faq/', 'عمومی سوالات'], [pre + 'ur/contact/', 'ہم سے رابطہ کریں'], [pre + 'pakistan/', 'Read in English']];
   const body = `<div class="sml" dir="rtl"><div class="sml-wrap">
-<nav class="sml-crumbs" aria-label="نیویگیشن"><a href="${ORIGIN}/ur/">ہوم</a> <span aria-hidden="true">&lsaquo;</span> <span aria-current="page">پاکستان</span></nav>
+<nav class="sml-crumbs" aria-label="نیویگیشن"><a href="${ORIGIN}/">ہوم</a> <span aria-hidden="true">&lsaquo;</span> <span aria-current="page">پاکستان</span></nav>
 <header class="sml-hero"><span class="sml-pill">پاکستان &middot; کیش آن ڈیلیوری</span>
 <h1>پاکستان میں آن لائن خریداری، ادائیگی ڈیلیوری پر</h1>
 <p class="sml-answer">ساسٹا ملاگا سے پاکستان میں آرڈر کریں۔ ڈیلیوری ${num(FEE)} روپے ہے اور ${num(FREE)} روپے یا اس سے زیادہ پر مفت۔ لوکل پروڈکٹس کی رقم سامان ملنے پر ادا کریں، اور کل رقم تصدیق سے پہلے آپ کے سامنے ہوتی ہے۔</p>

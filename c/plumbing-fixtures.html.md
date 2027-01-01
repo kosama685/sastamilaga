@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Plumbing Fixtures
 
-> Shop 4 Plumbing Fixtures products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 4 Plumbing Fixtures products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 4 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Plumbing Fixtures at Sasta Milaga: 27 products with prices from Rs 125 to Rs 5,6
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Packaging Material](https://sastamilaga.com/c/packaging-material.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html)
+
+## Products in Plumbing Fixtures
 
 ### [2 Meter Door & Window Seal Strip | Self-Adhesive Weather Stripping Tape | Soundproof, Dustproof & Energy-Saving Sealing Tape](https://sastamilaga.com/p/2-meter-door-window-seal-strip-self-adhesive-weather-stripping-tape-soundproof-d-hhc-3756154.html)
 

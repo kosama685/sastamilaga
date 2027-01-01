@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Travel & Outdoor
 
-> Shop 413 Travel & Outdoor products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop travel bags and outdoor gear in Pakistan. Cash on delivery is available for local orders; check delivery details at checkout.
 
 413 products · page 1 of 4. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Travel & Outdoor at Sasta Milaga: 413 products with prices from Rs 87 to Rs 8,48
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+## Products in Travel & Outdoor
 
 ### [T03 & T05 Portable Warm Light Camping Lamp with Hanging Hook – Rechargeable Emergency LED Lantern](https://sastamilaga.com/p/t03-t05-portable-warm-light-camping-lamp-with-hanging-hook-rechargeable-emergenc-hhc-3758972.html)
 

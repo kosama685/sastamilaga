@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Safety & Care
 
-> Shop 2 Safety & Care products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 2 Safety & Care products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 2 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Safety & Care at Sasta Milaga: 2 products with prices from Rs 1,001 to Rs 1,112,
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html) · [Home Appliances](https://sastamilaga.com/c/home-appliances.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html)
+
+## Products in Safety & Care
 
 ### [Portable Baby Milk Powder Container with Spoon (Random Colour)](https://sastamilaga.com/p/portable-baby-milk-powder-container-with-spoon-random-colour-hhc-3765651.html)
 

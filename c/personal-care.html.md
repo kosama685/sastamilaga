@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Personal Care
 
-> Shop 15 Personal Care products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 15 Personal Care products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 15 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Personal Care at Sasta Milaga: 389 products with prices from Rs 108 to Rs 8,904,
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html) · [Bedding & Linen](https://sastamilaga.com/c/bedding-and-linen.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Grooming Products](https://sastamilaga.com/c/grooming-products.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html)
+
+## Products in Personal Care
 
 ### [1PC Soap Box Wall Mounted Light Luxury Soap Holder Punch Free Drain Laundry Soap Box Easy Cleaning | Random Colour](https://sastamilaga.com/p/1pc-soap-box-wall-mounted-light-luxury-soap-holder-punch-free-drain-laundry-soap-hhc-3757963.html)
 
