@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Mobile & Accessories
 
-> Shop 30 Mobile & Accessories products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 30 Mobile & Accessories products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 30 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Mobile & Accessories at Sasta Milaga: 574 products with prices from Rs 59 to Rs 
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Airpods & Headsets](https://sastamilaga.com/c/airpods-and-headsets.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Audio & Entertainment](https://sastamilaga.com/c/audio-and-entertainment.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html)
+
+## Products in Mobile & Accessories
 
 ### [Fontec Glow Airbuds – ENC Gaming Wireless Earbuds with Deep Bass & LED Display](https://sastamilaga.com/p/fontec-glow-airbuds-enc-gaming-wireless-earbuds-with-deep-bass-led-display-hhc-3759725.html)
 

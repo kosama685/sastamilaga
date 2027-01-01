@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Home Decor
 
-> Shop 5 Home Decor products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 5 Home Decor products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 5 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Home Decor at Sasta Milaga: 904 products with prices from Rs 85 to Rs 7,781, inc
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Personalized Gifts](https://sastamilaga.com/c/personalized-gifts.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Paint & Renovation](https://sastamilaga.com/c/paint-and-renovation.html) · [Car Accessories](https://sastamilaga.com/c/car-accessories.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html)
+
+## Products in Home Decor
 
 ### [Hexagonal 2D Acrylic Wall Mirror Stickers | DIY Geometric Home Décor (24 Pcs, Mix Sizes)](https://sastamilaga.com/p/hexagonal-2d-acrylic-wall-mirror-stickers-diy-geometric-home-decor-24-pcs-mix-si-hhc-3758503.html)
 

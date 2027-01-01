@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Airpods & Headsets
 
-> Shop 22 Airpods & Headsets products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 22 Airpods & Headsets products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 22 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Airpods & Headsets at Sasta Milaga: 22 products with prices from Rs 304 to Rs 4,
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Audio & Entertainment](https://sastamilaga.com/c/audio-and-entertainment.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Video](https://sastamilaga.com/c/video.html) · [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html)
+
+## Products in Airpods & Headsets
 
 ### [White A9 Pro ANC Bluetooth 5.4 Wireless Earbuds with Smart Screen and Active Noise Cancellation](https://sastamilaga.com/p/white-a9-pro-anc-bluetooth-5-4-wireless-earbuds-with-smart-screen-and-active-noi-ai-1-00-00-1.html)
 

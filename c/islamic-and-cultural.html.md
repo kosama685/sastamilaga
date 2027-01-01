@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Islamic & Cultural
 
-> Shop 167 Islamic & Cultural products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 167 Islamic & Cultural products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 167 products · page 1 of 2. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Islamic & Cultural at Sasta Milaga: 167 products with prices from Rs 129 to Rs 4
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+## Products in Islamic & Cultural
 
 ### [Digital Tasbeeh Finger Counter with LED Indicator, Reset Button & Ring Strap – SXH5136 (Random Color)](https://sastamilaga.com/p/digital-tasbeeh-finger-counter-with-led-indicator-reset-button-ring-strap-sxh513-hhc-3756550.html)
 

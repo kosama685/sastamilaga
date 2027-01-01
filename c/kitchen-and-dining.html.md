@@ -3,15 +3,21 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Kitchen & Dining
 
-> Shop 78 Kitchen & Dining products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 78 Kitchen & Dining products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 78 products. Filter by price, store and stock.
 
 Kitchen & Dining at Sasta Milaga: 421 products with prices from Rs 151 to Rs 11,782, including kitchen, steel, stainless, bottle, water.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+This Kitchen & Dining collection includes kitchenware, dining items and water bottles. Compare items according to the task you want to complete, such as preparing food, serving meals or carrying drinks. Look at the listed capacity, dimensions, material and quantity, where those details are supplied. Check the individual product description for any care or use instructions rather than assuming that all kitchen items have the same properties.
 
-**Related categories:** [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Home Appliances](https://sastamilaga.com/c/home-appliances.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html)
+This local collection is intended for delivery within Pakistan. Open an item to review its listed options, choose the quantity and use Add to cart or Buy Now. Confirm the product details and final delivery charge for your address before placing the order. Eligible local items use cash on delivery with checkout in PKR. Review the applicable returns terms rather than assuming every purchase is automatically returnable.
+
+If you also browse global supplier items, check which collection each product belongs to; local and global products use separate compatible checkouts.
+
+**Related categories:** [home and living products](https://sastamilaga.com/c/home-and-living.html) · [home appliances](https://sastamilaga.com/c/home-appliances.html) · [kitchen and household organisation](https://sastamilaga.com/c/cleaning-and-organization.html)
+
+## Products in Kitchen & Dining
 
 ### [USB Rechargeable Automatic Water Bottle Pump – Electric Drinking Water Dispenser with One-Touch Switch for Gallon Bottles](https://sastamilaga.com/p/usb-rechargeable-automatic-water-bottle-pump-electric-drinking-water-dispenser-w-hhc-3757070.html)
 
@@ -171,18 +177,22 @@ Cash on delivery may be available for eligible local orders. Delivery is Rs 250,
 
 ## Questions about Kitchen & Dining
 
-### How many Kitchen & Dining products does Sasta Milaga list?
+### What can I browse in Kitchen & Dining?
 
-Sasta Milaga lists 78 Kitchen & Dining products in this category, priced in PKR.
+This collection includes kitchenware, dining items and water bottles. Check the individual listing for the exact product and selected option.
 
-### How much is delivery in Pakistan?
+### How do I place an order?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+Open the product page, select an available option and quantity, then use Add to cart or Buy Now. Check delivery details and the final total before confirming.
+
+### Where can these products be delivered?
+
+This is a local collection for delivery within Pakistan. Confirm the delivery options and charge for your address before ordering.
 
 ### Can I pay cash on delivery?
 
-Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
+Eligible Sasta Milaga Local products use cash on delivery in Pakistan, with checkout in PKR. Global products require a separate compatible checkout.
 
-### Can I return a product?
+### Can I return an item?
 
-You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+Check the returns policy for the applicable eligibility, time limits and procedure before ordering.

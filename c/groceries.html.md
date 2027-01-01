@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Groceries
 
-> Shop 50 Groceries products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 50 Groceries products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 50 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Groceries at Sasta Milaga: 50 products with prices from Rs 269 to Rs 4,832, incl
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Baking and Cooking](https://sastamilaga.com/c/baking-and-cooking.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Health & Wellness](https://sastamilaga.com/c/health-and-wellness.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html)
+
+## Products in Groceries
 
 ### [Pizza Platter – Durable Serving Tray for Pizza, Snacks & Appetizers | Kitchen & Dining Essential](https://sastamilaga.com/p/pizza-platter-durable-serving-tray-for-pizza-snacks-appetizers-kitchen-dining-es-hhc-3757016.html)
 

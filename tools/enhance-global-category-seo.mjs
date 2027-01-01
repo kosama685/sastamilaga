@@ -52,7 +52,7 @@ function guide(c){
  '<h3>Are the displayed prices final?</h3><p>Supplier catalogue prices are estimates, not an all-inclusive checkout quote. Verify the product price, available variants, freight, taxes where applicable and the final currency before confirming an order.</p>'+
  '<h3>What should I check before ordering?</h3><p>Confirm the real item images, dimensions, materials where supplied, variant selection, current stock, destination shipping and the returns policy. Contact the store if important product details are missing.</p>'+
  (rel.length?'<nav aria-label="Semantically related global shopping categories"><h3>Related categories</h3><ul>'+links+'</ul></nav>':'')+
- '<p><a href="'+SITE+'/worldwide-shopping/">Worldwide shopping guidance</a> · <a href="'+SITE+'/shipping/">Shipping by destination</a> · <a href="'+SITE+'/returns/">Returns and refunds</a> · <a href="'+SITE+'/c/global/index.html">All global categories</a></p>'+
+ '<p><a href="'+SITE+'/shipping-to/">Worldwide shopping guidance</a> · <a href="'+SITE+'/shipping/">Shipping by destination</a> · <a href="'+SITE+'/returns/">Returns and refunds</a> · <a href="'+SITE+'/c/global/index.html">All global categories</a></p>'+
  '</div></section>';
 }
 function replaceContentAttr(h,identity,value){

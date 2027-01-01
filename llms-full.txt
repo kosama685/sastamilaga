@@ -78,11 +78,9 @@ Each section starts with the canonical URL. Text is copied from the page; confir
 ### Online Shopping in Pakistan
 URL: https://sastamilaga.com/
 
-> Shop local and global products at Sasta Milaga. Explore online shopping in Pakistan, delivery and payment options, travel guides and Live TV.
+Online shopping: discover local and global products. Select your destination and check product availability, delivery charges and payment options before ordering. Browse the shop or [search global products](https://sastamilaga.com/global/search/).
 
-Online shopping: discover local and global products. Select your destination and check product availability, delivery charges and payment options before ordering. Shop all products or [search global products](https://sastamilaga.com/global/search/).
-
-Shop now →
+Shop all products →
 
 Browse categories
 
@@ -173,7 +171,7 @@ Delivery time depends on the supplier and your address. You see the options befo
 
 ##### How does online shopping at Sasta Milaga work?
 
-First, choose where the order is going. Local products ship within Pakistan, and eligible ones can be paid for in cash on delivery. Want something from further away? Browse our [global supplier catalogue](https://sastamilaga.com/c/global/index.html), pick your exact option and enter your address. Prices shown in your own currency are estimates, so go by the final total at checkout. Our [shopping and delivery FAQs](https://sastamilaga.com/faq/) explain the next steps.
+First, choose where the order is going. Local products ship within Pakistan, and eligible ones can be paid for in cash on delivery. Want something from further away? Browse our [global supplier catalogue](https://sastamilaga.com/c/global/index.html), pick your exact option and enter your address. Prices shown in your own currency are estimates, so go by the final total at checkout. Our [shopping and delivery FAQs](https://sastamilaga.com/faq/) cover the rest.
 
 Our supplier discovery snapshot of 5 November 2026 contains 451,812 records across 572 categories and 16 category groups. These figures describe the historical catalogue, not live stock or products guaranteed to ship. Source: [supplier lookup manifest](https://sastamilaga.com/data/cj/lookup/manifest.json) and [category manifest](https://sastamilaga.com/data/cj/manifest.js).
 
@@ -202,7 +200,7 @@ Start shopping →
 ### About Sasta Milaga
 URL: https://sastamilaga.com/about/
 
-> Learn how Karachi-based Sasta Milaga handles HHC Pakistan cash-on-delivery orders, prepaid CJ purchases, supplier fulfillment and customer support.
+> Learn how Karachi-based Sasta Milaga handles cash-on-delivery orders in Pakistan, prepaid global purchases, supplier fulfilment and customer support.
 
 Sasta Milaga is an online store operated from Karachi, Pakistan. We offer local Sasta Milaga Local products for Pakistan and prepaid Sasta Milaga Global products for supported delivery destinations.
 
@@ -215,7 +213,7 @@ Sasta Milaga is run from Karachi. Address: Sector 5-M, North Karachi, Karachi 75
 ##### How we sell
 
 - You place your product order with Sasta Milaga, and we handle order support. Our suppliers fulfill and dispatch products directly to your delivery address.
-- Sasta Milaga Local local products are available in Pakistan. Cash on delivery is offered only for eligible Pakistan deliveries; PayPal or a debit/credit card (entered on PayPal, charged in USD) can also be chosen at checkout, and payment is confirmed before dispatch. Sasta Milaga Global products require prepaid payment to Sasta Milaga through an available checkout method, including for deliveries to Pakistan.
+- Sasta Milaga Local products are available in Pakistan. Cash on delivery is offered only for eligible Pakistan deliveries; PayPal or a debit/credit card (entered on PayPal, charged in USD) can also be chosen at checkout, and payment is confirmed before dispatch. Sasta Milaga Global products require prepaid payment to Sasta Milaga through an available checkout method, including for deliveries to Pakistan.
 - Contact Sasta Milaga within 7 days of delivery to request a return. The local Sasta Milaga Local and international Sasta Milaga Global arrangements differ; confirm the instructions before sending a parcel back. See [Returns & refunds](https://sastamilaga.com/returns/).
 - Support on WhatsApp: [+92 334 358 2295](https://wa.me/923343582295), 9 AM to 9 PM Pakistan time, Monday to Saturday.
 
@@ -228,13 +226,13 @@ Questions about a product or an order? [Contact us](https://sastamilaga.com/cont
 ### Frequently asked questions
 URL: https://sastamilaga.com/faq/
 
-> Answers about HHC Pakistan cash on delivery, CJ prepaid orders, destination shipping, checkout currencies, tracking and returns at Sasta Milaga.
+> Answers about cash on delivery in Pakistan, prepaid global orders, shipping by destination, checkout currencies, tracking and returns at Sasta Milaga.
 
 ##### Ordering, destinations and payment
 
 **Which products can I buy in my country?**
 
-Choose your shopping destination in the site header. Sasta Milaga Local local products are available in Pakistan only. Sasta Milaga Global products require a supported shipping service and prepaid checkout for the selected option and delivery address. A catalog listing does not guarantee delivery to every country.
+Choose your shopping destination in the site header. Sasta Milaga Local products are available in Pakistan only. Sasta Milaga Global products require a supported shipping service and prepaid checkout for the selected option and delivery address. A catalog listing does not guarantee delivery to every country.
 
 **How do I place an order?**
 
@@ -250,7 +248,7 @@ These collections use different payment and fulfillment arrangements. Complete t
 
 **Are displayed currencies the final payment currency?**
 
-A converted catalog price is an estimate. Sasta Milaga Local local checkout uses PKR; Sasta Milaga Global checkout uses USD. The payment currency and final charge are shown in the WooCommerce order review. Your payment provider may apply its own conversion charges.
+A converted catalog price is an estimate. Sasta Milaga Local checkout uses PKR; Sasta Milaga Global checkout uses USD. The payment currency and final charge are shown in the WooCommerce order review. Your payment provider may apply its own conversion charges.
 
 **Do I need an account?**
 
@@ -285,7 +283,7 @@ The supplied colour may be one of the available colours rather than the exact ph
 ### How to order
 URL: https://sastamilaga.com/how-to-order/
 
-> Choose your destination and product options, check shipping and pay securely. HHC Pakistan orders use COD; CJ orders use prepaid checkout in USD.
+> Choose your destination and product options, check shipping and pay securely. Pakistan store items offer COD; global orders use prepaid checkout in USD.
 
 Choose products for your destination, review their options and confirm the final delivery and payment details before placing an order.
 
@@ -299,7 +297,7 @@ Search by product name or SKU, or browse a category. Select the available option
 
 ##### 3. Add to cart or Buy Now
 
-Use Add to cart to keep shopping, or Buy Now to continue to checkout. Sasta Milaga Local local products and Sasta Milaga Global prepaid products use separate compatible payment flows. Review quantities and remove anything you do not want before continuing.
+Use Add to cart to keep shopping, or Buy Now to continue to checkout. Sasta Milaga Local products and Sasta Milaga Global prepaid products use separate compatible payment flows. Review quantities and remove anything you do not want before continuing.
 
 ##### 4. Confirm shipping and the final price
 
@@ -450,6 +448,8 @@ See also [Shipping & delivery](https://sastamilaga.com/shipping/) and [Terms & c
 ### Return and refund policy
 URL: https://sastamilaga.com/return-policy/
 
+> Sasta Milaga return policy: report damaged, defective or wrong items within 7 days of delivery. Returns are free when the mistake is ours.
+
 Sasta Milaga return policy: 7-day returns, free for damaged or wrong items.
 
 ---
@@ -549,13 +549,13 @@ Please include your order number if your question is about an order you have pla
 ### Terms & conditions
 URL: https://sastamilaga.com/terms/
 
-> Terms for local HHC and prepaid CJ purchases, destination availability, display and checkout currencies, delivery, order confirmation and returns.
+> Terms for Pakistan store orders and prepaid global purchases: availability, display and checkout currencies, delivery, order confirmation and returns.
 
 By placing an order on this website you agree to these terms.
 
 ##### Prices and products
 
-Sasta Milaga Local local checkout is in PKR and Sasta Milaga Global prepaid checkout is in USD. Catalog prices converted into a selected display currency are estimates. Review the item amounts, delivery, applicable taxes, final total and payment currency at checkout. Photos show the product as listed by its store; for items marked “random colour”, the colour sent may differ from the photo.
+Sasta Milaga Local checkout is in PKR and Sasta Milaga Global prepaid checkout is in USD. Catalog prices converted into a selected display currency are estimates. Review the item amounts, delivery, applicable taxes, final total and payment currency at checkout. Photos show the product as listed by its store; for items marked “random colour”, the colour sent may differ from the photo.
 
 ##### Orders
 
@@ -563,7 +563,7 @@ An order is confirmed when we contact you or dispatch it. We may cancel an order
 
 ##### Payment and delivery
 
-Sasta Milaga Local local products are available in Pakistan. Cash on delivery is offered only for eligible Pakistan deliveries; PayPal or a debit/credit card (entered on PayPal, charged in USD) can also be chosen at checkout, and payment is confirmed before dispatch. Sasta Milaga Global products require prepaid payment to Sasta Milaga through an available checkout method, including deliveries to Pakistan. These collections use separate compatible payment flows. A catalog listing or country suggestion does not guarantee shipping availability, and payment confirmation is not a dispatch confirmation. Delivery charges and times are explained on [Shipping & delivery](https://sastamilaga.com/shipping/).
+Sasta Milaga Local products are available in Pakistan. Cash on delivery is offered only for eligible Pakistan deliveries; PayPal or a debit/credit card (entered on PayPal, charged in USD) can also be chosen at checkout, and payment is confirmed before dispatch. Sasta Milaga Global products require prepaid payment to Sasta Milaga through an available checkout method, including deliveries to Pakistan. These collections use separate compatible payment flows. A catalog listing or country suggestion does not guarantee shipping availability, and payment confirmation is not a dispatch confirmation. Delivery charges and times are explained on [Shipping & delivery](https://sastamilaga.com/shipping/).
 
 ##### Returns
 
@@ -582,7 +582,7 @@ Delivery depends on the product option, warehouse, carrier, complete address and
 ### Privacy policy
 URL: https://sastamilaga.com/privacy/
 
-> How Sasta Milaga collects, uses and protects your data: orders, worldwide fulfilment partners and carriers, payments, cookies, analytics and your privacy…
+> How Sasta Milaga collects, uses and protects your data: orders, fulfilment partners and carriers, payments, cookies, analytics and your privacy rights.
 
 This policy explains what information we collect on this website and how we use it.
 
@@ -643,7 +643,7 @@ Depending on where you live (for example the UK, EU, UAE, Saudi Arabia, Californ
 ### Safe shopping
 URL: https://sastamilaga.com/safe-shopping/
 
-> Check order details, protect payment security codes and use official Sasta Milaga support. HHC Pakistan orders use COD; CJ purchases are prepaid.
+> Check order details, protect payment security codes and use official Sasta Milaga support. Pakistan store items offer COD; global items are prepaid.
 
 A few habits keep online shopping safe, on this site and everywhere else.
 
@@ -657,7 +657,7 @@ A few habits keep online shopping safe, on this site and everywhere else.
 
 - We never ask for an OTP, PIN or card password. Do not share them with anyone who calls about an order.
 - Our WhatsApp number is [+92 334 358 2295](https://wa.me/923343582295), and it is also shown on every page of this site. Be careful with messages from other numbers claiming to be us.
-- Cash on delivery applies only to Sasta Milaga Local local products in Pakistan. Pay the courier the confirmed amount when the order is delivered. Sasta Milaga Global products require prepaid checkout; do not send payment-card details or security codes through chat.
+- Cash on delivery applies only to Sasta Milaga Local products in Pakistan. Pay the courier the confirmed amount when the order is delivered. Sasta Milaga Global products require prepaid checkout; do not send payment-card details or security codes through chat.
 
 ##### Something looks wrong?
 
@@ -668,7 +668,9 @@ A few habits keep online shopping safe, on this site and everywhere else.
 ### Deals and discounts
 URL: https://sastamilaga.com/deals/
 
-Today's best prices at Sasta Milaga: discounted products in PKR with cash on delivery across Pakistan.
+> Today's discounted products at Sasta Milaga with prices in PKR. Cash on delivery if eligible, Rs 250 delivery and free delivery from Rs 5,000.
+
+Today's best prices at Sasta Milaga: discounted products in PKR with cash on delivery if eligible.
 
 ---
 
@@ -862,7 +864,7 @@ Still unsure? [Message us on WhatsApp](https://sastamilaga.com/travel/contact/) 
 ### Visa destinations: check requirements with our team
 URL: https://sastamilaga.com/visa/
 
-Search more than 240 destinations, choose your visa type and send the request. Free first check of your documents; visa decisions belong to the embassy.
+Search 198 destinations, choose your visa type and send the request. Free first check of your documents; visa decisions belong to the embassy.
 
 ##### Visa guides by type
 
@@ -1390,15 +1392,21 @@ By Sasta Milaga1 min read
 ### Home & Living
 URL: https://sastamilaga.com/c/home-and-living.html
 
-> Shop home essentials, kitchenware and household accessories at Sasta Milaga. Check delivery availability, charges and payment options for your destination…
+> Shop home decor, kitchenware and household essentials in Pakistan. Cash on delivery is available for local orders; check delivery details at checkout.
 
 4,933 products · page 1 of 42. Filter by price, store and stock.
 
 Home & Living at Sasta Milaga: 4,933 products with prices from Rs 59 to Rs 11,010, including wall, art, home, decor, wooden.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+This Home & Living collection includes wall art, home decor and everyday household products. Consider where you plan to use an item before comparing listings. Look at the dimensions, materials, colour and quantity where supplied. For decorative pieces, compare the available styles with your space; for household items, check the stated purpose and size. Product photographs are useful for comparison, but the selected option and listing details matter.
 
-**Related categories:** [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Automotive](https://sastamilaga.com/c/automotive.html)
+This local collection is intended for delivery within Pakistan. Open an item to review its listed options, choose the quantity and use Add to cart or Buy Now. Confirm the product details and final delivery charge for your address before placing the order. Eligible local items use cash on delivery with checkout in PKR. Review the applicable returns terms rather than assuming every purchase is automatically returnable.
+
+If you also browse global supplier items, check which collection each product belongs to; local and global products use separate compatible checkouts.
+
+**Related categories:** [home décor and decorative items](https://sastamilaga.com/c/home-decor.html) · [kitchen and dining essentials](https://sastamilaga.com/c/kitchen-and-dining.html) · [household cleaning and organisation](https://sastamilaga.com/c/cleaning-and-organization.html)
+
+##### Products in Home & Living
 
 ###### [Mashallah Tabarakallah Premium Acrylic Wall Hanging – Large 12x24 Inch Islamic Wall Art with Metal Chain](https://sastamilaga.com/p/mashallah-tabarakallah-premium-acrylic-wall-hanging-large-12x24-inch-islamic-wal-hhc-3759874.html)
 
@@ -1406,28 +1414,28 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Mashallah Tabarakallah Premium Acrylic Wall Hanging – Large 12x24 Inch Islamic Wall Art with Metal Chain - White & Golden](https://sastamilaga.com/p/mashallah-tabarakallah-premium-acrylic-wall-hanging-large-12x24-inch-islamic-wal-hhc-3759874-3756732.html)
 
-###### [RAF Professional Electric Coffee & Spice Grinder – 300W High-Power Stainless Steel Masala Grinder](https://sastamilaga.com/p/raf-professional-electric-coffee-spice-grinder-300w-high-power-stainless-steel-m-hhc-3759872.html)
-
-###### [Manual Citrus Juicer & Squeezer – Portable Hand-Press Fruit Juicer with Built-in Strainer and Measuring Cup](https://sastamilaga.com/p/manual-citrus-juicer-squeezer-portable-hand-press-fruit-juicer-with-built-in-str-hhc-3759871.html)
-
-###### [16-Color RGB Crystal Diamond Touch Lamp – Rechargeable Touch Control LED Lamp with Remote](https://sastamilaga.com/p/16-color-rgb-crystal-diamond-touch-lamp-rechargeable-touch-control-led-lamp-with-hhc-3759869.html)
-
-###### [Gradient Insulated Sports Water Bottle – Leak-Proof Flask with Motivational Time Markings - 500ml (Random…
+###### [RAF Professional Electric…
 
 ---
 
 ### Electronics & Appliances
 URL: https://sastamilaga.com/c/electronics-and-appliances.html
 
-> Shop electronics, gadgets and household appliances at Sasta Milaga. Check delivery availability, charges and payment options for your destination before…
+> Browse gadgets, electronics and household appliances in Pakistan. Local orders offer cash on delivery; check delivery options at checkout.
 
 2,064 products · page 1 of 18. Filter by price, store and stock.
 
 Electronics & Appliances at Sasta Milaga: 2,064 products with prices from Rs 59 to Rs 10,589, including wireless, usb, charging, led, fast.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+This Electronics & Appliances collection includes wireless accessories, charging equipment and LED products. Start by identifying the device or task you want the item for. Compare the stated connection type, power requirements, dimensions and available options where the listing supplies them. For a charging accessory, check the connector and compatibility with your own equipment instead of relying on a similar product photograph.
 
-**Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Automotive](https://sastamilaga.com/c/automotive.html)
+This local collection is intended for delivery within Pakistan. Open an item to review its listed options, choose the quantity and use Add to cart or Buy Now. Confirm the product details and final delivery charge for your address before placing the order. Eligible local items use cash on delivery with checkout in PKR. Review the applicable returns terms rather than assuming every purchase is automatically returnable.
+
+If you also browse global supplier items, check which collection each product belongs to; local and global products use separate compatible checkouts.
+
+**Related categories:** [home appliances](https://sastamilaga.com/c/home-appliances.html) · [smart gadgets and accessories](https://sastamilaga.com/c/smart-gadgets.html) · [vehicle accessories](https://sastamilaga.com/c/automotive.html)
+
+##### Products in Electronics & Appliances
 
 ###### [Silicone Case for AirPods Pro / Pro 2 - High Quality Protective Cover - Random Color](https://sastamilaga.com/p/silicone-case-for-airpods-pro-pro-2-high-quality-protective-cover-random-color-hhc-3759963.html)
 
@@ -1435,30 +1443,28 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Mini Bluetooth 5.3 USB Dongle – Ultra-Compact Plug & Play Wireless for Windows PCs](https://sastamilaga.com/p/mini-bluetooth-53-usb-dongle-ultra-compact-plug-play-wireless-for-windows-pcs-hhc-3759917.html)
 
-###### [CHIGO LF GLOW Hair Ball Trimmer - Professional Electric Lint Remover and Fabric Shaver](https://sastamilaga.com/p/chigo-lf-glow-hair-ball-trimmer-professional-electric-lint-remover-and-fabric-sh-hhc-3759898.html)
-
-###### [Sabawoon Super Fast Data Cable 1000mm – Fast Charging & Data Sync Cable](https://sastamilaga.com/p/sabawoon-super-fast-data-cable-1000mm-fast-charging-data-sync-cable-hhc-3759881.html)
-
-###### [Sabawoon Super Fast Data Cable 1000mm – Fast Charging & Data Sync Cable - Type - C](https://sastamilaga.com/p/sabawoon-super-fast-data-cable-1000mm-fast-charging-data-sync-cable-type-c-hhc-3759881-3756733.html)
-
-###### [Sabawoon Super Fast Data Cable 1000mm – Fast Charging & Data Sync Cable - Android](https://sastamilaga.com/p/sabawoon-super-fast-data-cable-1000mm-fast-charging-data-sync-cable-android-hhc-3759881-3756734.html)
-
-###### [Sabawoon Super Fast USB-A to Micro Data Cable 1000mm – Fast Charging & Data Sync…
+###### [CHIGO LF GLOW Hair Ball Trimmer - Professional Electric Lint Remover and Fabric…
 
 ---
 
 ### Fashion & Apparel
 URL: https://sastamilaga.com/c/fashion-and-apparel.html
 
-> Shop clothing, footwear and fashion accessories at Sasta Milaga. Check delivery availability, charges and payment options for your destination before ordering.
+> Browse clothing, shoes and accessories in Pakistan. Cash on delivery is available for local orders; check delivery details at checkout.
 
 4,486 products · page 1 of 38. Filter by price, store and stock.
 
 Fashion & Apparel at Sasta Milaga: 4,486 products with prices from Rs 87 to Rs 11,291, including stylish, black, comfortable, wear, elegant.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+This Fashion & Apparel collection includes clothing, footwear and wearable accessories. Start with the type of clothing or accessory you need, then compare the available sizes, colours and materials in the individual listing. A photograph can help you compare styles, but the product description and selected option determine what you are ordering. Check whether a size guide is provided before choosing a size.
 
-**Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Automotive](https://sastamilaga.com/c/automotive.html)
+This local collection is intended for delivery within Pakistan. Open an item to review its listed options, choose the quantity and use Add to cart or Buy Now. Confirm the product details and final delivery charge for your address before placing the order. Eligible local items use cash on delivery with checkout in PKR. Review the applicable returns terms rather than assuming every purchase is automatically returnable.
+
+If you also browse global supplier items, check which collection each product belongs to; local and global products use separate compatible checkouts.
+
+**Related categories:** [women’s clothing and fashion](https://sastamilaga.com/c/women-s-fashion.html) · [men’s clothing and accessories](https://sastamilaga.com/c/men-s-fashion.html) · [personal care and beauty products](https://sastamilaga.com/c/health-and-beauty.html)
+
+##### Products in Fashion & Apparel
 
 ###### [Elastic Half Niqab Bundle – Pack of 6 Premium Chiffon Face Veils for Women | Soft Breathable Daily Wear Niqab | Random Color](https://sastamilaga.com/p/elastic-half-niqab-bundle-pack-of-6-premium-chiffon-face-veils-for-women-soft-br-hhc-3759964.html)
 
@@ -1466,28 +1472,28 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Mystic Flow 3 Piece Nightwear Set for Women – Free Size Soft Jersey Interlock Nighty with Panty & Poni](https://sastamilaga.com/p/mystic-flow-3-piece-nightwear-set-for-women-free-size-soft-jersey-interlock-nigh-hhc-3759953.html)
 
-###### [Mystic Flow 3 Piece Nightwear Set for Women – Free Size Soft Jersey Interlock Nighty with Panty & Poni - Moon Dust 3 Piece Nightwear Set](https://sastamilaga.com/p/mystic-flow-3-piece-nightwear-set-for-women-free-size-soft-jersey-interlock-nigh-hhc-3759953-3756789.html)
-
-###### [5-Piece Printed Lawn Hijab Bundle with 4-in-1 Multi-Color Inner Cap – Soft Premium Lawn Scarves for Women | Random Color Mix Print](https://sastamilaga.com/p/5-piece-printed-lawn-hijab-bundle-with-4-in-1-multi-color-inner-cap-soft-premium-hhc-3759952.html)
-
-###### [Moonlit Mist 3 Piece Nightwear Set for Women – Free Size Soft Jersey Interlock Nighty with Panty & Poni](https://sastamilaga.com/p/moonlit-mist-3-piece-nightwear-set-for-women-free-size-soft-jersey-interlock-nig-hhc-3759951.html)
-
-###### [Moonlit Mist 3 Piece Nightwear Set for Women – Free Size Soft Jersey Interlock Nighty with Panty & Poni - Moon Dust 3 Piece Nightwear…
+###### [Mystic Flow 3 Piece Nightwear Set for Women – Free Size Soft Jersey Interlock Nighty with Panty & Poni - Moon Dust 3 Piece Nightwear…
 
 ---
 
 ### Health & Beauty
 URL: https://sastamilaga.com/c/health-and-beauty.html
 
-> Shop beauty, personal care and wellness products at Sasta Milaga. Check delivery availability, charges and payment options for your destination before ordering.
+> Shop skincare, beauty and personal care products in Pakistan. Local orders offer cash on delivery; check delivery options at checkout.
 
 4,445 products · page 1 of 38. Filter by price, store and stock.
 
 Health & Beauty at Sasta Milaga: 4,445 products with prices from Rs 59 to Rs 10,589, including skin, hair, care, cream, face.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+This Health & Beauty collection includes skin care, hair care and personal care products. Compare the intended use, ingredients or materials where listed, quantity and available product options. For items used on skin or hair, read the product information and any instructions supplied with the listing rather than assuming that similarly named items are identical. Do not infer health benefits from a picture or a product name.
 
-**Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Automotive](https://sastamilaga.com/c/automotive.html)
+This local collection is intended for delivery within Pakistan. Open an item to review its listed options, choose the quantity and use Add to cart or Buy Now. Confirm the product details and final delivery charge for your address before placing the order. Eligible local items use cash on delivery with checkout in PKR. Review the applicable returns terms rather than assuming every purchase is automatically returnable.
+
+If you also browse global supplier items, check which collection each product belongs to; local and global products use separate compatible checkouts.
+
+**Related categories:** [beauty and cosmetics collection](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [personal care products](https://sastamilaga.com/c/personal-care-and-beauty.html) · [clothing and accessories](https://sastamilaga.com/c/fashion-and-apparel.html)
+
+##### Products in Health & Beauty
 
 ###### [Flawless 2 In 1 Eyebrow Trimmer Multi Attractive Color With USB Charging Cable And Cleaning Brush](https://sastamilaga.com/p/flawless-2-in-1-eyebrow-trimmer-multi-attractive-color-with-usb-charging-cable-a-hhc-3759913.html)
 
@@ -1495,13 +1501,7 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Himalaya IceCool Body Relief Spray – Instant Cooling Relief for Garmi Dana & Summer Skin Irritation](https://sastamilaga.com/p/himalaya-icecool-body-relief-spray-instant-cooling-relief-for-garmi-dana-summer-hhc-3759900.html)
 
-###### [LF GLOW Vitamin C Face Wash - Brightening & Revitalizing (120 ml)](https://sastamilaga.com/p/lf-glow-vitamin-c-face-wash-brightening-revitalizing-120-ml-hhc-3759895.html)
-
-###### [5-in-1 Professional Hot Air Styler & Hair Dryer Set – Multi-Functional Curler, Straightener & Volumizer Kit](https://sastamilaga.com/p/5-in-1-professional-hot-air-styler-hair-dryer-set-multi-functional-curler-straig-hhc-3759870.html)
-
-###### [Footwear Deodorant Spray Shoe Deo Odor Control Fresh Spray (100ml)](https://sastamilaga.com/p/footwear-deodorant-spray-shoe-deo-odor-control-fresh-spray-100ml-hhc-3759826.html)
-
-###### [Celimax The Vita A Retinal Shot Tightening Booster – 0.1% Retinal, Matryxyl 3% | Pore Minimizer, Anti-Wrinkle, Firming Booster| 30ml](https://sastamilaga.com/p/celimax-the-vita-a-retinal-shot-tightening-booster-01-retinal-matryxyl-3-pore-mi-hhc-3759824.html)…
+###### [LF GLOW Vitamin C Face Wash - Brightening & Revitalizing (120…
 
 ---
 
@@ -1905,7 +1905,7 @@ Open Live TV
 
 2 December 2026
 
-**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
+**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Global items ship to eligible destinations · WhatsApp support
 
 Start shopping
 
@@ -1963,7 +1963,7 @@ Budget finds Events & gifting
 
 3 December 2026
 
-**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
+**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Global items ship to eligible destinations · WhatsApp support
 
 Start shopping
 
@@ -2021,7 +2021,7 @@ Health & beauty Search moisturiser
 
 2 December 2026
 
-**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
+**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Global items ship to eligible destinations · WhatsApp support
 
 Start shopping
 
@@ -2080,7 +2080,7 @@ Search flights Budget hotels
 
 3 December 2026
 
-**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
+**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Global items ship to eligible destinations · WhatsApp support
 
 Start shopping
 
@@ -2144,7 +2144,7 @@ Open the global shop Global product videos
 
 10 November 2026
 
-**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
+**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Global items ship to eligible destinations · WhatsApp support
 
 Start shopping
 
@@ -2211,16 +2211,16 @@ Home & living Search storage boxes
 
 3 December 2026
 
-**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
+**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Global items ship to eligible destinations · WhatsApp support
 
 Start shopping
 
 ---
 
-### Audio & entertainment size fit compatibility Pakistan: Size, Fit and Compatibility Checklist
+### Audio & Entertainment in Pakistan: Size, Fit and Compatibility Checklist
 URL: https://sastamilaga.com/b/audio-entertainment-in-pakistan-size-fit-and-compatibility-checklist.html
 
-> Compare Audio & Entertainment in Pakistan: listing details, fit and delivered costs. Read product, delivery and return information before ordering.
+> Audio & Entertainment in Pakistan: a size, fit and compatibility checklist to read before you order, with the product details to compare.
 
 12 November 2026By Sasta Milaga team15 min read
 
@@ -2261,10 +2261,10 @@ Be cautious of exaggerated or unverified claims. Focus on practical aspects like
 
 ---
 
-### Automotive size fit compatibility Pakistan: Size, Fit and Compatibility Checklist
+### Automotive products in Pakistan: Size, Fit and Compatibility Checklist
 URL: https://sastamilaga.com/b/automotive-in-pakistan-size-fit-and-compatibility-checklist.html
 
-> Compare Automotive in Pakistan: listing details, fit and delivered costs. Read product, delivery and return information before ordering. Prices in PKR.
+> Automotive products in Pakistan: a size, fit and compatibility checklist to read before you order, with selection criteria and the product details to compare.
 
 12 November 2026By Sasta Milaga team15 min read
 
@@ -2301,7 +2301,7 @@ Quality evidence for listing claims in automotive size fit compatibility in Paki
 
 Limitations of listing claims often stem from incomplete or outdated information. Sellers may lack detailed technical data, leading to potential mismatches. In Pakistan, where online shopping is growing, this issue is more pronounced. Buyers must be cautious and seek additional validation through customer feedback or expert advice. Relying solely on seller-provided details can result in incorrect purchases, highlighting the need for thorough research and due diligence.
 
-Practical advice includes checking for detailed product descriptions and seeking clarification on unclear terms. Buyers should…
+Practical advice includes checking for detailed product descriptions and seeking clarification on unclear terms. Buyers…
 
 ---
 
@@ -2366,16 +2366,16 @@ Search earbuds Electronics & appliances Product videos
 
 3 December 2026
 
-**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
+**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Global items ship to eligible destinations · WhatsApp support
 
 Start shopping
 
 ---
 
-### Air fresheners size fit compatibility Pakistan: Size, Fit and Compatibility Checklist
+### Air Fresheners in Pakistan: Size, Fit and Compatibility Checklist
 URL: https://sastamilaga.com/b/air-fresheners-in-pakistan-size-fit-and-compatibility-checklist.html
 
-> Compare Air Fresheners in Pakistan: listing details, fit and delivered costs. Read product, delivery and return information before ordering.
+> Air Fresheners in Pakistan: a size, fit and compatibility checklist to read before you order, with the product details to compare.
 
 11 November 2026By Sasta Milaga team15 min read
 
@@ -2412,18 +2412,18 @@ Quality evidence for listing claims about air fresheners in Pakistan should focu
 
 Limitations of listing claims often arise from incomplete or exaggerated information. Some sellers may not provide accurate size details or fail to mention compatibility issues with specific room layouts. This can lead to confusion when selecting the right product. Buyers should cross-reference information with multiple sources and read reviews from users in similar environments to identify potential gaps in the listing. Be wary of vague descriptions and ensure that all critical details like size, material, and fit are clearly stated.
 
-Be cautious of claims that lack supporting data, such as unverified performance or durability. Always check if the product meets local standards or has been tested in…
+Be cautious of claims that lack supporting data, such as unverified performance or durability. Always check if the product meets local standards or has been tested in similar…
 
 ---
 
-### Academic books size fit compatibility Pakistan: Size, Fit and Compatibility Checklist
+### Academic Books in Pakistan: Size, Fit and Compatibility Checklist
 URL: https://sastamilaga.com/b/academic-books-in-pakistan-size-fit-and-compatibility-checklist.html
 
-> Compare Academic Books in Pakistan: listing details, fit and delivered costs. Read product, delivery and return information before ordering.
+> Academic Books in Pakistan: a size, fit and compatibility checklist to read before you order, with the product details to compare.
 
 10 November 2026By Sasta Milaga team15 min read
 
-When shopping for academic books in Pakistan, size, fit, and compatibility are essential factors to consider. This checklist helps buyers navigate the academic books section on platforms like Sasta Milag, ensuring that the selected books meet their specific needs. While the category is labeled as academic books, the sample listings include a mix of self-development, romance, and thriller novels, which may not align with traditional academic materials. This discrepancy highlights the importance of carefully reviewing product descriptions and ensuring that the content matches the intended purpose. Whether you're looking for study guides, textbooks, or literary fiction, understanding the size, format, and relevance of each book is key to making an informed purchase. Always cross-check the details provided by the seller to avoid mismatches.
+When shopping for academic books in Pakistan, size, fit, and compatibility are essential factors to consider. This checklist helps buyers navigate the academic books section on platforms like Sasta Milaga, ensuring that the selected books meet their specific needs. While the category is labeled as academic books, the sample listings include a mix of self-development, romance, and thriller novels, which may not align with traditional academic materials. This discrepancy highlights the importance of carefully reviewing product descriptions and ensuring that the content matches the intended purpose. Whether you're looking for study guides, textbooks, or literary fiction, understanding the size, format, and relevance of each book is key to making an informed purchase. Always cross-check the details provided by the seller to avoid mismatches.
 
 **Quick buying check:** Match the actual item to your task, check its measurements or compatibility, and compare the full delivered price. Read the listing and policies before you order. The examples below are catalog evidence, not hands-on test results.
 
@@ -2456,14 +2456,14 @@ Quality evidence for listing claims about academic books size, fit, and compatib
 
 Limitations arise when listings lack essential details or use vague terms. Inaccurate measurements or unclear images can lead to mismatches, especially for academic books that require specific formats. Sellers must ensure that all claims are supported by reliable data to avoid misleading buyers. Transparency in product specifications is crucial for building trust in the online marketplace. Buyers should be cautious of listings that omit key information or use generic terms without clarification.
 
-Buyers should cross-check information from multiple sources and look for consistent details across listings. Relying solely on a single seller's claims can be risky. Always refer to the product catalog and available samples for accurate comparisons. This approach helps in making…
+Buyers should cross-check information from multiple sources and look for consistent details across listings. Relying solely on a single seller's claims can be risky. Always refer to the product catalog and available samples for accurate comparisons. This approach helps in making informed…
 
 ---
 
-### Air conditioners (split) size fit compatibility Pakistan: Size, Fit and Compatibility Checklist
+### Split Air Conditioners in Pakistan: Size, Fit and Compatibility Checklist
 URL: https://sastamilaga.com/b/air-conditioners-split-in-pakistan-size-fit-and-compatibility-checklist.html
 
-> Compare Air Conditioners (Split) in Pakistan: listing details, fit and delivered costs. Read product, delivery and return information before ordering.
+> Split Air Conditioners in Pakistan: a size, fit and compatibility checklist to read before you order, with the product details to compare.
 
 10 November 2026By Sasta Milaga team15 min read
 
@@ -2500,7 +2500,7 @@ Practical advice for evaluating listing claims involves thoroughly reviewing pro
 
 Be cautious of listings that lack clear evidence of compliance with local standards or certifications. Some products may not be suitable for the climate or infrastructure in Pakistan. Always reach out to customer support for clarification on unclear details. Compare listings across multiple platforms to identify discrepancies or missing information. Pay attention to user experiences, especially regarding delivery, installation, and after-sales service.
 
-Use the provided checklist to systematically assess each listing. Evaluate factors like size, fit, and compatibility with your space and usage needs. Consider the full delivered cost, including installation and maintenance expenses. Avoid making assumptions about product…
+Use the provided checklist to systematically assess each listing. Evaluate factors like size, fit, and compatibility with your space and usage needs. Consider the full delivered cost, including installation and maintenance expenses. Avoid making assumptions about product capabilities or…
 
 ---
 
@@ -2571,16 +2571,16 @@ Search Umrah flights and hotels Travel & outdoor products
 
 3 December 2026
 
-**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
+**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Global items ship to eligible destinations · WhatsApp support
 
 Start shopping
 
 ---
 
-### Abayas & hijabs size fit compatibility Pakistan: Size, Fit and Compatibility Checklist
+### Abayas & Hijabs in Pakistan: Size, Fit and Compatibility Checklist
 URL: https://sastamilaga.com/b/abayas-hijabs-in-pakistan-size-fit-and-compatibility-checklist.html
 
-> Compare Abayas & Hijabs in Pakistan: listing details, fit and delivered costs. Read product, delivery and return information before ordering.
+> Abayas & Hijabs in Pakistan: a size, fit and compatibility checklist to read before you order, with selection criteria and the product details to compare.
 
 9 November 2026By Sasta Milaga team15 min read
 
@@ -2617,7 +2617,7 @@ Quality evidence for listing claims about abayas and hijabs in Pakistan should f
 
 Limitations of listing claims often include inconsistent sizing between brands and lack of detailed fit information. Some listings may not accurately represent the actual product, leading to mismatches. Customers should check multiple sources and compare dimensions across different sellers. Be cautious of vague descriptions and ensure the listing includes clear images from various angles. Some sellers may not provide accurate measurements or may use different sizing standards, which can be misleading.
 
-Practical advice includes…
+Practical advice…
 
 ---
 
@@ -2703,7 +2703,7 @@ Yes. Send a photo on WhatsApp within 7 days if an item is damaged or wrong.
 
 ##### Ready when you are
 
-Order now, pay when the parcel reaches you. A step-by-step guide to cash on delivery across Pakistan, including delivery charges and returns.
+Order now, pay when the parcel reaches you. A step-by-step guide to cash on delivery if eligible, including delivery charges and returns.
 
 Start shopping How to order Returns & refunds
 
@@ -2733,7 +2733,7 @@ Start shopping How to order Returns & refunds
 
 11 November 2026
 
-**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
+**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Global items ship to eligible destinations · WhatsApp support
 
 Start shopping
 
@@ -3600,7 +3600,7 @@ Browse Books & Stationery, Tools & DIY or the [global supplier collection](https
 
 11 November 2026
 
-**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
+**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Global items ship to eligible destinations · WhatsApp support
 
 Start shopping
 
@@ -4415,15 +4415,17 @@ URL: https://sastamilaga.com/b/archive.html
 ### Airpods & Headsets
 URL: https://sastamilaga.com/c/airpods-and-headsets.html
 
-> Shop 22 Airpods & Headsets products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 22 Airpods & Headsets products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 22 products. Filter by price, store and stock.
 
 Airpods & Headsets at Sasta Milaga: 22 products with prices from Rs 304 to Rs 4,050, including wireless, bluetooth, headphones, bass, noise.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Audio & Entertainment](https://sastamilaga.com/c/audio-and-entertainment.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Video](https://sastamilaga.com/c/video.html) · [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html)
+
+##### Products in Airpods & Headsets
 
 ###### [White A9 Pro ANC Bluetooth 5.4 Wireless Earbuds with Smart Screen and Active Noise Cancellation](https://sastamilaga.com/p/white-a9-pro-anc-bluetooth-5-4-wireless-earbuds-with-smart-screen-and-active-noi-ai-1-00-00-1.html)
 
@@ -4437,24 +4439,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Dolphin D-07 Handsfree | Super Bass Stereo Sound | High-Quality Audio with Mic & Controls](https://sastamilaga.com/p/dolphin-d-07-handsfree-super-bass-stereo-sound-high-quality-audio-with-mic-contr-ai-86-00-00-86.html)
 
-###### [Dolphin D-009 Handsfree | Stereo Sound | Built-in Mic & Selfie Button](https://sastamilaga.com/p/dolphin-d-009-handsfree-stereo-sound-built-in-mic-selfie-button-ai-87-00-00-87.html)
-
-###### [P47 Wireless…
+###### [Dolphin D-009 Handsfree | Stereo Sound | Built-in Mic & Selfie…
 
 ---
 
 ### Apparel & Clothing
 URL: https://sastamilaga.com/c/apparel-and-clothing.html
 
-> Shop 29 Apparel & Clothing products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 29 Apparel & Clothing products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 29 products. Filter by price, store and stock.
 
 Apparel & Clothing at Sasta Milaga: 29 products with prices from Rs 378 to Rs 1,958, including winter, warm, comfortable, trouser, wear.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Kids & Baby Wear](https://sastamilaga.com/c/kids-and-baby-wear.html) · [Islamic Essentials](https://sastamilaga.com/c/islamic-essentials.html) · [Bedding & Linen](https://sastamilaga.com/c/bedding-and-linen.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html)
+
+##### Products in Apparel & Clothing
 
 ###### [KING Printed White Tracksuit Sweatshirt & Trouser | Warm & Comfortable Winter Wear | Medium](https://sastamilaga.com/p/king-printed-white-tracksuit-sweatshirt-trouser-warm-comfortable-winter-wear-med-ap-57-00-00-574.html)
 
@@ -4475,15 +4477,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Audio & Entertainment
 URL: https://sastamilaga.com/c/audio-and-entertainment.html
 
-> Shop 5 Audio & Entertainment products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 5 Audio & Entertainment products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 5 products. Filter by price, store and stock.
 
 Audio & Entertainment at Sasta Milaga: 125 products with prices from Rs 228 to Rs 7,500, including wireless, bluetooth, earbuds, pro, sound.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Airpods & Headsets](https://sastamilaga.com/c/airpods-and-headsets.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Video](https://sastamilaga.com/c/video.html) · [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html)
+
+##### Products in Audio & Entertainment
 
 ###### [Cat Ear Wireless Bluetooth Headphones with LED Lights and Microphone |Random Color](https://sastamilaga.com/p/cat-ear-wireless-bluetooth-headphones-with-led-lights-and-microphone-random-colo-hhc-3770125.html)
 
@@ -4507,26 +4511,32 @@ Sasta Milaga lists 5 Audio & Entertainment products in this category, priced in 
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta…
 
 ---
 
 ### Automotive
 URL: https://sastamilaga.com/c/automotive.html
 
-> Shop car accessories and automotive products at Sasta Milaga. Check delivery availability, charges and payment options for your destination before ordering.
+> Shop car and bike accessories in Pakistan. Cash on delivery is available for local orders; check delivery details at checkout.
 
 938 products · page 1 of 8. Filter by price, store and stock.
 
 Automotive at Sasta Milaga: 938 products with prices from Rs 114 to Rs 10,167, including car, light, led, universal, motorcycle.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+This Automotive collection includes car accessories, lights and motorcycle-related products. Choose accessories according to the vehicle and the intended use. Read the listed dimensions, connector type, mounting details and compatibility information where supplied. A product described as universal still needs to be checked against your vehicle. If the listing does not establish fit, ask for clarification before ordering rather than assuming it will work.
 
-**Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+This local collection is intended for delivery within Pakistan. Open an item to review its listed options, choose the quantity and use Add to cart or Buy Now. Confirm the product details and final delivery charge for your address before placing the order. Eligible local items use cash on delivery with checkout in PKR. Review the applicable returns terms rather than assuming every purchase is automatically returnable.
+
+If you also browse global supplier items, check which collection each product belongs to; local and global products use separate compatible checkouts.
+
+**Related categories:** [electronics and charging accessories](https://sastamilaga.com/c/electronics-and-appliances.html) · [smart gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [everyday household products](https://sastamilaga.com/c/home-and-living.html)
+
+##### Products in Automotive
 
 ###### [Sabawoon 18W Fast Charging Car Adapter – Dual USB Portable Car Charger](https://sastamilaga.com/p/sabawoon-18w-fast-charging-car-adapter-dual-usb-portable-car-charger-hhc-3759843.html)
 
@@ -4534,28 +4544,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Premium Skull Headlamp for Honda CD70 & CG125 – Aggressive Red Skull DRL with Dual LED Projectors](https://sastamilaga.com/p/premium-skull-headlamp-for-honda-cd70-cg125-aggressive-red-skull-drl-with-dual-l-hhc-3759834.html)
 
-###### [Premium Skull Goggles Mask – Full Face Tactical Protection for Bikers (Multi-Color Iridium Lens)](https://sastamilaga.com/p/premium-skull-goggles-mask-full-face-tactical-protection-for-bikers-multi-color-hhc-3759833.html)
-
-###### [Premium Devil Eye Bike Backlight – Universal 12V LED Brake Tail Light with Multicolor RGB Dynamic Flash for 125cc Motorcycles (Random Color)](https://sastamilaga.com/p/premium-devil-eye-bike-backlight-universal-12v-led-brake-tail-light-with-multico-hhc-3759718.html)
-
-###### [Universal 125cc Motorcycle LED Skull Tail Light – Multi-Color Fancy Rear Back Light for Bikes](https://sastamilaga.com/p/universal-125cc-motorcycle-led-skull-tail-light-multi-color-fancy-rear-back-ligh-hhc-3758962.html)
-
-###### [Premium Car Windshield Sun Shade Umbrella – Foldable UV Reflector & Heat Insulation…
+###### [Premium Skull Goggles Mask – Full Face Tactical Protection for Bikers (Multi-Color Iridium…
 
 ---
 
 ### Baby & Kids Accessories
 URL: https://sastamilaga.com/c/baby-and-kids-accessories.html
 
-> Shop 43 Baby & Kids Accessories products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 43 Baby & Kids Accessories products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 43 products. Filter by price, store and stock.
 
 Baby & Kids Accessories at Sasta Milaga: 43 products with prices from Rs 150 to Rs 761, including feeder, silicone, pacifier, safe, fruit.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html)
+
+##### Products in Baby & Kids Accessories
 
 ###### [Silicone Baby Spoon Squeezing Feeding Bottle Feeder – Soft, Safe & Easy Baby Food Dispenser (Random color)](https://sastamilaga.com/p/silicone-baby-spoon-squeezing-feeding-bottle-feeder-soft-safe-easy-baby-food-dis-hhc-3747918.html)
 
@@ -4576,15 +4582,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Backpacks & Duffel Bags
 URL: https://sastamilaga.com/c/backpacks-and-duffel-bags.html
 
-> Shop 2 Backpacks & Duffel Bags products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 2 Backpacks & Duffel Bags products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 2 products. Filter by price, store and stock.
 
 Backpacks & Duffel Bags at Sasta Milaga: 80 products with prices from Rs 143 to Rs 3,498, including bag, travel, school, girls, stylish.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Haircare](https://sastamilaga.com/c/haircare.html) · [Bags & Handbags](https://sastamilaga.com/c/bags-and-handbags.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html)
+
+##### Products in Backpacks & Duffel Bags
 
 ###### [12-inch Foam Coated Kids Character Backpack - Double Compartment](https://sastamilaga.com/p/12-inch-foam-coated-kids-character-backpack-double-compartment-hhc-3768959.html)
 
@@ -4602,26 +4610,28 @@ Sasta Milaga lists 2 Backpacks & Duffel Bags products in this category, priced i
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Bags & Handbags
 URL: https://sastamilaga.com/c/bags-and-handbags.html
 
-> Shop 33 Bags & Handbags products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 33 Bags & Handbags products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 33 products. Filter by price, store and stock.
 
 Bags & Handbags at Sasta Milaga: 33 products with prices from Rs 695 to Rs 2,565, including bag, shoulder, leather, crossbody, stylish.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Backpacks & Duffel Bags](https://sastamilaga.com/c/backpacks-and-duffel-bags.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Dolls & Action Figures](https://sastamilaga.com/c/dolls-and-action-figures.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html)
+
+##### Products in Bags & Handbags
 
 ###### [Black Multifunction Anti-Theft USB Charging Crossbody Shoulder Bag | Stylish, Secure & Travel-Ready](https://sastamilaga.com/p/black-multifunction-anti-theft-usb-charging-crossbody-shoulder-bag-stylish-secur-ba-19-00-00-190.html)
 
@@ -4635,24 +4645,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Crescent Leather Luxury Shoulder Bag for Women | Deep Green](https://sastamilaga.com/p/crescent-leather-luxury-shoulder-bag-for-women-deep-green-ba-41-00-00-417.html)
 
-###### [Crescent Leather Luxury Shoulder Bag for Women | Black](https://sastamilaga.com/p/crescent-leather-luxury-shoulder-bag-for-women-black-ba-41-00-00-418.html)
-
-###### [Dell Laptop Backpack |…
+###### [Crescent Leather Luxury Shoulder Bag for Women |…
 
 ---
 
 ### Baking and Cooking
 URL: https://sastamilaga.com/c/baking-and-cooking.html
 
-> Shop 1 Baking and Cooking products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop Baking and Cooking products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 1 products. Filter by price, store and stock.
 
 Baking and Cooking at Sasta Milaga: 14 products with prices from Rs 339 to Rs 4,973, including pure, seeds, nutrient, rich, superfood.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+##### Products in Baking and Cooking
 
 ###### [Inspire Desi – Pure & Natural Traditional Cow Ghee for Cooking, Baking & Daily Use (1 KG)](https://sastamilaga.com/p/inspire-desi-pure-natural-traditional-cow-ghee-for-cooking-baking-daily-use-1-kg-hhc-3764135.html)
 
@@ -4668,26 +4678,28 @@ Sasta Milaga lists 1 Baking and Cooking products in this category, priced in PKR
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Beauty & Cosmetics
 URL: https://sastamilaga.com/c/beauty-and-cosmetics.html
 
-> Shop 45 Beauty & Cosmetics products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 45 Beauty & Cosmetics products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 45 products. Filter by price, store and stock.
 
 Beauty & Cosmetics at Sasta Milaga: 752 products with prices from Rs 151 to Rs 4,411, including lip, makeup, lipstick, matte, long.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Skincare](https://sastamilaga.com/c/skincare.html) · [Perfume & Fragrances](https://sastamilaga.com/c/perfume-and-fragrances.html) · [Health & Wellness](https://sastamilaga.com/c/health-and-wellness.html) · [Chemicals & Raw Materials](https://sastamilaga.com/c/chemicals-and-raw-materials.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Groceries](https://sastamilaga.com/c/groceries.html)
+
+##### Products in Beauty & Cosmetics
 
 ###### [Big Brush Lip Oil – Hydrating Liquid Lip Gloss With Smooth Finish, Nourishing Formula In Beautiful Shades Of Pink For Soft And Glossy Lips](https://sastamilaga.com/p/big-brush-lip-oil-hydrating-liquid-lip-gloss-with-smooth-finish-nourishing-formu-hhc-3753077.html)
 
@@ -4712,15 +4724,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Bedding & Linen
 URL: https://sastamilaga.com/c/bedding-and-linen.html
 
-> Shop 4 Bedding & Linen products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 4 Bedding & Linen products at Sasta Milaga with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 4 products. Filter by price, store and stock.
 
 Bedding & Linen at Sasta Milaga: 25 products with prices from Rs 157 to Rs 3,709, including soft, pillow, bedsheet, curtain, accessories.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Motorbike Accessories](https://sastamilaga.com/c/motorbike-accessories.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Furniture](https://sastamilaga.com/c/furniture.html)
+
+##### Products in Bedding & Linen
 
 ###### [Non Slip Egg Sitter Gel Seat Cushion Soft Sitting Support Pad Cushion for Car and Office Chair Seat Pads Breathable Honeycomb Bike Seat Foam](https://sastamilaga.com/p/non-slip-egg-sitter-gel-seat-cushion-soft-sitting-support-pad-cushion-for-car-an-hhc-3753320.html)
 
@@ -4742,26 +4756,24 @@ Sasta Milaga lists 4 Bedding & Linen products in this category, priced in PKR.
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
-
-###### Can I return a product?
-
-Yes. Sasta Milaga Local products have…
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address…
 
 ---
 
 ### Books & Stationery
 URL: https://sastamilaga.com/c/books-and-stationery.html
 
-> Shop 392 Books & Stationery products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 392 Books & Stationery products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 392 products · page 1 of 4. Filter by price, store and stock.
 
 Books & Stationery at Sasta Milaga: 392 products with prices from Rs 101 to Rs 6,377, including book, office, novel, art, drawing.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+##### Products in Books & Stationery
 
 ###### [Mini Portable Thermal Printer | Wireless Bluetooth Pocket Photo Printer | 1 Paper Roll Included | Random Colour](https://sastamilaga.com/p/mini-portable-thermal-printer-wireless-bluetooth-pocket-photo-printer-1-paper-ro-hhc-3758082.html)
 
@@ -4775,22 +4787,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Magic Water Coloring Book For Toddlers Reusable Water Painting Book With 1 Pen Educational Travel Toy | 8 pages (Random Design)](https://sastamilaga.com/p/magic-water-coloring-book-for-toddlers-reusable-water-painting-book-with-1-pen-e-hhc-3757491.html)
 
-###### [LED Light-Up Writing Board 20×30 cm Acrylic Message Pad with Stand Colorful DIY…
+###### [LED Light-Up Writing…
 
 ---
 
 ### Cameras & Photography
 URL: https://sastamilaga.com/c/cameras-and-photography.html
 
-> Shop 17 Cameras & Photography products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 17 Cameras & Photography products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 17 products. Filter by price, store and stock.
 
 Cameras & Photography at Sasta Milaga: 121 products with prices from Rs 157 to Rs 5,815, including car, cleaner, cleaning, mobile, stand.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Video](https://sastamilaga.com/c/video.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Paint & Renovation](https://sastamilaga.com/c/paint-and-renovation.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html)
+
+##### Products in Cameras & Photography
 
 ###### [Hurry Bolt Work Light – Portable Rechargeable LED Work Lamp With Super Bright Illumination For Garage, Outdoor, Emergency, And Job Site Use](https://sastamilaga.com/p/hurry-bolt-work-light-portable-rechargeable-led-work-lamp-with-super-bright-illu-hhc-3752476.html)
 
@@ -4815,15 +4829,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Car Accessories
 URL: https://sastamilaga.com/c/car-accessories.html
 
-> Shop 1 Car Accessories products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop Car Accessories products at Sasta Milaga with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 1 products. Filter by price, store and stock.
 
 Car Accessories at Sasta Milaga: 387 products with prices from Rs 198 to Rs 8,341, including gym, black, sando, top, car.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home Decor](https://sastamilaga.com/c/home-decor.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html)
+
+##### Products in Car Accessories
 
 ###### [Modern Abstract Marble Design Bathroom Floor Mat (Mix Design Size 39cm x 59cm)](https://sastamilaga.com/p/modern-abstract-marble-design-bathroom-floor-mat-mix-design-size-39cm-x-59cm-hhc-3764873.html)
 
@@ -4839,26 +4855,28 @@ Sasta Milaga lists 1 Car Accessories products in this category, priced in PKR.
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Chemicals & Raw Materials
 URL: https://sastamilaga.com/c/chemicals-and-raw-materials.html
 
-> Shop 6 Chemicals & Raw Materials products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 6 Chemicals & Raw Materials products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 6 products. Filter by price, store and stock.
 
 Chemicals & Raw Materials at Sasta Milaga: 6 products with prices from Rs 195 to Rs 3,218, including 30ml, water, tokyo, super, cool.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Skincare](https://sastamilaga.com/c/skincare.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html)
+
+##### Products in Chemicals & Raw Materials
 
 ###### [Tokyo Super Cool Series Nicotine Salt E-Liquid – 50mg High-Menthol Vape Juice - 30ml](https://sastamilaga.com/p/tokyo-super-cool-series-nicotine-salt-e-liquid-50mg-high-menthol-vape-juice-30ml-hhc-3768187.html)
 
@@ -4874,24 +4892,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ##### Questions about Chemicals & Raw Materials
 
-###### How many Chemicals & Raw Materials products does Sasta Milaga list?
-
-Sasta Milaga lists 6 Chemicals & Raw Materials products in this…
+###### How many Chemicals & Raw Materials products does Sasta Milaga list?…
 
 ---
 
 ### Cleaning & Organization
 URL: https://sastamilaga.com/c/cleaning-and-organization.html
 
-> Shop 30 Cleaning & Organization products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 30 Cleaning & Organization products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 30 products. Filter by price, store and stock.
 
 Cleaning & Organization at Sasta Milaga: 336 products with prices from Rs 70 to Rs 6,657, including cleaning, kitchen, cleaner, brush, bathroom.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Home Decor](https://sastamilaga.com/c/home-decor.html) · [Packaging Material](https://sastamilaga.com/c/packaging-material.html)
+
+##### Products in Cleaning & Organization
 
 ###### [Royal's Triangle Shaped Microfiber Mop –Self-Wringing Floor Dust Mop](https://sastamilaga.com/p/royals-triangle-shaped-microfiber-mop-self-wringing-floor-dust-mop-hhc-3758931.html)
 
@@ -4905,22 +4923,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Silicon Remote Cover | Soft Protective Silicone Case For TV, AC, And LED Remotes – Anti-Slip, Durable, And Easy To Clean](https://sastamilaga.com/p/silicon-remote-cover-soft-protective-silicone-case-for-tv-ac-and-led-remotes-ant-hhc-3753356.html)
 
-###### [Silicon Remote Cover | Soft Protective Silicone Case For TV, AC, And LED Remotes – Anti-Slip, Durable, And Easy To Clean -…
+###### [Silicon Remote Cover | Soft Protective Silicone Case For TV, AC, And LED Remotes –…
 
 ---
 
 ### Dolls & Action Figures
 URL: https://sastamilaga.com/c/dolls-and-action-figures.html
 
-> Shop 4 Dolls & Action Figures products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 4 Dolls & Action Figures products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 4 products. Filter by price, store and stock.
 
 Dolls & Action Figures at Sasta Milaga: 4 products with prices from Rs 1,112 to Rs 2,163, including labubu, doll, toys, boys, girls.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Video](https://sastamilaga.com/c/video.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Bags & Handbags](https://sastamilaga.com/c/bags-and-handbags.html) · [Paint & Renovation](https://sastamilaga.com/c/paint-and-renovation.html) · [Furniture](https://sastamilaga.com/c/furniture.html)
+
+##### Products in Dolls & Action Figures
 
 ###### [3D Moving Sand Art Lamp With Stand | Sand Lamp For Room & Home Decoration | Sandscapes Frame For Table](https://sastamilaga.com/p/3d-moving-sand-art-lamp-with-stand-sand-lamp-for-room-home-decoration-sandscapes-hhc-3757546.html)
 
@@ -4942,26 +4962,24 @@ Sasta Milaga lists 4 Dolls & Action Figures products in this category, priced in
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
-
-###### Can I return a product?
-
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns…
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at…
 
 ---
 
 ### Educational & Creative
 URL: https://sastamilaga.com/c/educational-and-creative.html
 
-> Shop 1 Educational & Creative products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 1 Educational & Creative products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 1 products. Filter by price, store and stock.
 
 Educational & Creative at Sasta Milaga: 28 products with prices from Rs 59 to Rs 6,236, including learning, school, cartoon, book, creative.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html)
+
+##### Products in Educational & Creative
 
 ###### [DIY Small Plaster Painting Kit for Kids – Fun & Creative Arts and Crafts Set](https://sastamilaga.com/p/diy-small-plaster-painting-kit-for-kids-fun-creative-arts-and-crafts-set-hhc-3764708.html)
 
@@ -4977,26 +4995,28 @@ Sasta Milaga lists 1 Educational & Creative products in this category, priced in
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Events & Gifting
 URL: https://sastamilaga.com/c/events-and-gifting.html
 
-> Shop 285 Events & Gifting products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Browse gifts and party items in Pakistan. Local orders offer cash on delivery; check delivery options at checkout. Return requests can be made within 7 days.
 
 285 products · page 1 of 3. Filter by price, store and stock.
 
 Events & Gifting at Sasta Milaga: 285 products with prices from Rs 59 to Rs 6,516, including design, wall, white, shirt, shirts.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+##### Products in Events & Gifting
 
 ###### [3D Crystal Ball Moon Night Light – Laser-Engraved Glass Sphere with Warm LED Wooden Base (Moon Shape Only)](https://sastamilaga.com/p/3d-crystal-ball-moon-night-light-laser-engraved-glass-sphere-with-warm-led-woode-hhc-3759830.html)
 
@@ -5010,22 +5030,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [1 Pc USB LED Galaxy Crystal Ball Lamp | 3D Planet Moon Night Light | Bedroom & Party Home Decor | Kids Birthday Gift (Moon Shape Only)](https://sastamilaga.com/p/1-pc-usb-led-galaxy-crystal-ball-lamp-3d-planet-moon-night-light-bedroom-party-h-hhc-3757427.html)
 
-###### [Premium Wooden & Acrylic Eidi Envelope – 4x4 Inch Reusable Eid Money Gift Card Holder with Elegant Festive…
+###### [Premium Wooden & Acrylic Eidi Envelope – 4x4 Inch Reusable Eid…
 
 ---
 
 ### Fitness Gear
 URL: https://sastamilaga.com/c/fitness-gear.html
 
-> Shop 5 Fitness Gear products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 5 Fitness Gear products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 5 products. Filter by price, store and stock.
 
 Fitness Gear at Sasta Milaga: 21 products with prices from Rs 172 to Rs 2,094, including bottle, resistance, workout, water, adjustable.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Home Appliances](https://sastamilaga.com/c/home-appliances.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html)
+
+##### Products in Fitness Gear
 
 ###### [Sports Pot Bellied Bottle with Flip Cap](https://sastamilaga.com/p/sports-pot-bellied-bottle-with-flip-cap-hhc-3769799.html)
 
@@ -5049,26 +5071,28 @@ Sasta Milaga lists 5 Fitness Gear products in this category, priced in PKR.
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Furniture
 URL: https://sastamilaga.com/c/furniture.html
 
-> Shop 8 Furniture products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000.
+> Shop 8 Furniture products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 8 products. Filter by price, store and stock.
 
 Furniture at Sasta Milaga: 36 products with prices from Rs 183 to Rs 9,185, including table, furniture, multifunctional, stool, clothes.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Kids & Baby Wear](https://sastamilaga.com/c/kids-and-baby-wear.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Bedding & Linen](https://sastamilaga.com/c/bedding-and-linen.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html)
+
+##### Products in Furniture
 
 ###### [Extra Large Princess & Prince Playhouse Tent for Kids (140 × 140 × 135 CM) – Spacious Castle Play Tent for Boys & Girls | Indoor & Outdoor Kids Playhouse](https://sastamilaga.com/p/extra-large-princess-prince-playhouse-tent-for-kids-140-140-135-cm-spacious-cast-hhc-3770940.html)
 
@@ -5091,15 +5115,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Gadgets
 URL: https://sastamilaga.com/c/gadgets.html
 
-> Shop 26 Gadgets products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000.
+> Shop 26 Gadgets products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 26 products. Filter by price, store and stock.
 
 Gadgets at Sasta Milaga: 326 products with prices from Rs 100 to Rs 8,483, including led, rechargeable, usb, mini, electric.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Airpods & Headsets](https://sastamilaga.com/c/airpods-and-headsets.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html)
+
+##### Products in Gadgets
 
 ###### [Full BLACK AURA Quartz Watch – Lightweight Design,, Premium Quality & Finish - Best Quality Analog Watch For Boys - Watch For Men | Full Black Color Watch - (Without Box)](https://sastamilaga.com/p/full-black-aura-quartz-watch-lightweight-design-premium-quality-amp-finish-best-hhc-3753048.html)
 
@@ -5116,15 +5142,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Groceries
 URL: https://sastamilaga.com/c/groceries.html
 
-> Shop 50 Groceries products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000.
+> Shop 50 Groceries products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 50 products. Filter by price, store and stock.
 
 Groceries at Sasta Milaga: 50 products with prices from Rs 269 to Rs 4,832, including natural, seeds, organic, powder, rich.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Baking and Cooking](https://sastamilaga.com/c/baking-and-cooking.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Health & Wellness](https://sastamilaga.com/c/health-and-wellness.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html)
+
+##### Products in Groceries
 
 ###### [Pizza Platter – Durable Serving Tray for Pizza, Snacks & Appetizers | Kitchen & Dining Essential](https://sastamilaga.com/p/pizza-platter-durable-serving-tray-for-pizza-snacks-appetizers-kitchen-dining-es-hhc-3757016.html)
 
@@ -5145,15 +5173,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Grooming Products
 URL: https://sastamilaga.com/c/grooming-products.html
 
-> Shop 1 Grooming Products products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop Grooming Products products at Sasta Milaga with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 1 products. Filter by price, store and stock.
 
 Grooming Products at Sasta Milaga: 4 products with prices from Rs 213 to Rs 3,920, including pet, cleaning, daling, rechargeable, professional.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+##### Products in Grooming Products
 
 ###### [Royal's Soft Mesh Bath Sponge Loofah – Exfoliating Body Scrubber](https://sastamilaga.com/p/royals-soft-mesh-bath-sponge-loofah-exfoliating-body-scrubber-hhc-2567517.html)
 
@@ -5169,26 +5199,28 @@ Sasta Milaga lists 1 Grooming Products products in this category, priced in PKR.
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Haircare
 URL: https://sastamilaga.com/c/haircare.html
 
-> Shop 1 Haircare products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000.
+> Shop 1 Haircare products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 1 products. Filter by price, store and stock.
 
 Haircare at Sasta Milaga: 54 products with prices from Rs 199 to Rs 3,901, including hair, comb, spray, formula, growth.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home Appliances](https://sastamilaga.com/c/home-appliances.html) · [Backpacks & Duffel Bags](https://sastamilaga.com/c/backpacks-and-duffel-bags.html)
+
+##### Products in Haircare
 
 ###### [Nova Ceramic Coated Hair Straightener - Fast Heating](https://sastamilaga.com/p/nova-ceramic-coated-hair-straightener-fast-heating-hhc-3769701.html)
 
@@ -5204,26 +5236,28 @@ Sasta Milaga lists 1 Haircare products in this category, priced in PKR.
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Health & Wellness
 URL: https://sastamilaga.com/c/health-and-wellness.html
 
-> Shop 22 Health & Wellness products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 22 Health & Wellness products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 22 products. Filter by price, store and stock.
 
 Health & Wellness at Sasta Milaga: 265 products with prices from Rs 126 to Rs 8,749, including relief, pain, massager, support, back.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Skincare](https://sastamilaga.com/c/skincare.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html)
+
+##### Products in Health & Wellness
 
 ###### [Tummy Trimmer Double Spring High Quality Resistance Trainer for Home Gym](https://sastamilaga.com/p/tummy-trimmer-double-spring-high-quality-resistance-trainer-for-home-gym-hhc-3757075.html)
 
@@ -5244,15 +5278,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Home Appliances
 URL: https://sastamilaga.com/c/home-appliances.html
 
-> Shop 4 Home Appliances products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 4 Home Appliances products at Sasta Milaga with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 4 products. Filter by price, store and stock.
 
 Home Appliances at Sasta Milaga: 166 products with prices from Rs 256 to Rs 8,763, including electric, usb, mini, rechargeable, light.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Haircare](https://sastamilaga.com/c/haircare.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html)
+
+##### Products in Home Appliances
 
 ###### [Electric Kitchen Instant Water Heater Tap – Instant Hot Water Faucet | Fast Heating Tankless Faucet](https://sastamilaga.com/p/electric-kitchen-instant-water-heater-tap-instant-hot-water-faucet-fast-heating-hhc-3753182.html)
 
@@ -5274,26 +5310,24 @@ Sasta Milaga lists 4 Home Appliances products in this category, priced in PKR.
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
-
-###### Can I return a product?
-
-Yes. Sasta Milaga Local products have 7-day returns in…
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment…
 
 ---
 
 ### Home Decor
 URL: https://sastamilaga.com/c/home-decor.html
 
-> Shop 5 Home Decor products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000.
+> Shop 5 Home Decor products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 5 products. Filter by price, store and stock.
 
 Home Decor at Sasta Milaga: 904 products with prices from Rs 85 to Rs 7,781, including wall, art, home, wooden, decoration.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Personalized Gifts](https://sastamilaga.com/c/personalized-gifts.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Paint & Renovation](https://sastamilaga.com/c/paint-and-renovation.html) · [Car Accessories](https://sastamilaga.com/c/car-accessories.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html)
+
+##### Products in Home Decor
 
 ###### [Hexagonal 2D Acrylic Wall Mirror Stickers | DIY Geometric Home Décor (24 Pcs, Mix Sizes)](https://sastamilaga.com/p/hexagonal-2d-acrylic-wall-mirror-stickers-diy-geometric-home-decor-24-pcs-mix-si-hhc-3758503.html)
 
@@ -5313,26 +5347,24 @@ Sasta Milaga lists 5 Home Decor products in this category, priced in PKR.
 
 ###### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
-
-###### Can I pay cash on delivery?
-
-Yes. Sasta…
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.…
 
 ---
 
 ### Home
 URL: https://sastamilaga.com/c/home.html
 
-> Shop 191 Home products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000.
+> Shop 191 Home products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 191 products · page 1 of 2. Filter by price, store and stock.
 
 Home at Sasta Milaga: 191 products with prices from Rs 115 to Rs 5,265, including kitchen, water, waterproof, bottle, travel.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+##### Products in Home
 
 ###### [Temperature Display Thermos Water Bottle 500ML Stainless Steel Insulated Hot and Cold Flask with LED Display (Random Colors)](https://sastamilaga.com/p/temperature-display-thermos-water-bottle-500ml-stainless-steel-insulated-hot-and-ho-4-00-00-4.html)
 
@@ -5353,15 +5385,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Islamic & Cultural
 URL: https://sastamilaga.com/c/islamic-and-cultural.html
 
-> Shop 167 Islamic & Cultural products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 167 Islamic & Cultural products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 167 products · page 1 of 2. Filter by price, store and stock.
 
 Islamic & Cultural at Sasta Milaga: 167 products with prices from Rs 129 to Rs 4,200, including perfume, fragrance, long, lasting, spray.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+##### Products in Islamic & Cultural
 
 ###### [Digital Tasbeeh Finger Counter with LED Indicator, Reset Button & Ring Strap – SXH5136 (Random Color)](https://sastamilaga.com/p/digital-tasbeeh-finger-counter-with-led-indicator-reset-button-ring-strap-sxh513-hhc-3756550.html)
 
@@ -5377,22 +5411,33 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Set of 3 Motivational Wall Art Wooden Phototile Frames for Wall Decor](https://sastamilaga.com/p/set-of-3-motivational-wall-art-wooden-phototile-frames-for-wall-decor-3754781-hhc-3754781.html)
 
-###### [Set of 4 Motivational Wall Art Wooden Phototile Frames for Wall…
+###### [Set of 4 Motivational Wall Art…
 
 ---
 
-### Islamic Essentials
+### Islamic Essentials in Pakistan
 URL: https://sastamilaga.com/c/islamic-essentials.html
 
-> Shop 19 Islamic Essentials products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 19 Islamic Essentials products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 19 products. Filter by price, store and stock.
 
-Islamic Essentials at Sasta Milaga: 29 products with prices from Rs 199 to Rs 4,200, including abaya, printed, front, wooden, elegant.
+Islamic Essentials at Sasta Milaga: 19 products with prices from Rs 199 to Rs 4,200, including abaya, printed, front, wooden, elegant.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Perfume & Fragrances](https://sastamilaga.com/c/perfume-and-fragrances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Apparel & Clothing](https://sastamilaga.com/c/apparel-and-clothing.html)
+
+##### How to choose an abaya
+
+The abayas in this category differ in cut, print and fabric. Product titles name front-open styles, printed designs, styles with a zip or side pocket and an adjustable belt, and fabrics such as chiffon, georgette and Ajrak print.
+
+- **Cut:** check whether the style is front-open or closed before you order.
+- **Fabric:** the fabric is named in the product title. Compare the description on each product page.
+- **Size:** check the size options shown on the product page before ordering.
+- **Damaged or wrong items:** report them within 7 days with photos and a video. Read the [returns policy](https://sastamilaga.com/returns/) before you order.
+
+New to abayas and hijabs? Read the [size and fit checklist](https://sastamilaga.com/b/abayas-hijabs-in-pakistan-size-fit-and-compatibility-checklist.html) or the [practical shopping guide](https://sastamilaga.com/b/best-abayas-hijabs-to-buy-in-pakistan-practical-shopping-guide.html).
 
 ###### [Seris Splendor Perfume For Men 100 ML Eau de Perfume Birthday Wedding Party Gift](https://sastamilaga.com/p/seris-splendor-perfume-for-men-100-ml-eau-de-perfume-birthday-wedding-party-gift-hhc-3600644.html)
 
@@ -5402,36 +5447,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Printed Front-Open Big Ghair Abaya - Imported Chiffon Georgette](https://sastamilaga.com/p/printed-front-open-big-ghair-abaya-imported-chiffon-georgette-hhc-3770863.html)
 
-###### [Ajrak Printed Front Open Abaya with Black Staller](https://sastamilaga.com/p/ajrak-printed-front-open-abaya-with-black-staller-hhc-3770752.html)
-
-###### [Irani Chadar Abaya - Free Size](https://sastamilaga.com/p/irani-chadar-abaya-free-size-hhc-3770689.html)
-
-###### [Let's Learn Salah - 24 Flash Cards (English & Urdu)](https://sastamilaga.com/p/let-s-learn-salah-24-flash-cards-english-urdu-hhc-3770638.html)
-
-###### [Floral Print Polka Dot Abaya with Black Staller](https://sastamilaga.com/p/floral-print-polka-dot-abaya-with-black-staller-hhc-3770364.html)
-
-###### [Elegant Floral Print Abaya - Light Green](https://sastamilaga.com/p/elegant-floral-print-abaya-light-green-hhc-3770363.html)
-
-###### [Velvet Winter Kaftan Abaya](https://sastamilaga.com/p/velvet-winter-kaftan-abaya-hhc-3770243.html)
-
-###### [Front Open Big Ghair Printed Abaya with Stole](https://sastamilaga.com/p/front-open-big-ghair-printed-abaya-with-stole-hhc-3770241.html)
-
-###### [Elegant Printed Abaya with…
+###### [Ajrak Printed…
 
 ---
 
 ### Kids Accessories
 URL: https://sastamilaga.com/c/kids-accessories.html
 
-> Shop 80 Kids Accessories products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 80 Kids Accessories products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 80 products. Filter by price, store and stock.
 
 Kids Accessories at Sasta Milaga: 80 products with prices from Rs 199 to Rs 5,253, including toy, educational, board, learning, bottle.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html) · [Pet Toys & Beds](https://sastamilaga.com/c/pet-toys-and-beds.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html)
+
+##### Products in Kids Accessories
 
 ###### [Premium Refrigerator Children's Lock – Self-Adhesive Baby Safety Freezer Door Lock with One-Hand Operation](https://sastamilaga.com/p/premium-refrigerator-childrens-lock-self-adhesive-baby-safety-freezer-door-lock-hhc-3758716.html)
 
@@ -5443,24 +5476,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Avent Natural Shape Wide Neck Baby Bottle Silicone Nipple Made in China| Soft Food Grade BPA Free Teat | Anti Colic Slow / Medium Flow](https://sastamilaga.com/p/avent-natural-shape-wide-neck-baby-bottle-silicone-nipple-made-in-china-soft-foo-hhc-3770647.html)
 
-###### [Magnetic Chess Board Game for Kids & Adults | Foldable Travel Chess Game with Magnetic Pieces, Portable Strategy Game](https://sastamilaga.com/p/magnetic-chess-board-game-for-kids-adults-foldable-travel-chess-game-with-magnet-hhc-3770552.html)
-
-###### [Magnetic Ludo Board Game for Kids –…
+###### [Magnetic Chess Board Game for Kids & Adults | Foldable Travel Chess Game with Magnetic Pieces, Portable Strategy Game](https://sastamilaga.com/p/magnetic-chess-board-game-for-kids-adults-foldable-travel-chess-game-with-magnet-hhc-3770552.html)…
 
 ---
 
 ### Kids & Baby Wear
 URL: https://sastamilaga.com/c/kids-and-baby-wear.html
 
-> Shop 6 Kids & Baby Wear products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 6 Kids & Baby Wear products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 6 products. Filter by price, store and stock.
 
 Kids & Baby Wear at Sasta Milaga: 576 products with prices from Rs 87 to Rs 11,214, including boys, winter, warm, girls, printed.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html) · [Furniture](https://sastamilaga.com/c/furniture.html) · [Apparel & Clothing](https://sastamilaga.com/c/apparel-and-clothing.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html)
+
+##### Products in Kids & Baby Wear
 
 ###### [Imported China Unisex Gym Suit - Black 3XL](https://sastamilaga.com/p/imported-china-unisex-gym-suit-black-3xl-hhc-3770756.html)
 
@@ -5482,24 +5515,24 @@ Sasta Milaga lists 6 Kids & Baby Wear products in this category, priced in PKR.
 
 ###### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
-
-###### Can I pay cash…
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free…
 
 ---
 
 ### Kids & Gaming
 URL: https://sastamilaga.com/c/kids-and-gaming.html
 
-> Shop 24 Kids & Gaming products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 24 Kids & Gaming products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 24 products. Filter by price, store and stock.
 
 Kids & Gaming at Sasta Milaga: 24 products with prices from Rs 149 to Rs 3,983, including writing, reusable, drawing, toy, lcd.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html)
+
+##### Products in Kids & Gaming
 
 ###### [8.5-Inch Multi-Color LCD Writing Tablet | Reusable Drawing & Note-Taking Tool for Kids | Random Colors](https://sastamilaga.com/p/8-5-inch-multi-color-lcd-writing-tablet-reusable-drawing-note-taking-tool-for-ki-ki-39-00-8-39.html)
 
@@ -5513,22 +5546,28 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [4 in 1 Sank Magic Book | Reusable Magic Practice Copy Book | 4 books + 1 Pen + 10 Refills +1 Grip](https://sastamilaga.com/p/4-in-1-sank-magic-book-reusable-magic-practice-copy-book-4-books-1-pen-10-refill-ki-48-00-12-48.html)
 
-###### [Magic Coloring Book with Water Pen | Reusable & Mess-Free Fun for Kids |…
+###### [Magic…
 
 ---
 
 ### Kitchen & Dining
 URL: https://sastamilaga.com/c/kitchen-and-dining.html
 
-> Shop 78 Kitchen & Dining products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 78 Kitchen & Dining products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 78 products. Filter by price, store and stock.
 
 Kitchen & Dining at Sasta Milaga: 421 products with prices from Rs 151 to Rs 11,782, including kitchen, steel, stainless, bottle, water.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+This Kitchen & Dining collection includes kitchenware, dining items and water bottles. Compare items according to the task you want to complete, such as preparing food, serving meals or carrying drinks. Look at the listed capacity, dimensions, material and quantity, where those details are supplied. Check the individual product description for any care or use instructions rather than assuming that all kitchen items have the same properties.
 
-**Related categories:** [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Home Appliances](https://sastamilaga.com/c/home-appliances.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html)
+This local collection is intended for delivery within Pakistan. Open an item to review its listed options, choose the quantity and use Add to cart or Buy Now. Confirm the product details and final delivery charge for your address before placing the order. Eligible local items use cash on delivery with checkout in PKR. Review the applicable returns terms rather than assuming every purchase is automatically returnable.
+
+If you also browse global supplier items, check which collection each product belongs to; local and global products use separate compatible checkouts.
+
+**Related categories:** [home and living products](https://sastamilaga.com/c/home-and-living.html) · [home appliances](https://sastamilaga.com/c/home-appliances.html) · [kitchen and household organisation](https://sastamilaga.com/c/cleaning-and-organization.html)
+
+##### Products in Kitchen & Dining
 
 ###### [USB Rechargeable Automatic Water Bottle Pump – Electric Drinking Water Dispenser with One-Touch Switch for Gallon Bottles](https://sastamilaga.com/p/usb-rechargeable-automatic-water-bottle-pump-electric-drinking-water-dispenser-w-hhc-3757070.html)
 
@@ -5536,30 +5575,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Shanu French Tos | Crispy Crunchy Snack | Bold Flavor | 1CTN x48PCS - BBQ](https://sastamilaga.com/p/shanu-french-tos-crispy-crunchy-snack-bold-flavor-1ctn-x48pcs-bbq-hhc-3755382-3754381.html)
 
-###### [Shanu French Tos | Crispy Crunchy Snack | Bold Flavor | 1CTN x48PCS - chili](https://sastamilaga.com/p/shanu-french-tos-crispy-crunchy-snack-bold-flavor-1ctn-x48pcs-chili-hhc-3755382-3754382.html)
-
-###### [Shanu French Tos | Crispy Crunchy Snack | Bold Flavor | 1CTN x48PCS - cheese](https://sastamilaga.com/p/shanu-french-tos-crispy-crunchy-snack-bold-flavor-1ctn-x48pcs-cheese-hhc-3755382-3754383.html)
-
-###### [Shanu French Tos | Crispy Crunchy Snack | Bold Flavor | 1CTN x48PCS - jalapeno](https://sastamilaga.com/p/shanu-french-tos-crispy-crunchy-snack-bold-flavor-1ctn-x48pcs-jalapeno-hhc-3755382-3754384.html)
-
-###### [Leak-Proof Thumler Cap / Tumbler Lid – Durable, Portable, Secure Fit – Random Color](https://sastamilaga.com/p/leak-proof-thumler-cap-tumbler-lid-durable-portable-secure-fit-random-color-hhc-3753878.html)
-
-###### [Buy 1 Get 1 Free – Silicone Straw Cover Cap for Stanley Cup | 10mm 3D Bow & Animal…
+###### [Shanu French Tos | Crispy Crunchy Snack | Bold Flavor | 1CTN x48PCS -…
 
 ---
 
 ### Men's Fashion
 URL: https://sastamilaga.com/c/men-s-fashion.html
 
-> Shop 29 Men's Fashion products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 29 Men's Fashion products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 29 products. Filter by price, store and stock.
 
 Men's Fashion at Sasta Milaga: 680 products with prices from Rs 112 to Rs 9,185, including comfortable, stylish, boys, wear, printed.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Perfume & Fragrances](https://sastamilaga.com/c/perfume-and-fragrances.html) · [Apparel & Clothing](https://sastamilaga.com/c/apparel-and-clothing.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html)
+
+##### Products in Men's Fashion
 
 ###### [Naughty Mist Perfume – Long Lasting Unisex Fragrance Spray | Fresh Floral & Fruity Luxury Scent (100ml)](https://sastamilaga.com/p/naughty-mist-perfume-long-lasting-unisex-fragrance-spray-fresh-floral-fruity-lux-hhc-3756885.html)
 
@@ -5573,22 +5606,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Women's Mini Aura Watch Providing Elegant Design Comfortable Use Stylish Appearance And Everyday Wear - Brown](https://sastamilaga.com/p/women-s-mini-aura-watch-providing-elegant-design-comfortable-use-stylish-appeara-hhc-3755082-3754046.html)
 
-###### [Women's Mini Aura Watch Providing Elegant Design Comfortable Use Stylish…
+###### [Women's Mini Aura…
 
 ---
 
 ### Mobile & Accessories
 URL: https://sastamilaga.com/c/mobile-and-accessories.html
 
-> Shop 30 Mobile & Accessories products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 30 Mobile & Accessories products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 30 products. Filter by price, store and stock.
 
 Mobile & Accessories at Sasta Milaga: 574 products with prices from Rs 59 to Rs 16,907, including fast, charging, cable, usb, mobile.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Airpods & Headsets](https://sastamilaga.com/c/airpods-and-headsets.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Audio & Entertainment](https://sastamilaga.com/c/audio-and-entertainment.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html)
+
+##### Products in Mobile & Accessories
 
 ###### [Fontec Glow Airbuds – ENC Gaming Wireless Earbuds with Deep Bass & LED Display](https://sastamilaga.com/p/fontec-glow-airbuds-enc-gaming-wireless-earbuds-with-deep-bass-led-display-hhc-3759725.html)
 
@@ -5602,24 +5637,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [M10 TWS Bluetooth 5.3 Earbuds | Original M10 | LED Display | Wireless Earphones with Microphone](https://sastamilaga.com/p/m10-tws-bluetooth-53-earbuds-original-m10-led-display-wireless-earphones-with-mi-hhc-3755580.html)
 
-###### [M10 TWS Bluetooth 5.3 Earbuds | Original M10 | LED Display | Wireless Earphones with Microphone](https://sastamilaga.com/p/m10-tws-bluetooth-53-earbuds-original-m10-led-display-wireless-earphones-with-mi-hhc-3755234.html)
-
-###### [Cute Pop It Wireless…
+###### [M10 TWS Bluetooth 5.3 Earbuds | Original M10 | LED Display | Wireless Earphones with…
 
 ---
 
 ### Motorbike Accessories
 URL: https://sastamilaga.com/c/motorbike-accessories.html
 
-> Shop 1 Motorbike Accessories products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 1 Motorbike Accessories products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 1 products. Filter by price, store and stock.
 
 Motorbike Accessories at Sasta Milaga: 318 products with prices from Rs 122 to Rs 9,325, including led, motorcycle, light, universal, bikes.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Bedding & Linen](https://sastamilaga.com/c/bedding-and-linen.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html)
+
+##### Products in Motorbike Accessories
 
 ###### [Car Back Seat Coat Hanger – Keep Clothes Neat and Organized](https://sastamilaga.com/p/car-back-seat-coat-hanger-keep-clothes-neat-and-organized-hhc-3756576.html)
 
@@ -5635,26 +5670,28 @@ Sasta Milaga lists 1 Motorbike Accessories products in this category, priced in 
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Oils & Lubricants
 URL: https://sastamilaga.com/c/oils-and-lubricants.html
 
-> Shop 1 Oils & Lubricants products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop Oils & Lubricants products at Sasta Milaga with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 1 products. Filter by price, store and stock.
 
 Oils & Lubricants at Sasta Milaga: 10 products with prices from Rs 374 to Rs 761, including three, guys, grade, german, engineered.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+##### Products in Oils & Lubricants
 
 ###### [THREE GUYS Antifreeze Coolant Blue – Premium Grade HOAT Coolant | Long-Life Radiator Fluid | Engine Overheat & Freeze Protection | Ready-to-Use Formula (1000) ML](https://sastamilaga.com/p/three-guys-antifreeze-coolant-blue-premium-grade-hoat-coolant-long-life-radiator-hhc-3756968.html)
 
@@ -5670,26 +5707,28 @@ Sasta Milaga lists 1 Oils & Lubricants products in this category, priced in PKR.
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Outdoor & Sports Toys
 URL: https://sastamilaga.com/c/outdoor-and-sports-toys.html
 
-> Shop 1 Outdoor & Sports Toys products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 1 Outdoor & Sports Toys products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 1 products. Filter by price, store and stock.
 
 Outdoor & Sports Toys at Sasta Milaga: 10 products with prices from Rs 268 to Rs 4,271, including toy, fun, water, outdoor, indoor.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Travel Accessories](https://sastamilaga.com/c/travel-accessories.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html)
+
+##### Products in Outdoor & Sports Toys
 
 ###### [Mouse Face Heavy Duty Reusable Plastic Mouse Trap, Durable Mouse Catcher for Home & Kitchen, Easy-to-Use Rodent Control Trap, Effective Rat & Mouse Catching Solution for Indoor Pest Control](https://sastamilaga.com/p/mouse-face-heavy-duty-reusable-plastic-mouse-trap-durable-mouse-catcher-for-home-hhc-3770684.html)
 
@@ -5705,26 +5744,28 @@ Sasta Milaga lists 1 Outdoor & Sports Toys products in this category, priced in 
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Packaging Material
 URL: https://sastamilaga.com/c/packaging-material.html
 
-> Shop 1 Packaging Material products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop Packaging Material products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 1 products. Filter by price, store and stock.
 
 Packaging Material at Sasta Milaga: 1 products with prices from Rs 1,421 to Rs 1,421, including white, kraft, paper, stand, zip.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Plumbing Fixtures](https://sastamilaga.com/c/plumbing-fixtures.html) · [Travel Accessories](https://sastamilaga.com/c/travel-accessories.html)
+
+##### Products in Packaging Material
 
 ###### [White Kraft Paper Stand-Up Zip Lock pouches with Transparent Window for Food & Cosmetic Storage. (1 packet contains 50 standup pouches) || size (w 10cm× L15cm)](https://sastamilaga.com/p/white-kraft-paper-stand-up-zip-lock-pouches-with-transparent-window-for-food-cos-hhc-3765512.html)
 
@@ -5740,26 +5781,28 @@ Sasta Milaga lists 1 Packaging Material products in this category, priced in PKR
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Paint & Renovation
 URL: https://sastamilaga.com/c/paint-and-renovation.html
 
-> Shop 1 Paint & Renovation products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop Paint & Renovation products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 1 products. Filter by price, store and stock.
 
 Paint & Renovation at Sasta Milaga: 54 products with prices from Rs 122 to Rs 2,867, including paint, wood, metal, anti, dolphin.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Personalized Gifts](https://sastamilaga.com/c/personalized-gifts.html) · [Home Decor](https://sastamilaga.com/c/home-decor.html) · [Cameras & Photography](https://sastamilaga.com/c/cameras-and-photography.html) · [Dolls & Action Figures](https://sastamilaga.com/c/dolls-and-action-figures.html)
+
+##### Products in Paint & Renovation
 
 ###### [Roller Pattern Set – Paint Roller with Textured Design for Wall Decoration (6 Inch)](https://sastamilaga.com/p/roller-pattern-set-paint-roller-with-textured-design-for-wall-decoration-6-inch-hhc-3757807.html)
 
@@ -5775,26 +5818,28 @@ Sasta Milaga lists 1 Paint & Renovation products in this category, priced in PKR
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Perfume & Fragrances
 URL: https://sastamilaga.com/c/perfume-and-fragrances.html
 
-> Shop 12 Perfume & Fragrances products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 12 Perfume & Fragrances products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 12 products. Filter by price, store and stock.
 
 Perfume & Fragrances at Sasta Milaga: 12 products with prices from Rs 203 to Rs 2,498, including perfume, long, lasting, eau, fragrance.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Islamic Essentials](https://sastamilaga.com/c/islamic-essentials.html) · [Cameras & Photography](https://sastamilaga.com/c/cameras-and-photography.html)
+
+##### Products in Perfume & Fragrances
 
 ###### [Portable Refillable Mini Perfume Atomizer | Travel-Size Spray Bottle | 5ml | Random Colors](https://sastamilaga.com/p/portable-refillable-mini-perfume-atomizer-travel-size-spray-bottle-5ml-random-co-pe-19-00-00-197.html)
 
@@ -5810,24 +5855,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Royal Mirage Sport Eau De Cologne 120ml | Long-Lasting Refreshing Unisex Perfume](https://sastamilaga.com/p/royal-mirage-sport-eau-de-cologne-120ml-long-lasting-refreshing-unisex-perfume-pe-43-00-00-438.html)
 
-###### [Black Car Unisex Perfume 100ml | Long-Lasting Fresh & Woody Fragrance for Men & Women](https://sastamilaga.com/p/black-car-unisex-perfume-100ml-long-lasting-fresh-woody-fragrance-for-men-women-pe-43-00-00-439.html)
-
-###### [Mutual Love Perfume…
+###### [Black Car Unisex Perfume 100ml | Long-Lasting Fresh & Woody Fragrance for Men &…
 
 ---
 
 ### Personal Care & Beauty
 URL: https://sastamilaga.com/c/personal-care-and-beauty.html
 
-> Shop 272 Personal Care & Beauty products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Products can be returned within 7 days.
+> Shop 272 Personal Care & Beauty products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 272 products · page 1 of 3. Filter by price, store and stock.
 
 Personal Care & Beauty at Sasta Milaga: 272 products with prices from Rs 128 to Rs 4,590, including hair, skin, brightening, face, cream.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+##### Products in Personal Care & Beauty
 
 ###### [Blackhead Suction Remover Portable Pore Cleaner with LED Display and Multiple Suction Levels](https://sastamilaga.com/p/blackhead-suction-remover-portable-pore-cleaner-with-led-display-and-multiple-su-pe-30-00-00-30.html)
 
@@ -5848,15 +5893,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Personal Care
 URL: https://sastamilaga.com/c/personal-care.html
 
-> Shop 15 Personal Care products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 15 Personal Care products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 15 products. Filter by price, store and stock.
 
 Personal Care at Sasta Milaga: 389 products with prices from Rs 108 to Rs 8,904, including hair, skin, remover, care, oil.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html) · [Bedding & Linen](https://sastamilaga.com/c/bedding-and-linen.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Grooming Products](https://sastamilaga.com/c/grooming-products.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html)
+
+##### Products in Personal Care
 
 ###### [1PC Soap Box Wall Mounted Light Luxury Soap Holder Punch Free Drain Laundry Soap Box Easy Cleaning | Random Colour](https://sastamilaga.com/p/1pc-soap-box-wall-mounted-light-luxury-soap-holder-punch-free-drain-laundry-soap-hhc-3757963.html)
 
@@ -5879,15 +5926,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Personalized Gifts
 URL: https://sastamilaga.com/c/personalized-gifts.html
 
-> Shop 3 Personalized Gifts products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 3 Personalized Gifts products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 3 products. Filter by price, store and stock.
 
 Personalized Gifts at Sasta Milaga: 181 products with prices from Rs 59 to Rs 6,516, including design, white, wall, shirt, shirts.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home Decor](https://sastamilaga.com/c/home-decor.html) · [Paint & Renovation](https://sastamilaga.com/c/paint-and-renovation.html) · [Cameras & Photography](https://sastamilaga.com/c/cameras-and-photography.html) · [Dolls & Action Figures](https://sastamilaga.com/c/dolls-and-action-figures.html)
+
+##### Products in Personalized Gifts
 
 ###### [Set of 3 Wall Art Wooden Phototile Frames for Wall Decor](https://sastamilaga.com/p/set-of-3-wall-art-wooden-phototile-frames-for-wall-decor-3370266-hhc-3379661.html)
 
@@ -5907,26 +5956,28 @@ Sasta Milaga lists 3 Personalized Gifts products in this category, priced in PKR
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Pet Toys & Beds
 URL: https://sastamilaga.com/c/pet-toys-and-beds.html
 
-> Shop 19 Pet Toys & Beds products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 19 Pet Toys & Beds products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 19 products. Filter by price, store and stock.
 
 Pet Toys & Beds at Sasta Milaga: 88 products with prices from Rs 157 to Rs 3,849, including toy, toys, board, dancing, cactus.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Video](https://sastamilaga.com/c/video.html)
+
+##### Products in Pet Toys & Beds
 
 ###### [3D Transforming Spinner Fidget Ball Toy – Push & Spin Stress Relief Sensory Toy for Kids, Fun Interactive Focus & Relaxation Gadget](https://sastamilaga.com/p/3d-transforming-spinner-fidget-ball-toy-push-spin-stress-relief-sensory-toy-for-hhc-3770931.html)
 
@@ -5946,22 +5997,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Kids Soft Vinyl Blocks - Educational Toy](https://sastamilaga.com/p/kids-soft-vinyl-blocks-educational-toy-hhc-3770596.html)
 
-###### [Tianfian Soft Modeling Clay Art Set for…
+###### [Tianfian Soft Modeling…
 
 ---
 
 ### Pets & Animals
 URL: https://sastamilaga.com/c/pets-and-animals.html
 
-> Shop 97 Pets & Animals products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 97 Pets & Animals products at Sasta Milaga with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 97 products. Filter by price, store and stock.
 
 Pets & Animals at Sasta Milaga: 97 products with prices from Rs 157 to Rs 3,920, including toy, toys, dancing, box, board.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html) · [Pet Toys & Beds](https://sastamilaga.com/c/pet-toys-and-beds.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Dolls & Action Figures](https://sastamilaga.com/c/dolls-and-action-figures.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html)
+
+##### Products in Pets & Animals
 
 ###### [Daling Rechargeable Professional Pet Clipper Electric Grooming Trimmer for Dogs & Cats](https://sastamilaga.com/p/daling-rechargeable-professional-pet-clipper-electric-grooming-trimmer-for-dogs-hhc-3757482.html)
 
@@ -5975,22 +6028,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [The Health Healer Height Grow Powder – 100% Natural Height Increase Supplement (70 Grams)](https://sastamilaga.com/p/the-health-healer-height-grow-powder-100-natural-height-increase-supplement-70-g-hhc-3649307.html)
 
-###### [Dancing Cactus Toy – Singing, Talking, Voice Recording Plush with USB Rechargeable Function – Fun Educational Gift for Babies and Kids (Ages 6…
+###### [Dancing Cactus Toy – Singing, Talking, Voice Recording Plush with USB Rechargeable…
 
 ---
 
 ### Plumbing Fixtures
 URL: https://sastamilaga.com/c/plumbing-fixtures.html
 
-> Shop 4 Plumbing Fixtures products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 4 Plumbing Fixtures products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 4 products. Filter by price, store and stock.
 
 Plumbing Fixtures at Sasta Milaga: 27 products with prices from Rs 125 to Rs 5,675, including adhesive, tape, self, meter, window.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Packaging Material](https://sastamilaga.com/c/packaging-material.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html)
+
+##### Products in Plumbing Fixtures
 
 ###### [2 Meter Door & Window Seal Strip | Self-Adhesive Weather Stripping Tape | Soundproof, Dustproof & Energy-Saving Sealing Tape](https://sastamilaga.com/p/2-meter-door-window-seal-strip-self-adhesive-weather-stripping-tape-soundproof-d-hhc-3756154.html)
 
@@ -6012,26 +6067,28 @@ Sasta Milaga lists 4 Plumbing Fixtures products in this category, priced in PKR.
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the…
 
 ---
 
 ### Safety & Care
 URL: https://sastamilaga.com/c/safety-and-care.html
 
-> Shop 2 Safety & Care products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 2 Safety & Care products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 2 products. Filter by price, store and stock.
 
 Safety & Care at Sasta Milaga: 2 products with prices from Rs 1,001 to Rs 1,112, including milk, powder, container, spoon, bottle.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html) · [Home Appliances](https://sastamilaga.com/c/home-appliances.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html)
+
+##### Products in Safety & Care
 
 ###### [Portable Baby Milk Powder Container with Spoon (Random Colour)](https://sastamilaga.com/p/portable-baby-milk-powder-container-with-spoon-random-colour-hhc-3765651.html)
 
@@ -6049,26 +6106,28 @@ Sasta Milaga lists 2 Safety & Care products in this category, priced in PKR.
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Seasonal Items
 URL: https://sastamilaga.com/c/seasonal-items.html
 
-> Shop 1 Seasonal Items products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 1 Seasonal Items products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 1 products. Filter by price, store and stock.
 
 Seasonal Items at Sasta Milaga: 5 products with prices from Rs 410 to Rs 550, including winter, thermal, pair, knee, warmer.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html)
+
+##### Products in Seasonal Items
 
 ###### [Prank Shock Folding Knife Keychain | Fun Novelty Gag Gift Portable Design](https://sastamilaga.com/p/prank-shock-folding-knife-keychain-fun-novelty-gag-gift-portable-design-hhc-3765454.html)
 
@@ -6084,26 +6143,28 @@ Sasta Milaga lists 1 Seasonal Items products in this category, priced in PKR.
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Skincare
 URL: https://sastamilaga.com/c/skincare.html
 
-> Shop 2 Skincare products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000.
+> Shop 2 Skincare products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 2 products. Filter by price, store and stock.
 
 Skincare at Sasta Milaga: 121 products with prices from Rs 151 to Rs 2,980, including skin, serum, cream, face, 30ml.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Health & Wellness](https://sastamilaga.com/c/health-and-wellness.html) · [Chemicals & Raw Materials](https://sastamilaga.com/c/chemicals-and-raw-materials.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html)
+
+##### Products in Skincare
 
 ###### [1 PCs Flicka Silk Touch Milk Cream Moisturizer And Primer, 60g](https://sastamilaga.com/p/1-pcs-flicka-silk-touch-milk-cream-moisturizer-and-primer-60g-hhc-3766246.html)
 
@@ -6121,26 +6182,28 @@ Sasta Milaga lists 2 Skincare products in this category, priced in PKR.
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Smart Gadgets
 URL: https://sastamilaga.com/c/smart-gadgets.html
 
-> Shop 88 Smart Gadgets products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 88 Smart Gadgets products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 88 products. Filter by price, store and stock.
 
 Smart Gadgets at Sasta Milaga: 88 products with prices from Rs 149 to Rs 9,788, including mini, holder, rechargeable, led, foldable.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Video](https://sastamilaga.com/c/video.html) · [Cameras & Photography](https://sastamilaga.com/c/cameras-and-photography.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Home Appliances](https://sastamilaga.com/c/home-appliances.html)
+
+##### Products in Smart Gadgets
 
 ###### [Plastic Foldable & Portable Laptop Stand | Lightweight Adjustable Laptop Holder | High-Quality ABS](https://sastamilaga.com/p/plastic-foldable-portable-laptop-stand-lightweight-adjustable-laptop-holder-high-sm-49-00-00-49.html)
 
@@ -6154,7 +6217,7 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [A9 1080P HD Magnetic WiFi Mini Camera | Wireless Security Camera with Night Vision & HDSF App Support](https://sastamilaga.com/p/a9-1080p-hd-magnetic-wifi-mini-camera-wireless-security-camera-with-night-vision-sm-98-00-00-98.html)
 
-###### [Drawer Organizer Board Storage Box | Adjustable Clapboard Divider Set | 4…
+###### [Drawer Organizer…
 
 ---
 
@@ -6195,15 +6258,17 @@ Explore [gadgets](https://sastamilaga.com/c/gadgets.html) and [mobile accessorie
 ### Tools & DIY
 URL: https://sastamilaga.com/c/tools-and-diy.html
 
-> Shop tools and diy supplies at Sasta Milaga. Check delivery availability, charges and payment options for your destination before ordering. 7-day returns.
+> Browse tools and home repair supplies in Pakistan. Local orders offer cash on delivery; check delivery options at checkout.
 
 294 products · page 1 of 3. Filter by price, store and stock.
 
 Tools & DIY at Sasta Milaga: 294 products with prices from Rs 122 to Rs 10,589, including tool, spray, metal, paint, wood.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+##### Products in Tools & DIY
 
 ###### [Heavy Duty Manual Steel Nail Gun Set – Portable Concrete Wall Fastening Tool with Accessories](https://sastamilaga.com/p/heavy-duty-manual-steel-nail-gun-set-portable-concrete-wall-fastening-tool-with-hhc-3758344.html)
 
@@ -6217,22 +6282,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [125 Tank Lock with Key and Side Lock Set Motorcycle Fuel Tank Lock Set Complete Security Lock Kit for 125cc Bike](https://sastamilaga.com/p/125-tank-lock-with-key-and-side-lock-set-motorcycle-fuel-tank-lock-set-complete-hhc-3758204.html)
 
-###### [Self-Adhesive Silicone Sealing Tape | Multi-Functional Door & Window Seam Strip for Soundproof, Waterproof, and…
+###### [Self-Adhesive Silicone Sealing Tape | Multi-Functional Door & Window Seam Strip for…
 
 ---
 
 ### Toys & Games
 URL: https://sastamilaga.com/c/toys-and-games.html
 
-> Shop 177 Toys & Games products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 177 Toys & Games products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 177 products · page 1 of 2. Filter by price, store and stock.
 
 Toys & Games at Sasta Milaga: 177 products with prices from Rs 59 to Rs 9,887, including toy, play, fun, learning, educational.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+##### Products in Toys & Games
 
 ###### [Infrared Induction Helicopter - Intelligent Hand Induction Flying Toy with USB Charging](https://sastamilaga.com/p/infrared-induction-helicopter-intelligent-hand-induction-flying-toy-with-usb-cha-hhc-3759902.html)
 
@@ -6253,15 +6320,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Travel Accessories
 URL: https://sastamilaga.com/c/travel-accessories.html
 
-> Shop 1 Travel Accessories products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop Travel Accessories products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 1 products. Filter by price, store and stock.
 
 Travel Accessories at Sasta Milaga: 115 products with prices from Rs 122 to Rs 5,239, including tumbler, stainless, steel, durable, travel.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Outdoor & Sports Toys](https://sastamilaga.com/c/outdoor-and-sports-toys.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html)
+
+##### Products in Travel Accessories
 
 ###### [Child Safety Lock Durable Quality Reliable Performance Easy Installation Effective Protection (Random Color)](https://sastamilaga.com/p/child-safety-lock-durable-quality-reliable-performance-easy-installation-effecti-hhc-3753932.html)
 
@@ -6277,26 +6346,28 @@ Sasta Milaga lists 1 Travel Accessories products in this category, priced in PKR
 
 ###### Can I pay cash on delivery?
 
-Yes. Sasta Milaga Local products are cash on delivery in Pakistan, with checkout in PKR.
+Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
 
 ###### Can I return a product?
 
-Yes. Sasta Milaga Local products have 7-day returns in Pakistan. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
 
 ---
 
 ### Travel & Outdoor
 URL: https://sastamilaga.com/c/travel-and-outdoor.html
 
-> Shop travel accessories and outdoor gear at Sasta Milaga. Check delivery availability, charges and payment options for your destination before ordering.
+> Shop travel bags and outdoor gear in Pakistan. Cash on delivery is available for local orders; check delivery details at checkout.
 
 413 products · page 1 of 4. Filter by price, store and stock.
 
 Travel & Outdoor at Sasta Milaga: 413 products with prices from Rs 87 to Rs 8,483, including bag, travel, tumbler, bottle, steel.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+##### Products in Travel & Outdoor
 
 ###### [T03 & T05 Portable Warm Light Camping Lamp with Hanging Hook – Rechargeable Emergency LED Lantern](https://sastamilaga.com/p/t03-t05-portable-warm-light-camping-lamp-with-hanging-hook-rechargeable-emergenc-hhc-3758972.html)
 
@@ -6317,15 +6388,17 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 ### Uncategorized
 URL: https://sastamilaga.com/c/uncategorized.html
 
-> Shop 102 Uncategorized products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 102 Uncategorized products at Sasta Milaga with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 102 products. Filter by price, store and stock.
 
 Uncategorized at Sasta Milaga: 102 products with prices from Rs 150 to Rs 6,377, including daily, designed, routine, accessory, makeup.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids & Baby Wear](https://sastamilaga.com/c/kids-and-baby-wear.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Chemicals & Raw Materials](https://sastamilaga.com/c/chemicals-and-raw-materials.html)
+
+##### Products in Uncategorized
 
 ###### [Kids Batman Costume for Kids – Superhero Dress-Up Set with Mask, Cape, Shirt & Trouser | Fancy Dress Costume for Birthday - 9-10 year](https://sastamilaga.com/p/kids-batman-costume-for-kids-superhero-dress-up-set-with-mask-cape-shirt-trouser-shp-b5eece0a110e5415.html)
 
@@ -6337,22 +6410,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Baellerry Long Wallet for Men & Women – Premium Leather Finish, 12 Card Slots, Zipper Pocket, Large Capacity Stylish Purse - Black](https://sastamilaga.com/p/baellerry-long-wallet-for-men-women-premium-leather-finish-12-card-slots-zipper-shp-57339abd336ac23b.html)
 
-###### [Wall Mounted Universal Mobile Phone Holders – Space-Saving Charging Stand & Remote Organizer (Random Colors) - Pack of…
+###### [Wall Mounted Universal Mobile Phone Holders – Space-Saving Charging Stand & Remote Organizer (Random Colors) -…
 
 ---
 
 ### Video
 URL: https://sastamilaga.com/c/video.html
 
-> Shop 38 Video products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000.
+> Shop 38 Video products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 38 products. Filter by price, store and stock.
 
 Video at Sasta Milaga: 38 products with prices from Rs 385 to Rs 3,038, including light, led, lamp, remote, night.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Cameras & Photography](https://sastamilaga.com/c/cameras-and-photography.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Airpods & Headsets](https://sastamilaga.com/c/airpods-and-headsets.html) · [Audio & Entertainment](https://sastamilaga.com/c/audio-and-entertainment.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html)
+
+##### Products in Video
 
 ###### [G63 Bluetooth Speaker with Wireless Charger | Atmosphere Wake-Up Light | Bedside Music Lamp | Multi-Mode Lighting](https://sastamilaga.com/p/g63-bluetooth-speaker-with-wireless-charger-atmosphere-wake-up-light-bedside-mus-sm-32-00-00-32.html)
 
@@ -6366,22 +6441,24 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [10-Inch Ring Light Kit + 7 Ft Ring Light Stand | LED Photography & Video Lighting Set](https://sastamilaga.com/p/10-inch-ring-light-kit-7-ft-ring-light-stand-led-photography-video-lighting-set-sm-14-00-00-147.html)
 
-###### [R1s Bluetooth Selfie Stick Tripod with Remote | 360° Foldable Phone & Action Camera Stand with LED…
+###### [R1s Bluetooth Selfie Stick Tripod with Remote | 360° Foldable Phone &…
 
 ---
 
 ### Women's Fashion
 URL: https://sastamilaga.com/c/women-s-fashion.html
 
-> Shop 73 Women's Fashion products at Sasta Milaga with prices in PKR and cash on delivery across Pakistan. Every order is cash on delivery in Pakistan.
+> Shop 73 Women's Fashion products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 73 products. Filter by price, store and stock.
 
 Women's Fashion at Sasta Milaga: 1,470 products with prices from Rs 143 to Rs 11,291, including comfortable, wear, stylish, black, soft.
 
-Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on orders above Rs 5,000. Products can be returned within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html) · [Apparel & Clothing](https://sastamilaga.com/c/apparel-and-clothing.html) · [Bags & Handbags](https://sastamilaga.com/c/bags-and-handbags.html)
+
+##### Products in Women's Fashion
 
 ###### [Trendy All-Over Digital Chunri Print Embroidered Lawn Dress – Unstitched 3PC Summer Collection](https://sastamilaga.com/p/trendy-all-over-digital-chunri-print-embroidered-lawn-dress-unstitched-3pc-summe-hhc-3759943.html)
 
@@ -6395,9 +6472,7 @@ Every order is cash on delivery in Pakistan. Delivery is Rs 250, and free on ord
 
 ###### [Izel Chikankari Embroidered Digital Printed Lawn 3 Piece Unstitched Suit](https://sastamilaga.com/p/izel-chikankari-embroidered-digital-printed-lawn-3-piece-unstitched-suit-hhc-3759882.html)
 
-###### [Elegant Floral Embroidered Lawn 3 Piece Unstitched Suit with Chiffon Dupatta](https://sastamilaga.com/p/elegant-floral-embroidered-lawn-3-piece-unstitched-suit-with-chiffon-dupatta-hhc-3759880.html)
-
-###### [Aneela’s Premium Embroidered…
+###### [Elegant Floral Embroidered Lawn 3 Piece Unstitched Suit with Chiffon…
 
 ---
 
@@ -21424,9 +21499,13 @@ URL: https://sastamilaga.com/c/global/kitchen-appliances.html
 
 Kitchen Appliances in the Sasta Milaga global shop (Electronics & Appliances): 864 products with estimated prices from US$ 0.22 to US$ 2000.82, including electric, machine, stainless, steel, household.
 
-Order and delivery methods depend on the supplier, product and destination. Stock, options and the shipping cost for your country are confirmed with you before you pay, and the final price is sent on WhatsApp.
+This Kitchen Appliances collection contains supplier listings such as cup warmers and kitchen-related household items. Compare the purpose, power requirements, plug or connector type and dimensions where these are shown in the listing. A cup warmer and another small appliance may have different operating requirements even if both are described as kitchen products. Check the exact selected option and specifications; if a listing omits a detail you need, confirm it before ordering.
 
-**Related categories:** [Earphones & Headphones](https://sastamilaga.com/c/global/earphones-and-headphones.html) · [Storage Bags & Cases & Boxes](https://sastamilaga.com/c/global/storage-bags-and-cases-and-boxes.html) · [Holders & Stands](https://sastamilaga.com/c/global/holders-and-stands.html) · [Wall Lamps](https://sastamilaga.com/c/global/wall-lamps.html) · [Leather Cases](https://sastamilaga.com/c/global/leather-cases.html)
+These are global supplier listings, not a guarantee of current stock or delivery to every address. Select Pakistan or another destination, open the individual item and confirm availability, options and shipping eligibility. Global products use prepaid checkout, including eligible deliveries to Pakistan. Review the payment currency, shipping charge and final total before confirming. The catalogue estimate alone is not the final amount.
+
+If you are comparing local and global products, check which collection each listing belongs to; they use separate compatible checkouts.
+
+**Related categories and guides:** [global kitchen storage](https://sastamilaga.com/c/global/kitchen-storage.html) · [local kitchen and dining collection](https://sastamilaga.com/c/kitchen-and-dining.html) · [ordering local and global products](https://sastamilaga.com/how-to-order/)
 
 International delivery depends on the selected item and destination. Prices are estimates in US dollars; we confirm stock, options, shipping and the final total before you pay.
 
@@ -21450,23 +21529,7 @@ Product listings loading…
 
 ###### Rechargeable Type C COB LED Work Light 13W D56 2 400LM 4 Hour Runtime USB
 
-###### Household Ultrasonic Mouse Repellent Mosquito Repellent Cockroach Insect Killer
-
-###### Rechargeable Type C COB LED Work Light 13W D56 1 400LM USB Lighter 4 Hour
-
-###### Rechargeable Type C LED Work Light 13W D53 Red Blue Warning USB Lighter 4 Hour
-
-###### Simple Household Kitchen Garbage Processor
-
-###### Portable Mini Juice Cup For Home Use
-
-###### Commercial Ice Crusher 661LBS/H Electric Snow Cone Maker Shaved Ice Blue
-
-###### Non Stick Pot Household Electric Pot Integrated Type
-
-###### Electric Hot Pot 800W 3L Food Grade Nonstick Coating Multifunctional Electric Cooker With Steam Basket For Steak Rice Noodles Soup US Plug
-
-###### Small Dormitory Beauty Refrigerator Vehicle-mounted Home Use Cosmetics…
+###### Household…
 
 ---
 
@@ -21540,9 +21603,13 @@ URL: https://sastamilaga.com/c/global/kitchen-storage.html
 
 Kitchen Storage in the Sasta Milaga global shop (Home & Living): 1,422 products with estimated prices from US$ 0.06 to US$ 162.38, including kitchen, steel, stainless, household, box.
 
-Order and delivery methods depend on the supplier, product and destination. Stock, options and the shipping cost for your country are confirmed with you before you pay, and the final price is sent on WhatsApp.
+This Kitchen Storage collection contains supplier listings including wall-mounted storage racks and refrigerator storage accessories. Think about where the storage item will be used and how much space is available. Check the listed size, material and mounting method, where supplied, before selecting a variant. Compare items with the same intended use, because the supplier category may also contain other kitchen-related listings.
 
-**Related categories:** [Bedding Sets](https://sastamilaga.com/c/global/bedding-sets.html) · [Night Lights](https://sastamilaga.com/c/global/night-lights.html) · [Pillows](https://sastamilaga.com/c/global/pillows.html) · [Kitchen Knives & Accessories](https://sastamilaga.com/c/global/kitchen-knives-and-accessories.html) · [Cushion Covers](https://sastamilaga.com/c/global/cushion-covers.html)
+These are global supplier listings, not a guarantee of current stock or delivery to every address. Select Pakistan or another destination, open the individual item and confirm availability, options and shipping eligibility. Global products use prepaid checkout, including eligible deliveries to Pakistan. Review the payment currency, shipping charge and final total before confirming. The catalogue estimate alone is not the final amount.
+
+If you are comparing local and global products, check which collection each listing belongs to; they use separate compatible checkouts.
+
+**Related categories and guides:** [global kitchen appliances](https://sastamilaga.com/c/global/kitchen-appliances.html) · [local kitchenware](https://sastamilaga.com/c/kitchen-and-dining.html) · [how to order global items](https://sastamilaga.com/how-to-order/)
 
 International delivery depends on the selected item and destination. Prices are estimates in US dollars; we confirm stock, options, shipping and the final total before you pay.
 
@@ -21566,19 +21633,7 @@ Product listings loading…
 
 ###### Stainless Steel Kitchen Wall Mounted Kitchen Storage Rack Hole Plate
 
-###### Mini BBQ Grill Alcohol Stove Home Smokeless Barbecue Grill Outdoor BBQ Plate Roasting Meat Tools
-
-###### Hanging Plastic Refrigerator Clapboard Storage Rack Kitchen Supplies
-
-###### 2-in-1 Soap Dispenser Sponge Caddy Push-type Liquid Box Detergent Automatic Dosing Box
-
-###### Multifunctional Automatic Liquid Cleaning Brush Soft Shoe Brush Clean Wash Shoe Artifact Laundry Brush Household Brush Clothes
-
-###### Onion Dicing Artifact French Fries Slicer Carrot Ham Slicer Household Cucumber Potato Slicer Gadget
-
-###### Electric Waterproof Touch Cup Warmer Heating Mat Pad Heater For Tea Coffee Milk Home Office Electric Hand Fast Heater Warmer
-
-###### Multifunctional Liquid Kitchen Cleaning Bottle Brush Stove Ceramic Tile Sink Pool…
+###### Mini BBQ Grill Alcohol Stove Home Smokeless Barbecue Grill Outdoor…
 
 ---
 
@@ -22545,9 +22600,13 @@ URL: https://sastamilaga.com/c/global/luggage-and-travel-bags.html
 
 Luggage & Travel Bags in the Sasta Milaga global shop (Bags & Shoes): 538 products with estimated prices from US$ 0.60 to US$ 425.38, including bag, travel, luggage, capacity, large.
 
-Order and delivery methods depend on the supplier, product and destination. Stock, options and the shipping cost for your country are confirmed with you before you pay, and the final price is sent on WhatsApp.
+This Luggage & Travel Bags collection contains supplier listings including travel bags, wash bags and suitcase accessories. Choose a bag based on its intended use, then compare the listed size, capacity, material, handles and closures where information is available. For a bag intended for a flight, check the relevant airline’s own baggage rules before relying on the product dimensions. A supplier description does not establish that a bag meets a particular airline allowance.
 
-**Related categories:** [Clutches](https://sastamilaga.com/c/global/clutches.html) · [Men's Backpacks](https://sastamilaga.com/c/global/men-s-backpacks.html) · [Shoulder Bags](https://sastamilaga.com/c/global/shoulder-bags.html) · [Formal Shoes](https://sastamilaga.com/c/global/formal-shoes.html) · [Man Boots](https://sastamilaga.com/c/global/man-boots.html)
+These are global supplier listings, not a guarantee of current stock or delivery to every address. Select Pakistan or another destination, open the individual item and confirm availability, options and shipping eligibility. Global products use prepaid checkout, including eligible deliveries to Pakistan. Review the payment currency, shipping charge and final total before confirming. The catalogue estimate alone is not the final amount.
+
+If you are comparing local and global products, check which collection each listing belongs to; they use separate compatible checkouts.
+
+**Related categories and guides:** [backpacks and day bags](https://sastamilaga.com/c/global/men-s-backpacks.html) · [travel search and guides](https://sastamilaga.com/travel/) · [destination-specific delivery guidance](https://sastamilaga.com/shipping/)
 
 International delivery depends on the selected item and destination. Prices are estimates in US dollars; we confirm stock, options, shipping and the final total before you pay.
 
@@ -22573,27 +22632,7 @@ Product listings loading…
 
 ###### Oxford cloth outdoor hanging bag
 
-###### Large-capacity Oxford Cloth Shoulder Cross-body Bag
-
-###### Password Lock Safety Belt Suitcase Band Trolley Case Packing Belt
-
-###### Multi-Layer Large Capacity Hand Jewelry Earrings Earrings Watch Storage Box
-
-###### Large capacity outdoor short - distance carry-on bag
-
-###### Out Trolley Travel Bag Lightweight And Large Capacity
-
-###### Men's Retro High-Capacity Fashionable Shoulder Organizer Bag
-
-###### Large Capacity Outdoor Tactics Camping Tool Storage Bag
-
-###### Hard-shell Waterproof High-capacity Foldable Hanging Bag For Electric Scooters
-
-###### Front Open Luggage 20-inch Boarding Drop-resistant Trolley Case Extended Luggage Case
-
-###### Quilt Storage Bag
-
-###### Multifunctional Side-opening High-capacity Suitcase With Dry-wet Separation…
+###### Large-capacity…
 
 ---
 
@@ -23710,9 +23749,13 @@ URL: https://sastamilaga.com/c/global/men-s-backpacks.html
 
 Men's Backpacks in the Sasta Milaga global shop (Bags & Shoes): 4,226 products with estimated prices from US$ 0.31 to US$ 1589.06, including backpack, bag, capacity, large, travel.
 
-Order and delivery methods depend on the supplier, product and destination. Stock, options and the shipping cost for your country are confirmed with you before you pay, and the final price is sent on WhatsApp.
+This Men’s Backpacks collection contains supplier listings including backpacks, shoulder bags and crossbody bags. Compare the listed dimensions, compartments, strap arrangement and material where supplied. A bag that looks similar to another may have a different capacity or closure. Choose the exact variant and ask about any missing size or compatibility detail before ordering, especially when the bag is intended to carry specific equipment.
 
-**Related categories:** [Clutches](https://sastamilaga.com/c/global/clutches.html) · [Shoulder Bags](https://sastamilaga.com/c/global/shoulder-bags.html) · [Formal Shoes](https://sastamilaga.com/c/global/formal-shoes.html) · [Man Boots](https://sastamilaga.com/c/global/man-boots.html) · [Woman Wallets](https://sastamilaga.com/c/global/woman-wallets.html)
+These are global supplier listings, not a guarantee of current stock or delivery to every address. Select Pakistan or another destination, open the individual item and confirm availability, options and shipping eligibility. Global products use prepaid checkout, including eligible deliveries to Pakistan. Review the payment currency, shipping charge and final total before confirming. The catalogue estimate alone is not the final amount.
+
+If you are comparing local and global products, check which collection each listing belongs to; they use separate compatible checkouts.
+
+**Related categories and guides:** [luggage and travel bags](https://sastamilaga.com/c/global/luggage-and-travel-bags.html) · [local fashion and accessories](https://sastamilaga.com/c/fashion-and-apparel.html) · [global ordering steps](https://sastamilaga.com/how-to-order/)
 
 International delivery depends on the selected item and destination. Prices are estimates in US dollars; we confirm stock, options, shipping and the final total before you pay.
 
@@ -23736,31 +23779,7 @@ Product listings loading…
 
 ###### Oxford Cloth Wear-resistant Men's Simplicity Shoulder Messenger Bag
 
-###### New Casual Men's Shoulder Bag
-
-###### Men's Japanese Style Simple Crossbody Bag
-
-###### Men's Business Backpack Large Capacity Backpack
-
-###### Large Capacity Expandable Neutral No Logo Backpack Multifunctional Waterproof Breathable Business Men''s Computer Backpack
-
-###### Camouflage fishing gear packet
-
-###### waterproof travel bag MAH
-
-###### Fashion waterproof bag trend travel backpack men casual outdoor lightweight simple computer backpack
-
-###### USB Smart Anti-theft Computer Bag
-
-###### Men's Handmade Crazy Horse Leather Backpack
-
-###### Fashion Trend Backpack
-
-###### Multi-function Note Computer Bag Large Capacity Travel Backpack
-
-###### Anti-Theft And Waterproof Usb Shoulder Computer Bag
-
-###### New Korean Style…
+######…
 
 ---
 

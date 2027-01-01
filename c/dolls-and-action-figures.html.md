@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Dolls & Action Figures
 
-> Shop 4 Dolls & Action Figures products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 4 Dolls & Action Figures products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 4 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Dolls & Action Figures at Sasta Milaga: 4 products with prices from Rs 1,112 to 
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Video](https://sastamilaga.com/c/video.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Bags & Handbags](https://sastamilaga.com/c/bags-and-handbags.html) · [Paint & Renovation](https://sastamilaga.com/c/paint-and-renovation.html) · [Furniture](https://sastamilaga.com/c/furniture.html)
+
+## Products in Dolls & Action Figures
 
 ### [3D Moving Sand Art Lamp With Stand | Sand Lamp For Room & Home Decoration | Sandscapes Frame For Table](https://sastamilaga.com/p/3d-moving-sand-art-lamp-with-stand-sand-lamp-for-room-home-decoration-sandscapes-hhc-3757546.html)
 

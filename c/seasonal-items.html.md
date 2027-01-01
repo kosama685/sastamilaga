@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Seasonal Items
 
-> Shop 1 Seasonal Items products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 1 Seasonal Items products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 1 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Seasonal Items at Sasta Milaga: 5 products with prices from Rs 410 to Rs 550, in
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html)
+
+## Products in Seasonal Items
 
 ### [Prank Shock Folding Knife Keychain | Fun Novelty Gag Gift Portable Design](https://sastamilaga.com/p/prank-shock-folding-knife-keychain-fun-novelty-gag-gift-portable-design-hhc-3765454.html)
 

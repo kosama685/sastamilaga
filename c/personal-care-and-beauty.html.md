@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Personal Care & Beauty
 
-> Shop 272 Personal Care & Beauty products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 272 Personal Care & Beauty products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 272 products · page 1 of 3. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Personal Care & Beauty at Sasta Milaga: 272 products with prices from Rs 128 to 
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+## Products in Personal Care & Beauty
 
 ### [Blackhead Suction Remover Portable Pore Cleaner with LED Display and Multiple Suction Levels](https://sastamilaga.com/p/blackhead-suction-remover-portable-pore-cleaner-with-led-display-and-multiple-su-pe-30-00-00-30.html)
 

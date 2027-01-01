@@ -24,7 +24,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const TITLE_MAX = 60, DESC_MIN = 140, DESC_MAX = 160;
 const SITE = 'https://sastamilaga.com';
 const SKIP_DIRS = new Set(['node_modules', '.git', '.github', '.tmp', 'backup', 'staging', 'private', 'test', 'editorial', 'assets', 'partials', 'data', 'docs', 'reports', 'scripts', 'tools', 'workers', 'edge', 'apps-script', 'github-bk', 'examples', 'artifacts']);
-const DANGLING = new Set('for with and & of in on to the a an by from - – — | , + or at as per vs'.split(' '));
+const DANGLING = new Set('for with and & of in on to the a an by from - – — | , + or at as per vs your this is its into'.split(' '));
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', hellip: '…', middot: '·' };
 export const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
@@ -51,6 +51,22 @@ export function trimWords(s, n, { punct: preferPunct = true } = {}) {
     if (cut === before) break;
   }
   return cut;
+}
+
+/** Product names cut mid-phrase ("Ice Cube Tray for") lose the loose last word, whatever their length. */
+export function endCleanly(title) {
+  const brand = (title.match(/\s\|\sSasta Milaga$/) || [''])[0];
+  const name = title.slice(0, title.length - brand.length);
+  const clean = trimWords(`${name} x`, name.length, { punct: false }).replace(/[\s&|+/(]+$/, '');
+  return clean.length >= 12 ? clean + brand : title;
+}
+
+/** Identical product names get their item number, so every page title is unique. */
+export function withItemNumber(title, rel) {
+  const id = (rel.match(/-(\d+)\.html$/) || [])[1];
+  if (!id) return title;
+  const suffix = ` – Item ${id}`, name = endCleanly(title).replace(/\s\|\sSasta Milaga$/, '');
+  return trimWords(name, TITLE_MAX - suffix.length, { punct: false }).replace(/[\s&|+/(]+$/, '') + suffix;
 }
 
 export function fitTitle(title, { dropBrand = false } = {}) {
@@ -200,7 +216,7 @@ export function assertOnlyMetaChanged(rel, before, after) {
   if (b < 0 || a < 0 || before.slice(b) !== after.slice(a) || maskMeta(before.slice(0, b)) !== maskMeta(after.slice(0, a))) throw new Error(`${rel}: refusing to write, something other than title/description meta would change`);
 }
 
-export function processPage(rel, html, { dropBrand = false, sourceOnly = false } = {}) {
+export function processPage(rel, html, { dropBrand = false, sourceOnly = false, itemNumber = false } = {}) {
   const info = inspect(html);
   if (!info || (info.canonical && info.canonical.replace(/\/$/, '') !== urlOf(rel).replace(/\/$/, ''))) return null;
   const main = mainOf(html);
@@ -211,7 +227,8 @@ export function processPage(rel, html, { dropBrand = false, sourceOnly = false }
     const stem = decode(cutEntity[1]).trim();
     if (h1.startsWith(stem)) rawTitle = h1 + decode(cutEntity[2]);
   }
-  const title = own(fitTitle(rawTitle, { dropBrand }));
+  const fitted = fitTitle(rawTitle, { dropBrand }), product = kindOf(rel) === 'product';
+  const title = own(!product ? fitted : itemNumber ? withItemNumber(rawTitle, rel) : endCleanly(fitted));
   const desc = own(fitDescription(info.desc, { kind: kindOf(rel), sourceOnly, sentences: info.desc.length < DESC_MIN ? pageSentences(main) : [] }));
   let head = info.head;
   const changes = [];
@@ -220,7 +237,7 @@ export function processPage(rel, html, { dropBrand = false, sourceOnly = false }
     for (const re of pats) head = head.replace(re, (m, a, v, c) => (decode(v).trim() === oldV ? a + esc(newV) + c : m));
     changes.push({ file: rel, field, before: oldV, after: newV, reason });
   };
-  apply(TTL, info.title, title, 'title', rawTitle !== info.title ? 'truncated name repaired from the page H1; title shortened to fit' : `title over ${TITLE_MAX} characters`);
+  apply(TTL, info.title, title, 'title', rawTitle !== info.title ? 'truncated name repaired from the page H1; title shortened to fit' : 'title too long, cut mid-phrase or not unique');
   apply(DESC, info.desc, desc, 'description', info.desc.length > DESC_MAX ? `description over ${DESC_MAX} characters` : `description under ${DESC_MIN} characters`);
   const out = head + info.rest;
   assertOnlyMetaChanged(rel, html, out);
@@ -244,15 +261,16 @@ function main() {
   for (const rel of files) {
     const info = inspect(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
     if (!info) continue;
-    const t = own(fitTitle(info.title));
+    const t = own(rel.startsWith('p/') ? endCleanly(fitTitle(info.title)) : fitTitle(info.title));
     orig.set(rel, info.title);
     if (!proposed.has(t)) proposed.set(t, []);
     proposed.get(t).push(rel);
   }
+  const itemNumber = new Set([...proposed.values()].filter((g) => g.length > 1).flat().filter((rel) => rel.startsWith('p/')));
   const dropBrand = new Set([...proposed.values()].filter((g) => g.length > 1).flat().filter((rel) => fitTitle(orig.get(rel)) !== orig.get(rel)));
   for (const rel of files) {
     const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-    const r = processPage(rel, html, { dropBrand: dropBrand.has(rel), sourceOnly: args.includes('--source-only') });
+    const r = processPage(rel, html, { dropBrand: dropBrand.has(rel), itemNumber: itemNumber.has(rel), sourceOnly: args.includes('--source-only') });
     if (!r) continue;
     count(before, r.before.title, r.before.desc); count(after, r.after.title, r.after.desc);
     titleSeen.set(r.after.title, (titleSeen.get(r.after.title) || 0) + 1);

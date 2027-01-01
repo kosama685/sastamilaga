@@ -5,9 +5,9 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 > Online shopping in Pakistan with cash on delivery on eligible local items. Rs 250 delivery, free above Rs 5,000. Browse fashion, beauty, gadgets and home.
 
-Online shopping: discover local and global products. Select your destination and check product availability, delivery charges and payment options before ordering.
+Online shopping: discover local and global products. Select your destination and check product availability, delivery charges and payment options before ordering. Browse the shop or [search global products](https://sastamilaga.com/global/search/).
 
-Shop now →
+Shop all products →
 
 Browse categories
 
@@ -98,7 +98,7 @@ Delivery time depends on the supplier and your address. You see the options befo
 
 ## How does online shopping at Sasta Milaga work?
 
-First, choose where the order is going. Local products ship within Pakistan, and eligible ones can be paid for in cash on delivery. Want something from further away? Browse our [global supplier catalogue](https://sastamilaga.com/c/global/index.html), pick your exact option and enter your address. Prices shown in your own currency are estimates, so go by the final total at checkout. Our [shopping and delivery FAQs](https://sastamilaga.com/faq/) explain the next steps.
+First, choose where the order is going. Local products ship within Pakistan, and eligible ones can be paid for in cash on delivery. Want something from further away? Browse our [global supplier catalogue](https://sastamilaga.com/c/global/index.html), pick your exact option and enter your address. Prices shown in your own currency are estimates, so go by the final total at checkout. Our [shopping and delivery FAQs](https://sastamilaga.com/faq/) cover the rest.
 
 Our supplier discovery snapshot of 5 November 2026 contains 451,812 records across 572 categories and 16 category groups. These figures describe the historical catalogue, not live stock or products guaranteed to ship. Source: [supplier lookup manifest](https://sastamilaga.com/data/cj/lookup/manifest.json) and [category manifest](https://sastamilaga.com/data/cj/manifest.js).
 

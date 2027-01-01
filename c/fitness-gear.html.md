@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Fitness Gear
 
-> Shop 5 Fitness Gear products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 5 Fitness Gear products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Cash on delivery may be available for eligible local orders.
 
 5 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Fitness Gear at Sasta Milaga: 21 products with prices from Rs 172 to Rs 2,094, i
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Home Appliances](https://sastamilaga.com/c/home-appliances.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html)
+
+## Products in Fitness Gear
 
 ### [Sports Pot Bellied Bottle with Flip Cap](https://sastamilaga.com/p/sports-pot-bellied-bottle-with-flip-cap-hhc-3769799.html)
 

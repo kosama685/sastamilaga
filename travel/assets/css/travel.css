@@ -1,4 +1,6 @@
 @import url("../../../assets/theme/storefront-tokens.css");
+@font-face{font-family:"Host Grotesk";font-weight:400 800;font-display:swap;src:url("../../../assets/fonts/host-grotesk-latin.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url("../../../assets/fonts/inter-latin.woff2") format("woff2")}
 
 :root{
   --green:#0F7A3B;--green-deep:#0B5E2E;--teal:#0B3B20;--teal-2:#14512C;--gold:#FF8A00;

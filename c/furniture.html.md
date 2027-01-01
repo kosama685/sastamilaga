@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Furniture
 
-> Shop 8 Furniture products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 8 Furniture products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 8 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Furniture at Sasta Milaga: 36 products with prices from Rs 183 to Rs 9,185, incl
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Kids & Baby Wear](https://sastamilaga.com/c/kids-and-baby-wear.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Bedding & Linen](https://sastamilaga.com/c/bedding-and-linen.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html)
+
+## Products in Furniture
 
 ### [Extra Large Princess & Prince Playhouse Tent for Kids (140 × 140 × 135 CM) – Spacious Castle Play Tent for Boys & Girls | Indoor & Outdoor Kids Playhouse](https://sastamilaga.com/p/extra-large-princess-prince-playhouse-tent-for-kids-140-140-135-cm-spacious-cast-hhc-3770940.html)
 

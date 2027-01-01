@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Grooming Products
 
-> Shop 1 Grooming Products products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop Grooming Products products at Sasta Milaga with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 1 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Grooming Products at Sasta Milaga: 4 products with prices from Rs 213 to Rs 3,92
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+## Products in Grooming Products
 
 ### [Royal's Soft Mesh Bath Sponge Loofah – Exfoliating Body Scrubber](https://sastamilaga.com/p/royals-soft-mesh-bath-sponge-loofah-exfoliating-body-scrubber-hhc-2567517.html)
 

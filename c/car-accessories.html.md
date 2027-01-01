@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Car Accessories
 
-> Shop 1 Car Accessories products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop Car Accessories products at Sasta Milaga with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 1 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Car Accessories at Sasta Milaga: 387 products with prices from Rs 198 to Rs 8,34
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home Decor](https://sastamilaga.com/c/home-decor.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html)
+
+## Products in Car Accessories
 
 ### [Modern Abstract Marble Design Bathroom Floor Mat (Mix Design Size 39cm x 59cm)](https://sastamilaga.com/p/modern-abstract-marble-design-bathroom-floor-mat-mix-design-size-39cm-x-59cm-hhc-3764873.html)
 

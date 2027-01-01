@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Cleaning & Organization
 
-> Shop 30 Cleaning & Organization products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 30 Cleaning & Organization products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Return requests can be made within 7 days.
 
 30 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Cleaning & Organization at Sasta Milaga: 336 products with prices from Rs 70 to 
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Home Decor](https://sastamilaga.com/c/home-decor.html) · [Packaging Material](https://sastamilaga.com/c/packaging-material.html)
+
+## Products in Cleaning & Organization
 
 ### [Royal's Triangle Shaped Microfiber Mop –Self-Wringing Floor Dust Mop](https://sastamilaga.com/p/royals-triangle-shaped-microfiber-mop-self-wringing-floor-dust-mop-hhc-3758931.html)
 

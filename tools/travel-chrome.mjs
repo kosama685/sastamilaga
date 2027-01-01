@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TRAVEL = path.join(ROOT, 'travel');
-const VERSION = '20261128-chrome4';
+const VERSION = '20270101';
 
 const NAV = [
   ['flights', 'Flights'], ['stays', 'Stays'], ['tours', 'Tours'], ['cars', 'Cars'],

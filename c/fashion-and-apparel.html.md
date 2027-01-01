@@ -3,15 +3,21 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Fashion & Apparel
 
-> Shop 4,486 Fashion & Apparel products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Browse clothing, shoes and accessories in Pakistan. Cash on delivery is available for local orders; check delivery details at checkout.
 
 4,486 products · page 1 of 38. Filter by price, store and stock.
 
 Fashion & Apparel at Sasta Milaga: 4,486 products with prices from Rs 87 to Rs 11,291, including stylish, black, comfortable, wear, elegant.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+This Fashion & Apparel collection includes clothing, footwear and wearable accessories. Start with the type of clothing or accessory you need, then compare the available sizes, colours and materials in the individual listing. A photograph can help you compare styles, but the product description and selected option determine what you are ordering. Check whether a size guide is provided before choosing a size.
 
-**Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Automotive](https://sastamilaga.com/c/automotive.html)
+This local collection is intended for delivery within Pakistan. Open an item to review its listed options, choose the quantity and use Add to cart or Buy Now. Confirm the product details and final delivery charge for your address before placing the order. Eligible local items use cash on delivery with checkout in PKR. Review the applicable returns terms rather than assuming every purchase is automatically returnable.
+
+If you also browse global supplier items, check which collection each product belongs to; local and global products use separate compatible checkouts.
+
+**Related categories:** [women’s clothing and fashion](https://sastamilaga.com/c/women-s-fashion.html) · [men’s clothing and accessories](https://sastamilaga.com/c/men-s-fashion.html) · [personal care and beauty products](https://sastamilaga.com/c/health-and-beauty.html)
+
+## Products in Fashion & Apparel
 
 ### [Elastic Half Niqab Bundle – Pack of 6 Premium Chiffon Face Veils for Women | Soft Breathable Daily Wear Niqab | Random Color](https://sastamilaga.com/p/elastic-half-niqab-bundle-pack-of-6-premium-chiffon-face-veils-for-women-soft-br-hhc-3759964.html)
 
@@ -247,14 +253,6 @@ Cash on delivery may be available for eligible local orders. Delivery is Rs 250,
 
 ### [2 PCs Silk Splendor Satin Nightwear Set – Elegant & Comfortable Sleepwear SKU R-003 Free Size - Maroon](https://sastamilaga.com/p/2-pcs-silk-splendor-satin-nightwear-set-elegant-comfortable-sleepwear-sku-r-003-hhc-3759737-3756698.html)
 
-### [2 PCs Silk Splendor Satin Nightwear Set – Elegant & Comfortable Sleepwear SKU R-003 Free Size - Red](https://sastamilaga.com/p/2-pcs-silk-splendor-satin-nightwear-set-elegant-comfortable-sleepwear-sku-r-003-hhc-3759737-3756699.html)
-
-### [2 Pcs Luxury Satin & Lace Robe Nighty Set – Sensual Silk Gown for Women SKU R-003 Free Size](https://sastamilaga.com/p/2-pcs-luxury-satin-lace-robe-nighty-set-sensual-silk-gown-for-women-sku-r-003-fr-hhc-3759735.html)
-
-### [2 Pcs Luxury Satin & Lace Robe Nighty Set – Sensual Silk Gown for Women SKU R-003 Free Size - Black](https://sastamilaga.com/p/2-pcs-luxury-satin-lace-robe-nighty-set-sensual-silk-gown-for-women-sku-r-003-fr-hhc-3759735-3756688.html)
-
-## Questions about Fashion & Apparel
-
-### How many Fashion & Apparel products does Sasta Milaga list?…
+### [2 PCs Silk Splendor…
 
 [Truncated. Read the full page at https://sastamilaga.com/c/fashion-and-apparel.html]

@@ -5,8 +5,7 @@
 <link rel="stylesheet" href="/assets/theme/static-bundle.css">
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#17392a;background:#f4f8f5}
-*{box-sizing:border-box}body{margin:0}.order-edge{background:#123e2c;color:white;padding:18px max(18px,calc((100vw - 1100px)/2))}
-.order-edge a{color:white}.shell a{color:#156346}#sm-chrome-header:has(.smh)+.order-edge{display:none}.shell{max-width:1100px;margin:auto;padding:25px 18px}
+*{box-sizing:border-box}body{margin:0}.shell a{color:#156346}.shell{max-width:1100px;margin:auto;padding:25px 18px}
 .shell h1{font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 12px}
 .shell p{line-height:1.55}.note{color:#52635a;font-size:.91rem}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
@@ -28,10 +27,8 @@
 .shell .sm-qr-reference button{margin:6px 7px 6px 0}
 .shell .sm-qr-reference p{overflow-wrap:anywhere}
 @media(max-width:750px){.columns,.two{grid-template-columns:1fr}.panel{padding:16px}}
-.order-edge:has(+#sm-chrome-footer .smf){display:none}
 </style></head>
-<body><div id="sm-chrome-header" data-prefix="/"></div>
-<header class="order-edge"><a href="/">Sasta Milaga</a> · <a href="/shop/">Continue shopping</a></header>
+<body><div id="sm-chrome-header" data-prefix="../"><header class="sm-fallback-head"><a href="../"><img src="../assets/brand/logo-46.png" width="171" height="46" alt="Sasta Milaga"></a></header></div>
 <main class="shell">
 <h1>Checkout</h1>
 <p class="note">Review local and global items together. Choose PayPal, debit/credit card, Cash on Delivery, or a shipping quotation. Card details are entered only on PayPal. Stock and payment receipt are confirmed before dispatch; customs duties may be charged separately by your destination.</p>
@@ -69,14 +66,13 @@
 <p class="note">Payment opens only after your order details have been saved. If a supplier rate is unavailable, choose a quotation. PayPal decides whether guest card payment is available to you.</p>
 </form><div id="sm-request-status" class="status" role="status" aria-live="polite">Loading your items…</div><div class="row-controls" style="margin-top:12px;flex-wrap:wrap"><button type="button" id="sm-copy-reference" hidden>Copy request reference</button><a id="sm-help-reference" hidden target="_blank" rel="noopener noreferrer" href="#" style="padding:11px 15px">Ask staff to check reference</a></div>
 </section></div></main>
-<footer class="order-edge">© Sasta Milaga · Local &amp; global checkout · <a href="/">Home</a></footer>
 <div id="sm-chrome-footer"></div>
 <script src="/assets/js/chrome.js" defer></script>
 <script src="/assets/js/config.js?v=limit-20261230b" defer></script>
 <script src="/assets/js/order-cart.js" defer></script>
 <script src="/assets/js/paypal-payment-link.js?v=purchase-20261122" defer></script>
 <script src="/assets/js/checkout-pricing.js?v=limit-20261230b" defer></script>
-<script src="/assets/js/order-page.js?v=cart-20270101b" defer></script>
+<script src="/assets/js/order-page.js?v=cart-20270101c" defer></script>
 <script src="/assets/js/order-reference-qr.js?v=20261122" defer></script>
 <script src="/assets/js/wordpress-checkout.js?v=compare-20261122" defer></script>
 </body></html>

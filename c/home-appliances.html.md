@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Home Appliances
 
-> Shop 4 Home Appliances products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 4 Home Appliances products at Sasta Milaga with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 4 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Home Appliances at Sasta Milaga: 166 products with prices from Rs 256 to Rs 8,76
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Haircare](https://sastamilaga.com/c/haircare.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html)
+
+## Products in Home Appliances
 
 ### [Electric Kitchen Instant Water Heater Tap – Instant Hot Water Faucet | Fast Heating Tankless Faucet](https://sastamilaga.com/p/electric-kitchen-instant-water-heater-tap-instant-hot-water-faucet-fast-heating-hhc-3753182.html)
 

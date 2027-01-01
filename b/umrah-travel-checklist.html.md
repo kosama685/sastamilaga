@@ -68,6 +68,6 @@ Search Umrah flights and hotels Travel & outdoor products
 
 3 December 2026
 
-**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
+**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Global items ship to eligible destinations · WhatsApp support
 
 Start shopping

@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Home
 
-> Shop 191 Home products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 191 Home products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 191 products · page 1 of 2. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Home at Sasta Milaga: 191 products with prices from Rs 115 to Rs 5,265, includin
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
+
+## Products in Home
 
 ### [Temperature Display Thermos Water Bottle 500ML Stainless Steel Insulated Hot and Cold Flask with LED Display (Random Colors)](https://sastamilaga.com/p/temperature-display-thermos-water-bottle-500ml-stainless-steel-insulated-hot-and-ho-4-00-00-4.html)
 

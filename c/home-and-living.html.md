@@ -3,15 +3,21 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Home & Living
 
-> Shop 4,933 Home & Living products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop home decor, kitchenware and household essentials in Pakistan. Cash on delivery is available for local orders; check delivery details at checkout.
 
 4,933 products · page 1 of 42. Filter by price, store and stock.
 
 Home & Living at Sasta Milaga: 4,933 products with prices from Rs 59 to Rs 11,010, including wall, art, home, decor, wooden.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+This Home & Living collection includes wall art, home decor and everyday household products. Consider where you plan to use an item before comparing listings. Look at the dimensions, materials, colour and quantity where supplied. For decorative pieces, compare the available styles with your space; for household items, check the stated purpose and size. Product photographs are useful for comparison, but the selected option and listing details matter.
 
-**Related categories:** [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Automotive](https://sastamilaga.com/c/automotive.html)
+This local collection is intended for delivery within Pakistan. Open an item to review its listed options, choose the quantity and use Add to cart or Buy Now. Confirm the product details and final delivery charge for your address before placing the order. Eligible local items use cash on delivery with checkout in PKR. Review the applicable returns terms rather than assuming every purchase is automatically returnable.
+
+If you also browse global supplier items, check which collection each product belongs to; local and global products use separate compatible checkouts.
+
+**Related categories:** [home décor and decorative items](https://sastamilaga.com/c/home-decor.html) · [kitchen and dining essentials](https://sastamilaga.com/c/kitchen-and-dining.html) · [household cleaning and organisation](https://sastamilaga.com/c/cleaning-and-organization.html)
+
+## Products in Home & Living
 
 ### [Mashallah Tabarakallah Premium Acrylic Wall Hanging – Large 12x24 Inch Islamic Wall Art with Metal Chain](https://sastamilaga.com/p/mashallah-tabarakallah-premium-acrylic-wall-hanging-large-12x24-inch-islamic-wal-hhc-3759874.html)
 
@@ -255,36 +261,22 @@ Cash on delivery may be available for eligible local orders. Delivery is Rs 250,
 
 ## Questions about Home & Living
 
-### How many Home & Living products does Sasta Milaga list?
+### What can I browse in Home & Living?
 
-Sasta Milaga lists 4,933 Home & Living products in this category, priced in PKR.
+This collection includes wall art, home decor and everyday household products. Check the individual listing for the exact product and selected option.
 
-### How much is delivery in Pakistan?
+### How do I place an order?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+Open the product page, select an available option and quantity, then use Add to cart or Buy Now. Check delivery details and the final total before confirming.
 
-### Can I pay cash on delivery?
+### Where can these products be delivered?
 
-Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
-
-### Can I return a product?
-
-You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
-
-## Questions about Home & Living
-
-### How many Home & Living products does Sasta Milaga list?
-
-Sasta Milaga lists 4,933 Home & Living products in this category, priced in PKR.
-
-### How much is delivery in Pakistan?
-
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+This is a local collection for delivery within Pakistan. Confirm the delivery options and charge for your address before ordering.
 
 ### Can I pay cash on delivery?
 
-Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
+Eligible Sasta Milaga Local products use cash on delivery in Pakistan, with checkout in PKR. Global products require a separate compatible checkout.
 
-### Can I return a product?
+### Can I return an item?
 
-You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+Check the returns policy for the applicable eligibility, time limits and procedure before ordering.

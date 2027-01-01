@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Paint & Renovation
 
-> Shop 1 Paint & Renovation products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop Paint & Renovation products with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 1 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Paint & Renovation at Sasta Milaga: 54 products with prices from Rs 122 to Rs 2,
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Personalized Gifts](https://sastamilaga.com/c/personalized-gifts.html) · [Home Decor](https://sastamilaga.com/c/home-decor.html) · [Cameras & Photography](https://sastamilaga.com/c/cameras-and-photography.html) · [Dolls & Action Figures](https://sastamilaga.com/c/dolls-and-action-figures.html)
+
+## Products in Paint & Renovation
 
 ### [Roller Pattern Set – Paint Roller with Textured Design for Wall Decoration (6 Inch)](https://sastamilaga.com/p/roller-pattern-set-paint-roller-with-textured-design-for-wall-decoration-6-inch-hhc-3757807.html)
 

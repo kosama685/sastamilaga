@@ -169,6 +169,6 @@ The best computers & laptops in Pakistan offer a range of options to suit differ
 
 11 November 2026
 
-**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Worldwide delivery on global items · WhatsApp support
+**Shop and travel with Sasta Milaga** Cash on delivery in Pakistan · Global items ship to eligible destinations · WhatsApp support
 
 Start shopping

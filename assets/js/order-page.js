@@ -29,7 +29,7 @@ function paymentUI(){
  submit.disabled=submitting||confirmed||pricingBusy||(paying()&&!currentPrice());
  submit.textContent=paying()?(preference.value==='card'?'Save order and pay by card':'Save order and pay with PayPal'):'Send order request';
 }
-form.addEventListener('input',function(){saveDraft();paymentUI()});
+form.addEventListener('input',function(){saveDraft();renderTotals(cart.get(),cart.totals());paymentUI()});
 function clearOldTotal(){if(paymentTotal&&paying()&&!currentPrice())paymentTotal.textContent='Calculate your current shipping and USD total before payment.';}
 form.addEventListener('change',function(){saveDraft();clearOldTotal();paymentUI()});
 if(checkTotal)checkTotal.addEventListener('click',async function(){
@@ -68,6 +68,16 @@ function referenceHelp(id){
 function money(n,c){return new Intl.NumberFormat('en-US',{style:'currency',currency:c,numberingSystem:'latn',currencyDisplay:'symbol'}).format(n)}
 function reference(){if(ref)return ref;try{var saved=sessionStorage.getItem(REF_KEY);if(/^SM-REQ-[A-F0-9]{20}$/.test(saved||'')){ref=saved;return ref}}catch(e){}var a=new Uint8Array(10);crypto.getRandomValues(a);ref='SM-REQ-'+Array.from(a).map(function(x){return x.toString(16).padStart(2,'0')}).join('').toUpperCase();try{sessionStorage.setItem(REF_KEY,ref)}catch(e){}return ref}
 function element(tag,text){var e=document.createElement(tag);if(text!=null)e.textContent=String(text);return e}
+// Local items leave Pakistan only with a quotation, so the PKR delivery rate does not apply there.
+function localAbroad(){return cart.get().some(function(r){return r.type==='local'})&&validCountry()&&destination()!=='PK'}
+function renderTotals(rows,totals){
+ var parts=[],local=totals.local;
+ if(local.unpricedOptionCount)parts.push('Pakistan items: '+local.unpricedOptionCount+' option(s) need a price. Delivery requires confirmation.');
+ else if(local.subtotal>0)parts.push('Pakistan items: '+money(local.subtotal,'PKR')+(localAbroad()?'. Delivery outside Pakistan needs a quotation.':' + delivery '+(local.shippingEstimate?money(local.shippingEstimate,'PKR'):'free')+' = '+money(local.totalEstimate,'PKR')+'.'));
+ if(hasCJ())parts.push('Global items: '+money(totals.cj.productSubtotalEstimate,'USD')+' estimated, before shipping and taxes.'+(totals.cj.unpricedOptionCount?' '+totals.cj.unpricedOptionCount+' option(s) need a price.':''));
+ if(rows.length)parts.push('The final total is confirmed before you pay.');
+ totalsEl.textContent=parts.join(' ');
+}
 function render(){
  var rows=cart.get(),totals=cart.totals();rowsEl.replaceChildren();
  rows.forEach(function(r){
@@ -78,12 +88,7 @@ function render(){
    var remove=element('button','Remove');remove.type='button';remove.addEventListener('click',function(){cart.remove(cart.key(r));render()});
    controls.append(qty,remove);wrap.append(title,meta,controls);rowsEl.append(wrap);
  });
- var parts=[];
- if(totals.local.unpricedOptionCount)parts.push('Pakistan items: '+totals.local.unpricedOptionCount+' option(s) need a price. Delivery requires confirmation.');
- else if(totals.local.subtotal>0)parts.push('Pakistan items: '+money(totals.local.subtotal,'PKR')+' + delivery '+(totals.local.shippingEstimate?money(totals.local.shippingEstimate,'PKR'):'free')+' = '+money(totals.local.totalEstimate,'PKR')+'.');
- if(hasCJ())parts.push('Global items: '+money(totals.cj.productSubtotalEstimate,'USD')+' estimated, before shipping and taxes.'+(totals.cj.unpricedOptionCount?' '+totals.cj.unpricedOptionCount+' option(s) need a price.':''));
- if(rows.length)parts.push('The final total is confirmed before you pay.');
- totalsEl.textContent=parts.join(' ');
+ renderTotals(rows,totals);
  form.hidden=rows.length===0||confirmed;
  if(!rows.length&&!confirmed)status.textContent='Your cart is empty.';
  else if(!confirmed&&!submitting)status.textContent='Review your items and delivery details, then choose your payment method.';
@@ -117,7 +122,7 @@ form.addEventListener('submit',async function(e){
  values.set('order_id',id);values.set('subject','Sasta Milaga order request '+id);
  // Customer-submitted values are evidence for staff review, never authoritative prices or stock.
  values.set('order_items_json',JSON.stringify(cart.get().map(function(r){return {id:r.id,sku:r.sku,name:r.name,type:r.type,variant_id:r.vkey,variant_name:r.vname,attributes:r.attributes,quantity:r.qty,unit_estimate:r.unit,currency:r.currency,price_status:r.priceStatus,url:r.url};})));
- values.set('shipping_quote_status',paying()?'QUOTED_IN_USD_TOTAL':hasCJ()?'SUPPLIER_QUOTE_REQUIRED':'LOCAL_RATE_INDICATIVE_STAFF_VERIFICATION_REQUIRED');
+ values.set('shipping_quote_status',paying()?'QUOTED_IN_USD_TOTAL':hasCJ()?'SUPPLIER_QUOTE_REQUIRED':localAbroad()?'LOCAL_ITEMS_OUTSIDE_PAKISTAN_QUOTE_REQUIRED':'LOCAL_RATE_INDICATIVE_STAFF_VERIFICATION_REQUIRED');
  var deliveryCountry=String(form.elements.country.value||'').toUpperCase();
  var incompatibleLocal=cart.get().some(function(r){return r.type==='local'})&&deliveryCountry!=='PK';
  values.set('destination_eligibility',incompatibleLocal?'LOCAL_ITEMS_OUTSIDE_PAKISTAN_REQUIRE_MANUAL_AVAILABILITY_CHECK':'DELIVERY_PENDING_STAFF_CONFIRMATION');
@@ -128,12 +133,12 @@ form.addEventListener('submit',async function(e){
  if(referral&&/^[A-Za-z0-9_-]{4,64}$/.test(referral))values.set('referral_code_unverified',referral);
  values.set('source','Sasta Milaga opt-in static request page');values.set('order_items',cart.message());
  values.set('order_local_subtotal_pkr',totals.local.subtotal.toFixed(2));
- values.set('order_local_delivery_estimate_pkr',totals.local.shippingEstimate===null?'UNVERIFIED':totals.local.shippingEstimate.toFixed(2));
+ values.set('order_local_delivery_estimate_pkr',localAbroad()||totals.local.shippingEstimate===null?'UNVERIFIED':totals.local.shippingEstimate.toFixed(2));
  values.set('order_global_product_estimate_usd',totals.cj.productSubtotalEstimate.toFixed(2));
  values.set('order_global_unpriced_option_count',String(totals.cj.unpricedOptionCount||0));
  values.set('payment_status','NOT_PAID');
  values.set('fulfilment_status','UNCONFIRMED');
- values.set('request_type',hasCJ()?'Mixed local/CJ enquiry: verify each shipment before quote or payment':'Pakistan local enquiry: COD only if staff accepts');
+ values.set('request_type',hasCJ()?(cart.get().some(function(r){return r.type==='local'})?'Mixed local/CJ':'Global')+' enquiry: verify each shipment before quote or payment':localAbroad()?'Local items outside Pakistan: confirm availability and delivery before payment':'Pakistan local enquiry: COD only if staff accepts');
  submitting=true;submit.disabled=true;status.textContent='Sending request securely…';
  try{
   // Independent copies; only explicit JSON acknowledgement counts for Apps Script.

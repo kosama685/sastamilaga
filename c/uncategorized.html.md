@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Uncategorized
 
-> Shop 102 Uncategorized products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 102 Uncategorized products at Sasta Milaga with prices in PKR. Cash on delivery may be available for eligible local orders. Check delivery before ordering.
 
 102 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Uncategorized at Sasta Milaga: 102 products with prices from Rs 150 to Rs 6,377,
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids & Baby Wear](https://sastamilaga.com/c/kids-and-baby-wear.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Chemicals & Raw Materials](https://sastamilaga.com/c/chemicals-and-raw-materials.html)
+
+## Products in Uncategorized
 
 ### [Kids Batman Costume for Kids – Superhero Dress-Up Set with Mask, Cape, Shirt & Trouser | Fancy Dress Costume for Birthday - 9-10 year](https://sastamilaga.com/p/kids-batman-costume-for-kids-superhero-dress-up-set-with-mask-cape-shirt-trouser-shp-b5eece0a110e5415.html)
 

@@ -3,15 +3,21 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Health & Beauty
 
-> Shop 4,445 Health & Beauty products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop skincare, beauty and personal care products in Pakistan. Local orders offer cash on delivery; check delivery options at checkout.
 
 4,445 products · page 1 of 38. Filter by price, store and stock.
 
 Health & Beauty at Sasta Milaga: 4,445 products with prices from Rs 59 to Rs 10,589, including skin, hair, care, cream, face.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+This Health & Beauty collection includes skin care, hair care and personal care products. Compare the intended use, ingredients or materials where listed, quantity and available product options. For items used on skin or hair, read the product information and any instructions supplied with the listing rather than assuming that similarly named items are identical. Do not infer health benefits from a picture or a product name.
 
-**Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Automotive](https://sastamilaga.com/c/automotive.html)
+This local collection is intended for delivery within Pakistan. Open an item to review its listed options, choose the quantity and use Add to cart or Buy Now. Confirm the product details and final delivery charge for your address before placing the order. Eligible local items use cash on delivery with checkout in PKR. Review the applicable returns terms rather than assuming every purchase is automatically returnable.
+
+If you also browse global supplier items, check which collection each product belongs to; local and global products use separate compatible checkouts.
+
+**Related categories:** [beauty and cosmetics collection](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [personal care products](https://sastamilaga.com/c/personal-care-and-beauty.html) · [clothing and accessories](https://sastamilaga.com/c/fashion-and-apparel.html)
+
+## Products in Health & Beauty
 
 ### [Flawless 2 In 1 Eyebrow Trimmer Multi Attractive Color With USB Charging Cable And Cleaning Brush](https://sastamilaga.com/p/flawless-2-in-1-eyebrow-trimmer-multi-attractive-color-with-usb-charging-cable-a-hhc-3759913.html)
 
@@ -255,36 +261,22 @@ Cash on delivery may be available for eligible local orders. Delivery is Rs 250,
 
 ## Questions about Health & Beauty
 
-### How many Health & Beauty products does Sasta Milaga list?
+### What can I browse in Health & Beauty?
 
-Sasta Milaga lists 4,445 Health & Beauty products in this category, priced in PKR.
+This collection includes skin care, hair care and personal care products. Check the individual listing for the exact product and selected option.
 
-### How much is delivery in Pakistan?
+### How do I place an order?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+Open the product page, select an available option and quantity, then use Add to cart or Buy Now. Check delivery details and the final total before confirming.
 
-### Can I pay cash on delivery?
+### Where can these products be delivered?
 
-Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
-
-### Can I return a product?
-
-You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
-
-## Questions about Health & Beauty
-
-### How many Health & Beauty products does Sasta Milaga list?
-
-Sasta Milaga lists 4,445 Health & Beauty products in this category, priced in PKR.
-
-### How much is delivery in Pakistan?
-
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+This is a local collection for delivery within Pakistan. Confirm the delivery options and charge for your address before ordering.
 
 ### Can I pay cash on delivery?
 
-Cash on delivery may be available for Sasta Milaga Local products in Pakistan if your address is eligible; payment methods are confirmed at checkout.
+Eligible Sasta Milaga Local products use cash on delivery in Pakistan, with checkout in PKR. Global products require a separate compatible checkout.
 
-### Can I return a product?
+### Can I return an item?
 
-You can request a return within 7 days of receiving a Sasta Milaga Local product; support confirms eligibility. See the [returns page](https://sastamilaga.com/returns/) for the full terms.
+Check the returns policy for the applicable eligibility, time limits and procedure before ordering.

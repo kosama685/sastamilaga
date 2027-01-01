@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Video
 
-> Shop 38 Video products at Sasta Milaga with prices in PKR and cash on delivery if eligible.
+> Shop 38 Video products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
 
 38 products. Filter by price, store and stock.
 
@@ -12,6 +12,8 @@ Video at Sasta Milaga: 38 products with prices from Rs 385 to Rs 3,038, includin
 Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Cameras & Photography](https://sastamilaga.com/c/cameras-and-photography.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Airpods & Headsets](https://sastamilaga.com/c/airpods-and-headsets.html) · [Audio & Entertainment](https://sastamilaga.com/c/audio-and-entertainment.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html)
+
+## Products in Video
 
 ### [G63 Bluetooth Speaker with Wireless Charger | Atmosphere Wake-Up Light | Bedside Music Lamp | Multi-Mode Lighting](https://sastamilaga.com/p/g63-bluetooth-speaker-with-wireless-charger-atmosphere-wake-up-light-bedside-mus-sm-32-00-00-32.html)
 

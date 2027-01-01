@@ -28,8 +28,8 @@ export function cyrillicStrings(obj) {
 export const S = {
   en: {
     names: {germany: 'Germany', uk: 'UK', usa: 'USA', serbia: 'Serbia', 'saudi-arabia': 'Saudi Arabia', pakistan: 'Pakistan'},
-    title: 'Shop global items for delivery to {to} | Sasta Milaga',
-    desc: 'Choose an item, check shipping and the full total for delivery to {to}, then pay by prepaid checkout. Taxes and duties are not included in the price.',
+    title: 'Online Shopping & Delivery in {place} | Sasta Milaga',
+    desc: 'Choose an item, check shipping and the full total for delivery to {to}, then pay by prepaid checkout. Taxes and duties are not included.',
     pill: 'Global collection · {region}', h1: 'Global items, delivered to {to}', browse: 'Browse the global collection', check: 'Check my order',
     howH: 'How an order to {label} works',
     steps: [['Choose the item and option', 'Pick the colour, size or model on the product page. Each option can differ in price and stock.'],
@@ -74,7 +74,7 @@ export const S = {
   },
   de: {
     names: {germany: 'Deutschland', uk: 'Vereinigtes Königreich', usa: 'USA', serbia: 'Serbien', 'saudi-arabia': 'Saudi-Arabien', pakistan: 'Pakistan'},
-    title: 'Globale Artikel mit Lieferung nach {to} | Sasta Milaga',
+    title: 'Online-Shopping & Lieferung nach {to} | Sasta Milaga',
     desc: 'Artikel wählen, Versand und Gesamtbetrag für die Lieferung nach {to} prüfen und per Vorkasse bezahlen. Steuern und Zölle sind im Preis nicht enthalten.',
     pill: 'Globales Sortiment · {region}', h1: 'Globale Artikel, geliefert nach {to}', browse: 'Globales Sortiment ansehen', check: 'Meine Bestellung prüfen',
     howH: 'So läuft eine Bestellung nach {label} ab',
@@ -166,7 +166,7 @@ export const S = {
   },
   ar: {
     names: {germany: 'ألمانيا', uk: 'المملكة المتحدة', usa: 'الولايات المتحدة', serbia: 'صربيا', 'saudi-arabia': 'المملكة العربية السعودية', pakistan: 'باكستان'},
-    title: 'منتجات عالمية بالتوصيل إلى {to} | Sasta Milaga',
+    title: 'تسوق مع التوصيل إلى {to} | Sasta Milaga',
     desc: 'اختر المنتج وتحقق من الشحن والإجمالي الكامل للتوصيل إلى {to}، ثم ادفع مسبقًا. الضرائب والرسوم الجمركية غير مشمولة في السعر.',
     pill: 'المجموعة العالمية · {region}', h1: 'منتجات عالمية تصلك إلى {to}', browse: 'تصفح المجموعة العالمية', check: 'تحقق من طلبي',
     howH: 'كيف يتم الطلب إلى {label}',
