@@ -139,3 +139,5 @@
 @media(prefers-reduced-motion:reduce){.sml *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .smx-category-book{width:74px;height:66px}.smx-category-more{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#e5f6e8;color:#008129;font-size:2rem;letter-spacing:2px}
+/* Nastaliq needs taller lines, or the two hero lines overlap. */
+.sml[dir=rtl] .smx-scenic h1:lang(ur),.sml[dir=rtl] .smx-scenic h1:lang(ur) span{line-height:1.75;letter-spacing:0}

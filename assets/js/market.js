@@ -253,12 +253,12 @@
     return {
       local: local,
       trust: 'Shopping for ' + name + ' · ' + (currency === 'PKR' ? 'prices' : 'estimated prices') + ' in ' + currency,
-      lead: local ? 'Fashion, beauty, gadgets and kitchen basics in one shop. You can pay cash at the door for eligible local items. Delivery on local orders is Rs 250, and it\'s free once they pass Rs 5,000.' : 'Explore global fashion, beauty, electronics and home essentials with estimated prices in ' + currency + '. Shipping availability and charges are confirmed for your address before you order.',
-      returns: local ? 'Local item damaged or wrong? Tell us within 7 days. The returns policy covers the rest.' : 'Check eligibility and time limits in our returns policy.',
+      lead: local ? 'Online shopping: discover local and global products. Select your destination and check product availability, delivery charges and payment options before ordering.' : 'Explore global fashion, beauty, electronics and home essentials with estimated prices in ' + currency + '. Shipping availability and charges are confirmed for your address before you order.',
+      returns: 'Check eligibility and time limits in our returns policy.',
       order: local ? 'Pay cash on delivery for eligible local items. Global items are paid for in advance.' : 'Enter your delivery address and review available shipping and prepaid payment options before placing your order.',
       delivery: local ? 'Local orders cost Rs 250 to deliver in Pakistan, or nothing once they pass Rs 5,000. Shipping on global items is separate, and you see it before you pay.' : 'Delivery charges depend on your products and address. Check shipping availability and the final total before ordering.',
       payment: local ? 'Yes. Cash on delivery is available for eligible local items in Pakistan. Global items have to be paid for in advance, because an overseas supplier ships them.' : 'Global products require prepaid payment. Checkout confirms the available payment methods and payment currency.',
-      cta: local ? 'Pick something you\'ll actually use, check the delivery cost for your address, and order when you\'re happy with the total.' : 'Explore products for your destination. Review availability, payment and delivery details before ordering.'
+      cta: local ? 'Choose products for your destination and compare availability, payment and delivery details before completing your order.' : 'Explore products for your destination. Review availability, payment and delivery details before ordering.'
     };
   }
   var originalLinks = new WeakMap(), originalRoutes = new WeakMap(), originalStacks = new WeakMap();

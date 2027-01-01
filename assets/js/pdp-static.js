@@ -49,8 +49,8 @@
     if (!G) buy.insertBefore(qtyBox, actions); if (total) buy.insertBefore(total, actions);
     function qty() { return Math.max(1, Number((document.getElementById('pdpQty') || {}).textContent) || 1); }
     function paint() {
-      if (!total) return; var q = qty(), sub = unit * q, del = sub > free ? 0 : fee;
-      total.innerHTML = '<dl><div><dt>Price × ' + q + '</dt><dd>' + PKR.format(sub) + '</dd></div><div><dt>Delivery in Pakistan</dt><dd>' + (del ? PKR.format(del) : 'Free') + '</dd></div><div class="sm-total__sum"><dt>Total</dt><dd>' + PKR.format(sub + del) + '</dd></div></dl><small>Cash on delivery. ' + (sub > free ? 'Your order qualifies for free delivery.' : 'Add ' + PKR.format(free - sub + 1) + ' more for free delivery.') + '</small>';
+      if (!total) return; var q = qty(), sub = unit * q, del = sub >= free ? 0 : fee;
+      total.innerHTML = '<dl><div><dt>Price × ' + q + '</dt><dd>' + PKR.format(sub) + '</dd></div><div><dt>Delivery in Pakistan</dt><dd>' + (del ? PKR.format(del) : 'Free') + '</dd></div><div class="sm-total__sum"><dt>Total</dt><dd>' + PKR.format(sub + del) + '</dd></div></dl><small>Cash on delivery. ' + (sub >= free ? 'Your order qualifies for free delivery.' : 'Add ' + PKR.format(free - sub + 1) + ' more for free delivery.') + '</small>';
     }
     qtyBox.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button[data-q]'); if (!b) return; e.preventDefault(); document.getElementById('pdpQty').textContent = Math.max(1, qty() + Number(b.getAttribute('data-q'))); paint(); });
     paint();

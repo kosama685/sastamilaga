@@ -22,6 +22,18 @@ const ARROW = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24
 const ORDER_WA = '923343582295';
 const MSG = encodeURIComponent('Hello Sasta Milaga! I would like to enquire about an order. Destination country: [please specify]. Product URL/SKU: [please share]. Please confirm delivery availability, final price, shipping and payment options.');
 
+const UR = { au: 'آسٹریلیا / نیوزی لینڈ', us: 'امریکہ / کینیڈا', uk: 'برطانیہ', ie: 'آئرلینڈ / یورپ', hr: 'کروشیا', it: 'اٹلی', sg: 'سنگاپور', cn: 'چین', af: 'بوٹسوانا / افریقہ', in: 'بھارت', pk: 'پاکستان', gulf: 'خلیجی ممالک', eg: 'مصر' };
+
+/** The contact page directory in Urdu: same teams and numbers, translated labels. */
+export function waDirectoryUr() {
+  let html = waDirectory('page')
+    .replace(/(<h2 id="smwa-h-page">).*?<\/h2><p>.*?<\/p>/, '$1دنیا بھر کے لیے <em>فون اور واٹس ایپ</em></h2><p>ہم ہر ملک کے گاہکوں کے ساتھ کام کرتے ہیں۔ نیچے اپنی علاقائی ٹیم منتخب کریں یا کسی بھی شہر کے لیے پیغام بھیجیں۔</p>')
+    .replace('<span>WhatsApp orders worldwide:', '<span>دنیا بھر سے واٹس ایپ آرڈر:')
+    .replaceAll('<span>Message on WhatsApp</span>', '<span>واٹس ایپ پر پیغام بھیجیں</span>');
+  for (const r of REGIONS) html = html.replace(`<strong>${r.name}</strong>`, `<strong>${UR[r.k]}</strong>`).replace(`about an order to ${r.name} on`, `about an order to ${UR[r.k]} on`);
+  return html.replace(/aria-label="Ask Sasta Milaga about an order to (.*?) on WhatsApp (\+\d+)"/g, 'aria-label="$1 کے آرڈر کے بارے میں واٹس ایپ پر پیغام بھیجیں، $2"');
+}
+
 export function waDirectory(variant) {
   const id = `smwa-h-${variant}`;
   const cards = REGIONS.map(r => `<li class="smwa__card" data-region="${r.k}"><img class="smwa__flag" src="https://flagcdn.com/w40/${r.flag}.png" srcset="https://flagcdn.com/w80/${r.flag}.png 2x" width="30" height="20" alt="" loading="lazy" decoding="async"><div class="smwa__txt"><strong>${r.name}</strong><a class="smwa__num" href="tel:+${r.n}" dir="ltr">${PH}<span>${r.t}</span></a></div><a class="smwa__btn" href="https://wa.me/${ORDER_WA}?text=${MSG}" target="_blank" rel="noopener" aria-label="Ask Sasta Milaga about an order to ${r.name} on WhatsApp +${ORDER_WA}">${WA}<span>Message on WhatsApp</span>${ARROW}</a></li>`).join('');

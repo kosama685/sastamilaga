@@ -1521,8 +1521,8 @@ function renderPDP(handle) {
 function updatePdpTotal() {
   const el = document.getElementById('pdpTotal'); if (!el) return;
   const unit = Number(el.dataset.unit) || 0, free = Number(el.dataset.free), fee = Number(el.dataset.fee), q = Math.max(1, Number((document.getElementById('qty') || {}).textContent || 1) || 1);
-  const sub = unit * q, del = sub > free ? 0 : fee;
-  el.innerHTML = `<dl><div><dt>Price × ${q}</dt><dd>${PKR.format(sub)}</dd></div><div><dt>Delivery in Pakistan</dt><dd>${del ? PKR.format(del) : 'Free'}</dd></div><div class="sm-total__sum"><dt>Total</dt><dd>${PKR.format(sub + del)}</dd></div></dl><small>Cash on delivery. ${sub > free ? 'Your order qualifies for free delivery.' : `Add ${PKR.format(free - sub + 1)} more for free delivery.`}</small>`;
+  const sub = unit * q, del = sub >= free ? 0 : fee;
+  el.innerHTML = `<dl><div><dt>Price × ${q}</dt><dd>${PKR.format(sub)}</dd></div><div><dt>Delivery in Pakistan</dt><dd>${del ? PKR.format(del) : 'Free'}</dd></div><div class="sm-total__sum"><dt>Total</dt><dd>${PKR.format(sub + del)}</dd></div></dl><small>Cash on delivery. ${sub >= free ? 'Your order qualifies for free delivery.' : `Add ${PKR.format(free - sub + 1)} more for free delivery.`}</small>`;
 }
 window.updatePdpTotal = updatePdpTotal;
 /* Add to cart and Save buttons: handled at window-capture, before the domain's site-wide click script (which swallows button clicks at document level) */
@@ -1766,7 +1766,7 @@ function globalBlock(G) {
 }
 function summaryBox(sub, onCheckout, G = [], country = checkoutInitialCountry(G)) {
   if (G.length) {
-    const C = window.SM_CONFIG || {}, hasLocal = sub > 0, delivery = !hasLocal ? 0 : (sub > (C.freeDeliveryFrom || 5000) ? 0 : (C.deliveryFee || 250));
+    const C = window.SM_CONFIG || {}, hasLocal = sub > 0, delivery = !hasLocal ? 0 : (sub >= (C.freeDeliveryFrom || 5000) ? 0 : (C.deliveryFee || 250));
     // Convert supplier carrier quotes only when a live, verified FX rate is already available.
     const fx = window.SMMarket && window.SMMarket.fx;
     const rates = G.map(x => {
@@ -1786,7 +1786,7 @@ function summaryBox(sub, onCheckout, G = [], country = checkoutInitialCountry(G)
       <p class="product-meta">Global supplier prices are estimates in USD. ${hasLocal ? 'Local items are separately priced in PKR. ' : ''}Taxes and import duties may apply. Review the converted payable amount before payment.</p></aside>`;
   }
   const C = window.SM_CONFIG || {};
-  const delivery = sub > (C.freeDeliveryFrom || 5000) ? 0 : (C.deliveryFee || 250);
+  const delivery = sub >= (C.freeDeliveryFrom || 5000) ? 0 : (C.deliveryFee || 250);
   const total    = sub + delivery;
   return `<aside class="summary-box">
     <h2 style="margin:0 0 14px">Order Summary</h2>
@@ -1854,7 +1854,7 @@ function renderCheckout() {
           ${globalBlock(G)}
         </section>
         <section class="sm-co-step" aria-labelledby="co-s2"><header><span class="sm-co-n">2</span><div><h2 id="co-s2">Delivery</h2><p>How your order reaches you</p></div></header>
-          <div class="sm-co-ship">${ico('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>')}<div><b>${G.length && !rows.length ? 'Global items ship from our supplier' : 'Standard delivery in Pakistan'}</b><small>${G.length && !rows.length ? 'Your shipping price and full payable amount are shown in the payment panel. Delivery time is an estimate.' : `Free over ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. Delivery time is confirmed on WhatsApp.`}</small></div><b class="sm-co-ship__p">${G.length && !rows.length ? 'Shown below' : (sub > freeFrom ? 'Free' : PKR.format(fee))}</b></div>
+          <div class="sm-co-ship">${ico('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>')}<div><b>${G.length && !rows.length ? 'Global items ship from our supplier' : 'Standard delivery in Pakistan'}</b><small>${G.length && !rows.length ? 'Your shipping price and full payable amount are shown in the payment panel. Delivery time is an estimate.' : `Free over ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. Delivery time is confirmed on WhatsApp.`}</small></div><b class="sm-co-ship__p">${G.length && !rows.length ? 'Shown below' : (sub >= freeFrom ? 'Free' : PKR.format(fee))}</b></div>
         </section>
         <section class="sm-co-step" aria-labelledby="co-s3"><header><span class="sm-co-n">3</span><div><h2 id="co-s3">Payment method</h2><p>Select a payment method</p></div></header>
           <div class="sm-co-tiles" role="radiogroup" aria-label="Payment method">${tiles.map((x, i) => `<button type="button" class="sm-co-tile" role="radio" aria-checked="${i ? 'false' : 'true'}" data-pm="${esc(x.v)}">${x.i}<span>${esc(x.t)}</span></button>`).join('')}</div>
@@ -1939,7 +1939,7 @@ function checkoutTotals() {
   const C = window.SM_CONFIG || {};
   const lines = getCart().map(x => ({ p: products.find(p => p.id === x.id), qty: x.qty })).filter(x => x.p);
   const sub = lines.reduce((a, x) => a + price(x.p) * x.qty, 0);
-  const delivery = sub > (C.freeDeliveryFrom || 5000) ? 0 : (C.deliveryFee || 250);
+  const delivery = sub >= (C.freeDeliveryFrom || 5000) ? 0 : (C.deliveryFee || 250);
   const gl = gLines(), dl = lines.length ? delivery : 0;
   return { lines, sub, delivery: dl, totalPkr: sub + dl, count: lines.length + gl.length };
 }
@@ -2205,7 +2205,7 @@ window.placeOrder = function (e, landing, trigger) {
   const orderId = 'SM-' + Date.now().toString(36).toUpperCase();
   const lines = getCart().map(x => ({ p: products.find(p => p.id === x.id), qty: x.qty })).filter(x => x.p);
   const sub = lines.reduce((a, x) => a + price(x.p) * x.qty, 0);
-  const delivery = !lines.length ? 0 : (sub > (C.freeDeliveryFrom || 5000) ? 0 : (C.deliveryFee || 250));
+  const delivery = !lines.length ? 0 : (sub >= (C.freeDeliveryFrom || 5000) ? 0 : (C.deliveryFee || 250));
   const totalPkr = sub + delivery, GL = payment ? payment.globalRows : gLines();
   data.set('order_id', orderId);
   data.set('order_items', lines.map(x => `${x.qty} x ${x.p.n} (SKU ${x.p.sku || x.p.id}) @ ${PKR.format(price(x.p))} = ${PKR.format(price(x.p) * x.qty)}\n${pageUrl(x.p)}`).join('\n\n'));

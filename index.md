@@ -5,7 +5,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 > Online shopping in Pakistan with cash on delivery on eligible local items. Rs 250 delivery, free above Rs 5,000. Browse fashion, beauty, gadgets and home.
 
-Fashion, beauty, gadgets and kitchen basics in one shop. You can pay cash at the door for eligible local items. Delivery on local orders is Rs 250, and it's free once they pass Rs 5,000.
+Online shopping: discover local and global products. Select your destination and check product availability, delivery charges and payment options before ordering.
 
 Shop now →
 
@@ -15,7 +15,7 @@ Browse categories
 
 - **Your shopping destination** Pakistan
 - **Check delivery availability** Depends on product and destination
-- **Returns & refunds** Local item damaged or wrong? Tell us within 7 days. The returns policy covers the rest.
+- **Returns & refunds** Check eligibility and time limits in our returns policy.
 - **WhatsApp support** Regional team response times vary
 
 Travel with Sasta Milaga
@@ -36,15 +36,15 @@ See the real size, the real colour and how it works before you spend a rupee.
 
 [All videos →](https://sastamilaga.com/videos/)
 
-## Shop by category
+## Browse online shopping categories
 
-Know what you're after? Jump straight to it.
+Find what you need, all in one place.
 
 View all →
 
 ## Fresh arrivals
 
-Just added. Worth a look before everyone else finds them.
+The newest products in the store.
 
 View all
 
@@ -52,7 +52,7 @@ Trending now
 
 ## Smart living made easy
 
-Phone accessories, small appliances and handy tech for daily use.
+Gadgets, mobile accessories and home appliances at everyday prices.
 
 [Explore tech](https://sastamilaga.com/c/electronics-and-appliances.html)
 
@@ -60,23 +60,23 @@ Self-care essentials
 
 ## Look good, feel great
 
-Restock the basics or try something new for your routine.
+Skincare, makeup and personal care from the brands you already use.
 
 [Shop beauty](https://sastamilaga.com/c/health-and-beauty.html)
 
 ## For your home
 
-Kitchen tools, décor and storage that make the house easier to run.
+Kitchen, décor, cleaning and organisation.
 
 [View all](https://sastamilaga.com/c/home-and-living.html)
 
-## Global products by category
+## Explore global products by category
 
 Loading the catalogue…
 
-### Watch global products in action
+### Supplier product videos — watch before you buy
 
-These clips come from the suppliers. Stock, price and delivery can change, so check the product page before you order.
+Real supplier video previews. Playback, stock, price and delivery depend on current supplier availability.
 
 [View all videos](https://sastamilaga.com/global/videos/)
 
@@ -96,11 +96,11 @@ Pay cash on delivery for eligible local items. Global items are paid for in adva
 
 Delivery time depends on the supplier and your address. You see the options before you commit.
 
-## How does online shopping in Pakistan work with Sasta Milaga?
+## How does online shopping at Sasta Milaga work?
 
 First, choose where the order is going. Local products ship within Pakistan, and eligible ones can be paid for in cash on delivery. Want something from further away? Browse our [global supplier catalogue](https://sastamilaga.com/c/global/index.html), pick your exact option and enter your address. Prices shown in your own currency are estimates, so go by the final total at checkout. Our [shopping and delivery FAQs](https://sastamilaga.com/faq/) explain the next steps.
 
-How big is the global catalogue? On 5 November 2026 it listed 451,812 supplier records across 572 categories and 16 category groups. That is a dated snapshot, not live stock or a promise that an item can ship today. Source: [supplier lookup manifest](https://sastamilaga.com/data/cj/lookup/manifest.json) and [category manifest](https://sastamilaga.com/data/cj/manifest.js).
+Our supplier discovery snapshot of 5 November 2026 contains 451,812 records across 572 categories and 16 category groups. These figures describe the historical catalogue, not live stock or products guaranteed to ship. Source: [supplier lookup manifest](https://sastamilaga.com/data/cj/lookup/manifest.json) and [category manifest](https://sastamilaga.com/data/cj/manifest.js).
 
 [Shipping & delivery](https://sastamilaga.com/shipping/) · [Returns & refunds](https://sastamilaga.com/returns/) · [How to order](https://sastamilaga.com/how-to-order/)
 
@@ -118,6 +118,6 @@ Message support as soon as you spot it, with a photo if you can. Returns on Sast
 
 ## More choices. *More smiles.*
 
-Pick something you'll actually use, check the delivery cost for your address, and order when you're happy with the total.
+Choose products for your destination and compare availability, payment and delivery details before completing your order.
 
 Start shopping →

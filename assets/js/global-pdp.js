@@ -425,7 +425,7 @@
     if (window.SMStore) return Promise.resolve(window.SMStore);
     if (storeLoading) return storeLoading;
     storeLoading = new Promise(function (resolve, reject) {
-      var s = document.createElement('script'); s.src = '/assets/js/woo-bridge.js?v=store-20261122b'; s.async = true;
+      var s = document.createElement('script'); s.src = '/assets/js/woo-bridge.js?v=cart-20270101'; s.async = true;
       s.onload = function () { window.SMStore ? resolve(window.SMStore) : reject(new Error('The cart did not start.')); };
       s.onerror = function () { reject(new Error('The cart could not be loaded.')); };
       document.head.appendChild(s);
