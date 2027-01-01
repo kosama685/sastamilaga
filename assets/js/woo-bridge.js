@@ -126,7 +126,7 @@
 
     // Links to the WordPress cart / checkout or the retired request cart open the static cart instead (not order-pay or other endpoints).
     var link = t.closest('a[href]');
-    if (link && !link.target && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+    if (link && !orderPage() && !link.target && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
       try {
         var u = new URL(link.getAttribute('href'), location.href), p = u.pathname.replace(/\/+$/, '/');
         if (u.origin === location.origin && !u.search && !u.hash && (p === '/cart/' || p === ROOT + 'cart/' || p === '/request-cart/' || p === ROOT + 'request-cart/' || p === '/checkout/' || p === ROOT + 'checkout/' || p === '/order/')) {
@@ -168,7 +168,14 @@
   /* Items saved in the request cart (localStorage "sm_order_cart_v1", /request-cart/ + /order/, live 22 Nov 20:12 until this release) move
      into this cart once, so nobody loses a basket. Only rows that are exact are moved: a local SKU without option attributes (app.js prices
      it from the catalogue) and a CJ option with its USD price. Anything else stays where it was, untouched. */
+  function orderPage() { return !!document.querySelector('#request-items,#sm-request-form'); }
   function adoptRequestCart() {
+    // /request-cart/ and /order/ show that cart themselves. WordPress also forwards /cart/ and /checkout/ there, so when it is
+    // empty but this cart has items, open this one instead of an empty page.
+    if (orderPage()) {
+      if (!read('sm_order_cart_v1').length && count() && !/[?&]payment=/.test(location.search)) location.replace(url(document.getElementById('sm-request-form') ? 'checkout' : 'cart'));
+      return;
+    }
     var old = read('sm_order_cart_v1'); if (!old.length) return;
     var keep = [], moved = 0;
     old.forEach(function (r) {

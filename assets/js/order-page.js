@@ -19,7 +19,11 @@ function postcode(){return String(form.elements.postal_code.value||'').trim()}
 function currentPrice(){return pricing&&pricing.cart===JSON.stringify(cart.get())&&pricing.country===destination()&&pricing.postalCode===postcode()&&Date.now()-pricing.checkedAt<10*60000}
 function saveDraft(){try{var draft={};new FormData(form).forEach(function(v,k){if(!['website','confirm_request'].includes(k))draft[k]=v});sessionStorage.setItem(DRAFT_KEY,JSON.stringify(draft))}catch(e){}}
 try{var draft=JSON.parse(sessionStorage.getItem(DRAFT_KEY)||'{}');Object.keys(draft).forEach(function(k){if(form.elements[k]&&!['website','confirm_request'].includes(k))form.elements[k].value=String(draft[k])});if(selectedCountry)form.elements.country.value=selectedCountry.toUpperCase()}catch(e){}
+// Cash on delivery: local items delivered in Pakistan only.
+function codAllowed(){return !hasCJ()&&(!validCountry()||destination()==='PK')}
 function paymentUI(){
+ var cod=preference.querySelector('option[value="cod"]');
+ if(cod){cod.disabled=!codAllowed();if(cod.disabled&&preference.value==='cod')preference.value='quote'}
  if(!checkTotal)return;
  checkTotal.hidden=!paying();checkTotal.disabled=pricingBusy||submitting;
  submit.disabled=submitting||confirmed||pricingBusy||(paying()&&!currentPrice());
@@ -68,14 +72,18 @@ function render(){
  var rows=cart.get(),totals=cart.totals();rowsEl.replaceChildren();
  rows.forEach(function(r){
    var wrap=element('div');wrap.className='request-row';
-   var title=element('strong',r.name);var meta=element('p',r.sku+(r.vname?' · '+r.vname:'')+' · '+(r.unit===null?'Quote required':money(r.unit,r.currency))+' each ('+(r.type==='cj'?'unconfirmed USD estimate':'PKR listing estimate')+')');
+   var title=element('strong',r.name);var meta=element('p',r.sku+(r.vname?' · '+r.vname:'')+' · '+(r.unit===null?'Quote required':money(r.unit,r.currency))+' each ('+(r.type==='cj'?'estimate':'listed price')+')');
    var controls=element('div');controls.className='row-controls';var qty=element('input');qty.type='number';qty.min='1';qty.max='99';qty.step='1';qty.value=r.qty;qty.setAttribute('aria-label','Quantity for '+r.name);
    qty.addEventListener('change',function(){var n=Number(qty.value);var done=cart.quantity(cart.key(r),n);if(!done.ok)status.textContent=done.message;render()});
    var remove=element('button','Remove');remove.type='button';remove.addEventListener('click',function(){cart.remove(cart.key(r));render()});
    controls.append(qty,remove);wrap.append(title,meta,controls);rowsEl.append(wrap);
  });
- totalsEl.textContent='Pakistan items: '+money(totals.local.subtotal,'PKR')+' + indicative delivery '+(totals.local.shippingEstimate===null?'requires confirmation':money(totals.local.shippingEstimate,'PKR'))+
-   ' · Unpriced Pakistan items: '+totals.local.unpricedOptionCount+' · Global quoted products: '+(totals.cj.unpricedOptionCount||0)+' option(s) requiring individual pricing; priced-product estimate '+money(totals.cj.productSubtotalEstimate,'USD')+' before shipping, taxes and supplier confirmation.';
+ var parts=[];
+ if(totals.local.unpricedOptionCount)parts.push('Pakistan items: '+totals.local.unpricedOptionCount+' option(s) need a price. Delivery requires confirmation.');
+ else if(totals.local.subtotal>0)parts.push('Pakistan items: '+money(totals.local.subtotal,'PKR')+' + delivery '+(totals.local.shippingEstimate?money(totals.local.shippingEstimate,'PKR'):'free')+' = '+money(totals.local.totalEstimate,'PKR')+'.');
+ if(hasCJ())parts.push('Global items: '+money(totals.cj.productSubtotalEstimate,'USD')+' estimated, before shipping and taxes.'+(totals.cj.unpricedOptionCount?' '+totals.cj.unpricedOptionCount+' option(s) need a price.':''));
+ if(rows.length)parts.push('The final total is confirmed before you pay.');
+ totalsEl.textContent=parts.join(' ');
  form.hidden=rows.length===0||confirmed;
  if(!rows.length&&!confirmed)status.textContent='Your cart is empty.';
  else if(!confirmed&&!submitting)status.textContent='Review your items and delivery details, then choose your payment method.';
@@ -88,7 +96,7 @@ form.addEventListener('submit',async function(e){
  if(!cart.count()){status.textContent='Your request cart is empty.';return}
  if(!validCountry()){status.textContent='Enter a valid two-letter destination country code.';return}
  if(form.elements.website.value){status.textContent='Your request was not sent.';return}
- if(preference.value==='cod'&&(hasCJ()||destination()!=='PK')){status.textContent='COD is available for local delivery in Pakistan. Choose PayPal/card or request a quotation for this cart.';return}
+ if(preference.value==='cod'&&(!codAllowed()||destination()!=='PK')){status.textContent='COD is available for local delivery in Pakistan. Choose PayPal/card or request a quotation for this cart.';return}
  if(paying()&&!currentPrice()){status.textContent='Calculate shipping and the current USD total before payment.';paymentUI();return}
  // An acknowledged PayPal invoice can be resumed without submitting a second order.
  if(paying()&&showPending()){status.textContent+=' Use Continue payment above to resume the saved invoice.';return}
@@ -109,7 +117,7 @@ form.addEventListener('submit',async function(e){
  values.set('order_id',id);values.set('subject','Sasta Milaga order request '+id);
  // Customer-submitted values are evidence for staff review, never authoritative prices or stock.
  values.set('order_items_json',JSON.stringify(cart.get().map(function(r){return {id:r.id,sku:r.sku,name:r.name,type:r.type,variant_id:r.vkey,variant_name:r.vname,attributes:r.attributes,quantity:r.qty,unit_estimate:r.unit,currency:r.currency,price_status:r.priceStatus,url:r.url};})));
- values.set('shipping_quote_status',hasCJ()?'SUPPLIER_QUOTE_REQUIRED':'LOCAL_RATE_INDICATIVE_STAFF_VERIFICATION_REQUIRED');
+ values.set('shipping_quote_status',paying()?'QUOTED_IN_USD_TOTAL':hasCJ()?'SUPPLIER_QUOTE_REQUIRED':'LOCAL_RATE_INDICATIVE_STAFF_VERIFICATION_REQUIRED');
  var deliveryCountry=String(form.elements.country.value||'').toUpperCase();
  var incompatibleLocal=cart.get().some(function(r){return r.type==='local'})&&deliveryCountry!=='PK';
  values.set('destination_eligibility',incompatibleLocal?'LOCAL_ITEMS_OUTSIDE_PAKISTAN_REQUIRE_MANUAL_AVAILABILITY_CHECK':'DELIVERY_PENDING_STAFF_CONFIRMATION');

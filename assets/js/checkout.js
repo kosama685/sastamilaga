@@ -30,7 +30,7 @@
   function totals() {
     const rows = A.getCart().map(x => ({ p: A.products.find(p => p.id === x.id), qty: x.qty })).filter(x => x.p && A.price(x.p));
     const sub = rows.reduce((a, x) => a + A.price(x.p) * x.qty, 0);
-    const delivery = sub > (C.freeDeliveryFrom || 5000) ? 0 : (C.deliveryFee || 250);
+    const delivery = sub >= (C.freeDeliveryFrom || 5000) ? 0 : (C.deliveryFee || 250);
     return { rows, sub, delivery, total: sub + delivery };
   }
 
