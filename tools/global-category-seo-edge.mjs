@@ -23,7 +23,7 @@ function guide(c){
  '<h3>What is included in the final price?</h3><p>Catalogue prices are estimates. Confirm selected variants, live stock, freight, taxes where applicable and final currency before paying.</p>'+
  '<h3>How can I choose the right option?</h3><p>Compare the actual item photos, material and dimensions where supplied. Review the shipping and returns terms before submitting an order.</p>'+
  '<nav aria-label="Related product categories"><h3>Explore related categories</h3><ul>'+related+'</ul></nav>'+
- '<p><a href="'+STORE+'/worldwide-shopping/">Worldwide shopping guidance</a> · <a href="'+STORE+'/shipping/">Delivery information</a> · <a href="'+STORE+'/returns/">Returns and refunds</a> · <a href="'+STORE+'/c/global/index.html">All global categories</a></p></div></section>';
+ '<p><a href="'+STORE+'/shipping-to/">Worldwide shopping guidance</a> · <a href="'+STORE+'/shipping/">Delivery information</a> · <a href="'+STORE+'/returns/">Returns and refunds</a> · <a href="'+STORE+'/c/global/index.html">All global categories</a></p></div></section>';
 }
 export default {
  async fetch(request,env){

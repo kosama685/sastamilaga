@@ -3,6 +3,7 @@
   "routes": [
     {
       "rel": "shipping-to/germany/offers",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/germany/offers/",
       "market": "germany",
       "lang": "en",
@@ -17,6 +18,7 @@
     },
     {
       "rel": "shipping-to/germany/events",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/germany/events/",
       "market": "germany",
       "lang": "en",
@@ -31,6 +33,7 @@
     },
     {
       "rel": "shipping-to/germany/special-days",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/germany/special-days/",
       "market": "germany",
       "lang": "en",
@@ -45,6 +48,7 @@
     },
     {
       "rel": "shipping-to/germany/events/christmas",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/germany/events/christmas/",
       "market": "germany",
       "lang": "en",
@@ -61,6 +65,7 @@
     },
     {
       "rel": "shipping-to/germany/events/black-friday",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/germany/events/black-friday/",
       "market": "germany",
       "lang": "en",
@@ -77,6 +82,7 @@
     },
     {
       "rel": "shipping-to/germany/de/offers",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/germany/de/offers/",
       "market": "germany",
       "lang": "de-DE",
@@ -91,6 +97,7 @@
     },
     {
       "rel": "shipping-to/germany/de/events",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/germany/de/events/",
       "market": "germany",
       "lang": "de-DE",
@@ -105,6 +112,7 @@
     },
     {
       "rel": "shipping-to/germany/de/special-days",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/germany/de/special-days/",
       "market": "germany",
       "lang": "de-DE",
@@ -119,6 +127,7 @@
     },
     {
       "rel": "shipping-to/germany/de/events/christmas",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/germany/de/events/christmas/",
       "market": "germany",
       "lang": "de-DE",
@@ -135,6 +144,7 @@
     },
     {
       "rel": "shipping-to/germany/de/events/black-friday",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/germany/de/events/black-friday/",
       "market": "germany",
       "lang": "de-DE",
@@ -151,6 +161,7 @@
     },
     {
       "rel": "shipping-to/uk/offers",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/uk/offers/",
       "market": "uk",
       "lang": "en-GB",
@@ -165,6 +176,7 @@
     },
     {
       "rel": "shipping-to/uk/events",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/uk/events/",
       "market": "uk",
       "lang": "en-GB",
@@ -179,6 +191,7 @@
     },
     {
       "rel": "shipping-to/uk/special-days",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/uk/special-days/",
       "market": "uk",
       "lang": "en-GB",
@@ -193,6 +206,7 @@
     },
     {
       "rel": "shipping-to/uk/events/christmas",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/uk/events/christmas/",
       "market": "uk",
       "lang": "en-GB",
@@ -209,6 +223,7 @@
     },
     {
       "rel": "shipping-to/uk/events/black-friday",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/uk/events/black-friday/",
       "market": "uk",
       "lang": "en-GB",
@@ -225,6 +240,7 @@
     },
     {
       "rel": "shipping-to/usa/offers",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/usa/offers/",
       "market": "usa",
       "lang": "en-US",
@@ -239,6 +255,7 @@
     },
     {
       "rel": "shipping-to/usa/events",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/usa/events/",
       "market": "usa",
       "lang": "en-US",
@@ -253,6 +270,7 @@
     },
     {
       "rel": "shipping-to/usa/special-days",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/usa/special-days/",
       "market": "usa",
       "lang": "en-US",
@@ -267,6 +285,7 @@
     },
     {
       "rel": "shipping-to/usa/events/christmas",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/usa/events/christmas/",
       "market": "usa",
       "lang": "en-US",
@@ -283,6 +302,7 @@
     },
     {
       "rel": "shipping-to/usa/events/black-friday",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/usa/events/black-friday/",
       "market": "usa",
       "lang": "en-US",
@@ -299,6 +319,7 @@
     },
     {
       "rel": "shipping-to/serbia/offers",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/offers/",
       "market": "serbia",
       "lang": "en",
@@ -313,6 +334,7 @@
     },
     {
       "rel": "shipping-to/serbia/events",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/events/",
       "market": "serbia",
       "lang": "en",
@@ -327,6 +349,7 @@
     },
     {
       "rel": "shipping-to/serbia/special-days",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/special-days/",
       "market": "serbia",
       "lang": "en",
@@ -341,6 +364,7 @@
     },
     {
       "rel": "shipping-to/serbia/events/orthodox-christmas",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/events/orthodox-christmas/",
       "market": "serbia",
       "lang": "en",
@@ -356,6 +380,7 @@
     },
     {
       "rel": "shipping-to/serbia/events/slava",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/events/slava/",
       "market": "serbia",
       "lang": "en",
@@ -371,6 +396,7 @@
     },
     {
       "rel": "shipping-to/serbia/sr-latn/offers",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/sr-latn/offers/",
       "market": "serbia",
       "lang": "sr-Latn-RS",
@@ -385,6 +411,7 @@
     },
     {
       "rel": "shipping-to/serbia/sr-latn/events",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/sr-latn/events/",
       "market": "serbia",
       "lang": "sr-Latn-RS",
@@ -399,6 +426,7 @@
     },
     {
       "rel": "shipping-to/serbia/sr-latn/special-days",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/sr-latn/special-days/",
       "market": "serbia",
       "lang": "sr-Latn-RS",
@@ -413,6 +441,7 @@
     },
     {
       "rel": "shipping-to/serbia/sr-latn/events/orthodox-christmas",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/sr-latn/events/orthodox-christmas/",
       "market": "serbia",
       "lang": "sr-Latn-RS",
@@ -428,6 +457,7 @@
     },
     {
       "rel": "shipping-to/serbia/sr-latn/events/slava",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/sr-latn/events/slava/",
       "market": "serbia",
       "lang": "sr-Latn-RS",
@@ -443,6 +473,7 @@
     },
     {
       "rel": "shipping-to/serbia/sr-cyrl/offers",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/sr-cyrl/offers/",
       "market": "serbia",
       "lang": "sr-Cyrl-RS",
@@ -457,6 +488,7 @@
     },
     {
       "rel": "shipping-to/serbia/sr-cyrl/events",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/sr-cyrl/events/",
       "market": "serbia",
       "lang": "sr-Cyrl-RS",
@@ -471,6 +503,7 @@
     },
     {
       "rel": "shipping-to/serbia/sr-cyrl/special-days",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/sr-cyrl/special-days/",
       "market": "serbia",
       "lang": "sr-Cyrl-RS",
@@ -485,6 +518,7 @@
     },
     {
       "rel": "shipping-to/serbia/sr-cyrl/events/orthodox-christmas",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/sr-cyrl/events/orthodox-christmas/",
       "market": "serbia",
       "lang": "sr-Cyrl-RS",
@@ -500,6 +534,7 @@
     },
     {
       "rel": "shipping-to/serbia/sr-cyrl/events/slava",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/sr-cyrl/events/slava/",
       "market": "serbia",
       "lang": "sr-Cyrl-RS",
@@ -515,6 +550,7 @@
     },
     {
       "rel": "shipping-to/saudi-arabia/offers",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/saudi-arabia/offers/",
       "market": "saudi-arabia",
       "lang": "en-SA",
@@ -529,6 +565,7 @@
     },
     {
       "rel": "shipping-to/saudi-arabia/events",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/saudi-arabia/events/",
       "market": "saudi-arabia",
       "lang": "en-SA",
@@ -543,6 +580,7 @@
     },
     {
       "rel": "shipping-to/saudi-arabia/special-days",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/saudi-arabia/special-days/",
       "market": "saudi-arabia",
       "lang": "en-SA",
@@ -557,6 +595,7 @@
     },
     {
       "rel": "shipping-to/saudi-arabia/events/ramadan",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/saudi-arabia/events/ramadan/",
       "market": "saudi-arabia",
       "lang": "en-SA",
@@ -573,6 +612,7 @@
     },
     {
       "rel": "shipping-to/saudi-arabia/events/eid-al-fitr",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/saudi-arabia/events/eid-al-fitr/",
       "market": "saudi-arabia",
       "lang": "en-SA",
@@ -589,6 +629,7 @@
     },
     {
       "rel": "shipping-to/saudi-arabia/ar/offers",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/saudi-arabia/ar/offers/",
       "market": "saudi-arabia",
       "lang": "ar-SA",
@@ -603,6 +644,7 @@
     },
     {
       "rel": "shipping-to/saudi-arabia/ar/events",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/saudi-arabia/ar/events/",
       "market": "saudi-arabia",
       "lang": "ar-SA",
@@ -617,6 +659,7 @@
     },
     {
       "rel": "shipping-to/saudi-arabia/ar/special-days",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/saudi-arabia/ar/special-days/",
       "market": "saudi-arabia",
       "lang": "ar-SA",
@@ -631,6 +674,7 @@
     },
     {
       "rel": "shipping-to/saudi-arabia/ar/events/ramadan",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/saudi-arabia/ar/events/ramadan/",
       "market": "saudi-arabia",
       "lang": "ar-SA",
@@ -647,6 +691,7 @@
     },
     {
       "rel": "shipping-to/saudi-arabia/ar/events/eid-al-fitr",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/saudi-arabia/ar/events/eid-al-fitr/",
       "market": "saudi-arabia",
       "lang": "ar-SA",
@@ -663,6 +708,7 @@
     },
     {
       "rel": "pakistan/offers",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/pakistan/offers/",
       "market": "pakistan",
       "lang": "en",
@@ -677,6 +723,7 @@
     },
     {
       "rel": "pakistan/events",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/pakistan/events/",
       "market": "pakistan",
       "lang": "en",
@@ -691,6 +738,7 @@
     },
     {
       "rel": "pakistan/special-days",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/pakistan/special-days/",
       "market": "pakistan",
       "lang": "en",
@@ -705,6 +753,7 @@
     },
     {
       "rel": "pakistan/events/ramadan",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/pakistan/events/ramadan/",
       "market": "pakistan",
       "lang": "en",
@@ -721,6 +770,7 @@
     },
     {
       "rel": "pakistan/events/eid-al-fitr",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/pakistan/events/eid-al-fitr/",
       "market": "pakistan",
       "lang": "en",
@@ -737,6 +787,7 @@
     },
     {
       "rel": "ur/pakistan/offers",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/ur/pakistan/offers/",
       "market": "pakistan",
       "lang": "ur",
@@ -751,6 +802,7 @@
     },
     {
       "rel": "ur/pakistan/events",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/ur/pakistan/events/",
       "market": "pakistan",
       "lang": "ur",
@@ -765,6 +817,7 @@
     },
     {
       "rel": "ur/pakistan/special-days",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/ur/pakistan/special-days/",
       "market": "pakistan",
       "lang": "ur",
@@ -779,6 +832,7 @@
     },
     {
       "rel": "ur/pakistan/events/ramadan",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/ur/pakistan/events/ramadan/",
       "market": "pakistan",
       "lang": "ur",
@@ -795,6 +849,7 @@
     },
     {
       "rel": "ur/pakistan/events/eid-al-fitr",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/ur/pakistan/events/eid-al-fitr/",
       "market": "pakistan",
       "lang": "ur",
@@ -811,6 +866,7 @@
     },
     {
       "rel": "offers",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/offers/",
       "market": "hub",
       "lang": "en",
@@ -824,6 +880,7 @@
     },
     {
       "rel": "events",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/events/",
       "market": "hub",
       "lang": "en",
@@ -837,6 +894,7 @@
     },
     {
       "rel": "special-days",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/special-days/",
       "market": "hub",
       "lang": "en",

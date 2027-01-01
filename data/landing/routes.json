@@ -3,6 +3,7 @@
   "routes": [
     {
       "rel": "shipping-to/germany",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/germany/",
       "lang": "en",
       "dir": "ltr",
@@ -15,6 +16,7 @@
     },
     {
       "rel": "shipping-to/germany/de",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/germany/de/",
       "lang": "de-DE",
       "dir": "ltr",
@@ -27,6 +29,7 @@
     },
     {
       "rel": "shipping-to/uk",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/uk/",
       "lang": "en-GB",
       "dir": "ltr",
@@ -39,6 +42,7 @@
     },
     {
       "rel": "shipping-to/usa",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/usa/",
       "lang": "en-US",
       "dir": "ltr",
@@ -51,6 +55,7 @@
     },
     {
       "rel": "shipping-to/serbia",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/",
       "lang": "en",
       "dir": "ltr",
@@ -63,6 +68,7 @@
     },
     {
       "rel": "shipping-to/serbia/sr-latn",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/sr-latn/",
       "lang": "sr-Latn-RS",
       "dir": "ltr",
@@ -75,6 +81,7 @@
     },
     {
       "rel": "shipping-to/serbia/sr-cyrl",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/serbia/sr-cyrl/",
       "lang": "sr-Cyrl-RS",
       "dir": "ltr",
@@ -87,6 +94,7 @@
     },
     {
       "rel": "shipping-to/saudi-arabia",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/saudi-arabia/",
       "lang": "en-SA",
       "dir": "ltr",
@@ -99,6 +107,7 @@
     },
     {
       "rel": "shipping-to/saudi-arabia/ar",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/saudi-arabia/ar/",
       "lang": "ar-SA",
       "dir": "rtl",
@@ -111,6 +120,7 @@
     },
     {
       "rel": "pakistan",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/pakistan/",
       "lang": "en",
       "dir": "ltr",
@@ -122,6 +132,7 @@
     },
     {
       "rel": "ur/pakistan",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/ur/pakistan/",
       "lang": "ur",
       "dir": "rtl",
@@ -133,6 +144,7 @@
     },
     {
       "rel": "shipping-to",
+      "lastmod": "2027-01-01",
       "url": "https://sastamilaga.com/shipping-to/",
       "lang": "en",
       "dir": "ltr",

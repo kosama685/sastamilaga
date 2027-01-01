@@ -40,12 +40,19 @@ const prefixFor = rel => '../'.repeat(rel.split('/').filter(Boolean).length);
 const ROBOTS_ON = 'index, follow, max-image-preview:large', ROBOTS_OFF = 'noindex, follow';
 const written = [], routes = [];
 
+/* lastmod is the day the page last changed: an identical rebuild keeps the recorded date. */
+function pageLastmod(file, html, record, rel) {
+  const known = fs.existsSync(record) ? (JSON.parse(fs.readFileSync(record, 'utf8')).routes || []).find(r => r.rel === rel)?.lastmod : '';
+  return known && fs.existsSync(file) && fs.readFileSync(file, 'utf8') === html ? known : new Date().toISOString().slice(0, 10);
+}
+
 function write(rel, html, meta = {}) {
   const file = path.join(root, rel, 'index.html');
   fs.mkdirSync(path.dirname(file), {recursive: true});
+  const lastmod = pageLastmod(file, html, path.join(root, 'data/landing/routes.json'), rel);
   fs.writeFileSync(file, html);
   written.push(rel);
-  routes.push({rel, url: ORIGIN + '/' + rel + '/', lang: (html.match(/<html lang="([^"]+)"/) || [])[1], dir: (html.match(/<html lang="[^"]+" dir="([^"]+)"/) || [])[1], robots: (html.match(/name="robots" content="([^"]+)"/) || [])[1], ...meta});
+  routes.push({rel, lastmod, url: ORIGIN + '/' + rel + '/', lang: (html.match(/<html lang="([^"]+)"/) || [])[1], dir: (html.match(/<html lang="[^"]+" dir="([^"]+)"/) || [])[1], robots: (html.match(/name="robots" content="([^"]+)"/) || [])[1], ...meta});
 }
 
 function shell({rel, lang, dir, title, desc, indexable, alternates, graph, body, enhance = true}) {
@@ -176,7 +183,7 @@ function renderMarket(m) {
   for (const v of variants) {
     const T = v.cyr ? cyrillicStrings(S.sr) : S[v.S], X = marketText(m, v), dir = v.dir || 'ltr', rel = v.rel, pre = prefixFor(rel), url = `${ORIGIN}/${rel}/`;
     const f = s => fmt(s, {to: X.to, label: X.label, loc: X.loc, region: X.region});
-    const title = f(T.title), desc = f(T.desc);
+    const title = fmt(T.title, {to: X.to, label: X.label, loc: X.loc, region: X.region, place: (/^the /.test(X.to) ? 'the ' : '') + X.label}), desc = f(T.desc);
     const faq = [[X.question, X.answer], ...T.faq.map(([q, a]) => [f(q), f(a)])];
     const sib = Object.keys(VARIANTS).filter(s => s !== m.slug);
     const nameOf = s => T.names[s];
@@ -235,8 +242,8 @@ ${quoteScript(T, f)}`;
 /* ---------------- Pakistan: English ---------------- */
 function renderPK() {
   const rel = 'pakistan', pre = prefixFor(rel), url = `${ORIGIN}/${rel}/`;
-  const title = `Online shopping in Pakistan with cash on delivery | Sasta Milaga`;
-  const desc = `Delivery in Pakistan is Rs ${num(FEE)}, free from Rs ${num(FREE)}. Cash on delivery on local products, clear totals and WhatsApp support.`;
+  const title = `Online Shopping & Delivery in Pakistan | Sasta Milaga`;
+  const desc = `Delivery in Pakistan is Rs ${num(FEE)}, free from Rs ${num(FREE)}. Cash on delivery on local products, clear totals, 7-day return requests and WhatsApp support.`;
   const faq = [
     [`How much is delivery in Pakistan?`, `Delivery is Rs ${num(FEE)} per order and free for orders of Rs ${num(FREE)} or more.`],
     ['Can I pay cash on delivery?', 'Yes, for local products delivered in Pakistan. Global supplier items use a prepaid checkout instead.'],
@@ -372,9 +379,11 @@ ${chips(SHARED_LINKS(pre))}
 for (const m of data.markets) renderMarket(m);
 renderPK(); renderPKur(); renderHub();
 
+const sitemapFile = path.join(root, 'sitemap-landing.xml'), oldSitemap = fs.existsSync(sitemapFile) ? fs.readFileSync(sitemapFile, 'utf8') : '';
+const seasonalLastmod = rel => (oldSitemap.match(new RegExp(`<loc>${ORIGIN}/${rel}</loc>(<lastmod>[^<]+</lastmod>)`)) || [, ''])[1];   // built elsewhere: keep the recorded date
 /* sitemap of indexable landing pages only (not yet referenced from sitemap.xml: add it there when the owner approves) */
 const indexable = routes.filter(r => r.indexable).map(r => r.rel);
-fs.writeFileSync(path.join(root, 'sitemap-landing.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${indexable.map(rel => { const r = routes.find(x => x.rel === rel), sibs = routes.filter(x => x.market === r.market && x.indexable); const alts = sibs.length > 1 ? sibs.map(x => `<xhtml:link rel="alternate" hreflang="${x.lang}" href="${ORIGIN}/${x.rel}/"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${sibs[0].rel}/"/>` : ''; return `<url><loc>${ORIGIN}/${rel}/</loc>${alts}</url>`; }).join('\n')}\n${['christmas/','christmas/catalog/','new-year/','new-year/catalog/'].filter(rel=>fs.existsSync(path.join(root,rel,'index.html'))).map(rel=>`<url><loc>${ORIGIN}/${rel}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(sitemapFile, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${indexable.map(rel => { const r = routes.find(x => x.rel === rel), sibs = routes.filter(x => x.market === r.market && x.indexable); const alts = sibs.length > 1 ? sibs.map(x => `<xhtml:link rel="alternate" hreflang="${x.lang}" href="${ORIGIN}/${x.rel}/"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${sibs[0].rel}/"/>` : ''; return `<url><loc>${ORIGIN}/${rel}/</loc><lastmod>${r.lastmod}</lastmod>${alts}</url>`; }).join('\n')}\n${['christmas/','christmas/catalog/','new-year/','new-year/catalog/'].filter(rel=>fs.existsSync(path.join(root,rel,'index.html'))).map(rel=>`<url><loc>${ORIGIN}/${rel}</loc>${seasonalLastmod(rel)}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(root, 'data/landing/routes.json'), JSON.stringify({generator: 'tools/build-landing-pages.mjs', routes}, null, 2) + '\n');
 console.log(JSON.stringify({pages: written.length, written, indexable}));
-buildCampaignPages({shell,landingRoutes:routes});
+buildCampaignPages({shell,landingRoutes:routes,pageLastmod});
