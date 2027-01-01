@@ -101,7 +101,7 @@ export const TYPES = [
 /* Evergreen guides (general process, accurate for most countries; country specifics stay on country pages). */
 export const GUIDES = {
   'visit-visa': {
-    title: 'Visit visa guide: how to apply for a tourist or family visit visa',
+    title: 'Visit Visa Guide for Pakistani Citizens',
     h1: 'Visit and tourist visa: complete step-by-step guide',
     intro: 'A visit visa lets you travel for tourism, to see family or friends, or for a short private trip. You cannot work on it. Most refusals come from weak evidence of funds or of your reasons to return home, so this guide focuses on what decides the outcome.',
     steps: [
@@ -119,7 +119,7 @@ export const GUIDES = {
     notes: ["Start with the destination rather than a general document checklist. The country guide identifies the entry route and points to the official application channel. Check that the information applies to the passport you hold and the purpose of your trip. The official portal should be your reference for current requirements and appointment arrangements.","Use the steps above to organise your application: confirm passport validity, decide your planned dates and accommodation, gather the relevant supporting documents and apply through the official channel. Check that your itinerary, financial evidence and reason for returning are consistent. Keep copies of your submitted documents so you can review them before any appointment or interview.","Before booking travel, check the official guidance and avoid relying on indicative information as a guarantee. Once a visa has been issued, compare the name, passport number, travel dates and permitted stay against your plans."],
   },
   'business-visa': {
-    title: 'Business visa guide: meetings, conferences and trade fairs',
+    title: 'Business Visa Guide for Pakistani Citizens',
     h1: 'Business visa: how to apply for meetings, conferences and trade fairs',
     intro: 'A business visa covers short business activities such as meetings, negotiations, conferences, trade fairs and site visits. It does not allow you to be employed or paid by an organisation in the destination country.',
     steps: [['Confirm the activity is allowed', 'Meetings, conferences and negotiations are usually allowed. Hands-on work, installation or being paid locally usually needs a work visa.'], ['Get an invitation letter', 'From the host company or event organiser, on letterhead, with dates, purpose, who pays and contact details.'], ['Prepare company documents', 'Your employer\'s letter, company registration, tax registration and evidence of the business relationship.'], ['Apply on the official channel', 'E-visa portal, embassy or official visa centre, depending on the country.'], ['Attend biometrics or interview', 'Be ready to explain the business purpose in plain words.'], ['Travel within the permitted dates', 'Keep the invitation and company letter with you at the border.']],
@@ -129,7 +129,7 @@ export const GUIDES = {
     notes: ["Begin with the purpose of your business trip. The guide distinguishes meetings, conferences and negotiations from activities that may require permission to work. Confirm the permitted activities with the destination’s official application channel before selecting a visa route.","Prepare the invitation and employer or business documents together. The dates, purpose of the visit and responsibility for expenses should be consistent across the invitation, company letter and application form. If you are attending an event, include the registration information where relevant, and check which documents the destination requires.","Use the country-specific guide to find the relevant application route, then confirm the current process through the official portal, embassy or visa centre. Keep the supporting papers available for the appointment and travel. Review the permitted dates and activities before departure rather than treating a general checklist as permission to enter or work."],
   },
   'work-visa': {
-    title: 'Work visa guide: job offer, sponsorship and Pakistan protector process',
+    title: 'Work Visa Guide for Pakistani Citizens',
     h1: 'Work visa: from job offer to departure, step by step',
     intro: 'A work visa lets you take paid employment abroad, nearly always with a sponsoring employer. For Pakistani workers the process has two parts: the destination country\'s visa and work permit, and Pakistan\'s emigration clearance before you fly.',
     steps: [['Get a genuine job offer', 'From a real employer, with a written contract that states salary, hours, duties, accommodation and contract length. Verify the employer independently.'], ['Employer starts sponsorship', 'Most countries need the employer to obtain a work permit, labour approval or sponsorship certificate before your visa.'], ['Prepare and attest documents', 'Educational degrees are usually attested by HEC and the Ministry of Foreign Affairs, and by the destination\'s embassy when required. Get a police character certificate.'], ['Medical examination', 'Many countries require a medical test at an approved centre. Gulf countries use GCC-approved medical centres booked through the Wafid (formerly GAMCA) system.'], ['Apply for the visa', 'Online, at the embassy or at the official visa centre, using the employer\'s approval.'], ['Pakistan emigration clearance', 'Before departure, register and obtain protector clearance with the Bureau of Emigration & Overseas Employment, usually through a licensed Overseas Employment Promoter.'], ['Arrive and complete residence formalities', 'Get your residence card or permit, register as required and keep copies of your contract.']],
@@ -138,7 +138,7 @@ export const GUIDES = {
     faq: [['Do I need protector clearance?', 'Pakistani workers going abroad for employment normally need registration and protector clearance with the Bureau of Emigration & Overseas Employment before departure.'], ['Can I find a job after arriving on a visit visa?', 'In most countries working on a visit visa is illegal. Look for jobs from Pakistan through licensed promoters or official job portals.'], ['How long does a work visa take?', 'It depends on the employer\'s approvals, document attestation and medical checks. Plan for several weeks to a few months.']]
   },
   'study-visa': {
-    title: 'Study visa guide: admission, funds, language tests and interview',
+    title: 'Study Visa Guide for Pakistani Citizens',
     h1: 'Student visa: admission to arrival, step by step',
     intro: 'A study visa lets you enrol in a recognised institution abroad. The key decisions are made on your admission, your ability to pay tuition and living costs, your English or local-language level and your genuine intention to study.',
     steps: [['Choose a recognised institution', 'Check the institution is licensed to admit international students in that country.'], ['Meet the language requirement', 'Take the test the institution and the visa rules accept, such as IELTS, PTE or TOEFL.'], ['Get your admission', 'Receive the offer and any official acceptance document the visa needs.'], ['Prove funds', 'Show tuition and living costs for the period the country requires, held in an acceptable way.'], ['Apply for the visa', 'Online or at the official visa centre; give biometrics and attend an interview if asked.'], ['Prepare for arrival', 'Arrange accommodation, health insurance and registration with the institution and local authorities.']],
@@ -147,7 +147,7 @@ export const GUIDES = {
     faq: [['Can I work while studying?', 'Many countries allow limited part-time work during term. Rules and hours differ; follow your visa conditions exactly.'], ['Can my family come with me?', 'Some countries allow dependants for certain courses only. Check the current rules before applying.']]
   },
   'family-visa': {
-    title: 'Family visa guide: joining a spouse, parent or child abroad',
+    title: 'Family Visa Guide for Pakistani Citizens',
     h1: 'Family visa: joining a spouse, parent or child abroad',
     intro: 'A family visa lets you join a close relative who lives in the destination country, usually a citizen or legal resident who sponsors you. The sponsor\'s status, income and housing and proof of the relationship decide most cases.',
     steps: [['Check the sponsor is eligible', 'The family member must hold a status that allows sponsorship, and often meet income and housing rules.'], ['Prove the relationship', 'Marriage and birth certificates, registered with NADRA and attested where required.'], ['Sponsor prepares documents', 'Residence permit, employment and salary evidence, tenancy or property documents.'], ['Apply on the official channel', 'Some countries start with the sponsor\'s application inside the country; others start with yours at the embassy.'], ['Biometrics, interview and medicals', 'Couples may be interviewed separately about their relationship.'], ['Arrive and register', 'Complete residence registration within the time allowed.']],
@@ -156,7 +156,7 @@ export const GUIDES = {
     faq: [['Can my parents visit on a family visa?', 'Short visits by parents usually use a visit visa. Long-term family visas for parents are limited in many countries.'], ['Does my sponsor need a minimum salary?', 'Many countries set an income or salary threshold for sponsors. Check the current figure on the official portal.']]
   },
   'transit-visa': {
-    title: 'Transit visa guide: do you need a visa to change flights?',
+    title: 'Transit Visa Guide for Pakistani Citizens',
     h1: 'Transit visa: when you need one to change flights',
     intro: 'Whether you need a transit visa depends on your passport, the airport, whether you leave the international transit area and whether your bags are checked through. Some countries require an airport transit visa even if you never leave the airport.',
     steps: [['Check your route', 'Note every airport where you change planes and whether you change airports or terminals.'], ['Check each country\'s transit rule', 'Look up the rule for your passport at each connecting airport on the official portal or with your airline.'], ['Check baggage', 'If you must collect and re-check bags, you usually pass immigration and may need a visa.'], ['Apply if required', 'Transit visas are applied for like short visit visas, with your onward ticket as the main document.']],
@@ -165,7 +165,7 @@ export const GUIDES = {
     faq: [['Will the airline check my transit visa?', 'Yes. Airlines can refuse boarding if you do not have the documents required for every leg.']]
   },
   'residence-by-investment': {
-    title: 'Residence by investment (golden visa) guide: how it works',
+    title: 'Residence by Investment for Pakistanis',
     h1: 'Residence by investment: golden visas explained',
     intro: 'Residence-by-investment programmes, often called golden visas, give you the right to live in a country in return for a qualifying investment such as property, a business, government bonds or an investment fund. Residence is not citizenship: you keep your passport, and citizenship usually requires years of residence later.',
     steps: [['Decide what you need', 'Right to live, visa-free travel in a region, education for children, or a path to permanent residence or citizenship. Programmes differ widely.'], ['Shortlist programmes and check status', 'Programmes open, change and close often. Confirm the current rules on the government\'s official site.'], ['Check the source of your funds', 'Every programme runs due diligence. You must document where the investment money came from.'], ['Choose a licensed adviser and lawyer', 'Use advisers authorised by the programme where that applies. Never pay cash to an unverified agent.'], ['Make the investment and apply', 'Usually in that order or in parallel; follow the official sequence.'], ['Biometrics, approval and renewal', 'Keep the investment for the required period and meet any minimum stay rules to renew.']],
@@ -174,7 +174,7 @@ export const GUIDES = {
     faq: [['Is residence by investment the same as citizenship?', 'No. It gives you residence. Citizenship, where available, usually needs years of residence, language and integration tests.'], ['Can my family be included?', 'Most programmes allow a spouse and dependent children, and some allow parents. Each person passes due diligence.']]
   },
   'citizenship-by-investment': {
-    title: 'Citizenship by investment guide: second passport programmes explained',
+    title: 'Citizenship by Investment for Pakistanis',
     h1: 'Citizenship by investment: how second-passport programmes work',
     intro: 'Citizenship-by-investment programmes grant citizenship, and a passport, to people who make an approved economic contribution, usually a government fund donation or approved real estate. The best-known programmes are in the Caribbean. Due diligence is strict and rules change often.',
     steps: [['Confirm dual citizenship is possible for you', 'Pakistan allows dual nationality with a list of countries; check the current position with the Directorate General of Immigration & Passports and NADRA before applying.'], ['Compare programmes', 'Look at visa-free access, total cost, processing route, residence rules and family inclusion. Check status on the official government site.'], ['Use an authorised agent', 'Most programmes accept applications only through licensed agents. Verify the agent on the government list.'], ['Pass due diligence', 'Background checks on you and your family, including the source of your funds.'], ['Make the contribution or investment', 'Normally after approval in principle, following the official sequence.'], ['Take the oath and get your passport', 'Some programmes require an interview or a short visit.']],
@@ -183,7 +183,7 @@ export const GUIDES = {
     faq: [['Do I have to live in the country?', 'Most Caribbean programmes do not require long residence, but some require a short visit or an interview.'], ['Will I lose my Pakistani citizenship?', 'Pakistan permits dual nationality with specific countries. Check the current list with the Directorate General of Immigration & Passports before you apply.']]
   },
   'permanent-residence': {
-    title: 'Permanent residence (PR) guide: routes to settle abroad',
+    title: 'Permanent Residence Guide for Pakistanis',
     h1: 'Permanent residence: routes to settle abroad',
     intro: 'Permanent residence lets you live and work in a country without a time limit, while keeping your citizenship. Routes are usually skilled migration, family, long-term work, study followed by work, business or investment.',
     steps: [['Find your route', 'Skilled points systems, employer-sponsored PR, family sponsorship, long residence or investment.'], ['Check eligibility in detail', 'Age, education, experience, language level and, for some routes, occupation lists.'], ['Get documents assessed', 'Credential or skills assessments, language tests and police certificates.'], ['Submit the application or expression of interest', 'Points-based systems invite the highest-ranked candidates.'], ['Medical and security checks', 'For you and every family member.'], ['Land and keep the status', 'Meet the residence obligation so you do not lose PR.']],

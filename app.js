@@ -3133,70 +3133,9 @@ function renderCookies() {
 /* ============================================================
    SITEMAP PAGE
    ============================================================ */
+/* /sitemap/ carries its full list in the page (tools/build-site-map.mjs): keep it, and send old #/sitemap links there. */
 function renderSitemap() {
-  setSEO({
-    title: 'Sitemap – Site Navigation',
-    description: 'Complete sitemap of Sasta Milaga. Browse all pages and categories.',
-    url: `${SITE_URL}/#/sitemap`
-  });
-  renderApp(`
-    <section class="section">
-      <div class="section-head" style="text-align:center">
-        <span class="eyebrow">Navigation</span>
-        <h1>Site Map</h1>
-        <p>Complete guide to all pages and categories on Sasta Milaga.</p>
-      </div>
-      <div style="max-width:900px;margin:40px auto;padding:0 20px">
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin:30px 0">
-          <div>
-            <h3 style="color:var(--gold2);margin-bottom:12px">🛍️ Shop</h3>
-            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
-              <li><a href="#/category/fashion" style="color:var(--muted2)">Fashion</a></li>
-              <li><a href="#/category/beauty" style="color:var(--muted2)">Beauty</a></li>
-              <li><a href="#/category/electronics" style="color:var(--muted2)">Electronics</a></li>
-              <li><a href="#/category/home" style="color:var(--muted2)">Home & Living</a></li>
-              <li><a href="#/category/groceries" style="color:var(--muted2)">Groceries</a></li>
-              <li><a href="#/category/automotive" style="color:var(--muted2)">Automotive</a></li>
-              <li><a href="#/deals" style="color:var(--muted2)">Today's Deals</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3 style="color:var(--gold2);margin-bottom:12px">ℹ️ Info</h3>
-            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
-              <li><a href="#/about" style="color:var(--muted2)">About Us</a></li>
-              <li><a href="#/blog" style="color:var(--muted2)">Blog</a></li>
-              <li><a href="#/faq" style="color:var(--muted2)">FAQ</a></li>
-              <li><a href="#/careers" style="color:var(--muted2)">Careers</a></li>
-              <li><a href="#/press" style="color:var(--muted2)">Press</a></li>
-              <li><a href="#/home" style="color:var(--muted2)">Home</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3 style="color:var(--gold2);margin-bottom:12px">💬 Support</h3>
-            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
-              <li><a href="#/contact" style="color:var(--muted2)">Contact Us</a></li>
-              <li><a href="#/returns" style="color:var(--muted2)">Returns</a></li>
-              <li><a href="#/return-policy" style="color:var(--muted2)">Return Policy</a></li>
-              <li><a href="#/shipping" style="color:var(--muted2)">Shipping Policy</a></li>
-              <li><a href="#/track" style="color:var(--muted2)">Track Order</a></li>
-              <li><a href="#/seller" style="color:var(--muted2)">Sell on Sasta</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3 style="color:var(--gold2);margin-bottom:12px">⚖️ Legal</h3>
-            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
-              <li><a href="#/privacy" style="color:var(--muted2)">Privacy Policy</a></li>
-              <li><a href="#/terms" style="color:var(--muted2)">Terms of Use</a></li>
-              <li><a href="#/cookies" style="color:var(--muted2)">Cookie Policy</a></li>
-              <li><a href="#/checkout" style="color:var(--muted2)">Checkout</a></li>
-              <li><a href="#/cart" style="color:var(--muted2)">Cart</a></li>
-              <li><a href="#/wishlist" style="color:var(--muted2)">Wishlist</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  `);
+  if (!document.querySelector('.sm-site-map')) location.assign('/sitemap/');
 }
 
 /* ============================================================
