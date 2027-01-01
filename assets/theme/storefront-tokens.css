@@ -160,3 +160,27 @@ html[lang|="ur"] :where(h1, h2, h3, h4, h5, h6) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* English labels inside right-to-left pages: keep "7-day returns" and search hints in reading order. */
+html[dir="rtl"] :is(.smh-top__list, .smf-promise__in) :is(a, span, strong) {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+html[dir="rtl"] .smh-search input::placeholder {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+html[dir="rtl"] .smwa__btn span {
+  text-align: right;
+}
+
+html[lang|="ur"] .smwa :is(h2, strong) {
+  line-height: 1.9;
+}
+
+/* Cards left empty when a server-rendered form is not available. */
+.sm-prose > .is-style-sm-card:empty {
+  display: none;
+}

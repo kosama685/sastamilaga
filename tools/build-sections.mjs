@@ -7,7 +7,7 @@
 // 3. Adds the public section URLs to sitemap-pages.xml.
 // Usage: node tools/build-sections.mjs   (idempotent; run after editing index.html)
 import fs from 'node:fs';
-import { waDirectory, WA_CSS } from './wa-directory.mjs';
+import { waDirectory, waDirectoryUr, WA_CSS } from './wa-directory.mjs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..');
@@ -193,7 +193,7 @@ for (const { key, title, desc } of pages) {
 for (const [k, rec] of Object.entries(WP)) {
   if (!k.startsWith('ur/')) continue;
   const key = k.slice(3), url = `${SITE}/ur/${key}/`, en = `${SITE}/${key}/`;
-  const h = shell({ key, lang: 'ur', dir: 'rtl', locale: 'ur_PK', base: '../../', title: titleTag(rec.seoTitle), desc: rec.description, url, robots: 'index, follow, max-image-preview:large', body: wpArticle(rec), isStatic: true,
+  const h = shell({ key, lang: 'ur', dir: 'rtl', locale: 'ur_PK', base: '../../', title: titleTag(rec.seoTitle), desc: rec.description, url, robots: 'index, follow, max-image-preview:large', body: key === 'contact' ? wpArticle(rec).replace('</header>', () => '</header>' + waDirectoryUr()) : wpArticle(rec), isStatic: true,
     alts: `<link rel="alternate" hreflang="en" href="${en}"><link rel="alternate" hreflang="ur" href="${url}"><link rel="alternate" hreflang="x-default" href="${en}">` });
   fs.mkdirSync(path.join(ROOT, 'ur', key), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'ur', key, 'index.html'), h); made2++;
