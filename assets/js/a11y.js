@@ -30,14 +30,6 @@
 
 /* Footer service links: keeps the account, referral and partner routes in the
    Company column of every page's footer without editing 26k static files. */
-(function () {
-  const source = document.currentScript?.src;
-  if (!source) return;
-  const script = document.createElement('script');
-  script.src = new URL('storefront-footer.js', source);
-  document.head.appendChild(script);
-})();
-
 (function(){
   var items = [['/portal/','Customer portal'],['/login/','Sign in'],['/register/','Create account'],['/refer/','Refer & earn'],['/partner/','Partner programme'],['/resale/','Resale'],['/dropshipping/','Dropshipping'],['/track-order/','Track your order']];
   function add(){
@@ -53,6 +45,18 @@
       }
     }
   }
+  /* The live TV hub is served from an older build: borrow the category index from the shared footer. */
+  function addIndex(){
+    var bottom = document.querySelector('footer.smf > .smf-bottom');
+    if (!bottom || document.querySelector('.smf-storefront-index')) return;
+    fetch('/partials/chrome-runtime.json').then(function (r) { return r.json(); }).then(function (c) {
+      var t = document.createElement('template'); t.innerHTML = c.footer;
+      var index = t.content.querySelector('.smf-storefront-index'); if (!index) return;
+      index.querySelectorAll('a').forEach(function (link) { link.setAttribute('href', '/' + link.getAttribute('href')); });
+      bottom.before(index);
+    }).catch(function () {});
+  }
+  if (/^\/live-tv\//.test(location.pathname)) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addIndex); else addIndex(); }
   window.smEnsureFooterServices = add;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add);
   else add();

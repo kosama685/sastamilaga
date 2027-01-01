@@ -107,9 +107,6 @@
       f.innerHTML = c.footer;
       fix(f);
       fh.replaceWith.apply(fh, Array.prototype.slice.call(f.childNodes));
-      const footer = document.createElement('script');
-      footer.src = '/assets/js/storefront-footer.js';
-      document.head.appendChild(footer);
     }
 
     run(c.smh);
