@@ -1909,14 +1909,14 @@ function renderThankYou() {
     <section class="section">
       <div class="section-head" style="text-align:center">
         <div>
-          <span class="eyebrow">Order Confirmed</span>
+          <span class="eyebrow">Order Received</span>
           <h2>🎉 Thank You for Your Order!</h2>
-          <p>Your order has been received and is being processed.</p>
+          <p>Your order has been received. Our team confirms the final total before you pay.</p>
         </div>
       </div>
       <div class="thank-you-card" style="max-width:600px;margin:40px auto;padding:40px;background:var(--bg2);border-radius:16px;text-align:center;border:1px solid var(--border)">
         <div style="font-size:4rem;margin-bottom:20px">✅</div>
-        <h3 style="color:var(--primary);margin-bottom:16px">Order Placed Successfully!</h3>
+        <h3 style="color:var(--primary);margin-bottom:16px">Order saved</h3>
         <p style="color:var(--muted2);line-height:1.7;margin-bottom:24px">
           We appreciate your purchase. Our team will contact you shortly via <strong>phone or WhatsApp</strong> 
           to confirm payment and delivery details.
@@ -2210,9 +2210,11 @@ window.placeOrder = function (e, landing, trigger) {
   data.set('order_id', orderId);
   data.set('order_items', lines.map(x => `${x.qty} x ${x.p.n} (SKU ${x.p.sku || x.p.id}) @ ${PKR.format(price(x.p))} = ${PKR.format(price(x.p) * x.qty)}\n${pageUrl(x.p)}`).join('\n\n'));
   if (GL.length) { data.set('global_items', GL.map(x => `${x.qty} x ${x.name}${x.vname ? ' [' + x.vname + ']' : ''} (SKU ${x.sku}) est. USD ${(x.unit * x.qty).toFixed(2)}; shipping: ${gShipCurrent(x, checkoutCountry()) ? x.ship : 'to be confirmed'}\n${x.url || ''}`).join('\n\n')); data.set('global_estimate_usd', gSub().toFixed(2)); }
-  data.set('order_subtotal', PKR.format(sub));
-  data.set('order_delivery', delivery ? PKR.format(delivery) : 'Free');
-  data.set('order_total', PKR.format(totalPkr));
+  const pkr = value => (lines.length ? value : 'No local items');   /* global items are totalled in USD */
+  data.set('order_subtotal', pkr(PKR.format(sub)));
+  data.set('order_delivery', pkr(delivery ? PKR.format(delivery) : 'Free'));
+  data.set('order_total', pkr(PKR.format(totalPkr) + (GL.length ? ' (local items only)' : '')));
+  if (GL.length && !payment) data.set('global_total_status', 'Shipping and final USD total to be confirmed before payment');
   const payPal = (data.get('payment_method') === 'PayPal / Card' || !!landing) && C.paypalEmail;   /* the "Pay with PayPal / Pay by card" buttons always mean PayPal */
   if (payPal) data.set('payment_method', 'PayPal / Card');
 
