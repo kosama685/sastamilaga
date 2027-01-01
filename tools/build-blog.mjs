@@ -93,7 +93,10 @@ fs.mkdirSync(dir, { recursive: true });
 const img = p => (p.image ? (/^https?:/.test(p.image) ? p.image : `${SITE}/${p.image}`) : `${SITE}/assets/brand/og-default-1200x630.jpg`);
 const imgRel = p => (/^https?:/.test(p.image) ? p.image : `../${p.image}`);
 const bodyOf = p => (p.static ? fs.readFileSync(path.join(ROOT, 'data/wp/posts', `${p.slug}.html`), 'utf8') : p.body);
+const text = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&rsquo;/g, '’').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const plain = h => String(h || '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+/* Questions for FAQPage data: the faq field, or the "Frequently asked questions" part of the article text */
+const faqOf = p => p.faq?.length ? p.faq : [...((bodyOf(p).match(/<h2[^>]*>\s*Frequently asked[\s\S]*?<\/h2>([\s\S]*?)(?=<h2|$)/i) || [])[1] || '').matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/g)].map(([, q, a]) => ({ q: text(q), a: text(a) }));
 const readMin = p => Math.max(1, Math.ceil(plain(bodyOf(p)).split(' ').filter(Boolean).length / 200));
 const CAL = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
 const CLOCK = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
@@ -107,7 +110,7 @@ for (const p of posts) {
     { '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.publish, dateModified: p.updated || p.publish, inLanguage: 'en',
       author: { '@type': 'Organization', name: p.author }, publisher: { '@type': 'Organization', name: 'Sasta Milaga', logo: { '@type': 'ImageObject', url: `${SITE}/assets/brand/logo.png` } },
       mainEntityOfPage: url, image: img(p), keywords: (p.tags || []).join(', '), articleSection: p.category },
-    ...(p.faq?.length ? [{ '@type': 'FAQPage', mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
+    ...(faqOf(p).length ? [{ '@type': 'FAQPage', mainEntity: faqOf(p).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/b/` }, { '@type': 'ListItem', position: 3, name: p.title, item: url }] }] };
   const sameCat = posts.filter(x => x !== p && x.category === p.category), others = posts.filter(x => x !== p && x.category !== p.category);
   const related = [...sameCat, ...others].slice(0, 4), latest = posts.filter(x => x !== p).slice(0, 3);
