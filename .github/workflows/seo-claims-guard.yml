@@ -1,7 +1,7 @@
 name: SEO claims guard
 on:
   pull_request:
-    paths: ['partials/**', 'tools/**', 'assets/js/**', 'app.js', '404.html', '.github/workflows/seo-claims-guard.yml']
+    paths: ['partials/**', 'tools/**', 'assets/js/**', 'assets/data/products-lite.js', 'app.js', '404.html', '.github/workflows/seo-claims-guard.yml']
   schedule:
     - cron: '0 3 * * 1'
   workflow_dispatch:
@@ -22,11 +22,14 @@ jobs:
             partials
             tools
             assets/js
+            assets/data
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Source guard (fails the PR)
         run: node tools/check-claims.mjs
+      - name: Footer category counts match the catalogue
+        run: node tools/build-footer-counts.mjs --check
       - name: Live sample (scheduled runs only)
         if: github.event_name != 'pull_request'
         run: node tools/check-claims.mjs --live=80

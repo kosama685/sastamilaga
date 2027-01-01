@@ -11,7 +11,7 @@ It serves this repository the way GitHub Pages and the product Worker do. Suppli
 ## Shared parts
 
 - **Theme:** `assets/theme/storefront-tokens.css` holds the colours, sizes and base type rules. The theme bundles and `travel/assets/css/travel.css` import it.
-- **Header and footer:** `partials/chrome.json` is the source. It includes the category index and Trip Planner. Run `node tools/build-chrome-runtime.mjs` after changing it. Pages with a built-in footer need the same change.
+- **Header and footer:** `partials/chrome.json` is the source. It includes the category index and Trip Planner. Run `node tools/build-chrome-runtime.mjs` after changing it. Pages with a built-in footer need the same change. The footer's category counts come from the catalogue: run `node tools/build-footer-counts.mjs` after the catalogue changes.
 - **Live TV:** the public `/live-tv/` pages come from a Worker pinned to revision `229a78f6c`, so edits here do not appear there.
 
 ## Page sources
