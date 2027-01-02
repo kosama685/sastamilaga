@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Oils & Lubricants at Sasta Milaga: 10 products with prices from Rs 374 to Rs 761, including three, guys, grade, german, engineered.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
 
@@ -25,7 +25,7 @@ Sasta Milaga lists 1 Oils & Lubricants products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

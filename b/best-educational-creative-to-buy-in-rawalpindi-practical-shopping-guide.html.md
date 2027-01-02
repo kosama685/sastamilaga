@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-02 05:20:17 PKT. These ar
 | [Cartoon Drawing And Writing Board For Kids - Toy Accessory Designed For Entertainment And Daily Play Routine (Random Color)](https://sastamilaga.com/p/cartoon-drawing-and-writing-board-for-kids-toy-accessory-designed-for-entertainm-hhc-3766146.html) | Rs 301 | Listing description: This Cartoon Drawing And Writing Board For Kids Provides A Reliable Solution For Toy Accessories And Routine Entertainment Needs. Formulated To Deliver Play Benefits While Supporting Cartoon Drawing And Writing Board For Kids Utility, It Fits Seamlessly Into Your Regular Entertainment Or Daily Regimen. Designed For Easy Operation And Convenient Use, It Offers Consistent Performance Confirm any unspecified detail with the store. |
 | [DIY Easter Egg Painting Kit for Kids – Mini Paint & Plaster Craft Set \| Creative Art Activity, Birthday Return Gift & Good mixed desingie Bag \| Pakistan](https://sastamilaga.com/p/diy-easter-egg-painting-kit-for-kids-mini-paint-plaster-craft-set-creative-art-a-hhc-3766009.html) | Rs 158 | Listing description: DIY Easter Egg Painting Kit for Kids – Mini Paint &amp; Plaster Craft Set \| Creative Art Activity, Birthday Return Gift &amp; Goodie Bag \| PakistanDIY Easter Egg Painting Kit for Kids – Mini Paint &amp; Plaster Craft Set \| Creative Art Activity, Birthday Return Gift &amp; Goodie Bag \| PakistanDino-mite paint kits make perfect Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Educational & Creative in Pakistan
 
@@ -123,7 +123,7 @@ How do I compare the full cost in Pakistan? Add the listed price to any delivery
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

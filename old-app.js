@@ -1450,7 +1450,7 @@ function answerBot(q) {
 
   /* FAQ / Customer support answers */
   if (l.includes('delivery') || l.includes('shipping') || l.includes('cities') || l.includes('delivery fee')) {
-    addBotMessage(`📦 <b>Delivery Info:</b><br>• Flat fee: <b>PKR 250</b> across Pakistan.<br>• <b>Free shipping</b> on orders above PKR 5,000.<br>• Major cities: 2–4 working days. Other areas: 3–6 days.`);
+    addBotMessage(`📦 <b>Delivery Info:</b><br>• Flat fee: <b>PKR 250</b> across Pakistan.<br>• <b>Free shipping</b> on orders from PKR 5,000.<br>• Major cities: 2–4 working days. Other areas: 3–6 days.`);
     return;
   }
   if (l.includes('payment') || l.includes('pay') || l.includes('easypaisa') || l.includes('jazzcash') || l.includes('cod')) {
@@ -1533,7 +1533,7 @@ function renderFAQ() {
       '@context' : 'https://schema.org',
       '@type'    : 'FAQPage',
       'mainEntity': [
-        { '@type': 'Question', 'name': 'What is the shipping cost?', 'acceptedAnswer': { '@type': 'Answer', 'text': 'Flat PKR 250 for all orders. Free shipping on orders above PKR 5,000.' } },
+        { '@type': 'Question', 'name': 'What is the shipping cost?', 'acceptedAnswer': { '@type': 'Answer', 'text': 'Flat PKR 250 for all orders. Free shipping on orders from PKR 5,000.' } },
         { '@type': 'Question', 'name': 'How long does delivery take?', 'acceptedAnswer': { '@type': 'Answer', 'text': '2–4 working days for major cities; 3–6 days for other areas.' } },
         { '@type': 'Question', 'name': 'What payment methods are accepted?', 'acceptedAnswer': { '@type': 'Answer', 'text': 'Cash on Delivery, EasyPaisa, JazzCash, Bank Transfer, and Credit/Debit Cards.' } },
         { '@type': 'Question', 'name': 'What is your return policy?', 'acceptedAnswer': { '@type': 'Answer', 'text': '7-day easy return policy. Damaged items are returned free; other returns carry PKR 250 fee.' } }
@@ -1560,7 +1560,7 @@ function renderFAQ() {
           '<div class="faq-content">' +
             'We deliver to all major cities and small towns across Pakistan. ' +
             'Flat shipping fee of <b>PKR 250</b> for all orders. ' +
-            '<b>Free shipping</b> on orders above <b>PKR 5,000</b>.' +
+            '<b>Free shipping</b> on orders from <b>PKR 5,000</b>.' +
           '</div>' +
         '</div>' +
 
@@ -1979,7 +1979,7 @@ function renderReturns() {
 function renderShipping() {
   setSEO({
     title: 'Shipping Policy – Fast Delivery Across Pakistan',
-    description: 'Free shipping on orders above PKR 5,000. Delivery to all cities in Pakistan within 2-6 working days.',
+    description: 'Free shipping on orders from PKR 5,000. Delivery to all cities in Pakistan within 2-6 working days.',
     url: `${SITE_URL}/#/shipping`
   });
   renderApp(`
@@ -1992,7 +1992,7 @@ function renderShipping() {
       <div class="about-grid" style="margin: 24px 0">
         <div class="about-card">
           <h3 style="color:var(--gold2)">🚚 Shipping Fee</h3>
-          <p style="color:var(--muted2);margin-top:8px">Flat PKR 250 on all orders. <b>FREE</b> on orders above PKR 5,000.</p>
+          <p style="color:var(--muted2);margin-top:8px">Flat PKR 250 on all orders. <b>FREE</b> on orders from PKR 5,000.</p>
         </div>
         <div class="about-card">
           <h3 style="color:var(--gold2)">⏱️ Delivery Time</h3>

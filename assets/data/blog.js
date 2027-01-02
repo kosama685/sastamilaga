@@ -19,12 +19,12 @@ window.SM_BLOG = [
 <li><strong>Confirm on the phone.</strong> Our team calls or messages you on WhatsApp to confirm the items, delivery charge and timing before dispatch.</li>
 <li><strong>Pay the courier.</strong> Keep the exact amount ready to make delivery quicker.</li></ol>
 <h2>What delivery costs</h2>
-<p>Local delivery in Pakistan is Rs 250, and free on orders above Rs 5,000. The total you see at checkout is the total you pay the courier.</p>
+<p>Local delivery in Pakistan is Rs 250, and free on orders from Rs 5,000. The total you see at checkout is the total you pay the courier.</p>
 <h2>If something is wrong</h2>
 <p>Check the parcel when it arrives. If an item is damaged or not what you ordered, send a photo on WhatsApp within 7 days and we will arrange a return or replacement.</p>`,
     faq: [
       { q: 'Is cash on delivery available everywhere in Pakistan?', a: 'Cash on delivery is available for Sasta Milaga Local products delivered within Pakistan. Global items are prepaid.' },
-      { q: 'How much is delivery?', a: 'Rs 250 per order, free on orders above Rs 5,000.' },
+      { q: 'How much is delivery?', a: 'Rs 250 per order, free on orders from Rs 5,000.' },
       { q: 'Can I return a COD order?', a: 'Yes. Send a photo on WhatsApp within 7 days if an item is damaged or wrong.' }
     ],
     links: [['Start shopping', '#/shop'], ['How to order', '#/how-to-order'], ['Returns & refunds', '#/returns']]

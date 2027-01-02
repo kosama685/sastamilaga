@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-26 05:15:21 PKT. These ar
 | [Gift Pack Cotton King Size 1 BedSheet And 2 Pillow Covers In Premium Box Packing](https://sastamilaga.com/p/gift-pack-cotton-king-size-1-bedsheet-and-2-pillow-covers-in-premium-box-packing-hhc-3765127.html) | Rs 1,452 | Listing description: The Gift Pack Cotton Mix King Size Bedsheet AY0010010 Is A Bedsheet Set Made From Cotton Mix Fabric. The Set Includes 1 Sheet And 2 Pillow Covers, Making It A 3PC Set.The Bedsheet Comes In A King Size Of 90/92. Along With The Sheet, The Set Includes 2 Pillow Covers.This Product Comes With Premium Box Confirm any unspecified detail with the store. |
 | [Gift Pack Cotton Mix King Size Bedsheet - 3pc Set](https://sastamilaga.com/p/gift-pack-cotton-mix-king-size-bedsheet-3pc-set-hhc-3765125.html) | Rs 1,452 | Listing description: Elevate your bedroom luxury or delight a loved one with the Gift Pack Cotton Mix King Size Bedsheet 3-Piece Set. Crafted from a durable, ultra-soft cotton blend, this king-size ensemble combines breathable comfort with elegant styling, complete in a premium presentation gift box. Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Bed Sheets in Pakistan
 
@@ -123,7 +123,7 @@ Compare prices and delivery costs across listings. Add shipping fees to the list
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-09 06:06:06 PKT. These ar
 | [K11 Dual Wireless Lavalier Microphone for iPhone & Android – Dual Clip-On Bluetooth Mic, 2-Person Wireless Microphone with Reverb, Noise Reduction, Clear Sound for TikTok, YouTube, Vlogging, Podcast & Interviews](https://sastamilaga.com/p/k11-dual-wireless-lavalier-microphone-for-iphone-android-dual-clip-on-bluetooth-hhc-3766248.html) | Rs 1,325 | Listing description: K11 Dual Wireless Lavalier Microphone for iPhone &amp; Android. Perfect for professional recording, vlogging, YouTube, TikTok, podcasts, and interviews. Features noise reduction, reverb mode, and a clear sound output. Includes two clip-on microphones, a receiver (Type-C), and charging cable. Plug and play, high-performance wireless connectivity. Confirm any unspecified detail with the store. |
 | [Premium Black AirPods – Wireless Bluetooth Earbuds with Smart Touch, Powerful Bass & Stylish.](https://sastamilaga.com/p/premium-black-airpods-wireless-bluetooth-earbuds-with-smart-touch-powerful-bass-hhc-3766247.html) | Rs 949 | Listing description: Premium Black AirPods — Wireless Bluetooth Earbuds with Smart Touch, Powerful Bass &amp; Stylish Charging Case. Bluetooth wireless connectivity, smart touch control, deep bass, aur stylish. Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Audio & Entertainment in Pakistan
 
@@ -123,7 +123,7 @@ Compare the full cost by adding delivery fees and potential returns charges. Che
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

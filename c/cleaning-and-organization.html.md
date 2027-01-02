@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Cleaning & Organization at Sasta Milaga: 336 products with prices from Rs 70 to Rs 6,657, including cleaning, kitchen, cleaner, brush, bathroom.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Home Decor](https://sastamilaga.com/c/home-decor.html) · [Packaging Material](https://sastamilaga.com/c/packaging-material.html)
 
@@ -83,7 +83,7 @@ Sasta Milaga lists 30 Cleaning & Organization products in this category, priced 
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Outdoor & Sports Toys at Sasta Milaga: 10 products with prices from Rs 268 to Rs 4,271, including toy, fun, water, outdoor, indoor.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Travel Accessories](https://sastamilaga.com/c/travel-accessories.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html)
 
@@ -25,7 +25,7 @@ Sasta Milaga lists 1 Outdoor & Sports Toys products in this category, priced in 
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

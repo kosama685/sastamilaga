@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Home Appliances at Sasta Milaga: 166 products with prices from Rs 256 to Rs 8,763, including electric, usb, mini, rechargeable, light.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Haircare](https://sastamilaga.com/c/haircare.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html)
 
@@ -31,7 +31,7 @@ Sasta Milaga lists 4 Home Appliances products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

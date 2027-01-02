@@ -3,13 +3,13 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Home
 
-> Shop 191 Home products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
+> Shop 191 Home products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders from Rs 5,000.
 
 191 products · page 1 of 2. Filter by price, store and stock.
 
 Home at Sasta Milaga: 191 products with prices from Rs 115 to Rs 5,265, including kitchen, water, waterproof, bottle, travel.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Home & Living](https://sastamilaga.com/c/home-and-living.html) · [Fashion & Apparel](https://sastamilaga.com/c/fashion-and-apparel.html) · [Health & Beauty](https://sastamilaga.com/c/health-and-beauty.html) · [Electronics & Appliances](https://sastamilaga.com/c/electronics-and-appliances.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html)
 
@@ -263,7 +263,7 @@ Sasta Milaga lists 191 Home products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 
@@ -281,7 +281,7 @@ Sasta Milaga lists 191 Home products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Backpacks & Duffel Bags at Sasta Milaga: 80 products with prices from Rs 143 to Rs 3,498, including bag, travel, school, girls, stylish.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Haircare](https://sastamilaga.com/c/haircare.html) · [Bags & Handbags](https://sastamilaga.com/c/bags-and-handbags.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html)
 
@@ -27,7 +27,7 @@ Sasta Milaga lists 2 Backpacks & Duffel Bags products in this category, priced i
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

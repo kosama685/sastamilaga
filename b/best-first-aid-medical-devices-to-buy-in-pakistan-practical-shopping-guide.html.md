@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-03 05:30:17 PKT. These ar
 | [Portable Mesh Nebulizer For Kids And Adults - Health Accessory Designed For Respiratory Care And Daily Medical Routine](https://sastamilaga.com/p/portable-mesh-nebulizer-for-kids-and-adults-health-accessory-designed-for-respir-hhc-3765583.html) | Rs 896 | Listing description: This Portable Mesh Nebulizer For Kids And Adults Provides A Reliable Solution For Health Accessories And Routine Respiratory Care Needs. Formulated To Deliver Medical Benefits While Supporting Portable Mesh Nebulizer For Kids And Adults Utility, It Fits Seamlessly Into Your Regular Respiratory Care Or Daily Regimen. Designed For Easy Operation And Convenient Use, It Offers Confirm any unspecified detail with the store. |
 | [Fingertip Pulse Oximeter – Blood Oxygen Saturation & Heart Rate Monitor](https://sastamilaga.com/p/fingertip-pulse-oximeter-blood-oxygen-saturation-heart-rate-monitor-hhc-3765501.html) | Rs 822 | Listing description: Stay informed about your health and fitness levels with the Fingertip Pulse Oximeter with Heart Rate Monitor. Designed for fast, non-invasive readings, this lightweight device slips easily onto your fingertip to measure your blood oxygen levels (SpO2) and pulse rate with clinical-grade accuracy.Equipped with a bright, easy-to-read LED or OLED display, it presents your metrics Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about First Aid & Medical Devices in Pakistan
 
@@ -123,7 +123,7 @@ To compare full costs, add delivery fees and potential return charges to the lis
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

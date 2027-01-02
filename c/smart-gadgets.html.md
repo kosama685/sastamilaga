@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Smart Gadgets at Sasta Milaga: 88 products with prices from Rs 149 to Rs 9,788, including mini, holder, rechargeable, led, foldable.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Video](https://sastamilaga.com/c/video.html) · [Cameras & Photography](https://sastamilaga.com/c/cameras-and-photography.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Home Appliances](https://sastamilaga.com/c/home-appliances.html)
 
@@ -199,7 +199,7 @@ Sasta Milaga lists 88 Smart Gadgets products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

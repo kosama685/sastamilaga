@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-04 05:25:19 PKT. These ar
 | [Tummy Trimmer Single Spring Heavy Duty Fitness Equipment Workout Machine For Home Gym Exercise](https://sastamilaga.com/p/tummy-trimmer-single-spring-heavy-duty-fitness-equipment-workout-machine-for-hom-hhc-3766940.html) | Rs 508 | Listing description: The Tummy Trimmer Single Spring Is A Fitness Tool Designed For Core Workouts And Ab Exercises. It Features A Single Spring Construction To Support Routine Home Fitness Sessions. Designed For Portable Use So You Can Exercise Anywhere Conveniently. A Practical Addition To Your Daily Workout Routine.Key FeaturesTummy Trimmer Single Spring Fitness EquipmentDesigned For Ab Exercises Confirm any unspecified detail with the store. |
 | [Imported Tummy Trimmer \| Rubber Pull Resistance Exercise Band \| Tummy Trimmer Exerciser Random Color](https://sastamilaga.com/p/imported-tummy-trimmer-rubber-pull-resistance-exercise-band-tummy-trimmer-exerci-hhc-3766473.html) | Rs 610 | Listing description: Imported Tummy Trimmer is a compact resistance exercise tool designed for home workouts. Featuring a durable rubber pull resistance band, it helps engage the abdominal area, arms, legs, and core during exercise. Lightweight and easy to use, this tummy trimmer is suitable for beginners and fitness enthusiasts seeking convenient workout equipment. Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Fitness Equipment in Pakistan
 
@@ -123,7 +123,7 @@ To compare full costs, add the listed price to any delivery fees and return char
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

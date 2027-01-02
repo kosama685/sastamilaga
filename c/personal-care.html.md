@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Personal Care at Sasta Milaga: 389 products with prices from Rs 108 to Rs 8,904, including hair, skin, remover, care, oil.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html) · [Bedding & Linen](https://sastamilaga.com/c/bedding-and-linen.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Grooming Products](https://sastamilaga.com/c/grooming-products.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html)
 
@@ -53,7 +53,7 @@ Sasta Milaga lists 15 Personal Care products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Audio & Entertainment at Sasta Milaga: 125 products with prices from Rs 228 to Rs 7,500, including wireless, bluetooth, earbuds, pro, sound.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Airpods & Headsets](https://sastamilaga.com/c/airpods-and-headsets.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Video](https://sastamilaga.com/c/video.html) · [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html)
 
@@ -33,7 +33,7 @@ Sasta Milaga lists 5 Audio & Entertainment products in this category, priced in 
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

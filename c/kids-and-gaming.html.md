@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Kids & Gaming at Sasta Milaga: 24 products with prices from Rs 149 to Rs 3,983, including writing, reusable, drawing, toy, lcd.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html)
 
@@ -71,7 +71,7 @@ Sasta Milaga lists 24 Kids & Gaming products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

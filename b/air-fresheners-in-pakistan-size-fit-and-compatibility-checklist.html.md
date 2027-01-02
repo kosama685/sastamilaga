@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-08 05:30:30 PKT. These ar
 | [Solar Powered Car Aroma Diffuser – Helicopter Design Air Freshener Perfume for Dashboard](https://sastamilaga.com/p/solar-powered-car-aroma-diffuser-helicopter-design-air-freshener-perfume-for-das-hhc-3752816.html) | Rs 1,584 | Listing description: Stylish solar-powered helicopter air freshener that spins and spreads fragrance, keeping your car fresh and elegant. Confirm any unspecified detail with the store. |
 | [Ac Protective Dust Cover Cute Cartoon Printing Dust Cover for air condition (Random design & Color)1 ton](https://sastamilaga.com/p/ac-protective-dust-cover-cute-cartoon-printing-dust-cover-for-air-condition-rand-hhc-2235480.html) | Rs 236 | Listing description: The high elasticity of the tight edges makes it suitable for different types of air conditioners. Featuring the high elasticity of the tight edges, it is suitable for different types of air conditioners. it can be suitable for different types of air conditioners through its high elasticity of the tight edges. The reason why it Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Air Fresheners in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost, add the listed price and delivery fee. Check if the to
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

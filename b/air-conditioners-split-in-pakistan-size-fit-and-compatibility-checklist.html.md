@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-07 05:35:17 PKT. These ar
 | [Double-Ended Spray Water Mist Fan – Dual Fan Cooling with 90° Rotation, RGB Lights, and Strong Brushless Motor – USB Powered Desktop Air Cooler \| 16 Inches](https://sastamilaga.com/p/double-ended-spray-water-mist-fan-dual-fan-cooling-with-90-rotation-rgb-lights-a-hhc-3758246.html) | Rs 3,294 | Listing description: Experience double the cooling with the Double-Ended Spray Water Mist Fan. Featuring two powerful fans and a cool mist spray, this device uses a strong brushless motor and $90^{circ}$ rotation to chill your personal space instantly. Confirm any unspecified detail with the store. |
 | [Premium Cool Mist Humidifier with 7-Color LED Light - Random Color](https://sastamilaga.com/p/premium-cool-mist-humidifier-with-7-color-led-light-random-color-hhc-3766905.html) | Rs 806 | Listing description: Portable Mini Humidifier H2O, perfect for Home, Office, or Car. Features: - Ultrasonic Mist Technology for fine, soothing mist. - Whisper-quiet operation. - 7-Color LED ambient lighting. - USB-powered (compatible with laptop, power bank, adapter). Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Air Conditioners (Split) in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost in Pakistan, add the listed price to any delivery or re
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

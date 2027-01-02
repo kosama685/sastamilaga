@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-28 05:10:20 PKT. These ar
 | [Music Wireless 8W Bluetooth Speaker P60 - Electronic Product Designed For Audio And Daily Sound Routine (Random Color)](https://sastamilaga.com/p/music-wireless-8w-bluetooth-speaker-p60-electronic-product-designed-for-audio-an-hhc-3763863.html) | Rs 1,594 | Listing description: The Music Wireless 8W Bluetooth Speaker P60 Is An Electronic Product Formulated To Help Provide Audio And Daily Sound Utility During Use. Confirm any unspecified detail with the store. |
 | [3 inches Wireless Bluetooth Speaker with Bluetooth 5.0 & LED Control](https://sastamilaga.com/p/3-inches-wireless-bluetooth-speaker-with-bluetooth-5-0-led-control-hhc-3763208.html) | Rs 1,059 | Listing description: 3 inches Wireless Bluetooth Speaker with Bluetooth 5.0 &amp; LED Control Enjoy rich stereo sound with deep bass and clear treble for music, movies, and podcasts. Connect easily via Bluetooth 5.0 with a stable range of up to 10 meters. Portable, lightweight design with up to 8–10 hours Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Bluetooth Speakers in Pakistan
 
@@ -123,7 +123,7 @@ To compare full costs, add delivery fees to the listed price. Check if free deli
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

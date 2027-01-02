@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-03 05:20:18 PKT. These ar
 | [12 Pcs Classic Premium Pure Cotton Table-Printed Roti Romal/ Chouras Regular Romaal (23.5" x 23.5") – Random Color / Design](https://sastamilaga.com/p/12-pcs-classic-premium-pure-cotton-table-printed-roti-romal-chouras-regular-roma-hhc-3765674.html) | Rs 728 | Listing description: 100% Pure Cotton Fabric: Soft, breathable, and natural material ideal for keeping food fresh and hygienic.Guaranteed Fast Colors: Premium table-printing technique ensures vibrant, fade-resistant multi-color designs wash after wash.Ideal Dimensions: Generous size of 23.5 x 23.5 inches to comfortably wrap standard or large stacks of rotis, chapatis, and tortillas.Durable Construction: Expertly finished with clean 4-side Confirm any unspecified detail with the store. |
 | [Prank Shock Folding Knife Keychain \| Fun Novelty Gag Gift Portable Design](https://sastamilaga.com/p/prank-shock-folding-knife-keychain-fun-novelty-gag-gift-portable-design-hhc-3765454.html) | Rs 378 | Listing description: The Prank Shock Folding Knife Keychain is a unique novelty accessory designed for fun and laughter. Compact and portable, it doubles as a keychain while delivering a harmless shock prank to unsuspecting friends.Crafted with a folding knife-style design, it adds a playful twist to everyday carry items. Perfect as a gag gift, party trick, or Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Events & Gifting in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost, add the listed price with delivery fees and any additi
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

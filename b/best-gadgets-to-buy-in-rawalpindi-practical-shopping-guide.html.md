@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-05 05:30:16 PKT. These ar
 | [Portable Mini Handheld Fan – Compact USB Rechargeable Personal Cooling Fan (Random Color)](https://sastamilaga.com/p/portable-mini-handheld-fan-compact-usb-rechargeable-personal-cooling-fan-random-hhc-3766069.html) | Rs 359 | Listing description: Mini handheld fan with a cute pineapple design. Perfect for staying cool during summer, office work, or travel. Portable, lightweight, and easy to use. Specifications: - Design: Pineapple themed - Type: Portable handheld fan - Features: Lightweight, rechargeable, compact size Confirm any unspecified detail with the store. |
 | [RL-24 LED Photographic Fill Light - Electronics Accessory Designed For Lighting Application (24 inch) - Stand Not Included](https://sastamilaga.com/p/rl-24-led-photographic-fill-light-electronics-accessory-designed-for-lighting-ap-hhc-3765586.html) | Rs 4,590 | Listing description: This RL-24 LED Photographic Fill Light Provides A Reliable Solution For Electronics Accessories And Routine Lighting Application Needs. Formulated To Deliver Studio Benefits While Supporting RL-24 LED Photographic Fill Light Utility, It Fits Seamlessly Into Your Regular Lighting Application Or Daily Regimen. Designed For Easy Operation And Convenient Use, It Offers Consistent Performance That Lasts Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Gadgets in Pakistan
 
@@ -123,7 +123,7 @@ To compare full costs, add delivery fees to the listed price. Factor in return p
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

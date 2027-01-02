@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-25 05:15:19 PKT. These ar
 | [Silicone Back Scrubber Body Brush – Dual-Sided Exfoliating Shower & Massage Strap (random color)](https://sastamilaga.com/p/silicone-back-scrubber-body-brush-dual-sided-exfoliating-shower-massage-strap-ra-hhc-3766448.html) | Rs 282 | Listing description: Transform your bath into a spa-like retreat with the Silicone Back Scrubber Body Brush. Designed to reach those hard-to-access areas like your back and shoulders effortlessly, this flexible cleansing strap provides an exceptionally thorough and refreshing wash.Crafted from 100% premium, food-grade silicone, the scrubber features soft, flexible bristles on one side to gently lather soap Confirm any unspecified detail with the store. |
 | [Fruit Scented Portable Paper Soap Travel Hand Wash Sheets Pocket Soap \| Random Color](https://sastamilaga.com/p/fruit-scented-portable-paper-soap-travel-hand-wash-sheets-pocket-soap-random-col-hhc-3766137.html) | Rs 91 | Listing description: Stay Fresh And Clean Wherever You Go With Fruit Scented Portable Paper Soap. These Lightweight Soap Sheets Dissolve Quickly In Water To Provide A Convenient Hand Washing Solution When You Are Traveling, Camping, At School, Or On The Move. Packed In A Compact Portable Case, They Are Easy To Carry In Your Pocket, Bag, Or Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Bath & Body (Soaps) in Pakistan
 
@@ -123,7 +123,7 @@ How do I compare the full cost in Pakistan? Add the listed price to delivery fee
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

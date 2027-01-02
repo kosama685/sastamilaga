@@ -1413,7 +1413,7 @@ function answerBot(q) {
   const l = q.toLowerCase().trim();
 
   if (l.includes('delivery') || l.includes('shipping') || l.includes('cities') || l.includes('delivery fee')) {
-    addBotMessage(`📦 <b>Delivery Info:</b><br>• Flat fee: <b>PKR 250</b> across Pakistan.<br>• <b>Free shipping</b> on orders above PKR 5,000.<br>• Major cities: 2–4 working days. Other areas: 3–6 days.`);
+    addBotMessage(`📦 <b>Delivery Info:</b><br>• Flat fee: <b>PKR 250</b> across Pakistan.<br>• <b>Free shipping</b> on orders from PKR 5,000.<br>• Major cities: 2–4 working days. Other areas: 3–6 days.`);
     return;
   }
   if (l.includes('payment') || l.includes('pay') || l.includes('easypaisa') || l.includes('jazzcash') || l.includes('cod')) {
@@ -1493,7 +1493,7 @@ function renderFAQ() {
       '@context' : 'https://schema.org',
       '@type'    : 'FAQPage',
       'mainEntity': [
-        { '@type': 'Question', 'name': 'What is the shipping cost?', 'acceptedAnswer': { '@type': 'Answer', 'text': 'Flat PKR 250 for all orders. Free shipping on orders above PKR 5,000.' } },
+        { '@type': 'Question', 'name': 'What is the shipping cost?', 'acceptedAnswer': { '@type': 'Answer', 'text': 'Flat PKR 250 for all orders. Free shipping on orders from PKR 5,000.' } },
         { '@type': 'Question', 'name': 'How long does delivery take?', 'acceptedAnswer': { '@type': 'Answer', 'text': '2–4 working days for major cities; 3–6 days for other areas.' } },
         { '@type': 'Question', 'name': 'What payment methods are accepted?', 'acceptedAnswer': { '@type': 'Answer', 'text': 'Cash on Delivery, EasyPaisa, JazzCash, Bank Transfer, and Credit/Debit Cards.' } },
         { '@type': 'Question', 'name': 'What is your return policy?', 'acceptedAnswer': { '@type': 'Answer', 'text': '7-day easy return policy. Damaged items are returned free; other returns carry PKR 250 fee.' } }
@@ -1512,7 +1512,7 @@ function renderFAQ() {
       '</div>' +
 
       '<div class="faq-accordion">' +
-        '<div class="faq-item"><button class="faq-title" onclick="toggleFaq(this)">What is the shipping cost and delivery area? <span>+</span></button><div class="faq-content">We deliver to all major cities and small towns across Pakistan. Flat shipping fee of <b>PKR 250</b> for all orders. <b>Free shipping</b> on orders above <b>PKR 5,000</b>.</div></div>' +
+        '<div class="faq-item"><button class="faq-title" onclick="toggleFaq(this)">What is the shipping cost and delivery area? <span>+</span></button><div class="faq-content">We deliver to all major cities and small towns across Pakistan. Flat shipping fee of <b>PKR 250</b> for all orders. <b>Free shipping</b> on orders from <b>PKR 5,000</b>.</div></div>' +
         '<div class="faq-item"><button class="faq-title" onclick="toggleFaq(this)">How long does delivery take? <span>+</span></button><div class="faq-content"><ul><li><b>2–4 working days</b> for major cities: Karachi, Lahore, Islamabad, Rawalpindi, Peshawar, Faisalabad, Multan.</li><li><b>3–6 working days</b> for other towns and rural areas.</li></ul></div></div>' +
         '<div class="faq-item"><button class="faq-title" onclick="toggleFaq(this)">What payment methods do you accept? <span>+</span></button><div class="faq-content"><ul><li><b>Cash on Delivery (COD)</b> – Pay at your doorstep.</li><li><b>EasyPaisa / JazzCash</b> – Mobile wallet.</li><li><b>Bank Transfer</b> – Direct online transfer.</li><li><b>Credit / Debit Card</b> – Secure online payment.</li></ul></div></div>' +
         '<div class="faq-item"><button class="faq-title" onclick="toggleFaq(this)">What is your return and refund policy? <span>+</span></button><div class="faq-content"><b>7-day return and exchange policy</b> across Pakistan. Damaged, defective, or incorrect items returned free of charge. Other returns: PKR 250 return shipping fee. Contact us on WhatsApp (+92 300 0000000) to start a return.</div></div>' +

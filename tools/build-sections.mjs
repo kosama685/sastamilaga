@@ -35,7 +35,7 @@ const SECTIONS = {
   faq: ['Frequently asked questions', 'Answers about ordering, cash on delivery, delivery charges, returns, global items and travel bookings at Sasta Milaga.'],
   contact: ['Contact Sasta Milaga', 'Contact Sasta Milaga on WhatsApp +923343582295 for orders, delivery, returns and travel requests.'],
   'how-to-order': ['How to order', 'How to order at Sasta Milaga: add to cart, choose cash on delivery, bank transfer, EasyPaisa/JazzCash or PayPal, or order on WhatsApp.'],
-  shipping: ['Shipping and delivery by country', 'Delivery in Pakistan is Rs 250, free above Rs 5,000. Global delivery depends on product and destination; verify freight and transit times before payment.'],
+  shipping: ['Shipping and delivery by country', 'Delivery in Pakistan is Rs 250, free from Rs 5,000. Global delivery depends on product and destination; verify freight and transit times before payment.'],
   returns: ['Returns and refunds by country', '7-day returns for Sasta Milaga Local products in Pakistan; return terms for global products depend on the supplier and your country.'],
   'return-policy': ['Return and refund policy', "Sasta Milaga return policy: report damaged, defective or wrong items within 7 days of delivery. Returns are free when the mistake is ours."],
   privacy: ['Privacy policy', 'How Sasta Milaga collects and uses your information.'],

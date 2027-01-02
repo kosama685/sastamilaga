@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-05 05:25:18 PKT. These ar
 | [100% Natural Beewax - 80g](https://sastamilaga.com/p/mintiml-natural-beewax-furniture-polish-80g-hhc-3766452.html) | Rs 169 | Listing description: 100% Natural Beewax. Ideal for skincare, wood polish, and various DIY projects. Net content: 80g. Confirm any unspecified detail with the store. |
 | [Kids Princess Foldable Sofa Chair Comfortable Cartoon Seating Chair For Children](https://sastamilaga.com/p/kids-princess-foldable-sofa-chair-comfortable-cartoon-seating-chair-for-children-hhc-3766206.html) | Rs 4,331 | Listing description: Give Your Child A Cozy Place To Sit With This Kids Princess Foldable Sofa Chair. Featuring A Charming Princess-Themed Design, This Chair Is Perfect For Reading, Watching Cartoons, Playing Games, Or Relaxing. Its Foldable Design Makes Storage And Portability Easy, While The Soft And Comfortable Construction Provides A Pleasant Seating Experience. An Ideal Addition To Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Furniture in Pakistan
 
@@ -123,7 +123,7 @@ To compare full costs, add the listed price to delivery fees and any additional 
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

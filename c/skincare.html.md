@@ -3,13 +3,13 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Skincare
 
-> Shop 2 Skincare products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
+> Shop 2 Skincare products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders from Rs 5,000.
 
 2 products. Filter by price, store and stock.
 
 Skincare at Sasta Milaga: 121 products with prices from Rs 151 to Rs 2,980, including skin, serum, cream, face, 30ml.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Health & Wellness](https://sastamilaga.com/c/health-and-wellness.html) · [Chemicals & Raw Materials](https://sastamilaga.com/c/chemicals-and-raw-materials.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html)
 
@@ -27,7 +27,7 @@ Sasta Milaga lists 2 Skincare products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

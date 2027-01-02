@@ -35,7 +35,7 @@ Guest checkout may be available. Sign in to use member rewards and wallet benefi
 
 **How much is delivery?**
 
-For the Sasta Milaga Local Pakistan collection, delivery is Rs 250 and is free above Rs 5,000 under the current local shipping arrangement. Sasta Milaga Global shipping is quoted separately using the option, quantity, warehouse and delivery address. [Read shipping and delivery details](https://sastamilaga.com/shipping/).
+For the Sasta Milaga Local Pakistan collection, delivery is Rs 250 and is free from Rs 5,000 under the current local shipping arrangement. Sasta Milaga Global shipping is quoted separately using the option, quantity, warehouse and delivery address. [Read shipping and delivery details](https://sastamilaga.com/shipping/).
 
 **How long does delivery take?**
 

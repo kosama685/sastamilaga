@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Fitness Gear at Sasta Milaga: 21 products with prices from Rs 172 to Rs 2,094, including bottle, resistance, workout, water, adjustable.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Home Appliances](https://sastamilaga.com/c/home-appliances.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html)
 
@@ -33,7 +33,7 @@ Sasta Milaga lists 5 Fitness Gear products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

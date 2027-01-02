@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-06 05:25:15 PKT. These ar
 | [Japanese Serrated Grass Sickle - Tool Product Designed For Cutting And Daily Gardening Routine](https://sastamilaga.com/p/japanese-serrated-grass-sickle-tool-product-designed-for-cutting-and-daily-garde-hhc-3763994.html) | Rs 508 | Listing description: The Japanese Serrated Grass Sickle Is A Tool Product Formulated To Help Provide Cutting And Daily Gardening Utility During Use. Confirm any unspecified detail with the store. |
 | [High Pressure Spray Gun for Car Wash – Adjustable Water Nozzle for Cleaning](https://sastamilaga.com/p/high-pressure-spray-gun-for-car-wash-adjustable-water-nozzle-for-cleaning-hhc-3757563.html) | Rs 534 | Listing description: High pressure spray gun with adjustable nozzle for car washing and cleaning. Strong water flow with multiple spray modes. Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Gardening Tools in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost in Pakistan, add the listed price and delivery fee to d
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

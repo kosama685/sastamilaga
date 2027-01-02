@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Plumbing Fixtures at Sasta Milaga: 27 products with prices from Rs 125 to Rs 5,675, including adhesive, tape, self, meter, window.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Packaging Material](https://sastamilaga.com/c/packaging-material.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html)
 
@@ -31,7 +31,7 @@ Sasta Milaga lists 4 Plumbing Fixtures products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

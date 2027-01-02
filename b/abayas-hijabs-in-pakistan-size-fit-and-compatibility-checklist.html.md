@@ -104,7 +104,7 @@ The following listing snapshot was recorded at 2026-11-07 05:25:15 PKT. These ar
 | [Premium TikTok Fabric Bow Embroidered Abaya – Standard Size](https://sastamilaga.com/p/premium-tiktok-fabric-bow-embroidered-abaya-standard-size-hhc-3763974.html) | Rs 3,812 | Listing description: An elegant front-open greyish-blue abaya crafted from smooth TikTok silk fabric. Features detailed white bow motifs scattered across the silhouette, wide sleeves with tassel accents, and a modest, comfortable drape. Confirm any unspecified detail with the store. |
 | [Chocolaty Abaya With Inner & Stoller - China Georgette](https://sastamilaga.com/p/chocolaty-abaya-with-inner-stoller-china-georgette-hhc-3768642.html) | Rs 3,745 | Listing description: Chocolaty Abaya with attached inner. Made with high-quality China Georgette fabric. Specifications: - Material: China Georgette (Abaya &amp; Stoller) - Chest: 23/24 inches - Length: 53/54 inches - Flare: 110+ inches - Stoller size: 30 x 72 inches - Colour: Chocolaty Brown Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Abayas & Hijabs in Pakistan
 
@@ -122,7 +122,7 @@ To compare the full cost, add the product price and delivery fee. Check if the t
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

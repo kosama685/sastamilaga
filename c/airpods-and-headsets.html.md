@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Airpods & Headsets at Sasta Milaga: 22 products with prices from Rs 304 to Rs 4,050, including wireless, bluetooth, headphones, bass, noise.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Audio & Entertainment](https://sastamilaga.com/c/audio-and-entertainment.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Video](https://sastamilaga.com/c/video.html) · [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html)
 
@@ -67,7 +67,7 @@ Sasta Milaga lists 22 Airpods & Headsets products in this category, priced in PK
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

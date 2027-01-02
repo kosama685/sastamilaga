@@ -3,13 +3,13 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Video
 
-> Shop 38 Video products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders above Rs 5,000.
+> Shop 38 Video products at Sasta Milaga with prices in PKR and cash on delivery if eligible. Delivery is Rs 250, and free on orders from Rs 5,000.
 
 38 products. Filter by price, store and stock.
 
 Video at Sasta Milaga: 38 products with prices from Rs 385 to Rs 3,038, including light, led, lamp, remote, night.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Cameras & Photography](https://sastamilaga.com/c/cameras-and-photography.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Airpods & Headsets](https://sastamilaga.com/c/airpods-and-headsets.html) · [Audio & Entertainment](https://sastamilaga.com/c/audio-and-entertainment.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html)
 
@@ -99,7 +99,7 @@ Sasta Milaga lists 38 Video products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

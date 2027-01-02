@@ -29,7 +29,7 @@
   async function shipping(qs) {
     const q = new URLSearchParams(qs || '').get('country');
     let cc = (q && String(q).toUpperCase()) || country();
-    setSEO({ title: 'Shipping and delivery by country', description: `Delivery in Pakistan is Rs ${fee()}, free above Rs ${free()}. Global items ship worldwide: see supplier shipping methods, prices and transit times for your country.`, url: `${A.SITE_URL}/shipping/` });
+    setSEO({ title: 'Shipping and delivery by country', description: `Delivery in Pakistan is Rs ${fee()}, free from Rs ${free()}. Global items ship worldwide: see supplier shipping methods, prices and transit times for your country.`, url: `${A.SITE_URL}/shipping/` });
     renderApp(`<section class="sm-page sm-page--wide">${pageHead('Shipping and delivery', 'Rates and delivery times for your country. We detect your country automatically; change it any time.')}
       <div class="sm-pg__bar">${selectHtml('pg-cc', cc, 'Delivering to')}<p class="sm-pg__hint">Detected from your location. Local products are delivered in Pakistan; global products ship worldwide.</p></div>
       <div id="pg-body" aria-live="polite"><p class="sm-pg__load">Loading shipping details…</p></div><div id="pg-policy"></div></section>`);
@@ -40,8 +40,8 @@
       const rows = ctry ? ctry.map(m => `<tr><th scope="row">${esc(neutral(m.name))}</th><td>${USD.format(m.price)}</td><td>${esc(m.days)} days</td></tr>`).join('') : '';
       document.getElementById('pg-body').innerHTML = `<div class="sm-pg__cards">
         <article class="sm-pg__card"><h2>Local products</h2>${local
-          ? `<ul class="sm-pg__facts"><li>Delivery in Pakistan is <b>${rs(fee())}</b>, <b>free above ${rs(free())}</b>.</li><li>Cash on delivery is available.</li><li>Delivery charges are shown before you order.</li></ul>`
-          : `<p>Sasta Milaga Local products are delivered within <b>Pakistan only</b>. You can order them for an address in Pakistan, for example for family. Delivery there is ${rs(fee())}, free above ${rs(free())}.</p>`}</article>
+          ? `<ul class="sm-pg__facts"><li>Delivery in Pakistan is <b>${rs(fee())}</b>, <b>free from ${rs(free())}</b>.</li><li>Cash on delivery is available.</li><li>Delivery charges are shown before you order.</li></ul>`
+          : `<p>Sasta Milaga Local products are delivered within <b>Pakistan only</b>. You can order them for an address in Pakistan, for example for family. Delivery there is ${rs(fee())}, free from ${rs(free())}.</p>`}</article>
         <article class="sm-pg__card"><h2>Global products to ${esc(name)} <span class="sm-pg__flag">${flag(cc, 28)}</span></h2>
           <ul class="sm-pg__facts"><li>Shipping is calculated for your products and destination.</li><li>Global orders are paid in advance${local ? ', including deliveries to Pakistan' : ''}.</li><li>We confirm stock, options, shipping and the final total with you before you pay.</li></ul></article></div>
         <section class="sm-pg__tbl"><h2>Supplier shipping to ${esc(name)}</h2>${rows
@@ -49,7 +49,7 @@
              <p class="sm-pg__note">Sample: one small parcel (about ${esc(data.sample.weightG)} g) from China, supplier data of ${esc(data.generated)}. Heavier or larger items cost more. Open any <a href="global/">global product</a> to get the exact price for that item: it uses your country automatically.</p>`
           : `<p class="sm-pg__note">${data ? `The supplier had no shipping method to ${esc(name)} when we last checked.` : 'Supplier shipping data is not available right now.'} <a href="${esc(waLink(`Assalam o Alaikum! Can you ship to ${name}? Please tell me the options.`))}" target="_blank" rel="noopener">Ask us on WhatsApp</a> and we will check for you.</p>`}</section>
         <section class="sm-pg__faq"><h2>Questions</h2>
-          <details><summary>How much is delivery?</summary><p>Local delivery in Pakistan is ${rs(fee())}, free on orders above ${rs(free())}. Global shipping is calculated for your products and destination.</p></details>
+          <details><summary>How much is delivery?</summary><p>Local delivery in Pakistan is ${rs(fee())}, free on orders from ${rs(free())}. Global shipping is calculated for your products and destination.</p></details>
           <details><summary>Can I pay cash on delivery?</summary><p>Cash on delivery is available for Sasta Milaga Local products delivered in Pakistan. Global products require prepaid payment, including deliveries to Pakistan.</p></details>
           <details><summary>How long will it take?</summary><p>Delivery options and estimated times depend on your supplier and address. The table above shows the supplier's transit times for ${esc(name)}.</p></details>
           <details><summary>Will I pay customs duties?</summary><p>Shipping prices do not include import duties or taxes your country may charge on arrival.</p></details></section></div>`;

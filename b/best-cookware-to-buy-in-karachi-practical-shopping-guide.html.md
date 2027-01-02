@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-31 05:35:16 PKT. These ar
 | [3 Pcs - Dumpling Mould Set - Kitchen Accessory Designed For Food Preparation And Daily Cooking Routine](https://sastamilaga.com/p/3-pcs-dumpling-mould-set-kitchen-accessory-designed-for-food-preparation-and-dai-hhc-3766084.html) | Rs 246 | Listing description: This Dumpling Mould Set Provides A Reliable Solution For Kitchen Accessories And Routine Food Preparation Needs. Formulated To Deliver Cooking Benefits While Supporting Dumpling Mould Set Utility, It Fits Seamlessly Into Your Regular Cooking Or Daily Regimen. Designed For Easy Operation And Convenient Use, It Offers Consistent Performance That Lasts Throughout The Day. Built To Confirm any unspecified detail with the store. |
 | [Stainless Steel Kitchen Tongs - Kitchen Accessory Designed For Food Preparation And Daily Cooking Routine XL Size](https://sastamilaga.com/p/stainless-steel-kitchen-tongs-kitchen-accessory-designed-for-food-preparation-an-hhc-3766080.html) | Rs 198 | Listing description: This Stainless Steel Kitchen Tongs Provides A Reliable Solution For Kitchen Accessories And Routine Food Preparation Needs. Formulated To Deliver Cooking Benefits While Supporting Stainless Steel Kitchen Tongs Utility, It Fits Seamlessly Into Your Regular Cooking Or Daily Regimen. Designed For Easy Operation And Convenient Use, It Offers Consistent Performance That Lasts Throughout The Day. Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Cookware in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost, add the listed price to any delivery fee. Check if the
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

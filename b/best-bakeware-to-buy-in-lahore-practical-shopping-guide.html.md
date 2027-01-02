@@ -83,7 +83,7 @@ Shopping for bakeware in Lahore requires careful attention to delivery options a
 
 ### Illustrative: compare a fixed PKR budget
 
-A baker with a fixed budget in Lahore should compare the total delivered cost of bakeware by adding the listed price and delivery fee. For example, a cake decorating set priced at PKR 270 with a PKR 250 delivery charge totals PKR 520, which may be more than a similar item with free delivery above PKR 5000. Checking the delivery policy helps avoid unexpected expenses and ensures the best value for money when buying online.
+A baker with a fixed budget in Lahore should compare the total delivered cost of bakeware by adding the listed price and delivery fee. For example, a cake decorating set priced at PKR 270 with a PKR 250 delivery charge totals PKR 520, which may be more than a similar item with free delivery from PKR 5000. Checking the delivery policy helps avoid unexpected expenses and ensures the best value for money when buying online.
 
 ### Illustrative: check fit for shared home use
 
@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-25 05:10:20 PKT. These ar
 | [Cake Manual Airbrush Cake Spray Gun with 4 Decorating Tubes – DIY Cake Decorating & Baking Tool](https://sastamilaga.com/p/cake-manual-airbrush-cake-spray-gun-with-4-decorating-tubes-diy-cake-decorating-hhc-3763048.html) | Rs 525 | Listing description: Create professional-looking cakes and desserts with this Manual Cake Airbrush Spray Gun. Confirm any unspecified detail with the store. |
 | [Manual Ice Crushing Shaver Maker Machine Gola Ganda Household Ice Crusher For Refreshing Summer Treats](https://sastamilaga.com/p/manual-ice-crushing-shaver-maker-machine-gola-ganda-household-ice-crusher-for-re-hhc-3761279.html) | Rs 1,381 | Listing description: Manual Ice Crushing Shaver Maker Machine Gola Ganda Provides Easy And Quick Way To Prepare Refreshing Ice Treats At Home. Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Bakeware in Pakistan
 
@@ -123,7 +123,7 @@ Compare prices, delivery fees, and return policies across listings. Add delivery
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

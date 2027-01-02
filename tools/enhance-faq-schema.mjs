@@ -89,7 +89,7 @@ function categoryFaq(f, global) {
     return q;
   }
   if (f.min != null && f.max != null) q.push([`What do ${f.name} products cost?`, `The listed price range is ${rs(f.min)} to ${rs(f.max)}. Check the current product price before ordering.`]);
-  if (f.delivery != null && f.freeOver != null) q.push([`What delivery charges are listed for ${f.name}?`, `The category lists delivery at ${rs(f.delivery)} and free delivery above ${rs(f.freeOver)}. Confirm eligibility and charges before ordering.`]);
+  if (f.delivery != null && f.freeOver != null) q.push([`What delivery charges are listed for ${f.name}?`, `The category lists delivery at ${rs(f.delivery)} and free delivery from ${rs(f.freeOver)}. Confirm eligibility and charges before ordering.`]);
   if (f.returnDays != null) q.push([`What return window is listed for ${f.name}?`, `The category states a ${f.returnDays}-day return window. Check the applicable return policy and eligibility before ordering.`]);
   return q;
 }
@@ -149,7 +149,7 @@ function productFaq(p) {
   }
   qa.push([
     `How much is delivery on ${p.h1}?`,
-    'Delivery in Pakistan is Rs 250 per order and free above Rs 5,000. The delivery charge is shown again before you confirm the order.'
+    'Delivery in Pakistan is Rs 250 per order and free from Rs 5,000. The delivery charge is shown again before you confirm the order.'
   ]);
   if (p.cod) {
     qa.push([

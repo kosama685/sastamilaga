@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-27 05:10:20 PKT. These ar
 | [Luxury China Cotton Satin Striped Fitted Sheet Set with 2 Pillow Covers](https://sastamilaga.com/p/luxury-china-cotton-satin-striped-fitted-sheet-set-with-2-pillow-covers-hhc-3765835.html) | Rs 1,828 | Listing description: Material: Premium China Cotton Satin Fabric (Soft, Smooth &amp; Breathable)Fit: All-around elastic design for a snug, secure fit that stays in placeDurability: Export quality stitching, fade-resistant, and wrinkle-resistant fabricCare: Machine washable, quick-dry, and easy to maintainColors Available: Red, Blue, Grey, Brown, BlackSpecificationsPackage Includes: 1 Fitted Bedsheet + 2 Pillow CoversBedsheet Size: 95&quot; × 95&quot; (King Confirm any unspecified detail with the store. |
 | [Ultrasonic Quilted Waterproof Mattress Protector – Joint-Free Fitted Cover (King Size)](https://sastamilaga.com/p/ultrasonic-quilted-waterproof-mattress-protector-joint-free-fitted-cover-king-si-hhc-3765829.html) | Rs 1,912 | Listing description: Note: This is only kattress protector, without pillow coversUpgrade your sleeping experience and shield your bed against spills, stains, and wear with our Ultrasonic Quilted Waterproof Mattress Protector. Built with an advanced 3-layer system—including a soft cotton top, cozy polyester filling, and a specialized waterproof PU membrane on the bottom—this protector ensures your mattress remains Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Bedding & Linen in Pakistan
 
@@ -123,7 +123,7 @@ To compare full costs, add delivery fees to the listed price. Check if free deli
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

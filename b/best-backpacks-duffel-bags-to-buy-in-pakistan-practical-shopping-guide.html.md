@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-24 05:10:29 PKT. These ar
 | [Imported Baby Diaper Maternity Mother Bag Durable Spacious Stylish Practical Choice For Travel Nursing And Daily Baby Care](https://sastamilaga.com/p/imported-baby-diaper-maternity-mother-bag-durable-spacious-stylish-practical-cho-hhc-3763532.html) | Rs 2,960 | Listing description: Imported Baby Diaper Maternity Mother Bag Durable Spacious Stylish Practical Choice For Travel Nursing And Daily Baby Care. Confirm any unspecified detail with the store. |
 | [Urban Check Large Capacity Backpack for Women – Imported School, College, Office & Travel Bag](https://sastamilaga.com/p/urban-check-large-capacity-backpack-for-women-imported-school-college-office-tra-hhc-3761979.html) | Rs 2,024 | Listing description: This imported quality backpack is made in China and is designed for everyday use. It has a roomy interior and useful pockets to keep your belongings arranged and easy to reach. Ideal for university, college, office, and daily activities, making it a great choice for women Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Backpacks & Duffel Bags in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost in Pakistan, add the listed price to any delivery or re
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

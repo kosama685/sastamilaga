@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Women's Fashion at Sasta Milaga: 1,470 products with prices from Rs 143 to Rs 11,291, including comfortable, wear, stylish, black, soft.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html) · [Apparel & Clothing](https://sastamilaga.com/c/apparel-and-clothing.html) · [Bags & Handbags](https://sastamilaga.com/c/bags-and-handbags.html)
 
@@ -169,7 +169,7 @@ Sasta Milaga lists 73 Women's Fashion products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

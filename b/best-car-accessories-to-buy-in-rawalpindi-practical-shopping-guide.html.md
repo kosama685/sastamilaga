@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-29 05:20:16 PKT. These ar
 | [High Pressure Foot Air Pump With Pressure Gauge Golden - Utility Accessory Designed For Inflation And Daily Equipment Maintenance Routine](https://sastamilaga.com/p/high-pressure-foot-air-pump-with-pressure-gauge-heavy-duty-manual-tyre-inflator-hhc-3765262.html) | Rs 1,118 | Listing description: * **High-pressure foot air pump** for fast and efficient inflation * **Dual valve system** for versatile use * **Built-in pressure gauge** for easy pressure monitoring * **Heavy-duty construction** for reliable and long-lasting use * **Wide non-slip base** for better stability while pumping * **Easy Confirm any unspecified detail with the store. |
 | [Double Cylinder Foot Pump with Pressure Gauge](https://sastamilaga.com/p/double-cylinder-foot-air-pump-with-pressure-gauge-heavy-duty-manual-tyre-inflato-hhc-3765261.html) | Rs 1,832 | Listing description: Double-cylinder design for faster and more powerful inflation Built-in pressure gauge for easy pressure monitoring Heavy-duty construction for long-lasting use Easy foot-operated design for effortless pumping Anti-slip foot pedal for better stability Portable and compact for easy storage and carryin Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Car Accessories in Pakistan
 
@@ -123,7 +123,7 @@ Compare prices, delivery fees, and return policies to understand the full cost. 
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

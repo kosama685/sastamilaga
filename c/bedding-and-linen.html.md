@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Bedding & Linen at Sasta Milaga: 25 products with prices from Rs 157 to Rs 3,709, including soft, pillow, bedsheet, curtain, accessories.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Motorbike Accessories](https://sastamilaga.com/c/motorbike-accessories.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Furniture](https://sastamilaga.com/c/furniture.html)
 
@@ -31,7 +31,7 @@ Sasta Milaga lists 4 Bedding & Linen products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

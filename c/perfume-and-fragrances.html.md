@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Perfume & Fragrances at Sasta Milaga: 12 products with prices from Rs 203 to Rs 2,498, including perfume, long, lasting, eau, fragrance.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Islamic Essentials](https://sastamilaga.com/c/islamic-essentials.html) · [Cameras & Photography](https://sastamilaga.com/c/cameras-and-photography.html)
 
@@ -47,7 +47,7 @@ Sasta Milaga lists 12 Perfume & Fragrances products in this category, priced in 
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 
