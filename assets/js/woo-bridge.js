@@ -11,7 +11,7 @@
  * /cart/, /checkout/ or the retired /request-cart/ are sent to them. WordPress forwards its own empty /cart/ and /checkout/ here too
  * (wordpress/mu-plugins/sm-static-cart-bridge.php). The file keeps its historical name because chrome.js and every generated page load it.
  *
- * API: window.SMStore = { addLocal(sku, qty), addCj(row), count(), cartUrl(), checkoutUrl(), refresh() }
+ * API: window.SMStore = { addLocal(sku, qty), addCj(row), count(), cartUrl(), checkoutUrl(), refresh(), added(item), notice(message, 'error') }
  */
 (function (g) {
   'use strict';
@@ -68,32 +68,58 @@
     else rows.push(item);
     if (!write('sm_gcart', rows)) return { ok: false, message: 'Your browser blocked saving the cart. Allow site storage and try again.' };
     refresh(true);
-    return { ok: true, count: count() };
+    return { ok: true, count: count(), item: item };   // item.qty = the quantity just added
   }
 
   /* ---------- feedback ---------- */
-  function notice(message, withLinks, isError) {
-    var t = document.getElementById('sm-store-feedback');
-    if (!t) {
-      t = document.createElement('div'); t.id = 'sm-store-feedback'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
-      t.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;max-width:560px;margin:0 auto;z-index:2147483000;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.28);font:600 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff';
-      document.body.appendChild(t);
-    }
-    t.style.background = isError ? '#8a1c12' : '#0b3b20';
-    t.replaceChildren(document.createTextNode(message));
-    if (withLinks) {
-      [['View cart', url('cart')], ['Checkout', url('checkout')]].forEach(function (l, i) {
-        var a = document.createElement('a'); a.href = l[1]; a.textContent = l[0];
-        a.style.cssText = 'color:' + (i ? '#0b3b20' : '#fff') + ';background:' + (i ? '#ffb020' : 'transparent') + ';border:1px solid #ffb020;border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:800';
-        t.appendChild(a);
-      });
-    }
-    clearTimeout(t._h); t._h = setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, withLinks ? 7000 : 5000);
+  var CSS = '#sm-store-feedback{position:fixed;z-index:2147483000;inset-inline:12px;bottom:16px;box-sizing:border-box;max-width:560px;margin:0 auto;padding:14px 16px;border-radius:14px;background:#0b3b20;color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.28);font:600 15px/1.45 Inter,system-ui,sans-serif}'
+    + '#sm-store-feedback.is-error{background:#8a1c12}'
+    + '#sm-store-feedback.is-added{max-width:400px;padding:16px;background:#fff;color:#1e1e1e;border:1px solid #e2e8e4;border-top:4px solid #0f7a3b;font-weight:500}'
+    + '.sm-added__title{margin:0;padding-inline-end:44px;color:#0b5e2e;font-weight:800;font-size:17px}'
+    + '.sm-added__item{display:flex;gap:12px;align-items:center;margin:12px 0}.sm-added__item img{width:64px;height:64px;flex:none;object-fit:cover;border-radius:8px;background:#f4f6f8}'
+    + '.sm-added__item p{margin:0;min-width:0;overflow-wrap:anywhere}.sm-added__name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}.sm-added__item small{display:block;color:#55605b;font-size:14px}'
+    + '.sm-added__links{display:flex;gap:10px}.sm-added__links a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #0f7a3b;border-radius:999px;color:#0b5e2e;text-decoration:none;font-weight:800}.sm-added__links a:last-child{background:#0f7a3b;color:#fff}'
+    + '.sm-added__close{position:absolute;top:6px;inset-inline-end:6px;width:44px;height:44px;border:0;background:none;color:#1e1e1e;font-size:24px;line-height:1;cursor:pointer}'
+    + '#sm-store-feedback :focus-visible{outline:2px solid #ff8a00;outline-offset:2px}'
+    + '@media(min-width:783px){#sm-store-feedback.is-added{inset-inline:auto 24px;top:96px;bottom:auto;width:400px}}'
+    + '@media(max-width:782px){#sm-store-feedback{bottom:calc(92px + env(safe-area-inset-bottom))}}';
+  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function closeFeedback() { var t = document.getElementById('sm-store-feedback'); if (t) { clearTimeout(t._h); t.remove(); } }
+  function feedback(cls) {
+    closeFeedback();
+    if (!document.getElementById('sm-store-feedback-css')) { var css = make('style', '', CSS); css.id = 'sm-store-feedback-css'; document.head.appendChild(css); }
+    var t = make('div', cls); t.id = 'sm-store-feedback';
+    document.body.appendChild(t);
+    return t;
   }
-  function done(res, buyNow) {
-    if (!res.ok) { notice(res.message, false, true); return; }
-    if (buyNow) { location.assign(url('checkout')); return; }
-    notice('Added to cart (' + res.count + ' item' + (res.count === 1 ? '' : 's') + ').', true);
+  function notice(message, kind) {                                          // kind 'error' = red; cached older scripts still pass true
+    var t = feedback(kind === 'error' ? 'is-error' : ''); t.setAttribute('role', 'status');
+    setTimeout(function () { t.textContent = message; });                    // after the live region exists, so it is read out
+    t._h = setTimeout(closeFeedback, 5000);
+  }
+  /* Confirmation after "Add to cart" (every local and global product): item, option, quantity added, cart size, View cart and Checkout.
+     It stays until it is closed (button or Escape) or another item is added, so nobody has to race a timer. */
+  function added(item) {
+    var t = feedback('is-added'), n = count(), name = clean(item.name, 240) || 'Your item';
+    t.setAttribute('role', 'region'); t.setAttribute('aria-label', 'Added to cart');
+    var title = make('p', 'sm-added__title'); title.setAttribute('role', 'status');
+    var row = make('div', 'sm-added__item'), text = make('p');
+    if (/^https?:/i.test(item.img || '')) { var img = make('img'); img.src = item.img; img.alt = ''; img.width = img.height = 64; row.appendChild(img); }
+    text.appendChild(make('span', 'sm-added__name', name));
+    if (item.vname) text.appendChild(make('small', '', clean(item.vname, 160)));
+    text.appendChild(make('small', 'sm-added__qty', 'Quantity added: ' + item.qty + ' · ' + n + ' item' + (n === 1 ? '' : 's') + ' in cart'));
+    row.appendChild(text);
+    var links = make('div', 'sm-added__links');
+    [['View cart', 'cart'], ['Checkout', 'checkout']].forEach(function (l) { var a = make('a', '', l[0]); a.href = url(l[1]); a.addEventListener('click', closeFeedback); links.appendChild(a); });
+    var close = make('button', 'sm-added__close', '×'); close.type = 'button'; close.setAttribute('aria-label', 'Close'); close.addEventListener('click', closeFeedback);
+    t.append(title, row, links, close);
+    setTimeout(function () { title.textContent = '✓ Added to cart'; });
+  }
+  g.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFeedback(); });
+  function done(res, buyNow, item) {
+    if (!res.ok) notice(res.message, 'error');
+    else if (buyNow) location.assign(url('checkout'));
+    else added(item);
   }
 
   /* ---------- reading the product the shopper is looking at ---------- */
@@ -111,6 +137,12 @@
     var m = location.pathname.match(/-((?:[a-z]{2,4}-)[0-9a-z][0-9a-z-]*)\.html$/i);
     var holder = document.querySelector('main [data-sku]');
     return schemaSku() || (holder && holder.getAttribute('data-sku')) || (m ? m[1] : '');
+  }
+  /* Name and photo for the confirmation: the card or dialog the button is in, otherwise the product page itself. */
+  function shown(target) {
+    var box = target.closest('.sm-card,.smvm,[role="dialog"],article') || document.querySelector('main .pdp') || document;
+    var h = box.querySelector('.sm-card__title,.smvm__title,h1,h2,h3'), img = box.querySelector('.gallery-main img,img');
+    return { name: h ? h.textContent.replace(/&amp;/g, '&') : document.title.split('|')[0], img: img ? img.currentSrc || img.src : '' };
   }
   function pageQty() {
     var e = document.getElementById('pdpQty') || document.getElementById('qty') || document.querySelector('main input[name="quantity"]');
@@ -161,7 +193,8 @@
     e.preventDefault(); e.stopImmediatePropagation();
     if (busy) return;
     busy = true;
-    try { done(addLocal(sku, q), buyNow); } finally { setTimeout(function () { busy = false; }, 350); }
+    var item = shown(target); item.qty = q;
+    try { done(addLocal(sku, q), buyNow, item); } finally { setTimeout(function () { busy = false; }, 350); }
   }
   g.addEventListener('click', onClick, true);
 
@@ -195,5 +228,6 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  g.SMStore = { addLocal: addLocal, addCj: addCj, count: count, refresh: refresh, cartUrl: function () { return url('cart'); }, checkoutUrl: function () { return url('checkout'); }, notice: notice };
+  // A new attempt clears the previous confirmation, so a refused add never sits under "Added to cart".
+  g.SMStore = { addLocal: addLocal, addCj: function (row) { closeFeedback(); return addCj(row); }, count: count, refresh: refresh, cartUrl: function () { return url('cart'); }, checkoutUrl: function () { return url('checkout'); }, added: added, notice: notice };
 })(window);
