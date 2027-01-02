@@ -164,11 +164,7 @@
         if(!res.ok){status.textContent=res.message;return;}
         dialog.close();
         if(action==='buy'){location.assign(store.checkoutUrl());return;}
-        const label=document.createElement('span');
-        label.className='sm-cj-feedback';label.setAttribute('role','status');label.textContent='Added to cart';
-        const original=[...host.querySelectorAll('[data-cj-order="add"]')].find(btn=>btn.dataset.cjKey===key);
-        if(original){original.after(label);setTimeout(()=>label.remove(),4500);}
-        store.notice('Added to cart.',true);
+        if(store.added)store.added(res.item);else store.notice('Added to cart.');
       };
     }catch(e){
       if(id!==activeRequest)return;

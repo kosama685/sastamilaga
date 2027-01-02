@@ -627,7 +627,8 @@ function bindEvents() {
     // Let the browser load canonical /p/*.html on the FIRST click. The SPA
     // otherwise renders a different gallery than a direct reload.
     if (/^\/p\/[a-z0-9-]+\.html$/i.test(u.pathname)) return;
-    const r = a.dataset.route || (u.search ? null : cleanToRoute(u.pathname));
+    // "/#/checkout" (links from assets/js/woo-bridge.js) is the checkout, not the home page.
+    const r = a.dataset.route || (u.search ? null : u.hash.startsWith('#/') ? u.hash.slice(2) : cleanToRoute(u.pathname));
     if (r && (STATIC_PAGES.has(String(r).split('?')[0]) || SEASONAL_STATIC.test(String(r)))) return;    // real content page: let the browser load it
     if (r) { e.preventDefault(); go(r); }
   });
@@ -1689,7 +1690,7 @@ function addToCart(id, qty) {
   const row  = cart.find(x => x.id === id);
   if (row) row.qty += qty; else cart.push({ id, qty });
   setCart(cart);
-  toast('Added to cart');
+  if (item && window.SMStore && window.SMStore.added) window.SMStore.added({ name: item.n, img: img(item), qty }); else toast('Added to cart');
   return true;
 }
 

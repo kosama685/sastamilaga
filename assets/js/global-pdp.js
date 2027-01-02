@@ -425,7 +425,7 @@
     if (window.SMStore) return Promise.resolve(window.SMStore);
     if (storeLoading) return storeLoading;
     storeLoading = new Promise(function (resolve, reject) {
-      var s = document.createElement('script'); s.src = '/assets/js/woo-bridge.js?v=cart-20270101b'; s.async = true;
+      var s = document.createElement('script'); s.src = '/assets/js/woo-bridge.js?v=cart-20270102'; s.async = true;
       s.onload = function () { window.SMStore ? resolve(window.SMStore) : reject(new Error('The cart did not start.')); };
       s.onerror = function () { reject(new Error('The cart could not be loaded.')); };
       document.head.appendChild(s);
@@ -454,7 +454,8 @@
       badge(res.count);
       if (buyNow) { location.assign(store.checkoutUrl()); return; }
       els.status.className = 'gpdp-status is-ok';
-      els.status.textContent = 'Added to cart. ';
+      if (store.added) { els.status.textContent = ''; store.added(res.item); return; }
+      els.status.textContent = 'Added to cart. ';                             // an older cart script is still cached
       [['View cart', store.cartUrl()], ['Checkout', store.checkoutUrl()]].forEach(function (l) { var a = document.createElement('a'); a.href = l[1]; a.textContent = l[0]; els.status.appendChild(a); });
     }).catch(function (err) {
       say(String((err && err.message) || 'The cart could not be updated.') + ' You can also order on WhatsApp.', 'warn');
