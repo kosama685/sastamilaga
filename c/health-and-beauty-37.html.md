@@ -11,11 +11,11 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 ### [Adivasi Herbal Hair Oil Natural Pure Herbal Hair Oil 120ml (Without Box)](https://sastamilaga.com/p/adivasi-herbal-hair-oil-natural-pure-herbal-hair-oil-120ml-without-box-hhc-2612917.html)
 
-### [CeraVe Blemish Control Face Cleanser for Blemish-Prone Skin With 2% Salicylic Acid &amp; Niacinamide For Blemish-Prone Skin](https://sastamilaga.com/p/cerave-blemish-control-face-cleanser-for-blemish-prone-skin-with-2-salicylic-aci-hhc-2599444.html)
+### [CeraVe Blemish Control Face Cleanser for Blemish-Prone Skin With 2% Salicylic Acid & Niacinamide For Blemish-Prone Skin](https://sastamilaga.com/p/cerave-blemish-control-face-cleanser-for-blemish-prone-skin-with-2-salicylic-aci-hhc-2599444.html)
 
 ### [2 in 1 Fitme Face Powder Natural Matte Powder for All Skin Type](https://sastamilaga.com/p/2-in-1-fitme-face-powder-natural-matte-powder-for-all-skin-type-hhc-2599278.html)
 
-### [CeraVe 4-in-1 Skincare Bundle: Night Cream, Sunblock, Cleanser &amp; Serum for Radiant Skin](https://sastamilaga.com/p/cerave-4-in-1-skincare-bundle-night-cream-sunblock-cleanser-serum-for-radiant-sk-hhc-2594803.html)
+### [CeraVe 4-in-1 Skincare Bundle: Night Cream, Sunblock, Cleanser & Serum for Radiant Skin](https://sastamilaga.com/p/cerave-4-in-1-skincare-bundle-night-cream-sunblock-cleanser-serum-for-radiant-sk-hhc-2594803.html)
 
 ### [Dove Facial Cleanser Beauty Moisture, Inner Glow & Deep Pure 100g](https://sastamilaga.com/p/dove-facial-cleanser-beauty-moisture-inner-glow-deep-pure-100g-hhc-2575320.html)
 
@@ -27,13 +27,13 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 ### [Flormar Glitter multipurpose pencils Glitter Eyeliner Pencils - Metallic Colors Eyeliners Eyeshadow Pencil Set, Natural Long Lasting (Random Color)](https://sastamilaga.com/p/flormar-glitter-multipurpose-pencils-glitter-eyeliner-pencils-metallic-colors-ey-hhc-2544174.html)
 
-### [Becute skin polish set - Becute Bleach Powder &amp; Facial Blonde Activator (200ml)](https://sastamilaga.com/p/becute-skin-polish-set-becute-bleach-powder-facial-blonde-activator-200ml-hhc-2488081.html)
+### [Becute skin polish set - Becute Bleach Powder & Facial Blonde Activator (200ml)](https://sastamilaga.com/p/becute-skin-polish-set-becute-bleach-powder-facial-blonde-activator-200ml-hhc-2488081.html)
 
 ### [The Health Healer Night Lotion BRIGHT WHITE CLEAR SKIN (240ml)](https://sastamilaga.com/p/the-health-healer-night-lotion-bright-white-clear-skin-240ml-hhc-2487928.html)
 
 ### [Glow natural Glutathione Alpha Arbutin Skin Brightening Cream (50g)](https://sastamilaga.com/p/glow-natural-glutathione-alpha-arbutin-skin-brightening-cream-50g-hhc-2487880.html)
 
-### [Eyelight Dark Circles Removal Serum For Eliminate Dark Circles Around Eyes &amp; Puffy Eye 15ml](https://sastamilaga.com/p/eyelight-dark-circles-removal-serum-for-eliminate-dark-circles-around-eyes-puffy-hhc-2487624.html)
+### [Eyelight Dark Circles Removal Serum For Eliminate Dark Circles Around Eyes & Puffy Eye 15ml](https://sastamilaga.com/p/eyelight-dark-circles-removal-serum-for-eliminate-dark-circles-around-eyes-puffy-hhc-2487624.html)
 
 ### [Sukoon Joint On Essential Oil Blend for pain in joints, back pain, arthritis pain, knee pain, tennis elbow, strains and sprains (30ml)](https://sastamilaga.com/p/sukoon-joint-on-essential-oil-blend-for-pain-in-joints-back-pain-arthritis-pain-hhc-2482858.html)
 
@@ -77,7 +77,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 ### [ANIMATE VITAMIN E FACIAL ESSENSE 60 SOFTGEL CAPSULES (random color)](https://sastamilaga.com/p/animate-vitamin-e-facial-essense-60-softgel-capsules-random-color-hhc-2277946.html)
 
-### [Yardlie Professional Pro Serum &amp; Keratin Conditioner 400ml](https://sastamilaga.com/p/yardlie-professional-pro-serum-keratin-conditioner-400ml-hhc-2277919.html)
+### [Yardlie Professional Pro Serum & Keratin Conditioner 400ml](https://sastamilaga.com/p/yardlie-professional-pro-serum-keratin-conditioner-400ml-hhc-2277919.html)
 
 ### [Yardlie Professional Rice Water 2 in 1 Shampoo 500ml](https://sastamilaga.com/p/yardlie-professional-rice-water-2-in-1-shampoo-500ml-hhc-2277904.html)
 
@@ -139,13 +139,13 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 ### [Sardar Jee Hair Color (Black)](https://sastamilaga.com/p/sardar-jee-hair-color-black-hhc-2188752.html)
 
-### [Dexe Hair Building Fibers 22g | For Men &amp; Women (22g)](https://sastamilaga.com/p/dexe-hair-building-fibers-22g-for-men-women-22g-hhc-2184506.html)
+### [Dexe Hair Building Fibers 22g | For Men & Women (22g)](https://sastamilaga.com/p/dexe-hair-building-fibers-22g-for-men-women-22g-hhc-2184506.html)
 
 ### [YARDLIE - 7 IN 1 HAIR GROWTH SHAMPOO (250 ml)](https://sastamilaga.com/p/yardlie-7-in-1-hair-growth-shampoo-250-ml-hhc-2184419.html)
 
-### [Emelie Whitening &amp; Vanishing Sunblock SPF60 (150ml)](https://sastamilaga.com/p/emelie-whitening-vanishing-sunblock-spf60-150ml-2-hhc-2184412.html)
+### [Emelie Whitening & Vanishing Sunblock SPF60 (150ml)](https://sastamilaga.com/p/emelie-whitening-vanishing-sunblock-spf60-150ml-2-hhc-2184412.html)
 
-### [YARDLIE - SPF - 60 WHITENING &amp; VANISHING SUNBLOCK 150ml](https://sastamilaga.com/p/yardlie-spf-60-whitening-vanishing-sunblock-150ml-hhc-2184356.html)
+### [YARDLIE - SPF - 60 WHITENING & VANISHING SUNBLOCK 150ml](https://sastamilaga.com/p/yardlie-spf-60-whitening-vanishing-sunblock-150ml-hhc-2184356.html)
 
 ### [Brazil Nut Keratin Hair Mask - Keratin Hair Treatment (500ml)](https://sastamilaga.com/p/brazil-nut-keratin-hair-mask-keratin-hair-treatment-500ml-hhc-2184345.html)
 
@@ -173,7 +173,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 ### [Aichun Beauty Medical Formula Anti-Acne Whitening Facial Serum-30ML](https://sastamilaga.com/p/aichun-beauty-medical-formula-anti-acne-whitening-facial-serum-30ml-hhc-2176730.html)
 
-### [Rivaj UK Sun Block Spf 60 Original Rivaj UK Whitening &amp; Vanishing Sun Block SPF / PA+++ 60 (150 ML)](https://sastamilaga.com/p/rivaj-uk-sun-block-spf-60-original-rivaj-uk-whitening-vanishing-sun-block-spf-pa-hhc-2176713.html)
+### [Rivaj UK Sun Block Spf 60 Original Rivaj UK Whitening & Vanishing Sun Block SPF / PA+++ 60 (150 ML)](https://sastamilaga.com/p/rivaj-uk-sun-block-spf-60-original-rivaj-uk-whitening-vanishing-sun-block-spf-pa-hhc-2176713.html)
 
 ### [Set Of 3 Lip Oil Gloss Volumising Lip Plump Enhancer Fuller Lip Plumper Base Set](https://sastamilaga.com/p/set-of-3-lip-oil-gloss-volumising-lip-plump-enhancer-fuller-lip-plumper-base-set-hhc-2176686.html)
 
@@ -191,13 +191,13 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 ### [( PACK OF 12) Huda Lip Pencil](https://sastamilaga.com/p/pack-of-12-huda-lip-pencil-hhc-2176419.html)
 
-### [Whitening &amp; Anti Aging Night Cream (50ml)](https://sastamilaga.com/p/whitening-anti-aging-night-cream-50ml-hhc-2173057.html)
+### [Whitening & Anti Aging Night Cream (50ml)](https://sastamilaga.com/p/whitening-anti-aging-night-cream-50ml-hhc-2173057.html)
 
 ### [GALIP Rice Glow Kit - Korean Glow Mask - Korean Glow Kit](https://sastamilaga.com/p/galip-rice-glow-kit-korean-glow-mask-korean-glow-kit-hhc-2173049.html)
 
 ### [GEGEMOON 6 Colors Long Lasting Velvet Lips Tint Liquid Lipsticks Waterproof Non-Stick Cup Lip-gloss Gift Set](https://sastamilaga.com/p/gegemoon-6-colors-long-lasting-velvet-lips-tint-liquid-lipsticks-waterproof-non-hhc-2173032.html)
 
-### [Face Vacuum Blackhead Remover Pore Cleaner | Electric Deep Cleansing Tool for Nose &amp; Face](https://sastamilaga.com/p/face-vacuum-blackhead-remover-pore-cleaner-electric-deep-cleansing-tool-for-nose-hhc-2173010.html)
+### [Face Vacuum Blackhead Remover Pore Cleaner | Electric Deep Cleansing Tool for Nose & Face](https://sastamilaga.com/p/face-vacuum-blackhead-remover-pore-cleaner-electric-deep-cleansing-tool-for-nose-hhc-2173010.html)
 
 ### [( PACK OF 12) PENCIL SHAPE LIP BALM](https://sastamilaga.com/p/pack-of-12-pencil-shape-lip-balm-hhc-2173006.html)
 
@@ -209,13 +209,13 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 ### [Hydrating Facial Cleanser (236 ml)](https://sastamilaga.com/p/hydrating-facial-cleanser-236-ml-hhc-2172817.html)
 
-### [CeraVe Blemish Control Face Cleanser with 2% Salicylic Acid &amp; Niacinamide for Blemish-Prone Skin (236ml)](https://sastamilaga.com/p/cerave-blemish-control-face-cleanser-with-2-salicylic-acid-niacinamide-for-blemi-hhc-2172800.html)
+### [CeraVe Blemish Control Face Cleanser with 2% Salicylic Acid & Niacinamide for Blemish-Prone Skin (236ml)](https://sastamilaga.com/p/cerave-blemish-control-face-cleanser-with-2-salicylic-acid-niacinamide-for-blemi-hhc-2172800.html)
 
 ### [CeraVe Itch Relief Moisturizing Lotion with Pramoxine Hydrochloride for Dry Skin (237ml)](https://sastamilaga.com/p/cerave-itch-relief-moisturizing-lotion-with-pramoxine-hydrochloride-for-dry-skin-hhc-2172787.html)
 
 ### [CeraVe facial Moisturizing Lotion ( 52 ml)](https://sastamilaga.com/p/cerave-facial-moisturizing-lotion-52-ml-hhc-2172773.html)
 
-### [(pack of 6) 6pcs Peel Off Liquid Lipstick Waterproof &amp; Long Lasting Lip Tint](https://sastamilaga.com/p/pack-of-6-6pcs-peel-off-liquid-lipstick-waterproof-long-lasting-lip-tint-hhc-2172750.html)
+### [(pack of 6) 6pcs Peel Off Liquid Lipstick Waterproof & Long Lasting Lip Tint](https://sastamilaga.com/p/pack-of-6-6pcs-peel-off-liquid-lipstick-waterproof-long-lasting-lip-tint-hhc-2172750.html)
 
 ### [Seris Splendor Perfume For Unisex – 100 ml](https://sastamilaga.com/p/seris-splendor-perfume-for-unisex-100-ml-hhc-2172730.html)
 
@@ -223,7 +223,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 ### [13 Pcs Professional Makeup Brush Set with Soft Bristles and Elegant Velvet Storage Bag for Face, Eyes, Blending, Foundation, Powder, Blush and Everyday Makeup](https://sastamilaga.com/p/13-pcs-professional-makeup-brush-set-with-soft-bristles-and-elegant-velvet-stora-hhc-2033933.html)
 
-### [2 in 1 Kashee's High Coverage Foundation &amp; Makeup Fixer Deal](https://sastamilaga.com/p/2-in-1-kashee-s-high-coverage-foundation-makeup-fixer-deal-hhc-2002251.html)
+### [2 in 1 Kashee's High Coverage Foundation & Makeup Fixer Deal](https://sastamilaga.com/p/2-in-1-kashee-s-high-coverage-foundation-makeup-fixer-deal-hhc-2002251.html)
 
 ### [12 Pcs Miss Rose Peel Off Nail Paint Set – Assorted Colors Easy to Apply Nail Polish](https://sastamilaga.com/p/12-pcs-miss-rose-peel-off-nail-paint-set-assorted-colors-easy-to-apply-nail-poli-hhc-1978573.html)
 

@@ -271,21 +271,21 @@ Product listings loading…
 
 See all 4,890 products
 
-## Men&#x27;s Sweaters — frequently asked questions
+## Men's Sweaters — frequently asked questions
 
-### How many Men&#x27;s Sweaters products are listed?
+### How many Men's Sweaters products are listed?
 
 The catalogue lists 4,890 products. Catalogue inclusion does not confirm current stock.
 
-### What is the recorded price range for Men&#x27;s Sweaters?
+### What is the recorded price range for Men's Sweaters?
 
 Recorded estimates range from US$ 0.83 to US$ 550.75. These are not final checkout prices.
 
-### How is delivery for Men&#x27;s Sweaters confirmed?
+### How is delivery for Men's Sweaters confirmed?
 
 Delivery methods and costs depend on the supplier and destination. Confirm the final quote, stock and available variants before ordering.
 
-### Are all Men&#x27;s Sweaters listings ready to purchase?
+### Are all Men's Sweaters listings ready to purchase?
 
 The global catalogue is a supplier snapshot. Verify the selected product, variant, availability and destination shipping before payment.
 

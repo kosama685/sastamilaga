@@ -89,21 +89,21 @@ Product listings loading…
 
 ### Work Pants For Women, American Style Functional Casual Pants, Outdoor Sports Paratrooper Hiking Pants, Ski Pants
 
-## Women&#x27;s Cargo Pants — frequently asked questions
+## Women's Cargo Pants — frequently asked questions
 
-### How many Women&#x27;s Cargo Pants products are listed?
+### How many Women's Cargo Pants products are listed?
 
 The catalogue lists 30 products. Catalogue inclusion does not confirm current stock.
 
-### What is the recorded price range for Women&#x27;s Cargo Pants?
+### What is the recorded price range for Women's Cargo Pants?
 
 Recorded estimates range from US$ 3.84 to US$ 27.37. These are not final checkout prices.
 
-### How is delivery for Women&#x27;s Cargo Pants confirmed?
+### How is delivery for Women's Cargo Pants confirmed?
 
 Delivery methods and costs depend on the supplier and destination. Confirm the final quote, stock and available variants before ordering.
 
-### Are all Women&#x27;s Cargo Pants listings ready to purchase?
+### Are all Women's Cargo Pants listings ready to purchase?
 
 The global catalogue is a supplier snapshot. Verify the selected product, variant, availability and destination shipping before payment.
 

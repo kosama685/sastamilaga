@@ -205,21 +205,21 @@ Product listings loading…
 
 ### New Arrival Autumn & Winter Knitwear, Pocket Cardigan Sweater, Women's Mid Length Loose Solid Color Outerwear
 
-## Women&#x27;s Cardigans — frequently asked questions
+## Women's Cardigans — frequently asked questions
 
-### How many Women&#x27;s Cardigans products are listed?
+### How many Women's Cardigans products are listed?
 
 The catalogue lists 88 products. Catalogue inclusion does not confirm current stock.
 
-### What is the recorded price range for Women&#x27;s Cardigans?
+### What is the recorded price range for Women's Cardigans?
 
 Recorded estimates range from US$ 6.22 to US$ 27.59. These are not final checkout prices.
 
-### How is delivery for Women&#x27;s Cardigans confirmed?
+### How is delivery for Women's Cardigans confirmed?
 
 Delivery methods and costs depend on the supplier and destination. Confirm the final quote, stock and available variants before ordering.
 
-### Are all Women&#x27;s Cardigans listings ready to purchase?
+### Are all Women's Cardigans listings ready to purchase?
 
 The global catalogue is a supplier snapshot. Verify the selected product, variant, availability and destination shipping before payment.
 

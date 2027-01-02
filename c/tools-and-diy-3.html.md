@@ -113,6 +113,6 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 ### [Pack of 4 Nylon Hair Wide and Thin Gesso Base Brushes – Premium Paint Brushes Set for Artists](https://sastamilaga.com/p/pack-of-4-nylon-hair-wide-and-thin-gesso-base-brushes-premium-paint-brushes-set-hhc-3678709.html)
 
-### [Pack of 6 Professional Angular Brush Set for Artists – Wooden Handle &amp; Ultra-Soft Tapered Bristles | Multi-Purpose Brushes for Painting, Designing, Calligraphy &amp; Craft | Ideal for Acrylic, Oil &amp; Watercolors](https://sastamilaga.com/p/pack-of-6-professional-angular-brush-set-for-artists-wooden-handle-ultra-soft-ta-hhc-3667839.html)
+### [Pack of 6 Professional Angular Brush Set for Artists – Wooden Handle & Ultra-Soft Tapered Bristles | Multi-Purpose Brushes for Painting, Designing, Calligraphy & Craft | Ideal for Acrylic, Oil & Watercolors](https://sastamilaga.com/p/pack-of-6-professional-angular-brush-set-for-artists-wooden-handle-ultra-soft-ta-hhc-3667839.html)
 
 ### [Fruit Scent Gel Glitter Pen – 1.0mm Smooth Writing with a Sparkle | Pack of 12](https://sastamilaga.com/p/fruit-scent-gel-glitter-pen-1-0mm-smooth-writing-with-a-sparkle-pack-of-12-hhc-3667818.html)

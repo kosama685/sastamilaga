@@ -47,21 +47,21 @@ Product listings loading…
 
 ### Floral Print Oversized Denim Jacket
 
-## Women&#x27;s Denim Jackets — frequently asked questions
+## Women's Denim Jackets — frequently asked questions
 
-### How many Women&#x27;s Denim Jackets products are listed?
+### How many Women's Denim Jackets products are listed?
 
 The catalogue lists 9 products. Catalogue inclusion does not confirm current stock.
 
-### What is the recorded price range for Women&#x27;s Denim Jackets?
+### What is the recorded price range for Women's Denim Jackets?
 
 Recorded estimates range from US$ 10.94 to US$ 30.06. These are not final checkout prices.
 
-### How is delivery for Women&#x27;s Denim Jackets confirmed?
+### How is delivery for Women's Denim Jackets confirmed?
 
 Delivery methods and costs depend on the supplier and destination. Confirm the final quote, stock and available variants before ordering.
 
-### Are all Women&#x27;s Denim Jackets listings ready to purchase?
+### Are all Women's Denim Jackets listings ready to purchase?
 
 The global catalogue is a supplier snapshot. Verify the selected product, variant, availability and destination shipping before payment.
 

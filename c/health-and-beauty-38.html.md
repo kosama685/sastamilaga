@@ -17,4 +17,4 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 ### [Toppik Fiber Hold Spray, Instant Fuller Looking Hair](https://sastamilaga.com/p/toppik-fiber-hold-spray-instant-fuller-looking-hair-hhc-1335236.html)
 
-### [Toppik Hair Building Fiber Fuller Looking Hair for Men &amp; Women (27.5g)](https://sastamilaga.com/p/toppik-hair-building-fiber-fuller-looking-hair-for-men-women-27-5g-hhc-1334524.html)
+### [Toppik Hair Building Fiber Fuller Looking Hair for Men & Women (27.5g)](https://sastamilaga.com/p/toppik-hair-building-fiber-fuller-looking-hair-for-men-women-27-5g-hhc-1334524.html)
