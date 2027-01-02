@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-28 05:30:25 PKT. These ar
 | [R1S 3-in-1 Selfie Stick Tripod with LED Light & Bluetooth Remote](https://sastamilaga.com/p/r1s-3-in-1-selfie-stick-tripod-with-led-light-bluetooth-remote-hhc-3766424.html) | Rs 977 | Listing description: The R1S 3-In-1 Selfie Stick Tripod Is Designed For Convenient Photography, Video Recording, Live Streaming, And Video Calls. It Functions As A Selfie Stick, Stable Tripod, And Wireless Remote Control In One Compact Device. The Built-In LED Light Helps Improve Visibility In Low-Light Conditions, While The Bluetooth Remote Allows Easy Hands-Free Photo And Video Capture. Confirm any unspecified detail with the store. |
 | [Bluetooth Remote Shutter for iOS & Android – Wireless Camera Selfie Remote Control](https://sastamilaga.com/p/bluetooth-remote-shutter-for-ios-android-wireless-camera-selfie-remote-control-hhc-3765846.html) | Rs 406 | Listing description: Bluetooth Remote Shutter for iOS and Android. Lightweight and portable, ideal for hands-free photography and selfies. Easy to connect and use. Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Cameras & Photography in Pakistan
 
@@ -123,7 +123,7 @@ How do I compare the full cost in Pakistan? Add the listed price to any delivery
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

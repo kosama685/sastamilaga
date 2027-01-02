@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-24 05:20:21 PKT. These ar
 | [LB-519 Executive Style Trifold Long Wallet for Men & Women](https://sastamilaga.com/p/lb-519-executive-style-trifold-long-wallet-for-men-women-hhc-3766605.html) | Rs 593 | Listing description: The WAGLOK LB-519 Executive Style Trifold Long Wallet combines a modern design with practical everyday organization. Its spacious interior provides convenient storage for cards, cash, ID, coins, and other essentials while maintaining a sleek and organized appearance.Made from durable microfiber synthetic leather, this long wallet features a smooth finish, strong stitching, and a well-arranged interior Confirm any unspecified detail with the store. |
 | [Mobile Magnetic Card Holder Wallet with Box – Slim 3 Card Slots, Transparent ID Slot, Lightweight Phone Wallet](https://sastamilaga.com/p/mobile-magnetic-card-holder-wallet-with-box-slim-3-card-slots-transparent-id-slo-hhc-3766484.html) | Rs 901 | Listing description: Stay organized with this Mobile Magnetic Card Holder Wallet, designed for convenient card storage and everyday use. Featuring 3 card slots, including a transparent slot for easy card identification, this compact wallet keeps your essential cards within easy reach.The slim and lightweight design makes it easy to carry, while the magnetic attachment allows the wallet Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Bags in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost in Pakistan, calculate the listed price plus delivery f
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

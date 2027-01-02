@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-26 05:20:21 PKT. These ar
 | [Laser Hair Growth & Scalp Massage Brush](https://sastamilaga.com/p/laser-hair-growth-scalp-massage-brush-hhc-3766922.html) | Rs 3,732 | Listing description: Rechargeable laser hair growth and massage brush. This device helps in stimulating the scalp for improved hair health. Ergonomic design, easy to use with a single button operation, and compact for travel. Confirm any unspecified detail with the store. |
 | [Kimisky Electric Foot Callus Remover - High Quality Big Box](https://sastamilaga.com/p/kimisky-electric-foot-callus-remover-high-quality-big-box-hhc-3766467.html) | Rs 725 | Listing description: Kimisky Electric Foot Callus Remover - High quality, heavy duty big box edition. Features easy USB charging, suitable for various power sources (5V 0.5-1A). Perfect for smooth and soft feet. Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Beauty & Cosmetics in Pakistan
 
@@ -123,7 +123,7 @@ How do I compare the full cost in Pakistan? Add the listed price to any delivery
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

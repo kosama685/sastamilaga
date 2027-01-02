@@ -76,7 +76,7 @@ async function quote(items, env) {
     if (!(q >= 1 && q <= 99)) throw new CartError('Invalid quantity');
     sub += p * q; lines.push({ id: String(it.id), qty: q, pkr: p });
   }
-  const delivery = sub > list.freeDeliveryFrom ? 0 : list.deliveryFee, pkr = Math.round((sub + delivery) * 100) / 100;
+  const delivery = sub >= list.freeDeliveryFrom ? 0 : list.deliveryFee, pkr = Math.round((sub + delivery) * 100) / 100;
   const r = await rate(env), usd = Math.max(0.01, Math.round(pkr * r.v * 100) / 100).toFixed(2);
   return { lines, sub, delivery, pkr, usd, rate: r.v, rateAt: r.at };
 }

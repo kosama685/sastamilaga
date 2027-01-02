@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-27 05:15:22 PKT. These ar
 | LB-521 – Elite Long Trifold Wallet \| Premium Everyday Carry | Rs 593 | Listing description: Premium Brand: WAGLOK Material: High-quality Microfiber Synthetic Leather Elegant long sleek design with modern finish Unisex style – suitable for men &amp; women 14 dedicated card slots for maximum organization 1 clear ID / photo window for quick access 1 secure zipper pocket for coins &amp; valuables 2 spacious cash &amp; receipt compartments Strong stitching Confirm any unspecified detail with the store. |
 | [LB-519 Executive Style Trifold Long Wallet for Men & Women](https://sastamilaga.com/p/lb-519-executive-style-trifold-long-wallet-for-men-women-hhc-3766605.html) | Rs 593 | Listing description: The WAGLOK LB-519 Executive Style Trifold Long Wallet combines a modern design with practical everyday organization. Its spacious interior provides convenient storage for cards, cash, ID, coins, and other essentials while maintaining a sleek and organized appearance.Made from durable microfiber synthetic leather, this long wallet features a smooth finish, strong stitching, and a well-arranged interior Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Belts & Wallets in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost in Pakistan, add the listed price to the delivery fee. 
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

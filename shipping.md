@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Shipping and delivery by country
 
-Delivery in Pakistan is Rs 250, free above Rs 5,000. Global items ship for US$10 up to 250 g, at carrier rates above; estimated transit times depend on the destination.
+Delivery in Pakistan is Rs 250, free from Rs 5,000. Global items ship for US$10 up to 250 g, at carrier rates above; estimated transit times depend on the destination.
 
 Sasta Milaga offers local delivery in Pakistan and international shipping for eligible global products. How an order ships depends on the collection the item belongs to: our **Pakistan collection** (eligible local items with cash on delivery) or our **global collection** (supplier products with destination-specific delivery checks). Each product page shows which collection it belongs to, and checkout confirms the delivery options and charges for your address before you pay.
 
@@ -25,7 +25,7 @@ Browse the [global supplier categories](https://sastamilaga.com/c/global/index.h
 ## Pakistan collection: delivery within Pakistan
 
 - Cash on delivery is available on eligible local items.
-- Local delivery charge: Rs 250. Orders above Rs 5,000 qualify for free local delivery.
+- Local delivery charge: Rs 250. Orders from Rs 5,000 qualify for free local delivery.
 - Usual delivery time: 2–4 working days in major cities and 3–6 working days in other areas after order confirmation.
 - Holidays, weather, address problems and courier operations can cause delays.
 

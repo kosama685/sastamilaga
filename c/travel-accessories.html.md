@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Travel Accessories at Sasta Milaga: 115 products with prices from Rs 122 to Rs 5,239, including tumbler, stainless, steel, durable, travel.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Outdoor & Sports Toys](https://sastamilaga.com/c/outdoor-and-sports-toys.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html)
 
@@ -25,7 +25,7 @@ Sasta Milaga lists 1 Travel Accessories products in this category, priced in PKR
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-01 05:25:20 PKT. These ar
 | [Zarmeen Emaan Artical-950 Fancy Embroidered Shirt Front Back Sleeves Laces Daman Patch Neckline With Premium Viscose Trouser And Pure Bamber Chiffon Dupatta](https://sastamilaga.com/p/zarmeen-emaan-artical-950-fancy-embroidered-shirt-front-back-sleeves-laces-daman-hhc-3764655.html) | Rs 6,923 | Listing description: Zarmeen Emaan Artical-950 Featuring Fancy Embroidered Shirt Front, Back, Sleeves, Laces, Daman Patch, Neckline, Viscose Trouser, And Pure Bamber Chiffon Dupatta. Confirm any unspecified detail with the store. |
 | [Zarmeen Emaan Artical-939 Fancy Embroidered Shirt Front Back Sleeves Daman Patch Neckline With Premium Viscose Trouser And Pure Bamber Chiffon Dupatta](https://sastamilaga.com/p/zarmeen-emaan-artical-939-fancy-embroidered-shirt-front-back-sleeves-daman-patch-hhc-3764653.html) | Rs 6,923 | Listing description: Zarmeen Emaan Artical-939 Featuring Fancy Embroidered Shirt Front, Back, Sleeves, Daman Patch, Neckline, Premium Viscose Trouser, And Pure Bamber Chiffon Dupatta. Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Dresses & Maxi Dresses in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost in Pakistan, add the listed price to any delivery fees 
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

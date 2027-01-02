@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-09 06:11:49 PKT. These ar
 | [Premium 360° Magnetic Car Phone Mount – Powerful Suction Cup, Foldable Adjustable Dashboard Holder for All Smartphones](https://sastamilaga.com/p/premium-360-magnetic-car-phone-mount-powerful-suction-cup-foldable-adjustable-da-hhc-3765505.html) | Rs 728 | Listing description: Premium 360° Magnetic Car Phone Mount. Features 720° rotation, powerful suction cup for secure mounting, and a foldable adjustable design. Compatible with all smartphones. Ideal for dashboard use. Specifications: 720-degree rotation, magnetic base, sturdy suction. Confirm any unspecified detail with the store. |
 | [Microfiber Car Duster with Extendable Handle – Scratch-Free Auto Dust Cleaner](https://sastamilaga.com/p/microfiber-car-duster-with-extendable-handle-scratch-free-auto-dust-cleaner-hhc-3765436.html) | Rs 1,156 | Listing description: Maintain a showroom shine with minimal effort using the Microfiber Car Duster with Extendable Handle. Designed specifically for car care enthusiasts across Pakistan, this versatile cleaning brush combines ultra-absorbent chenille microfiber strands with a sturdy, extendable telescopic handle to reach high roofs, windshields, and wide hoods with ease.The plush, dense microfibers act like a magnet Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Automotive in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost, add delivery fees to the listed price. Check if the it
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-06 05:30:16 PKT. These ar
 | [Mystic Sage Perfume Tester – Glass Spray Vial - 5ml](https://sastamilaga.com/p/mystic-sage-perfume-tester-glass-spray-vial-5ml-hhc-3764433.html) | Rs 443 | Listing description: A compact perfume tester vial for the "Mystic Sage" fragrance. It features a clear cylindrical glass bottle, a black spray pump with a ribbed collar, and a matching smooth black cap. Confirm any unspecified detail with the store. |
 | [1pcs Bath Bombs for Kids Gift Set, Colorful Bath Bomb with Surprise Gift Inside, Ocean Theme Fizzing Tub Fun, Moisturizing Foam for Soft Skin, Cute Toy Filled Bath Time Treat](https://sastamilaga.com/p/1pcs-bath-bombs-for-kids-gift-set-colorful-bath-bomb-with-surprise-gift-inside-o-hhc-3764028.html) | Rs 443 | Listing description: Make bath time more exciting with Hidden Surprise Bath Bombs for Kids. Each colorful bath bomb fizzes and dissolves in water while revealing a fun hidden surprise inside. Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Gift Wrapping & Boxes in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost, add the listed price and delivery fee. Check if free d
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 
@@ -135,7 +135,7 @@ No. The examples are a dated snapshot of seller-provided catalog listings. We ha
 
 ## Conclusion
 
-The best gift wrapping & boxes in Faisalabad offer a range of options for personal and commercial use, but buyers should be aware of the listing-evidence limits, as no hands-on testing or verified reviews are provided. When shopping, focus on product descriptions, materials, and delivery policies to make informed choices. Consider the delivery fee of PKR 250 and free delivery above PKR 5000, and plan for 2-4 working days in major cities. For returns, note the 7-day window and potential fees. Always check the product details carefully and use the provided links for order and return guidelines to ensure a smooth shopping experience.
+The best gift wrapping & boxes in Faisalabad offer a range of options for personal and commercial use, but buyers should be aware of the listing-evidence limits, as no hands-on testing or verified reviews are provided. When shopping, focus on product descriptions, materials, and delivery policies to make informed choices. Consider the delivery fee of PKR 250 and free delivery from PKR 5000, and plan for 2-4 working days in major cities. For returns, note the 7-day window and potential fees. Always check the product details carefully and use the provided links for order and return guidelines to ensure a smooth shopping experience.
 
 **Choose with a clear checklist.** Browse Gift Wrapping & Boxes and compare current listing details. Read [how to order](https://sastamilaga.com/how-to-order/) before placing a cash-on-delivery order. Take time to confirm the item fits your needs.
 

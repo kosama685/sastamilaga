@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Cameras & Photography at Sasta Milaga: 121 products with prices from Rs 157 to Rs 5,815, including car, cleaner, cleaning, mobile, stand.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Video](https://sastamilaga.com/c/video.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Paint & Renovation](https://sastamilaga.com/c/paint-and-renovation.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html)
 
@@ -57,7 +57,7 @@ Sasta Milaga lists 17 Cameras & Photography products in this category, priced in
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

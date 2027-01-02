@@ -3,7 +3,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 # Online Shopping in Pakistan
 
-> Online shopping in Pakistan with cash on delivery on eligible local items. Rs 250 delivery, free above Rs 5,000. Browse fashion, beauty, gadgets and home.
+> Online shopping in Pakistan with cash on delivery on eligible local items. Rs 250 delivery, free from Rs 5,000. Browse fashion, beauty, gadgets and home.
 
 Online shopping: discover local and global products. Select your destination and check product availability, delivery charges and payment options before ordering. Browse the shop or [search global products](https://sastamilaga.com/global/search/).
 

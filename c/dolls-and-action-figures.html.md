@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Dolls & Action Figures at Sasta Milaga: 4 products with prices from Rs 1,112 to Rs 2,163, including labubu, doll, toys, boys, girls.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Video](https://sastamilaga.com/c/video.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Bags & Handbags](https://sastamilaga.com/c/bags-and-handbags.html) · [Paint & Renovation](https://sastamilaga.com/c/paint-and-renovation.html) · [Furniture](https://sastamilaga.com/c/furniture.html)
 
@@ -31,7 +31,7 @@ Sasta Milaga lists 4 Dolls & Action Figures products in this category, priced in
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

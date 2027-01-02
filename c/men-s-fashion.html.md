@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Men's Fashion at Sasta Milaga: 680 products with prices from Rs 112 to Rs 9,185, including comfortable, stylish, boys, wear, printed.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html) · [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Perfume & Fragrances](https://sastamilaga.com/c/perfume-and-fragrances.html) · [Apparel & Clothing](https://sastamilaga.com/c/apparel-and-clothing.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html)
 
@@ -81,7 +81,7 @@ Sasta Milaga lists 29 Men's Fashion products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

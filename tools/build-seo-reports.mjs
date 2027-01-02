@@ -34,7 +34,7 @@ csv(path.join(OUT, 'products-local.csv'), ['id', 'sku', 'name', 'category', 'lea
 // 3. categories with semantic keywords, interlinking and FAQ suggestions (local)
 const byCat = {}; P.forEach(p => { (byCat[p.m] = byCat[p.m] || []).push(p); });
 const catRows = Object.entries(byCat).sort((a, b) => b[1].length - a[1].length).map(([m, list]) => { const sibs = Object.keys(byCat).filter(x => x !== m).sort((a, b) => byCat[b].length - byCat[a].length).slice(0, 3); const kw = topWords(list.map(p => p.n), 10);
-  return ['local', m, list.length, kw.join(' | '), sibs.join(' | '), `How much is delivery for ${m}? (Rs 250, free above Rs 5,000) | Can I pay cash on delivery for ${m}? | Can I return ${m} products? (7 days)`, `buy ${(kw[0] || m)} online in Pakistan | ${m} cash on delivery | best ${(kw[1] || m)} price Pakistan`]; });
+  return ['local', m, list.length, kw.join(' | '), sibs.join(' | '), `How much is delivery for ${m}? (Rs 250, free from Rs 5,000) | Can I pay cash on delivery for ${m}? | Can I return ${m} products? (7 days)`, `buy ${(kw[0] || m)} online in Pakistan | ${m} cash on delivery | best ${(kw[1] || m)} price Pakistan`]; });
 const M = JSON.parse(read('data/cj/manifest.js').slice(read('data/cj/manifest.js').indexOf('{'), read('data/cj/manifest.js').lastIndexOf('}') + 1));
 const shards = {}; const g = [];
 for (const c of M.cats) { const t = fs.readFileSync(path.join(ROOT, 'data/cj/c', c.s + '.js'), 'utf8'); const rows = JSON.parse(t.slice(t.indexOf('[', t.indexOf(',')), t.lastIndexOf(']') + 1)); shards[c.s] = rows;

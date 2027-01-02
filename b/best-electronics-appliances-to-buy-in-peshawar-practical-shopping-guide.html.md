@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-02 05:25:21 PKT. These ar
 | [Premium V8 Pro Condenser Microphone Kit With Sound Card Professional Recording Microphone Set With Audio Sound Card For Streaming And Podcasting](https://sastamilaga.com/p/premium-v8-pro-condenser-microphone-kit-with-sound-card-professional-recording-m-hhc-3766730.html) | Rs 5,159 | Listing description: Premium V8 Pro Condenser Microphone Kit With Sound Card Delivers Professional Grade Audio Performance For All Your Recording Streaming And Podcasting Needs. Designed To Capture Clear And Detailed Sound This Comprehensive Kit Pairs A High Quality Condenser Microphone With A Versatile V8 Pro Sound Card Featuring Multiple Audio Effects And Controls. Whether You Are Broadcasting Confirm any unspecified detail with the store. |
 | [Cute Mini Panda LED Night Light Rechargeable Touch Lamp Adorable Portable Silicone Night Light For Kids Bedroom And Nursery Illumination](https://sastamilaga.com/p/cute-mini-panda-led-night-light-rechargeable-touch-lamp-adorable-portable-silico-hhc-3766729.html) | Rs 508 | Listing description: Cute Mini Panda LED Night Light Rechargeable Touch Lamp Brings Adorable Charm And Soft Illumination To Any Room. Designed In A Delightful Panda Shape This Compact Touch Lamp Lets You Easily Adjust Brightness Or Color Modes With A Simple Tap. Crafted From Soft Safe Silicone Material It Is Perfect For Kids Bedrooms Nurseries Or Bedside Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Electronics & Appliances in Pakistan
 
@@ -123,7 +123,7 @@ To compare full costs, add delivery fees and potential return charges to the lis
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

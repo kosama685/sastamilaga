@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Chemicals & Raw Materials at Sasta Milaga: 6 products with prices from Rs 195 to Rs 3,218, including 30ml, water, tokyo, super, cool.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Skincare](https://sastamilaga.com/c/skincare.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html)
 
@@ -35,7 +35,7 @@ Sasta Milaga lists 6 Chemicals & Raw Materials products in this category, priced
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

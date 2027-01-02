@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-08 05:25:23 PKT. These ar
 | [Un N Me… It’s Complicated By Dr. Aditya R. Nighhot \| Contemporary Romance Novel Emotional Storytelling](https://sastamilaga.com/p/un-n-me-it-s-complicated-by-dr-aditya-r-nighhot-contemporary-romance-novel-emoti-hhc-3765663.html) | Rs 832 | Listing description: “Un N Me… It’s Complicated” is a heartfelt contemporary romance novel by Dr. Aditya R. Nighhot, the bestselling author of Until Love Sets Us Apart. This engaging story explores the complexities of love, relationships, and emotional bonds, weaving a narrative that resonates deeply with readers who enjoy romance filled with passion and realism.Perfect for fans Confirm any unspecified detail with the store. |
 | [Until Love Sets Us Apart is a popular contemporary romance and thriller novel written by Indian author Dr. Aditya Nighhot.](https://sastamilaga.com/p/until-love-sets-us-apart-is-a-popular-contemporary-romance-and-thriller-novel-wr-hhc-3765662.html) | Rs 832 | Listing description: Overview of the Book;core Plot: The story follows Rohit and Aisha, two complete opposites—Rohit is easygoing and imperfect, while Aisha is a focused perfectionist. Despite their differences, they fall deeply in love, and a wedding is on the cards.The Twist: What begins as a sweet, college-centered romance and tale of deep friendship takes a dark, Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Academic Books in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost in Pakistan, add the listed price to any delivery fees,
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

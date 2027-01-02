@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Baby & Kids Accessories at Sasta Milaga: 43 products with prices from Rs 150 to Rs 761, including feeder, silicone, pacifier, safe, fruit.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Safety & Care](https://sastamilaga.com/c/safety-and-care.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html) · [Pets & Animals](https://sastamilaga.com/c/pets-and-animals.html) · [Kitchen & Dining](https://sastamilaga.com/c/kitchen-and-dining.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html)
 
@@ -109,7 +109,7 @@ Sasta Milaga lists 43 Baby & Kids Accessories products in this category, priced 
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

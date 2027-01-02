@@ -1023,7 +1023,7 @@ function answerBot(q){
 
   // 1. FAQ / Customer Help Matches (AEO & Local Trust Signals)
   if (l.includes("delivery") || l.includes("shipping") || l.includes("shipping cost") || l.includes("cities") || l.includes("delivery fee")) {
-    addBotMessage(`📦 <b>Delivery Info:</b><br>- <b>Flat Shipping Fee:</b> Flat PKR 250 across Pakistan.<br>- <b>Free Shipping:</b> Auto-applied on orders above <b>PKR 5,000</b>.<br>- <b>Delivery Time:</b> 2-4 working days for major cities (Lahore, Karachi, Islamabad, Peshawar) and 3-6 days for other regions.`);
+    addBotMessage(`📦 <b>Delivery Info:</b><br>- <b>Flat Shipping Fee:</b> Flat PKR 250 across Pakistan.<br>- <b>Free Shipping:</b> Auto-applied on orders from <b>PKR 5,000</b>.<br>- <b>Delivery Time:</b> 2-4 working days for major cities (Lahore, Karachi, Islamabad, Peshawar) and 3-6 days for other regions.`);
     return;
   }
   if (l.includes("payment") || l.includes("pay") || l.includes("easypaisa") || l.includes("jazzcash") || l.includes("cod")) {
@@ -1114,7 +1114,7 @@ function renderFAQ() {
           <div class="faq-content">
             We deliver to all major cities and small towns across Pakistan. 
             There is a flat shipping fee of <b>PKR 250</b> for all orders. 
-            However, shipping is <b>100% FREE</b> for all orders above <b>PKR 5,000</b>.
+            However, shipping is <b>100% FREE</b> for all orders from <b>PKR 5,000</b>.
           </div>
         </div>
 

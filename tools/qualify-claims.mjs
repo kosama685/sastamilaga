@@ -17,8 +17,8 @@ const DIR = path.resolve(args.find((a) => !a.startsWith('--')) || 'p');
 
 export const RULES = [
   ['meta tail', 'Cash on delivery across Pakistan, 7-day returns.', 'Eligible cash on delivery, 7-day return requests.'],
-  ['meta tail (with fees)', 'Cash on delivery across Pakistan, Rs 250 delivery (free above Rs 5,000) and 7-day returns.', 'Cash on delivery if eligible, Rs 250 delivery (free above Rs 5,000) and 7-day return requests.'],
-  ['body sentence', 'Pay cash on delivery anywhere in Pakistan; delivery is Rs 250, free on orders above Rs 5,000, with 7-day returns.', 'Cash on delivery may be available for eligible addresses in Pakistan; delivery is Rs 250, free on orders above Rs 5,000. Return requests can be made within 7 days.'],
+  ['meta tail (with fees)', 'Cash on delivery across Pakistan, Rs 250 delivery (free from Rs 5,000) and 7-day returns.', 'Cash on delivery if eligible, Rs 250 delivery (free from Rs 5,000) and 7-day return requests.'],
+  ['body sentence', 'Pay cash on delivery anywhere in Pakistan; delivery is Rs 250, free on orders from Rs 5,000, with 7-day returns.', 'Cash on delivery may be available for eligible addresses in Pakistan; delivery is Rs 250, free on orders from Rs 5,000. Return requests can be made within 7 days.'],
   ['COD phrase', 'cash on delivery across Pakistan', 'cash on delivery if eligible'],
   ['COD sentence', 'Every order is cash on delivery in Pakistan.', 'Cash on delivery may be available for eligible local orders.'],
   ['returns sentence', 'Products can be returned within 7 days.', 'Return requests can be made within 7 days.'],

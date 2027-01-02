@@ -17,7 +17,7 @@ Sasta Milaga is run from Karachi. Address: Sector 5-M, North Karachi, Karachi 75
 
 - You place your product order with Sasta Milaga, and we handle order support. Our suppliers fulfill and dispatch products directly to your delivery address.
 - Sasta Milaga Local products are available in Pakistan. Cash on delivery is offered only for eligible Pakistan deliveries; PayPal or a debit/credit card (entered on PayPal, charged in USD) can also be chosen at checkout, and payment is confirmed before dispatch. Sasta Milaga Global products require prepaid payment to Sasta Milaga through an available checkout method, including for deliveries to Pakistan.
-- Sasta Milaga Local delivery is Rs 250, free above Rs 5,000. Sasta Milaga Global shipping is quoted separately for the selected option, warehouse and delivery address. The warehouse shown at checkout may be outside your country. A listing does not guarantee delivery to every destination. See [Shipping & delivery](https://sastamilaga.com/shipping/).
+- Sasta Milaga Local delivery is Rs 250, free from Rs 5,000. Sasta Milaga Global shipping is quoted separately for the selected option, warehouse and delivery address. The warehouse shown at checkout may be outside your country. A listing does not guarantee delivery to every destination. See [Shipping & delivery](https://sastamilaga.com/shipping/).
 - Contact Sasta Milaga within 7 days of delivery to request a return. The local Sasta Milaga Local and international Sasta Milaga Global arrangements differ; confirm the instructions before sending a parcel back. See [Returns & refunds](https://sastamilaga.com/returns/).
 - Support on WhatsApp: [+92 334 358 2295](https://wa.me/923343582295), 9 AM to 9 PM Pakistan time, Monday to Saturday.
 

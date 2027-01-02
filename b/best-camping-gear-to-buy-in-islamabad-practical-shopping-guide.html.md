@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-29 05:15:16 PKT. These ar
 | [Portable XPE+COB LED Flashlight with Protective Case](https://sastamilaga.com/p/portable-xpe-cob-led-flashlight-with-protective-case-hhc-3765548.html) | Rs 347 | Listing description: Portable XPE+COB LED Flashlight with USB charging. Comes in a protective hard case. Features: Energy-saving, Waterproof, and Explosion-proof. Perfect for camping, emergencies, and outdoor activities. Confirm any unspecified detail with the store. |
 | [Solar Searchlight flashlight rechargeable heavyduty original flashlight waterproof Search light long range Handheld Flashlight Spotlight Portable Lantern cob light led flashlight heavy duty torch light powerful japan original emergency light torchlight](https://sastamilaga.com/p/solar-searchlight-flashlight-rechargeable-heavyduty-original-flashlight-waterpro-hhc-3765239.html) | Rs 1,832 | Listing description: 🔥 Powerful Solar Rechargeable LED Searchlight – Your Perfect Emergency &amp; Outdoor Companion!Andhere mein powerful aur reliable lighting chahiye? 💡 Solar Rechargeable LED Searchlight aap ke liye perfect choice hai! Is heavy-duty flashlight ko outdoor activities, emergency situations, camping, travelling, security, load-shedding aur daily use ke liye design kiya gaya hai.⚡ Powerful Long-Range BeamDoor tak Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Camping Gear in Pakistan
 
@@ -123,7 +123,7 @@ Compare total costs by adding delivery fees to the listed price. Check if free d
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Uncategorized at Sasta Milaga: 102 products with prices from Rs 150 to Rs 6,377, including daily, designed, routine, accessory, makeup.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Beauty & Cosmetics](https://sastamilaga.com/c/beauty-and-cosmetics.html) · [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Kids & Baby Wear](https://sastamilaga.com/c/kids-and-baby-wear.html) · [Cleaning & Organization](https://sastamilaga.com/c/cleaning-and-organization.html) · [Chemicals & Raw Materials](https://sastamilaga.com/c/chemicals-and-raw-materials.html)
 
@@ -227,7 +227,7 @@ Sasta Milaga lists 102 Uncategorized products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

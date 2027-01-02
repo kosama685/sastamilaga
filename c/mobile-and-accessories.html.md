@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Mobile & Accessories at Sasta Milaga: 574 products with prices from Rs 59 to Rs 16,907, including fast, charging, cable, usb, mobile.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Gadgets](https://sastamilaga.com/c/gadgets.html) · [Airpods & Headsets](https://sastamilaga.com/c/airpods-and-headsets.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Audio & Entertainment](https://sastamilaga.com/c/audio-and-entertainment.html) · [Smart Watches](https://sastamilaga.com/c/smart-watches.html) · [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html)
 
@@ -83,7 +83,7 @@ Sasta Milaga lists 30 Mobile & Accessories products in this category, priced in 
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

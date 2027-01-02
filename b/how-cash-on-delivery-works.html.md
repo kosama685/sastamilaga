@@ -17,7 +17,7 @@ Cash on delivery (COD) lets you order without paying online. You pay the courier
 
 ## What delivery costs
 
-Local delivery in Pakistan is Rs 250, and free on orders above Rs 5,000. The total you see at checkout is the total you pay the courier.
+Local delivery in Pakistan is Rs 250, and free on orders from Rs 5,000. The total you see at checkout is the total you pay the courier.
 
 ## If something is wrong
 
@@ -31,7 +31,7 @@ Cash on delivery is available for Sasta Milaga Local products delivered within P
 
 **How much is delivery?**
 
-Rs 250 per order, free on orders above Rs 5,000.
+Rs 250 per order, free on orders from Rs 5,000.
 
 **Can I return a COD order?**
 

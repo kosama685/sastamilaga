@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Kids & Baby Wear at Sasta Milaga: 576 products with prices from Rs 87 to Rs 11,214, including boys, winter, warm, girls, printed.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html) · [Fitness Gear](https://sastamilaga.com/c/fitness-gear.html) · [Furniture](https://sastamilaga.com/c/furniture.html) · [Apparel & Clothing](https://sastamilaga.com/c/apparel-and-clothing.html) · [Personal Care](https://sastamilaga.com/c/personal-care.html)
 
@@ -35,7 +35,7 @@ Sasta Milaga lists 6 Kids & Baby Wear products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

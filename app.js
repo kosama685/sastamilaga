@@ -1009,7 +1009,7 @@ function renderHome() {
   showView('home');
   setSEO({
     title: 'Online Shopping in Pakistan',   // same title and description as <head> in index.html
-    description: 'Online shopping in Pakistan with cash on delivery on eligible local items. Rs 250 delivery, free above Rs 5,000. Browse fashion, beauty, gadgets and home.',
+    description: 'Online shopping in Pakistan with cash on delivery on eligible local items. Rs 250 delivery, free from Rs 5,000. Browse fashion, beauty, gadgets and home.',
     url: `${SITE_URL}/`,
     ldJson: {
       '@context': 'https://schema.org',
@@ -1493,7 +1493,7 @@ function renderPDP(handle) {
 
       '<div class="pdp-side">',
         `<section class="sm-del" aria-labelledby="del-h"><h2 id="del-h">${ic(TRUCK, 22)} Delivery information</h2>`,
-          `<div class="sm-del__row">${ic(TRUCK, 24)}<b>Standard delivery</b><small>Across Pakistan. Free on orders over ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. Delivery time is confirmed on WhatsApp.</small></div>`,
+          `<div class="sm-del__row">${ic(TRUCK, 24)}<b>Standard delivery</b><small>Across Pakistan. Free on orders from ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. Delivery time is confirmed on WhatsApp.</small></div>`,
           `<div class="sm-del__row">${ic('<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/>', 24)}<b>Pay on delivery</b><small>Cash on delivery if eligible, or PayPal and card at checkout.</small></div>`,
           `<div class="sm-del__row">${ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', 24)}<b>Outside Pakistan?</b><small>Browse the <a href="#/global">Global shop</a> for worldwide delivery with the carrier price for your country.</small></div>`,
         '</section>',
@@ -1506,7 +1506,7 @@ function renderPDP(handle) {
       '<div role="tablist" aria-label="Product information tabs"><button type="button" role="tab" aria-selected="true" data-tab="tab-d">Description</button><button type="button" role="tab" aria-selected="false" data-tab="tab-s">Details</button><button type="button" role="tab" aria-selected="false" data-tab="tab-r">Delivery &amp; returns</button></div>',
       `<div role="tabpanel" id="tab-d"><p style="margin:0">${esc(p.d || p.sd || p.seoD || 'Full product details at Sasta Milaga.')}</p></div>`,
       `<div role="tabpanel" id="tab-s" hidden><p style="margin:0 0 .6rem">${p.sku ? `SKU: <code>${esc(p.sku)}</code> &nbsp;|&nbsp; ` : ''}ID: <code>${esc(p.id)}</code></p>${(p.tags || []).length ? `<div class="tags-wrap">${(p.tags || []).map(tagLink).join('')}</div>` : ''}</div>`,
-      `<div role="tabpanel" id="tab-r" hidden><p style="margin:0">Cash on delivery if eligible in Pakistan. Delivery is free on orders over ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. If an item arrives damaged or wrong, send us a return request within 7 days on WhatsApp.</p></div>`,
+      `<div role="tabpanel" id="tab-r" hidden><p style="margin:0">Cash on delivery if eligible in Pakistan. Delivery is free on orders from ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. If an item arrives damaged or wrong, send us a return request within 7 days on WhatsApp.</p></div>`,
     '</section>',
 
     '<section class="section">',
@@ -1522,7 +1522,7 @@ function updatePdpTotal() {
   const el = document.getElementById('pdpTotal'); if (!el) return;
   const unit = Number(el.dataset.unit) || 0, free = Number(el.dataset.free), fee = Number(el.dataset.fee), q = Math.max(1, Number((document.getElementById('qty') || {}).textContent || 1) || 1);
   const sub = unit * q, del = sub >= free ? 0 : fee;
-  el.innerHTML = `<dl><div><dt>Price × ${q}</dt><dd>${PKR.format(sub)}</dd></div><div><dt>Delivery in Pakistan</dt><dd>${del ? PKR.format(del) : 'Free'}</dd></div><div class="sm-total__sum"><dt>Total</dt><dd>${PKR.format(sub + del)}</dd></div></dl><small>Cash on delivery. ${sub >= free ? 'Your order qualifies for free delivery.' : `Add ${PKR.format(free - sub + 1)} more for free delivery.`}</small>`;
+  el.innerHTML = `<dl><div><dt>Price × ${q}</dt><dd>${PKR.format(sub)}</dd></div><div><dt>Delivery in Pakistan</dt><dd>${del ? PKR.format(del) : 'Free'}</dd></div><div class="sm-total__sum"><dt>Total</dt><dd>${PKR.format(sub + del)}</dd></div></dl><small>Cash on delivery. ${sub >= free ? 'Your order qualifies for free delivery.' : `Add ${PKR.format(free - sub)} more for free delivery.`}</small>`;
 }
 window.updatePdpTotal = updatePdpTotal;
 /* Add to cart and Save buttons: handled at window-capture, before the domain's site-wide click script (which swallows button clicks at document level) */
@@ -1854,7 +1854,7 @@ function renderCheckout() {
           ${globalBlock(G)}
         </section>
         <section class="sm-co-step" aria-labelledby="co-s2"><header><span class="sm-co-n">2</span><div><h2 id="co-s2">Delivery</h2><p>How your order reaches you</p></div></header>
-          <div class="sm-co-ship">${ico('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>')}<div><b>${G.length && !rows.length ? 'Global items ship from our supplier' : 'Standard delivery in Pakistan'}</b><small>${G.length && !rows.length ? 'Your shipping price and full payable amount are shown in the payment panel. Delivery time is an estimate.' : `Free over ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. Delivery time is confirmed on WhatsApp.`}</small></div><b class="sm-co-ship__p">${G.length && !rows.length ? 'Shown below' : (sub >= freeFrom ? 'Free' : PKR.format(fee))}</b></div>
+          <div class="sm-co-ship">${ico('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>')}<div><b>${G.length && !rows.length ? 'Global items ship from our supplier' : 'Standard delivery in Pakistan'}</b><small>${G.length && !rows.length ? 'Your shipping price and full payable amount are shown in the payment panel. Delivery time is an estimate.' : `Free from ${PKR.format(freeFrom)}, otherwise ${PKR.format(fee)}. Delivery time is confirmed on WhatsApp.`}</small></div><b class="sm-co-ship__p">${G.length && !rows.length ? 'Shown below' : (sub >= freeFrom ? 'Free' : PKR.format(fee))}</b></div>
         </section>
         <section class="sm-co-step" aria-labelledby="co-s3"><header><span class="sm-co-n">3</span><div><h2 id="co-s3">Payment method</h2><p>Select a payment method</p></div></header>
           <div class="sm-co-tiles" role="radiogroup" aria-label="Payment method">${tiles.map((x, i) => `<button type="button" class="sm-co-tile" role="radio" aria-checked="${i ? 'false' : 'true'}" data-pm="${esc(x.v)}">${x.i}<span>${esc(x.t)}</span></button>`).join('')}</div>
@@ -2375,7 +2375,7 @@ function answerBot(q) {
 
   /* FAQ / Customer support answers */
   if (l.includes('delivery') || l.includes('shipping') || l.includes('cities') || l.includes('delivery fee')) {
-    addBotMessage(`📦 <b>Delivery Info:</b><br>• Flat fee: <b>PKR 250</b> across Pakistan.<br>• <b>Free shipping</b> on orders above PKR 5,000.<br>• Major cities: 2–4 working days. Other areas: 3–6 days.`);
+    addBotMessage(`📦 <b>Delivery Info:</b><br>• Flat fee: <b>PKR 250</b> across Pakistan.<br>• <b>Free shipping</b> on orders from PKR 5,000.<br>• Major cities: 2–4 working days. Other areas: 3–6 days.`);
     return;
   }
   if (l.includes('payment') || l.includes('pay') || l.includes('easypaisa') || l.includes('jazzcash') || l.includes('cod')) {
@@ -2458,7 +2458,7 @@ function renderFAQ() {
       '@context' : 'https://schema.org',
       '@type'    : 'FAQPage',
       'mainEntity': [
-        { '@type': 'Question', 'name': 'What is the shipping cost?', 'acceptedAnswer': { '@type': 'Answer', 'text': 'Flat PKR 250 for all orders. Free shipping on orders above PKR 5,000.' } },
+        { '@type': 'Question', 'name': 'What is the shipping cost?', 'acceptedAnswer': { '@type': 'Answer', 'text': 'Flat PKR 250 for all orders. Free shipping on orders from PKR 5,000.' } },
         { '@type': 'Question', 'name': 'How long does delivery take?', 'acceptedAnswer': { '@type': 'Answer', 'text': '2–4 working days for major cities; 3–6 days for other areas.' } },
         { '@type': 'Question', 'name': 'What payment methods are accepted?', 'acceptedAnswer': { '@type': 'Answer', 'text': 'Cash on Delivery, EasyPaisa, JazzCash, Bank Transfer, and Credit/Debit Cards.' } },
         { '@type': 'Question', 'name': 'What is your return policy?', 'acceptedAnswer': { '@type': 'Answer', 'text': '7-day easy return policy. Damaged items are returned free; other returns carry PKR 250 fee.' } }
@@ -2485,7 +2485,7 @@ function renderFAQ() {
           '<div class="faq-content">' +
             'We deliver to all major cities and small towns across Pakistan. ' +
             'Flat shipping fee of <b>PKR 250</b> for all orders. ' +
-            '<b>Free shipping</b> on orders above <b>PKR 5,000</b>.' +
+            '<b>Free shipping</b> on orders from <b>PKR 5,000</b>.' +
           '</div>' +
         '</div>' +
 
@@ -2904,7 +2904,7 @@ function renderReturns() {
 function renderShipping() {
   setSEO({
     title: 'Shipping Policy – Fast Delivery Across Pakistan',
-    description: 'Free shipping on orders above PKR 5,000. Delivery to all cities in Pakistan within 2-6 working days.',
+    description: 'Free shipping on orders from PKR 5,000. Delivery to all cities in Pakistan within 2-6 working days.',
     url: `${SITE_URL}/#/shipping`
   });
   renderApp(`
@@ -2917,7 +2917,7 @@ function renderShipping() {
       <div class="about-grid" style="margin: 24px 0">
         <div class="about-card">
           <h3 style="color:var(--gold2)">🚚 Shipping Fee</h3>
-          <p style="color:var(--muted2);margin-top:8px">Flat PKR 250 on all orders. <b>FREE</b> on orders above PKR 5,000.</p>
+          <p style="color:var(--muted2);margin-top:8px">Flat PKR 250 on all orders. <b>FREE</b> on orders from PKR 5,000.</p>
         </div>
         <div class="about-card">
           <h3 style="color:var(--gold2)">⏱️ Delivery Time</h3>

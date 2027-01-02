@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-31 05:34:36 PKT. These ar
 | [Adjustable Laptop Stand, Aluminum Foldable Laptop Stand with 360° Rotation, Height Adjustable, Portable and Convenient SG-19](https://sastamilaga.com/p/adjustable-laptop-stand-aluminum-foldable-laptop-stand-with-360-rotation-height-hhc-3764878.html) | Rs 2,663 | Listing description: 360-degree rotating laptop and tablet stand. Durable all-metal construction, steady, and adjustable to multiple angles for ergonomic viewing. Model: SG-19. Perfect for desk setups and workspace organization. Confirm any unspecified detail with the store. |
 | [Original HP W10 RGB Rechargeable Dual-Mode Wireless Mouse](https://sastamilaga.com/p/original-hp-w10-rgb-rechargeable-dual-mode-wireless-mouse-hhc-3764633.html) | Rs 751 | Listing description: Original HP W10 Professional Dual-Mode Gaming &amp; Office Mouse. Features: - Dual-Mode: Bluetooth 5.1 &amp; 2.4GHz Wireless (USB receiver included) - RGB LED lighting - Rechargeable battery - Silent Click technology - Sleek and ergonomic design. Note: A high-quality rechargeable mouse suitable for both gaming and professional office use. Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Computers & Laptops in Pakistan
 
@@ -123,7 +123,7 @@ How do I compare the full cost in Pakistan? Add the listed price to the delivery
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

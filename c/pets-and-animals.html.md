@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Pets & Animals at Sasta Milaga: 97 products with prices from Rs 157 to Rs 3,920, including toy, toys, dancing, box, board.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Kids Accessories](https://sastamilaga.com/c/kids-accessories.html) · [Kids & Gaming](https://sastamilaga.com/c/kids-and-gaming.html) · [Pet Toys & Beds](https://sastamilaga.com/c/pet-toys-and-beds.html) · [Smart Gadgets](https://sastamilaga.com/c/smart-gadgets.html) · [Dolls & Action Figures](https://sastamilaga.com/c/dolls-and-action-figures.html) · [Baby & Kids Accessories](https://sastamilaga.com/c/baby-and-kids-accessories.html)
 
@@ -217,7 +217,7 @@ Sasta Milaga lists 97 Pets & Animals products in this category, priced in PKR.
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-10-30 05:30:18 PKT. These ar
 | [Glow Elixir Brightening & Deep Cleaning Face wash Natural Glow with Instant Glow 200ml](https://sastamilaga.com/p/glow-elixir-brightening-deep-cleaning-face-wash-natural-glow-with-instant-glow-2-hhc-3765555.html) | Rs 762 | Listing description: Reveal Your Natural Glow with Instant Glow Glow Elixir Face WashA gentle yet effective daily cleanser that deeply cleanses impurities, refreshes the skin, and leaves it feeling clean, soft &amp; fresh. Brightening &amp; Refreshing Deep Cleansing With Licorice, Rice Extract &amp; Aloe Vera With Vitamin E Suitable for All Skin Types How to UseWet your Confirm any unspecified detail with the store. |
 | [Bioaqua Whitening Face & Body Scrub Peach Gel - 140g](https://sastamilaga.com/p/bioaqua-whitening-face-body-scrub-peach-gel-140g-hhc-3765531.html) | Rs 584 | Listing description: Bioaqua Peach Extract Fruit Acid Exfoliation Gel. Net weight: 140g. Provides gentle exfoliation, helps in whitening, and leaves skin smooth and hydrated with a refreshing peach scent. Suitable for both face and body. Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Cleansers & Face Wash in Pakistan
 
@@ -123,7 +123,7 @@ To compare the full cost, add the listed price to any delivery fees and return c
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 

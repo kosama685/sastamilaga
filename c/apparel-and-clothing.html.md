@@ -9,7 +9,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 Apparel & Clothing at Sasta Milaga: 29 products with prices from Rs 378 to Rs 1,958, including winter, warm, comfortable, trouser, wear.
 
-Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders above Rs 5,000. Return requests can be made within 7 days.
+Cash on delivery may be available for eligible local orders. Delivery is Rs 250, and free on orders from Rs 5,000. Return requests can be made within 7 days.
 
 **Related categories:** [Men's Fashion](https://sastamilaga.com/c/men-s-fashion.html) · [Women's Fashion](https://sastamilaga.com/c/women-s-fashion.html) · [Kids & Baby Wear](https://sastamilaga.com/c/kids-and-baby-wear.html) · [Islamic Essentials](https://sastamilaga.com/c/islamic-essentials.html) · [Bedding & Linen](https://sastamilaga.com/c/bedding-and-linen.html) · [Mobile & Accessories](https://sastamilaga.com/c/mobile-and-accessories.html)
 
@@ -81,7 +81,7 @@ Sasta Milaga lists 29 Apparel & Clothing products in this category, priced in PK
 
 ### How much is delivery in Pakistan?
 
-[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders above Rs 5,000.
+[Delivery](https://sastamilaga.com/shipping/) in Pakistan is Rs 250, and free on orders from Rs 5,000.
 
 ### Can I pay cash on delivery?
 

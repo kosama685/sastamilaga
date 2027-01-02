@@ -105,7 +105,7 @@ The following listing snapshot was recorded at 2026-11-01 05:30:18 PKT. These ar
 | [Pro 2 White Wireless Earbuds – Active Noise Cancelling In-Ear Headphones](https://sastamilaga.com/p/pro-2-white-wireless-earbuds-active-noise-cancelling-in-ear-headphones-hhc-3765364.html) | Rs 1,059 | Listing description: Immerse yourself in crystal-clear sound with the Pro 2 White Wireless Earbuds. Designed with advanced audio drivers, these earbuds produce rich bass and clear high frequencies whether you are listening to your favorite playlist, joining a virtual meeting, or watching a movie on your phone.Equipped with built-in Active Noise Cancellation, they help block out distracting Confirm any unspecified detail with the store. |
 | [Mf Model YG17 Wireless Neckband Earphones With LED Display - Audio Device Designed For Sound Playback And Daily Listening Routine](https://sastamilaga.com/p/mf-model-yg17-wireless-neckband-earphones-with-led-display-audio-device-designed-hhc-3764635.html) | Rs 1,933 | Listing description: This Mf Model YG17 Wireless Neckband Earphones With LED Display Provides A Reliable Solution For Audio Devices And Routine Sound Playback Needs. Formulated To Deliver Listening Benefits While Supporting Mf Model YG17 Wireless Neckband Earphones With LED Display Utility, It Fits Seamlessly Into Your Regular Sound Playback Or Daily Regimen. Designed For Easy Operation And Confirm any unspecified detail with the store. |
 
-**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
+**Delivery and returns:** Sasta Milaga currently lists Rs 250 delivery, free from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 elsewhere. Returns can be requested within 7 days; damaged or wrong items return free, while other returns cost Rs 250. Check [delivery terms](https://sastamilaga.com/shipping/) and [return terms](https://sastamilaga.com/returns/) for current conditions.
 
 ## Frequently asked questions about Earphones & Bluetooth Devices in Pakistan
 
@@ -123,7 +123,7 @@ Compare total costs by adding delivery fees to the listed price. Consider if fre
 
 ### How much is Sasta Milaga delivery and how long does it take?
 
-Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders above Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
+Sasta Milaga currently lists Rs 250 delivery, with free delivery on orders from Rs 5,000. Usual estimates are 2-4 working days in major cities and 3-6 working days elsewhere. Read the linked delivery page for current conditions and allow for your specific address.
 
 ### Can I return a damaged, wrong or unsuitable item?
 
