@@ -56,9 +56,9 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 [واٹس ایپ پر پیغام بھیجیں](https://wa.me/26772228229?text=Assalam%20o%20Alaikum!%20I%20need%20help%20with%20my%20order.)
 -
 
-**بھارت** +91 81284 25068
+**بھارت** +91 99069 95859
 
-[واٹس ایپ پر پیغام بھیجیں](https://wa.me/918128425068?text=Assalam%20o%20Alaikum!%20I%20need%20help%20with%20my%20order.)
+[واٹس ایپ پر پیغام بھیجیں](https://wa.me/919906995859?text=Assalam%20o%20Alaikum!%20I%20need%20help%20with%20my%20order.)
 -
 
 **پاکستان** +92 334 358 2295

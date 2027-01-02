@@ -56,9 +56,9 @@ We work with clients in every country. Choose your regional team below, or send 
 [Message on WhatsApp](https://wa.me/26772228229?text=Assalam%20o%20Alaikum!%20I%20need%20help%20with%20my%20order.)
 -
 
-**India** +91 81284 25068
+**India** +91 99069 95859
 
-[Message on WhatsApp](https://wa.me/918128425068?text=Assalam%20o%20Alaikum!%20I%20need%20help%20with%20my%20order.)
+[Message on WhatsApp](https://wa.me/919906995859?text=Assalam%20o%20Alaikum!%20I%20need%20help%20with%20my%20order.)
 -
 
 **Pakistan** +92 334 358 2295
