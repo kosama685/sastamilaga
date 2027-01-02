@@ -129,21 +129,21 @@ Product listings loading…
 
 ### Amazon Cross-Border 2025 European And American Style Retro Plaid Casual Elegant Mid-Length Lapel Outwear Women's Woolen Outwear
 
-## Women&#x27;s Coats — frequently asked questions
+## Women's Coats — frequently asked questions
 
-### How many Women&#x27;s Coats products are listed?
+### How many Women's Coats products are listed?
 
 The catalogue lists 50 products. Catalogue inclusion does not confirm current stock.
 
-### What is the recorded price range for Women&#x27;s Coats?
+### What is the recorded price range for Women's Coats?
 
 Recorded estimates range from US$ 6.88 to US$ 76.67. These are not final checkout prices.
 
-### How is delivery for Women&#x27;s Coats confirmed?
+### How is delivery for Women's Coats confirmed?
 
 Delivery methods and costs depend on the supplier and destination. Confirm the final quote, stock and available variants before ordering.
 
-### Are all Women&#x27;s Coats listings ready to purchase?
+### Are all Women's Coats listings ready to purchase?
 
 The global catalogue is a supplier snapshot. Verify the selected product, variant, availability and destination shipping before payment.
 

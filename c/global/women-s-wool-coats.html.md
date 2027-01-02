@@ -115,21 +115,21 @@ Product listings loading…
 
 ### Women's Coat, Women's Long Woolen Coat, Solid Color Double-breasted Warm Wool Overcoat Yellow, White And Army Green Ones Have Real Pockets Other Colors Have No Pockets.
 
-## Women&#x27;s Wool Coats — frequently asked questions
+## Women's Wool Coats — frequently asked questions
 
-### How many Women&#x27;s Wool Coats products are listed?
+### How many Women's Wool Coats products are listed?
 
 The catalogue lists 43 products. Catalogue inclusion does not confirm current stock.
 
-### What is the recorded price range for Women&#x27;s Wool Coats?
+### What is the recorded price range for Women's Wool Coats?
 
 Recorded estimates range from US$ 7.79 to US$ 57.17. These are not final checkout prices.
 
-### How is delivery for Women&#x27;s Wool Coats confirmed?
+### How is delivery for Women's Wool Coats confirmed?
 
 Delivery methods and costs depend on the supplier and destination. Confirm the final quote, stock and available variants before ordering.
 
-### Are all Women&#x27;s Wool Coats listings ready to purchase?
+### Are all Women's Wool Coats listings ready to purchase?
 
 The global catalogue is a supplier snapshot. Verify the selected product, variant, availability and destination shipping before payment.
 

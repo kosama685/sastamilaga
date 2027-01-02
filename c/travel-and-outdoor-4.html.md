@@ -99,7 +99,7 @@ Format: markdown copy of the page content; navigation, scripts and forms removed
 
 ### [Vacuum Flask Thermos Bottle Stainless Steel Double Wall Tumbler Sports Coffee Mug Leakproof Insulated Drinkware 800ml (Random Color)](https://sastamilaga.com/p/vacuum-flask-thermos-bottle-stainless-steel-double-wall-tumbler-sports-coffee-mu-hhc-2677469.html)
 
-### [Vacuum Insulated Double Wall Stainless Steel Water Bottle/Sports Kettle Hot &amp; Cold, Leak &amp; Sweat Proof Thermos Flask 1000ml (Random Color)](https://sastamilaga.com/p/vacuum-insulated-double-wall-stainless-steel-water-bottle-sports-kettle-hot-cold-hhc-2677429.html)
+### [Vacuum Insulated Double Wall Stainless Steel Water Bottle/Sports Kettle Hot & Cold, Leak & Sweat Proof Thermos Flask 1000ml (Random Color)](https://sastamilaga.com/p/vacuum-insulated-double-wall-stainless-steel-water-bottle-sports-kettle-hot-cold-hhc-2677429.html)
 
 ### [500ml Portable Sports Water Bottles Thermos With Straw (random color)](https://sastamilaga.com/p/500ml-portable-sports-water-bottles-thermos-with-straw-random-color-hhc-2277971.html)
 

@@ -181,19 +181,19 @@ Cash on delivery may be available for eligible local orders. Delivery is Rs 250,
 
 ### [Lint Brush Pet Hair Remover Reusable Roller With Self Cleaning Base For Cat And Dog Hair | Random Color](https://sastamilaga.com/p/lint-brush-pet-hair-remover-reusable-roller-with-self-cleaning-base-for-cat-and-hhc-3759957.html)
 
-### [Gardening Tools Set (3 Pcs) for Kids – Safe &amp; Durable Mini Shovel, Rake &amp; Spade for Outdoor Play, Learning &amp; Fun Gardening Activities](https://sastamilaga.com/p/gardening-tools-set-3-pcs-for-kids-safe-durable-mini-shovel-rake-spade-for-outdo-hhc-3719676.html)
+### [Gardening Tools Set (3 Pcs) for Kids – Safe & Durable Mini Shovel, Rake & Spade for Outdoor Play, Learning & Fun Gardening Activities](https://sastamilaga.com/p/gardening-tools-set-3-pcs-for-kids-safe-durable-mini-shovel-rake-spade-for-outdo-hhc-3719676.html)
 
 ### [Multicolor Anti-Lice Hair Comb with Stainless Steel Micro-Grooved Teeth – Safe and Effective Lice and Nit Removal Comb | Reusable and Suitable for All Hair Types | Compact Size 9cm x 4cm (Random Color)](https://sastamilaga.com/p/multicolor-anti-lice-hair-comb-with-stainless-steel-micro-grooved-teeth-safe-and-hhc-3685084.html)
 
 ### [Battery Operated Light Sound Musical Crawling Bee Toy for Toddler Kids Boys Girls](https://sastamilaga.com/p/battery-operated-light-sound-musical-crawling-bee-toy-for-toddler-kids-boys-girl-hhc-3630892.html)
 
-### [Funny Walking Musical Milch Cow Toy for Kids – Black &amp; White Electric Animal with Lights, Sound &amp; Moving Tail](https://sastamilaga.com/p/funny-walking-musical-milch-cow-toy-for-kids-black-white-electric-animal-with-li-hhc-3630862.html)
+### [Funny Walking Musical Milch Cow Toy for Kids – Black & White Electric Animal with Lights, Sound & Moving Tail](https://sastamilaga.com/p/funny-walking-musical-milch-cow-toy-for-kids-black-white-electric-animal-with-li-hhc-3630862.html)
 
 ### [Pack of 1 Chicken Chick's Walking Toys - Lovely Chick Walking Toy,Wind Up Jumping Yellow Baby Chick Chicken](https://sastamilaga.com/p/pack-of-1-chicken-chick-s-walking-toys-lovely-chick-walking-toy-wind-up-jumping-hhc-3630753.html)
 
-### [Princess Dancing Doll Toy with 3D Lights, Music &amp; Rotating Movement – Musical LED Doll for Kids](https://sastamilaga.com/p/princess-dancing-doll-toy-with-3d-lights-music-rotating-movement-musical-led-dol-hhc-3630241.html)
+### [Princess Dancing Doll Toy with 3D Lights, Music & Rotating Movement – Musical LED Doll for Kids](https://sastamilaga.com/p/princess-dancing-doll-toy-with-3d-lights-music-rotating-movement-musical-led-dol-hhc-3630241.html)
 
-### [Electric Rabbit Toy for Kids – Light &amp; Sound, Educational &amp; Musical Play](https://sastamilaga.com/p/electric-rabbit-toy-for-kids-light-sound-educational-musical-play-hhc-3628301.html)
+### [Electric Rabbit Toy for Kids – Light & Sound, Educational & Musical Play](https://sastamilaga.com/p/electric-rabbit-toy-for-kids-light-sound-educational-musical-play-hhc-3628301.html)
 
 ### [Musical Electric Lay Eggs Duck Toys For Kids and Boys - Battery Operated With Light and Music Sound Toy Vehicles car](https://sastamilaga.com/p/musical-electric-lay-eggs-duck-toys-for-kids-and-boys-battery-operated-with-ligh-hhc-3628247.html)
 

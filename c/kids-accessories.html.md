@@ -173,7 +173,7 @@ Cash on delivery may be available for eligible local orders. Delivery is Rs 250,
 
 ### [Holydeer Recovery Toothpaste | 7.5% Nano-Hydroxyapatite For Enamel Repair & Whitening - 120Gram](https://sastamilaga.com/p/holydeer-recovery-toothpaste-7-5-nano-hydroxyapatite-for-enamel-repair-whitening-hhc-3760657.html)
 
-### [Set of 6 Multistyle Children Safety Scissors – All Plastic Toddler Craft Scissors with Round Tips for School &amp; DIY](https://sastamilaga.com/p/set-of-6-multistyle-children-safety-scissors-all-plastic-toddler-craft-scissors-hhc-3678557.html)
+### [Set of 6 Multistyle Children Safety Scissors – All Plastic Toddler Craft Scissors with Round Tips for School & DIY](https://sastamilaga.com/p/set-of-6-multistyle-children-safety-scissors-all-plastic-toddler-craft-scissors-hhc-3678557.html)
 
 ## Questions about Kids Accessories
 
