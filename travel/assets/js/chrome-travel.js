@@ -69,7 +69,7 @@
   }
 
   function read(file) {
-    return fetch(file, { credentials: 'omit', cache: 'force-cache' }).then(function (r) {
+    return fetch(file, { credentials: 'omit' }).then(function (r) {
       if (!r.ok) throw new Error('chrome ' + r.status);
       return r.json();
     }).then(function (j) {
